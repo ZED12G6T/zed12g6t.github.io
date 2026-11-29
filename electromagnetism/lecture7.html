@@ -40,6 +40,9 @@
       <li><span lang="ar">عند الحد: $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$ و $\tau=\dfrac{2\eta_2}{\eta_2+\eta_1}=1+\Gamma$. موصل مثالي ← $\Gamma=-1$ وموجة واقفة. ونسبة الموجة الواقفة $s=\dfrac{1+|\Gamma|}{1-|\Gamma|}$.</span><span lang="en">At the boundary: $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$, $\tau=\dfrac{2\eta_2}{\eta_2+\eta_1}=1+\Gamma$. Perfect conductor → $\Gamma=-1$ and a standing wave. Standing wave ratio $s=\dfrac{1+|\Gamma|}{1-|\Gamma|}$.</span></li>
     </ol>
   </div>
+  <div class="callout good"><strong><span lang="ar">👋 أول مرة تقرأ المحاضرة؟</span><span lang="en">👋 First time through?</span></strong>
+    <p><span lang="ar">ابدأ من <a href="#tools">"كيف تقرأ معادلة الموجة"</a>: يشرح كل رمز ($\omega$، $\beta$، $\Z{\alpha}$، $\eta$، الفيزر) وش معناه وليش موجود، قبل ما ندخل في أي قانون. وكل مثال قبله صندوق 🧭 يقولك وش المعطى ووش المطلوب وليش نمشي بهالطريقة.</span><span lang="en">Start with <a href="#tools">"how to read a wave equation"</a>: it explains every symbol ($\omega$, $\beta$, $\Z{\alpha}$, $\eta$, phasors), what it means and why it is there, before any law. Every example opens with a 🧭 box saying what is given, what is asked, and why we solve it that way.</span></p>
+  </div>
   <div class="callout key" id="exam-notes"><strong><span lang="ar">🎯 ملاحظات الدكتور للاختبار</span><span lang="en">🎯 The professor's exam notes</span></strong>
     <ul class="checks">
       <li><span lang="ar"><b>الاستقطاب:</b> اقرأ $\Delta\phi$ بطريقة الدكتور (ما فيه زاوية = صفر، الإشارة ما تفرق، الزاوية الكبيرة تنقص منها 360 أو تقسمها على $\pi$). <a href="#phase-read">التفاصيل</a></span><span lang="en"><b>Polarization:</b> read $\Delta\phi$ the professor's way (no angle = zero, sign doesn't matter, reduce a large angle by 360° or divide it by $\pi$). <a href="#phase-read">Details</a></span></li>
@@ -52,30 +55,152 @@
   </div>
 </section>
 
+<!-- ================= 00 اقرأ الموجة صح ================= -->
+<section class="card" id="tools" data-num="00" data-nav="اقرأ الموجة|Read the wave">
+  <h2><span lang="ar">قبل ما نبدأ: كيف تقرأ معادلة الموجة</span><span lang="en">Before we start: how to read a wave equation</span></h2>
+  <p class="sub"><span lang="ar">كل سؤال في هالمحاضرة يبدأ بمعادلة موجة. لو ما تعرف تقرأها، كل اللي بعدها يصير حفظ بدون فهم</span><span lang="en">Every question here starts with a wave equation. If you can't read it, everything after becomes memorizing</span></p>
+  <p><span lang="ar">خذ هالمعادلة، وبنفكّها قطعة قطعة. كل قطعة لها <b>معنى تشوفه</b>، مو بس اسم ووحدة:</span><span lang="en">Take this equation and we'll take it apart piece by piece. Each piece has a <b>meaning you can picture</b>, not just a name and a unit:</span></p>
+  <div class="m big">\[\X{\mathbf E}=E_0\,e^{-\Z{\alpha}z}\cos(\omega t-\beta z)\,\mathbf a_x\]</div>
+  <ol class="recipe">
+    <li><b><span lang="ar">$\mathbf a_x$: وين يأشّر المجال</span><span lang="en">$\mathbf a_x$: where the field points</span></b><span class="why"><span lang="ar">المجال الكهربائي سهم. $\mathbf a_x$ يقول إن السهم <b>على محور $x$</b> دايماً: يطول ويقصر ويقلب (لما الـ cos يصير سالب يأشّر على $-x$) بس ما يطلع من محور $x$.</span><span lang="en">The electric field is an arrow. $\mathbf a_x$ says the arrow <b>stays on the $x$-axis</b>: it grows, shrinks and flips (when cos goes negative it points along $-x$), but never leaves the $x$-axis.</span></span></li>
+    <li><b><span lang="ar">$E_0$: السعة</span><span lang="en">$E_0$: the amplitude</span></b><span class="why"><span lang="ar">أكبر طول يوصله السهم. زي أعلى ارتفاع توصله موجة البحر. وحدته V/m لأنه مجال كهربائي.</span><span lang="en">The longest the arrow gets. Like the highest point a sea wave reaches. Unit V/m because it is an electric field.</span></span></li>
+    <li><b><span lang="ar">$\cos(\omega t-\beta z)$: الطور</span><span lang="en">$\cos(\omega t-\beta z)$: the phase</span></b><span class="why"><span lang="ar">اللي داخل الـ cos اسمه <b>الطور</b>، وهو زاوية تقول "<b>وين الموجة في دورتها</b>" عند هالمكان وهالوقت. طور $0$ = قمة، $90^\circ$ = صفر وهي نازلة، $180^\circ$ = قاع، $360^\circ$ = رجعت قمة. فالطور زي عقرب الساعة: يلف ويرجع لنفس المكان كل $360^\circ$.</span><span lang="en">What is inside the cos is the <b>phase</b>: an angle that says "<b>where the wave is in its cycle</b>" at this place and time. Phase $0$ = crest, $90^\circ$ = zero going down, $180^\circ$ = trough, $360^\circ$ = back to a crest. The phase is like a clock hand: it comes back to the same spot every $360^\circ$.</span></span></li>
+    <li><b><span lang="ar">$\omega$: كم يلف الطور كل ثانية</span><span lang="en">$\omega$: how fast the phase turns per second</span></b><span class="why"><span lang="ar">لو وقفت في مكان واحد ($z$ ثابت) وراقبت، الطور يزيد $\omega$ راديان كل ثانية. دورة كاملة $2\pi$، فعدد الدورات بالثانية $f=\omega/2\pi$، والزمن الدوري $T=2\pi/\omega$. يعني: <b>$\omega$ = سرعة التذبذب في الزمن</b>.</span><span lang="en">Stand at one place ($z$ fixed) and watch: the phase grows by $\omega$ radians each second. A full cycle is $2\pi$, so cycles per second $f=\omega/2\pi$ and the period $T=2\pi/\omega$. So <b>$\omega$ = how fast it oscillates in time</b>.</span></span></li>
+    <li><b><span lang="ar">$\beta$: كم يتغير الطور كل متر</span><span lang="en">$\beta$: how much the phase changes per meter</span></b><span class="why"><span lang="ar">لو صوّرت الموجة (جمّدت الزمن) ومشيت على طولها، الطور يتغير $\beta$ راديان كل متر. لما تمشي طول موجة كامل $\lambda$ ترجع لنفس النقطة في الدورة ($2\pi$)، فـ $\beta=2\pi/\lambda$. يعني: <b>$\beta$ = سرعة التكرار في المكان</b>. وحدته rad/m.</span><span lang="en">Take a photo (freeze time) and walk along the wave: the phase changes by $\beta$ radians per meter. One wavelength $\lambda$ brings you back to the same point of the cycle ($2\pi$), so $\beta=2\pi/\lambda$. So <b>$\beta$ = how fast it repeats in space</b>. Unit rad/m.</span></span></li>
+    <li><b><span lang="ar">الإشارة بين $\omega t$ و $\beta z$: اتجاه المشي</span><span lang="en">The sign between $\omega t$ and $\beta z$: direction of travel</span></b><span class="why"><span lang="ar">تابع قمة وحدة: القمة نقطة طورها ثابت. في $\omega t-\beta z$: لما $t$ يزيد، لازم $z$ يزيد عشان الطور يبقى نفسه، فالقمة تمشي لـ $+z$. في $\omega t+\beta z$: لما $t$ يزيد لازم $z$ ينقص، فتمشي لـ $-z$. <b>القاعدة: إشارة مختلفة ← موجب، إشارة نفسها ← سالب</b>. واتجاه المشي نسميه $\mathbf a_k$.</span><span lang="en">Follow one crest: a crest is a point of constant phase. In $\omega t-\beta z$: as $t$ grows, $z$ must grow to keep the phase, so the crest moves toward $+z$. In $\omega t+\beta z$: $z$ must shrink, so it moves toward $-z$. <b>Rule: opposite signs → positive direction, same sign → negative</b>. The travel direction is called $\mathbf a_k$.</span></span></li>
+    <li><b><span lang="ar">$e^{-\Z{\alpha}z}$: الضعف مع المسافة</span><span lang="en">$e^{-\Z{\alpha}z}$: weakening with distance</span></b><span class="why"><span lang="ar">الوسط الفقّاد ياكل من طاقة الموجة ويحوّلها حرارة، فالسعة تنقص كل ما مشت. $\Z{\alpha}$ (Np/m) يقول قد إيش تنقص كل متر. $\Z{\alpha}=0$ ← ما تضعف أبداً (فراغ أو عازل مثالي)، وعشان كذا أغلب أمثلة هالمحاضرة ما فيها $e^{-\alpha z}$.</span><span lang="en">A lossy medium eats wave energy and turns it into heat, so the amplitude drops as the wave travels. $\Z{\alpha}$ (Np/m) says how fast per meter. $\Z{\alpha}=0$ → no weakening at all (free space or lossless dielectric), which is why most examples here have no $e^{-\alpha z}$.</span></span></li>
+  </ol>
+
+  <h3><span lang="ar">$\Y{\mathbf H}$ يمشي مع $\X{\mathbf E}$ دايماً: الممانعة $\eta$</span><span lang="en">$\Y{\mathbf H}$ always travels with $\X{\mathbf E}$: the impedance $\eta$</span></h3>
+  <p><span lang="ar">ما فيه موجة كهرومغناطيسية فيها $\X{\mathbf E}$ بدون $\Y{\mathbf H}$. الاثنين يولّدون بعض (ماكسويل)، ونسبة حجمهم لبعض ثابتة في الوسط الواحد. هالنسبة اسمها <b>الممانعة الذاتية</b> (intrinsic impedance):</span><span lang="en">There is no EM wave with $\X{\mathbf E}$ but no $\Y{\mathbf H}$. Each creates the other (Maxwell), and their size ratio is fixed in a given medium. That ratio is the <b>intrinsic impedance</b>:</span></p>
+  <div class="m big">\[\eta=\frac{E_0}{H_0}=|\eta|\angle\theta_\eta\]</div>
+  <ul class="checks">
+    <li><span lang="ar"><b>معناها:</b> "كم فولت/متر من $\X{\mathbf E}$ يرافق كل أمبير/متر من $\Y{\mathbf H}$" في هالوسط. V/m ÷ A/m = V/A = <b>أوم</b>، عشان كذا اسمها ممانعة. وتعتمد على <b>الوسط بس</b>، مو على الموجة.</span><span lang="en"><b>Meaning:</b> "how many V/m of $\X{\mathbf E}$ go with each A/m of $\Y{\mathbf H}$" in this medium. V/m ÷ A/m = V/A = <b>ohm</b>, hence "impedance". It depends <b>only on the medium</b>, not on the wave.</span></li>
+    <li><span lang="ar"><b>الزاوية $\theta_\eta$:</b> كم $\Y{\mathbf H}$ <b>متأخر</b> عن $\X{\mathbf E}$ في الدورة. عازل مثالي أو فراغ: $\theta_\eta=0$ (يوصلون القمة مع بعض). موصل جيد: $45^\circ$.</span><span lang="en"><b>The angle $\theta_\eta$:</b> how far $\Y{\mathbf H}$ <b>lags</b> $\X{\mathbf E}$ in the cycle. Lossless or free space: $\theta_\eta=0$ (they peak together). Good conductor: $45^\circ$.</span></li>
+    <li><span lang="ar"><b>قيم لازم تعرفها:</b> الفراغ والهواء $\eta_0=120\pi\approx377\ \Omega$. عازل مثالي $\eta=120\pi\sqrt{\mu_r/\varepsilon_r}$. موصل مثالي $\eta\to0$.</span><span lang="en"><b>Values to know:</b> free space and air $\eta_0=120\pi\approx377\ \Omega$. Lossless dielectric $\eta=120\pi\sqrt{\mu_r/\varepsilon_r}$. Perfect conductor $\eta\to0$.</span></li>
+  </ul>
+  <p><span lang="ar">والاتجاهات: $\X{\mathbf E}$ و $\Y{\mathbf H}$ واتجاه المشي <b>متعامدين الثلاثة على بعض</b>، بترتيب ثابت:</span><span lang="en">Directions: $\X{\mathbf E}$, $\Y{\mathbf H}$ and the travel direction are <b>all three mutually perpendicular</b>, in a fixed order:</span></p>
+  <div class="m">\[\mathbf a_E\times\mathbf a_H=\mathbf a_k\]</div>
+  <p><span lang="ar">يعني لو تعرف اتجاهين، الثالث يطلع من الضرب الاتجاهي. مثال: $\X{\mathbf E}$ على $x$ والموجة على $+z$ ← $\mathbf a_H=\mathbf a_k\times\mathbf a_E=\mathbf a_z\times\mathbf a_x=\mathbf a_y$.</span><span lang="en">Know two directions and the cross product gives the third. Example: $\X{\mathbf E}$ on $x$, wave toward $+z$ → $\mathbf a_H=\mathbf a_k\times\mathbf a_E=\mathbf a_z\times\mathbf a_x=\mathbf a_y$.</span></p>
+
+  <h3><span lang="ar">الفيزر (phasor): نفس الموجة بدون الزمن</span><span lang="en">The phasor: the same wave without time</span></h3>
+  <p><span lang="ar">بعض الأسئلة تعطيك المجال بهالشكل: $\X{\mathbf E_s}=E_0e^{-j\beta z}\,\mathbf a_x$. وين الـ $t$؟ شلناه لأن <b>كل شي في المسألة يتذبذب بنفس $\omega$</b>، فكتابته كل مرة ما تضيف معلومة. اللي يفرق بين المجالات هو السعة والطور بس، وهذا اللي يحفظه الفيزر.</span><span lang="en">Some questions give the field like $\X{\mathbf E_s}=E_0e^{-j\beta z}\,\mathbf a_x$. Where is $t$? Removed, because <b>everything in the problem oscillates at the same $\omega$</b>, so writing it adds nothing. What differs between fields is only amplitude and phase, which the phasor keeps.</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">من الفيزر للزمن: اضرب في $e^{j\omega t}$</span><span lang="en">Phasor to time: multiply by $e^{j\omega t}$</span></h4>
+      <div class="m">\[E_0e^{-j\beta z}\cdot e^{j\omega t}=E_0e^{j(\omega t-\beta z)}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">أويلر يفكّها لحقيقي وتخيلي</span><span lang="en">Euler splits it into real and imaginary</span></h4>
+      <p class="why"><span lang="ar">$e^{j\theta}=\cos\theta+j\sin\theta$ دايماً.</span><span lang="en">$e^{j\theta}=\cos\theta+j\sin\theta$ always.</span></p>
+      <div class="m">\[\begin{aligned}E_0e^{j(\omega t-\beta z)}&=E_0\cos(\omega t-\beta z)\\&\quad+jE_0\sin(\omega t-\beta z)\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">خذ الحقيقي بس</span><span lang="en">Keep only the real part</span></h4>
+      <div class="result">$\X{\mathbf E}(z,t)=E_0\cos(\omega t-\beta z)\,\mathbf a_x$</div>
+      <p class="sanity"><span lang="ar">ليش الحقيقي؟ لأن المجال الفيزيائي اللي تقيسه رقم حقيقي. الجزء التخيلي كان "أداة حساب" بس. وانتبه: $j$ لحاله معناه إزاحة $90^\circ$ ($j=e^{j\pi/2}$)، فلو شفت $jE_0$ في فيزر، هذا مجال متقدم ربع دورة.</span><span lang="en">Why the real part? The physical field you measure is a real number; the imaginary part was just a calculation tool. Note: a lone $j$ means a $90^\circ$ shift ($j=e^{j\pi/2}$), so $jE_0$ in a phasor is a field a quarter cycle ahead.</span></p>
+    </li>
+  </ol>
+  <p><span lang="ar">وأحياناً تشوف $e^{-\gamma z}$: هذا اختصار لـ $e^{-\Z{\alpha}z}e^{-j\beta z}$، و $\gamma=\Z{\alpha}+j\beta$ اسمه <b>ثابت الانتشار</b>: يجمع الضعف ($\Z{\alpha}$) والطور ($\beta$) في رمز واحد. بدون فقد: $\gamma=j\beta$.</span><span lang="en">Sometimes you see $e^{-\gamma z}$: shorthand for $e^{-\Z{\alpha}z}e^{-j\beta z}$, with $\gamma=\Z{\alpha}+j\beta$ the <b>propagation constant</b>: it packs the weakening ($\Z{\alpha}$) and the phase ($\beta$) into one symbol. Lossless: $\gamma=j\beta$.</span></p>
+</section>
+
 <!-- ================= 01 الاستقطاب ================= -->
 <section class="card" id="pol" data-num="01" data-nav="الاستقطاب|Polarization">
   <h2><span lang="ar">10.7 استقطاب الموجة (Wave polarization)</span><span lang="en">10.7 Wave polarization</span></h2>
   <p class="sub"><span lang="ar">السلايدات 2 إلى 7</span><span lang="en">Slides 2 to 7</span></p>
+
+  <h3><span lang="ar">ليش نهتم أصلاً؟</span><span lang="en">Why should we care?</span></h3>
+  <p><span lang="ar">الهوائي يستقبل أحسن شي لما يكون <b>موازي لاتجاه $\X{\mathbf E}$</b>، لأن $\X{\mathbf E}$ هو اللي يدفع الإلكترونات داخل سلك الهوائي فيطلع التيار. لو المحطة ترسل $\X{\mathbf E}$ رأسي وهوائيك أفقي، $\X{\mathbf E}$ يدفع الإلكترونات بالعرض (مو على طول السلك) فما يطلع تيار تقريباً. فالمرسل والمستقبل لازم "يتفقون" على اتجاه $\X{\mathbf E}$. هالاتجاه، وكيف يتغير مع الزمن، اسمه <b>الاستقطاب</b>.</span><span lang="en">An antenna receives best when it is <b>parallel to $\X{\mathbf E}$</b>, because $\X{\mathbf E}$ is what pushes electrons along the antenna wire to make a current. If a station sends a vertical $\X{\mathbf E}$ and your antenna is horizontal, $\X{\mathbf E}$ pushes electrons across the wire, not along it, so almost no current flows. So transmitter and receiver must "agree" on the direction of $\X{\mathbf E}$. That direction, and how it changes in time, is the <b>polarization</b>.</span></p>
+  <ul class="checks">
+    <li><span lang="ar"><b>إذاعة AM:</b> $\X{\mathbf E}$ رأسي (عمودي على الأرض)، عشان كذا أبراجها وهوائي السيارة رأسيين.</span><span lang="en"><b>AM radio:</b> vertical $\X{\mathbf E}$ (normal to the ground), which is why its towers and car antennas are vertical.</span></li>
+    <li><span lang="ar"><b>إذاعة FM:</b> غالباً <b>دائري</b>، يعني $\X{\mathbf E}$ يلف. فايدته: أي هوائي في المستوى المستعرض يلقط الإشارة مهما كان مايل، وهذا مفيد للسيارة اللي تلف في الشوارع.</span><span lang="en"><b>FM radio:</b> usually <b>circular</b>, so $\X{\mathbf E}$ spins. Benefit: an antenna at any tilt in the transverse plane picks it up, handy for a car that keeps turning.</span></li>
+  </ul>
+
+  <h3><span lang="ar">الصورة اللي لازم تكون في راسك</span><span lang="en">The picture to keep in your head</span></h3>
+  <p><span lang="ar">اوقف في <b>نقطة وحدة</b> والموجة جاية لك على $+z$ (يعني طالعة لك من الشاشة). عند نقطتك، $\X{\mathbf E}$ سهم نايم في المستوى $xy$: المستوى العمودي على اتجاه السير، واسمه <b>المستوى المستعرض</b> (transverse plane). مع الزمن السهم يتغير. حط قلم على رأس السهم وخلّه يرسم خلال دورة وحدة. اللي ينرسم هو الاستقطاب:</span><span lang="en">Stand at <b>one point</b> with the wave coming at you along $+z$ (out of the screen). At your point, $\X{\mathbf E}$ is an arrow lying in the $xy$-plane: the plane normal to the travel direction, called the <b>transverse plane</b>. The arrow changes with time. Put a pen on its tip and let it draw for one cycle. What gets drawn is the polarization:</span></p>
   <ol class="recipe">
-    <li><b><span lang="ar">التعريف</span><span lang="en">Definition</span></b><span class="why"><span lang="ar">الاستقطاب هو <b>المسار اللي يرسمه رأس المجال الكهربائي</b> $\X{\mathbf E}$ مع الزمن، عند نقطة ثابتة، في المستوى العمودي على اتجاه الانتشار. ويتحدد من اتجاه $\X{\mathbf E}$ لما يكون له أكثر من مركّبة.</span><span lang="en">Polarization is the <b>locus traced by the tip of the electric field</b> $\X{\mathbf E}$ over time, at a fixed point, in the plane normal to the propagation. It is set by the direction of $\X{\mathbf E}$ when the field has more than one component.</span></span></li>
-    <li><b><span lang="ar">يعتمد على المصدر</span><span lang="en">Set by the source</span></b><span class="why"><span lang="ar">الاستقطاب يعتمد على الهوائي أو المصدر اللي أرسل الموجة.</span><span lang="en">Polarization depends on the transmitting antenna or source.</span></span></li>
-    <li><b><span lang="ar">ثلاث أنواع (شكل 10.10)</span><span lang="en">Three types (Fig 10.10)</span></b><span class="why"><span lang="ar">رأس $\X{\mathbf E}$ يرسم: <b>خط</b> ← خطي (linear / plane)، <b>دائرة</b> ← دائري (circular)، <b>شكل بيضاوي</b> ← بيضاوي (elliptical).</span><span lang="en">The tip of $\X{\mathbf E}$ traces: a <b>line</b> → linear (plane), a <b>circle</b> → circular, an <b>ellipse</b> → elliptical.</span></span></li>
-    <li><b><span lang="ar">مثال من الحياة</span><span lang="en">Real-world use</span></b><span class="why"><span lang="ar">مهم للراديو والتلفزيون: إذاعة <b>AM</b> استقطابها <b>رأسي</b> (عمودي على سطح الأرض)، وإذاعة <b>FM</b> غالباً <b>دائري</b>.</span><span lang="en">Important for radio and TV: <b>AM</b> broadcasting is polarized <b>vertically</b> (normal to the earth's surface), while <b>FM</b> is generally <b>circularly</b> polarized.</span></span></li>
+    <li><b><span lang="ar">خط ← خطي (linear)</span><span lang="en">A line → linear</span></b><span class="why"><span lang="ar">السهم يطول ويقصر ويقلب، بس دايماً على نفس الخط.</span><span lang="en">The arrow grows, shrinks and flips, but always on the same line.</span></span></li>
+    <li><b><span lang="ar">دائرة ← دائري (circular)</span><span lang="en">A circle → circular</span></b><span class="why"><span lang="ar">طول السهم ثابت، بس يلف زي عقرب الساعة.</span><span lang="en">The arrow keeps its length but spins like a clock hand.</span></span></li>
+    <li><b><span lang="ar">شكل بيضاوي ← بيضاوي (elliptical)</span><span lang="en">An ellipse → elliptical</span></b><span class="why"><span lang="ar">يلف، وطوله يتغير وهو يلف.</span><span lang="en">It spins, and its length changes as it spins.</span></span></li>
+  </ol>
+  <p><span lang="ar">وهذا بالضبط تعريف السلايد: الاستقطاب هو <b>المسار</b> (locus) اللي يرسمه رأس $\X{\mathbf E}$ مع الزمن، عند نقطة ثابتة، في المستوى العمودي على اتجاه الانتشار. و"locus" معناها بس: المسار اللي ترسمه نقطة وهي تتحرك.</span><span lang="en">That is exactly the slide's definition: polarization is the <b>locus</b> traced by the tip of $\X{\mathbf E}$ over time, at a fixed point, in the plane normal to propagation. "Locus" just means: the path a moving point draws.</span></p>
+
+  <h3><span lang="ar">ليش مرة خط ومرة دائرة؟ السر في فرق الطور</span><span lang="en">Why a line one time and a circle another? The phase difference</span></h3>
+  <p><span lang="ar">$\X{\mathbf E}$ عنده مركّبتين: وحدة على $x$ ووحدة على $y$. كل وحدة تتذبذب لحالها بنفس السرعة $\omega$، زي طفلين على مرجيحتين بنفس السرعة. السؤال: <b>هل يتحركون مع بعض ولا واحد سابق الثاني؟</b></span><span lang="en">$\X{\mathbf E}$ has two components: one on $x$ and one on $y$. Each oscillates on its own at the same $\omega$, like two kids on swings at the same speed. The question: <b>do they move together, or is one ahead of the other?</b></span></p>
+  <div class="m big">\[\begin{aligned}E_x&=E_{ox}\cos(\omega t-\beta z+\phi_x)\\ E_y&=E_{oy}\cos(\omega t-\beta z+\phi_y)\end{aligned}\]</div>
+  <ul class="checks">
+    <li><span lang="ar">$E_{ox}$ و $E_{oy}$: سعة كل مركّبة (أكبر قيمة توصلها).</span><span lang="en">$E_{ox}$ and $E_{oy}$: each component's amplitude (its largest value).</span></li>
+    <li><span lang="ar">$\phi_x$ و $\phi_y$: <b>نقطة البداية</b> لكل مركّبة في دورتها. نفس الـ cos بس كل واحد "بدأ" من مكان.</span><span lang="en">$\phi_x$ and $\phi_y$: the <b>starting point</b> of each component in its cycle. Same cos, but each "started" somewhere else.</span></li>
+    <li><span lang="ar">$\Delta\phi=\phi_y-\phi_x$: <b>كم $E_y$ سابق $E_x$</b> في الدورة. هذا الرقم هو اللي يحدد الشكل.</span><span lang="en">$\Delta\phi=\phi_y-\phi_x$: <b>how far $E_y$ is ahead of $E_x$</b> in the cycle. This number decides the shape.</span></li>
+  </ul>
+
+  <h3><span lang="ar">1) $\Delta\phi=0$ أو $\pi$: خطي. ليش؟</span><span lang="en">1) $\Delta\phi=0$ or $\pi$: linear. Why?</span></h3>
+  <p><span lang="ar">لو $\Delta\phi=0$، المركّبتين يوصلون القمة مع بعض، ويوصلون الصفر مع بعض، ويقلبون مع بعض. يعني $E_y$ دايماً جزء ثابت من $E_x$:</span><span lang="en">With $\Delta\phi=0$ the two components reach their crest together, hit zero together and flip together, so $E_y$ is always a fixed fraction of $E_x$:</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">نفس الطور، نقسم</span><span lang="en">Same phase, divide</span></h4>
+      <p class="why"><span lang="ar">نفس الـ cos فوق وتحت فيروح.</span><span lang="en">The same cos is on top and bottom, so it cancels.</span></p>
+      <div class="m">\[\frac{E_y}{E_x}=\frac{E_{oy}\cos(\omega t-\beta z)}{E_{ox}\cos(\omega t-\beta z)}=\frac{E_{oy}}{E_{ox}}\]</div>
+    </li>
+    <li class="step final">
+      <p class="sanity"><span lang="ar">النسبة <b>ما فيها $t$</b>، يعني ثابتة طول الوقت. ونسبة ثابتة بين $y$ و $x$ = ميل ثابت = <b>خط مستقيم</b> يمر بالأصل. السهم يمشي عليه رايح جاي. ولو $\Delta\phi=\pi$: $\cos(\theta+\pi)=-\cos\theta$، فالنسبة تصير $-E_{oy}/E_{ox}$: برضو ثابتة، بس الخط مايل للجهة الثانية. وزيادة $2\pi$ (دورة كاملة) ما تغير شي. فكل $\Delta\phi=n\pi$ ← خطي.</span><span lang="en">The ratio <b>has no $t$</b>, so it is constant. A constant $y/x$ ratio = a constant slope = a <b>straight line</b> through the origin, which the arrow swings along. If $\Delta\phi=\pi$: $\cos(\theta+\pi)=-\cos\theta$, so the ratio is $-E_{oy}/E_{ox}$: still constant, the line just tilts the other way. Adding $2\pi$ (a full cycle) changes nothing. So every $\Delta\phi=n\pi$ → linear.</span></p>
+    </li>
+  </ol>
+  <p><span lang="ar">وكمان لو فيه <b>مركّبة وحدة بس</b> (مثلاً $E_y=0$)، السهم على $x$ دايماً ← خطي. ومتى تشوفه؟ هوائي dipole (سلك مستقيم) أو الليزر.</span><span lang="en">Also, with <b>only one component</b> (say $E_y=0$) the arrow stays on $x$ → linear. Where you see it: a dipole antenna (a straight wire) or a laser.</span></p>
+
+  <h3><span lang="ar">2) $\Delta\phi=90^\circ$ وسعات متساوية: دائري. ليش؟</span><span lang="en">2) $\Delta\phi=90^\circ$ with equal amplitudes: circular. Why?</span></h3>
+  <p><span lang="ar">فرق $90^\circ$ = ربع دورة. يعني لما $E_x$ في القمة، $E_y$ صفر، ولما $E_x$ صفر، $E_y$ في القمة. السهم <b>ما يوصل صفر أبداً</b>: كل ما ضعفت وحدة قويت الثانية، فيلف. ولو السعتين متساوية، طوله يبقى ثابت بالضبط. نثبت هالكلام:</span><span lang="en">$90^\circ$ = a quarter cycle. When $E_x$ is at its crest, $E_y$ is zero; when $E_x$ is zero, $E_y$ is at its crest. The arrow <b>never shrinks to zero</b>: as one weakens the other strengthens, so it turns. With equal amplitudes its length stays exactly constant. Proof:</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">مثال السلايد 5</span><span lang="en">The example on slide 5</span></h4>
+      <div class="m">\[\begin{aligned}E_x&=E_o\cos(\omega t-\beta z)\\ E_y&=E_o\cos(\omega t-\beta z+\pi/2)\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">نثبّت المكان عند $z=0$</span><span lang="en">Fix the place at $z=0$</span></h4>
+      <p class="why"><span lang="ar">ليش $z=0$؟ لأن التعريف يقول "عند نقطة ثابتة"، وأي نقطة تعطي نفس الشكل. اخترنا $z=0$ لأنها تشيل $\beta z$ وتسهّل. وبعدين: إزاحة ربع دورة تقلب cos إلى $-\sin$، يعني $\cos(\theta+\pi/2)=-\sin\theta$.</span><span lang="en">Why $z=0$? The definition says "at a fixed point", and any point gives the same shape. $z=0$ just removes $\beta z$. Then a quarter-cycle shift turns cos into $-\sin$: $\cos(\theta+\pi/2)=-\sin\theta$.</span></p>
+      <div class="m">\[\begin{aligned}E_x&=E_o\cos\omega t\\ E_y&=-E_o\sin\omega t\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">نحسب طول السهم</span><span lang="en">Compute the arrow's length</span></h4>
+      <p class="why"><span lang="ar">طول متجه مركّبتيه $E_x$ و $E_y$ = فيثاغورس. والسالب يروح مع التربيع.</span><span lang="en">The length of a vector with components $E_x$, $E_y$ = Pythagoras. The minus sign disappears when squared.</span></p>
+      <div class="m">\[\begin{aligned}|\X{\mathbf E}|^2&=E_x^2+E_y^2\\&=E_o^2(\cos^2\omega t+\sin^2\omega t)\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result" data-label="دائرة|Circle">$E_x^2+E_y^2=E_o^2$</div>
+      <p class="sanity"><span lang="ar">$\cos^2+\sin^2=1$ في أي لحظة، فالطول = $E_o$ دايماً. نقطة بعدها عن الأصل ثابت = <b>دائرة</b> نصف قطرها $E_o$ (نفس $x^2+y^2=r^2$). كيف تولّده؟ هوائي حلزوني (helix)، أو هوائيين خطيين <b>متعامدين</b> (واحد يعطي $E_x$ والثاني $E_y$) تيارهم بينه فرق $90^\circ$ (عشان $\Delta\phi=90^\circ$).</span><span lang="en">$\cos^2+\sin^2=1$ at every instant, so the length is always $E_o$. A point at fixed distance from the origin = a <b>circle</b> of radius $E_o$ (same as $x^2+y^2=r^2$). How to make it: a helical antenna, or two <b>perpendicular</b> linear antennas (one gives $E_x$, the other $E_y$) fed $90^\circ$ apart (so $\Delta\phi=90^\circ$).</span></p>
+    </li>
   </ol>
 
-  <h3><span lang="ar">الموجة العامة على $+z$ (السلايد 4)</span><span lang="en">The general $+z$ wave (slide 4)</span></h3>
-  <p><span lang="ar">نكتب كل مركّبة بسعتها وطورها الخاص ($E_{ox}$ و $E_{oy}$ أرقام حقيقية):</span><span lang="en">Write each component with its own amplitude and phase ($E_{ox}$, $E_{oy}$ real):</span></p>
-  <div class="m big">\[\begin{aligned}E_x&=E_{ox}\cos(\omega t-\beta z+\phi_x)\\ E_y&=E_{oy}\cos(\omega t-\beta z+\phi_y)\end{aligned}\]</div>
-  <div class="m">\[\X{\mathbf E}=E_x\,\mathbf a_x+E_y\,\mathbf a_y,\qquad \Delta\phi=\phi_y-\phi_x\]</div>
-  <p><span lang="ar">كل شي يتحدد من شيئين: <b>فرق الطور</b> $\Delta\phi$، و<b>هل السعتين متساويات</b>.</span><span lang="en">Everything depends on two things: the <b>phase difference</b> $\Delta\phi$, and <b>whether the amplitudes are equal</b>.</span></p>
+  <h3><span lang="ar">3) $\Delta\phi=90^\circ$ وسعات مختلفة: بيضاوي. ليش؟</span><span lang="en">3) $\Delta\phi=90^\circ$ with unequal amplitudes: elliptical. Why?</span></h3>
+  <p><span lang="ar">نفس الدائري بالضبط (السهم يلف)، بس وحدة من المركّبتين توصل أبعد من الثانية، فالدائرة تنمط على محور وتصير بيضاوية. وهو <b>الحالة العامة</b>: الخطي والدائري حالات خاصة منه (بيضاوي عرضه صفر = خط، بيضاوي محوريه متساويين = دائرة).</span><span lang="en">Exactly like circular (the arrow turns), but one component reaches farther than the other, so the circle is stretched along one axis into an ellipse. It is the <b>general case</b>: linear and circular are special cases (an ellipse of zero width = a line, one with equal axes = a circle).</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">نطلّع $\cos\omega t$ من $E_x$</span><span lang="en">Isolate $\cos\omega t$ from $E_x$</span></h4>
+      <p class="why"><span lang="ar">الفكرة: نبي نتخلص من $t$ عشان يبقى علاقة بين $E_x$ و $E_y$ بس (هذي معادلة الشكل). فنطلّع cos من وحدة و sin من الثانية، ونستخدم $\cos^2+\sin^2=1$.</span><span lang="en">The idea: get rid of $t$ so only a relation between $E_x$ and $E_y$ remains (that is the shape's equation). So take cos from one and sin from the other and use $\cos^2+\sin^2=1$.</span></p>
+      <div class="m">\[E_x=E_{ox}\cos\omega t\ \Rightarrow\ \cos\omega t=\frac{E_x}{E_{ox}}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">ونطلّع $\sin\omega t$ من $E_y$</span><span lang="en">And $\sin\omega t$ from $E_y$</span></h4>
+      <div class="m">\[\begin{aligned}E_y&=E_{oy}\cos(\omega t+\pi/2)\\&=-E_{oy}\sin\omega t\\ \Rightarrow\ -\sin\omega t&=\frac{E_y}{E_{oy}}\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">نعوّض في $\cos^2+\sin^2=1$</span><span lang="en">Plug into $\cos^2+\sin^2=1$</span></h4>
+      <div class="m">\[\left(\frac{E_x}{E_{ox}}\right)^2+\left(\frac{E_y}{E_{oy}}\right)^2=1\]</div>
+    </li>
+    <li class="step final">
+      <div class="result" data-label="بيضاوي|Ellipse">$\dfrac{E_x^2}{E_{ox}^2}+\dfrac{E_y^2}{E_{oy}^2}=1$</div>
+      <p class="sanity"><span lang="ar">هذي معادلة القطع الناقص $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$: يوصل $E_{ox}$ على $x$ و $E_{oy}$ على $y$. ولو $E_{ox}=E_{oy}$ ترجع دائرة ✓.</span><span lang="en">This is the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$: it reaches $E_{ox}$ on $x$ and $E_{oy}$ on $y$. With $E_{ox}=E_{oy}$ it is a circle again ✓.</span></p>
+    </li>
+  </ol>
 
+  <h3><span lang="ar">الملخص: الجدول اللي تحله فيه أي سؤال</span><span lang="en">Summary: the table that solves any question</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span lang="ar">النوع</span><span lang="en">Type</span></th><th><span lang="ar">السعات</span><span lang="en">Amplitudes</span></th><th><span lang="ar">فرق الطور</span><span lang="en">Phase difference</span></th></tr>
     <tr><td><span lang="ar">خطي</span><span lang="en">Linear</span></td><td><span lang="ar">أي قيم (أو مركّبة وحدة بس)</span><span lang="en">any (or one component only)</span></td><td>$\Delta\phi=n\pi$</td></tr>
     <tr><td><span lang="ar">دائري</span><span lang="en">Circular</span></td><td>$E_{ox}=E_{oy}$</td><td>$\Delta\phi=\pm(2n+1)\tfrac{\pi}{2}$</td></tr>
     <tr><td><span lang="ar">بيضاوي</span><span lang="en">Elliptical</span></td><td>$E_{ox}\ne E_{oy}$</td><td>$\Delta\phi=\pm(2n+1)\tfrac{\pi}{2}$</td></tr>
   </table></div>
-  <p class="sub"><span lang="ar">$n=0,1,2,\dots$</span><span lang="en">$n=0,1,2,\dots$</span></p>
+  <p class="sub"><span lang="ar">$n=0,1,2,\dots$ · وترتيب الشغل: <b>أول</b> شوف فرق الطور (خطي ولا لا)، <b>بعدين</b> قارن السعات (دائري ولا بيضاوي)</span><span lang="en">$n=0,1,2,\dots$ · Order of work: <b>first</b> the phase difference (linear or not), <b>then</b> compare amplitudes (circular or elliptical)</span></p>
 
   <div class="callout key" id="phase-read"><strong><span lang="ar">🎯 كيف تقرأ $\Delta\phi$ في الاختبار (من الدكتور)</span><span lang="en">🎯 Reading $\Delta\phi$ on the exam (from the professor)</span></strong>
     <ol class="recipe">
@@ -109,53 +234,6 @@
       <p class="sanity"><span lang="ar">من عائلة $(2n+1)\pi/2$. لو $E_{ox}=30$ ← <b>دائري</b>، ولو $E_{ox}\ne30$ ← <b>بيضاوي</b>.</span><span lang="en">In the $(2n+1)\pi/2$ family. If $E_{ox}=30$ → <b>circular</b>; if $E_{ox}\ne30$ → <b>elliptical</b>.</span></p>
     </li>
   </ol>
-
-  <h3><span lang="ar">1) الاستقطاب الخطي</span><span lang="en">1) Linear polarization</span></h3>
-  <p><span lang="ar">الموجة خطية إذا كان لها <b>مركّبة وحدة</b>، أو مركّباتها المستعرضة <b>في نفس الطور</b> ($\Delta\phi=0$) أو بعكسه ($\Delta\phi=\pi$). كذا النسبة $E_y/E_x$ تبقى <b>ثابتة طول الوقت</b>، فرأس $\X{\mathbf E}$ يروح ويرجع على نفس الخط. تولّده هوائيات بسيطة زي الـ dipole، أو الليزر.</span><span lang="en">A wave is linear if it has <b>one component</b>, or its transverse components are <b>in phase</b> ($\Delta\phi=0$) or opposite ($\Delta\phi=\pi$). Then $E_y/E_x$ stays <b>constant at all times</b>, so the tip of $\X{\mathbf E}$ swings back and forth on one line. Generated by simple antennas such as dipoles, or by lasers.</span></p>
-
-  <h3><span lang="ar">2) الاستقطاب الدائري: ليش دائرة؟ (السلايدات 5 و 6)</span><span lang="en">2) Circular polarization: why a circle? (slides 5 and 6)</span></h3>
-  <ol class="solve">
-    <li class="step read">
-      <h4><span lang="ar">المثال: سعات متساوية وفرق $\pi/2$</span><span lang="en">The example: equal amplitudes, $\pi/2$ apart</span></h4>
-      <div class="m">\[\begin{aligned}E_x&=E_o\cos(\omega t-\beta z)\\ E_y&=E_o\cos(\omega t-\beta z+\pi/2)\end{aligned}\]</div>
-    </li>
-    <li class="step">
-      <h4><span lang="ar">نثبّت النقطة عند $z=0$</span><span lang="en">Fix the point at $z=0$</span></h4>
-      <p class="why"><span lang="ar">$\cos(\theta+\pi/2)=-\sin\theta$ (إزاحة ربع دورة تقلب cos إلى $-$sin).</span><span lang="en">$\cos(\theta+\pi/2)=-\sin\theta$ (a quarter-cycle shift turns cos into $-$sin).</span></p>
-      <div class="m">\[\begin{aligned}E_x&=E_o\cos\omega t\\ E_y&=-E_o\sin\omega t\end{aligned}\]</div>
-    </li>
-    <li class="step">
-      <h4><span lang="ar">نربّع ونجمع</span><span lang="en">Square and add</span></h4>
-      <p class="why"><span lang="ar">$\cos^2+\sin^2=1$، والإشارة السالبة تروح مع التربيع.</span><span lang="en">$\cos^2+\sin^2=1$, and the minus sign disappears when squared.</span></p>
-      <div class="m">\[\begin{aligned}|\X{\mathbf E}|^2&=E_x^2+E_y^2\\&=E_o^2(\cos^2\omega t+\sin^2\omega t)\end{aligned}\]</div>
-    </li>
-    <li class="step final">
-      <div class="result" data-label="دائرة|Circle">$E_x^2+E_y^2=E_o^2$</div>
-      <p class="sanity"><span lang="ar">هذي معادلة دائرة نصف قطرها $E_o$: طول $\X{\mathbf E}$ ثابت واتجاهه يلف. تولّده هوائي ملفوف حلزوني (helix)، أو مصدرين خطيين متعامدين تيارهم بينه فرق $90^\circ$.</span><span lang="en">That is a circle of radius $E_o$: the length of $\X{\mathbf E}$ is fixed and its direction spins. Generated by a helically wound wire antenna, or by two perpendicular linear sources fed $90^\circ$ out of phase.</span></p>
-    </li>
-  </ol>
-
-  <h3><span lang="ar">3) الاستقطاب البيضاوي (السلايد 7)</span><span lang="en">3) Elliptical polarization (slide 7)</span></h3>
-  <p><span lang="ar">هو <b>الحالة العامة</b>، والخطي والدائري حالات خاصة منه. نفس الدائري بس $E_{ox}\ne E_{oy}$. نثبت $z=0$ و $\Delta\phi=\pi/2$:</span><span lang="en">This is the <b>general case</b>; linear and circular are special cases. Same as circular but with $E_{ox}\ne E_{oy}$. Take $z=0$ and $\Delta\phi=\pi/2$:</span></p>
-  <ol class="solve">
-    <li class="step read">
-      <h4><span lang="ar">نطلّع $\cos\omega t$ من $E_x$</span><span lang="en">Isolate $\cos\omega t$ from $E_x$</span></h4>
-      <div class="m">\[E_x=E_{ox}\cos\omega t\ \Rightarrow\ \cos\omega t=\frac{E_x}{E_{ox}}\]</div>
-    </li>
-    <li class="step">
-      <h4><span lang="ar">ونطلّع $\sin\omega t$ من $E_y$</span><span lang="en">Isolate $\sin\omega t$ from $E_y$</span></h4>
-      <div class="m">\[\begin{aligned}E_y&=E_{oy}\cos(\omega t+\pi/2)\\&=-E_{oy}\sin\omega t\\ \Rightarrow\ -\sin\omega t&=\frac{E_y}{E_{oy}}\end{aligned}\]</div>
-    </li>
-    <li class="step">
-      <h4><span lang="ar">نعوّض في $\cos^2+\sin^2=1$</span><span lang="en">Plug into $\cos^2+\sin^2=1$</span></h4>
-      <div class="m">\[\left(\frac{E_x}{E_{ox}}\right)^2+\left(\frac{E_y}{E_{oy}}\right)^2=1\]</div>
-    </li>
-    <li class="step final">
-      <div class="result" data-label="بيضاوي|Ellipse">$\dfrac{E_x^2}{E_{ox}^2}+\dfrac{E_y^2}{E_{oy}^2}=1$</div>
-      <p class="sanity"><span lang="ar">معادلة قطع ناقص محوره على $x$ طوله $E_{ox}$ وعلى $y$ طوله $E_{oy}$. ولو $E_{ox}=E_{oy}$ ترجع دائرة ✓.</span><span lang="en">An ellipse with semi-axis $E_{ox}$ on $x$ and $E_{oy}$ on $y$. If $E_{ox}=E_{oy}$ it collapses back to a circle ✓.</span></p>
-    </li>
-  </ol>
-
   <div class="wlab" id="pol-lab">
     <div class="lab-controls">
       <div class="seg" role="group" aria-label="Presets"><button type="button" data-p="lin"><span lang="ar">خطي</span><span lang="en">Linear</span></button><button type="button" data-p="cir"><span lang="ar">دائري</span><span lang="en">Circular</span></button><button type="button" data-p="ell"><span lang="ar">بيضاوي</span><span lang="en">Elliptical</span></button></div>
@@ -174,11 +252,13 @@
       <div><span class="k"><span lang="ar">اتجاه الدوران (بالرسمة)</span><span lang="en">Rotation (as drawn)</span></span><span class="v" data-o="rot">—</span></div>
     </div>
   </div>
-  <div class="callout warn"><strong><span lang="ar">⚠️ انتبه</span><span lang="en">⚠️ Watch out</span></strong>
+  <div class="callout warn"><strong><span lang="ar">⚠️ أغلاط شائعة</span><span lang="en">⚠️ Common mistakes</span></strong>
     <ul class="checks">
-      <li><span lang="ar">سعات متساوية لحالها ما تكفي للدائري: لازم كمان $\Delta\phi=\pm90^\circ$. سعات متساوية مع $\Delta\phi=0$ = خطي بزاوية $45^\circ$.</span><span lang="en">Equal amplitudes alone don't make it circular: you also need $\Delta\phi=\pm90^\circ$. Equal amplitudes with $\Delta\phi=0$ = linear at $45^\circ$.</span></li>
-      <li><span lang="ar">لو فيه $\sin$ ومعه $\cos$ بنفس الوسيط، حوّل: $\sin\theta=\cos(\theta-\pi/2)$، يعني فرق طور $90^\circ$.</span><span lang="en">A $\sin$ next to a $\cos$ with the same argument: convert with $\sin\theta=\cos(\theta-\pi/2)$, i.e. a $90^\circ$ phase difference.</span></li>
-      <li><span lang="ar">جرّب في المختبر $\Delta\phi=45^\circ$: يطلع بيضاوي <b>مايل</b>. هذا بعد بيضاوي (الحالة العامة)، بس السلايدات تركز على $\pm90^\circ$.</span><span lang="en">Try $\Delta\phi=45^\circ$ in the lab: you get a <b>tilted</b> ellipse. Still elliptical (the general case), but the slides focus on $\pm90^\circ$.</span></li>
+      <li><span lang="ar"><b>سعات متساوية لحالها ما تعني دائري.</b> لازم كمان $\Delta\phi=90^\circ$. سعات متساوية مع $\Delta\phi=0$ = خط مايل $45^\circ$ (جرّبها في المختبر).</span><span lang="en"><b>Equal amplitudes alone don't mean circular.</b> You also need $\Delta\phi=90^\circ$. Equal amplitudes with $\Delta\phi=0$ = a line at $45^\circ$ (try it in the lab).</span></li>
+      <li><span lang="ar"><b>cos مع sin بنفس الوسيط = فرق $90^\circ$</b>، لأن $\sin\theta=\cos(\theta-\pi/2)$: الـ sin هو cos متأخر ربع دورة.</span><span lang="en"><b>cos with sin of the same argument = $90^\circ$ apart</b>, because $\sin\theta=\cos(\theta-\pi/2)$: sin is cos delayed a quarter cycle.</span></li>
+      <li><span lang="ar"><b>السالب قدام السعة مو تغيير في النوع.</b> $-5\cos\theta=5\cos(\theta+\pi)$: يضيف $\pi$ للطور، وهذا ما يغيّر "$n\pi$ ولا $(2n+1)\pi/2$".</span><span lang="en"><b>A minus on the amplitude doesn't change the type.</b> $-5\cos\theta=5\cos(\theta+\pi)$: it adds $\pi$ to the phase, which doesn't change "$n\pi$ or $(2n+1)\pi/2$".</span></li>
+      <li><span lang="ar"><b>$e^{-\alpha z}$ ما يأثر على النوع</b>: موجود في المركّبتين بنفس القيمة، فيصغّر الشكل كله بس.</span><span lang="en"><b>$e^{-\alpha z}$ doesn't affect the type</b>: it is the same on both components, so it just shrinks the whole shape.</span></li>
+      <li><span lang="ar">جرّب في المختبر $\Delta\phi=45^\circ$: يطلع بيضاوي <b>مايل</b>. هذا بعد بيضاوي (الحالة العامة)، بس السلايدات تركز على $90^\circ$.</span><span lang="en">Try $\Delta\phi=45^\circ$ in the lab: a <b>tilted</b> ellipse. Still elliptical (the general case), but the slides focus on $90^\circ$.</span></li>
     </ul>
   </div>
 </section>
@@ -190,20 +270,31 @@
   <div class="m">\[\begin{aligned}\text{(a)}\ \ \X{\mathbf E}=\ &4e^{-0.25z}\cos(\omega t-0.8z)\,\mathbf a_x\\&+3e^{-0.25z}\sin(\omega t-0.8z)\,\mathbf a_y\ \ \text{V/m}\end{aligned}\]</div>
   <div class="m">\[\text{(b)}\ \ \Y{\mathbf H_s}=H_oe^{-j\beta z}\,\mathbf a_x-2H_oe^{-j\beta z}\,\mathbf a_y\]</div>
 
+  <div class="callout key plan"><strong><span lang="ar">🧭 قبل ما نحل: نفكّر أول</span><span lang="en">🧭 Before solving: think first</span></strong>
+    <ol class="recipe">
+      <li><b><span lang="ar">وش المعطى؟</span><span lang="en">What is given?</span></b><span class="why"><span lang="ar">(a) $\X{\mathbf E}$ بالزمن، فيه مركّبتين: وحدة على $x$ ووحدة على $y$. (b) $\Y{\mathbf H_s}$ فيزر، يعني ما فيه $t$ (الزمن مخبّى).</span><span lang="en">(a) $\X{\mathbf E}$ in the time domain with two components, one on $x$ and one on $y$. (b) $\Y{\mathbf H_s}$ as a phasor, so there is no $t$ (time is hidden).</span></span></li>
+      <li><b><span lang="ar">وش المطلوب؟</span><span lang="en">What is asked?</span></b><span class="why"><span lang="ar">نوع الاستقطاب: خطي، دائري، ولا بيضاوي.</span><span lang="en">The polarization type: linear, circular or elliptical.</span></span></li>
+      <li><b><span lang="ar">وش الفكرة وليش؟</span><span lang="en">What is the idea, and why?</span></b><span class="why"><span lang="ar">الاستقطاب = الشكل اللي يرسمه رأس $\X{\mathbf E}$ لما توقف في نقطة وحدة وتتفرج عليه مع الزمن. وهالشكل يتحدد بشيئين بس: <b>فرق الطور</b> $\Delta\phi$ بين المركّبتين، وهل <b>السعتين</b> متساويات. فهذول بالضبط اللي ندوّر عليهم، وما نحتاج غيرهم.</span><span lang="en">Polarization = the shape the tip of $\X{\mathbf E}$ draws when you stand at one point and watch it over time. That shape is set by two things only: the <b>phase difference</b> $\Delta\phi$ between the components, and whether the <b>amplitudes</b> are equal. So those are exactly what we look for, nothing else.</span></span></li>
+      <li><b><span lang="ar">ليش نثبّت $z=0$؟</span><span lang="en">Why set $z=0$?</span></b><span class="why"><span lang="ar">لأننا "نوقف في نقطة" ونراقب. أي $z$ ثاني يعطي نفس الشكل بالضبط، بس أصغر (بسبب $e^{-\alpha z}$) ومزاح شوي. و $z=0$ أسهل نقطة: $e^{0}=1$ و $\beta z=0$، فيبقى $\omega t$ بس.</span><span lang="en">Because we "stand at one point" and watch. Any other $z$ gives exactly the same shape, only smaller (because of $e^{-\alpha z}$) and shifted. $z=0$ is the easiest point: $e^{0}=1$ and $\beta z=0$, so only $\omega t$ is left.</span></span></li>
+      <li><b><span lang="ar">الخطة</span><span lang="en">The plan</span></b><span class="why"><span lang="ar">اقرأ المركّبتين ← خلّ الاثنين cos وطلّع $\Delta\phi$ ← قارن السعات ← احكم من الجدول. (أو طريقة السلايد: ثبّت $z$، ربّع واجمع، وشوف شكل المعادلة.)</span><span lang="en">Read both components → make both cos and get $\Delta\phi$ → compare amplitudes → decide from the table. (Or the slide's way: fix $z$, square and add, and look at the equation's shape.)</span></span></li>
+    </ol>
+  </div>
+
   <h3><span lang="ar">(a) المجال الكهربائي</span><span lang="en">(a) The electric field</span></h3>
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">اقرأ المركّبتين</span><span lang="en">Read the two components</span></h4>
-      <p class="why"><span lang="ar">سعات مختلفة (4 و 3)، وواحد cos والثاني sin ← فرق طور $90^\circ$.</span><span lang="en">Different amplitudes (4 and 3), one cos and one sin → $90^\circ$ apart.</span></p>
+      <p class="why"><span lang="ar">سعات مختلفة (4 و 3)، وواحد cos والثاني sin ← فرق طور $90^\circ$. ليش 90؟ لأن $\sin x=\cos(x-90^\circ)$: الـ sin هو نفس الـ cos بس متأخر ربع دورة. فالاثنين يوصلون القمة بفرق ربع دورة.</span><span lang="en">Different amplitudes (4 and 3), one cos and one sin → $90^\circ$ apart. Why 90? Because $\sin x=\cos(x-90^\circ)$: sin is the same as cos, just a quarter cycle late. So they reach their peaks a quarter cycle apart.</span></p>
       <div class="m">\[\begin{aligned}E_x&=4e^{-0.25z}\cos(\omega t-0.8z)\\ E_y&=3e^{-0.25z}\sin(\omega t-0.8z)\end{aligned}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">نثبّت $z=0$</span><span lang="en">Set $z=0$</span></h4>
-      <p class="why"><span lang="ar">$e^{0}=1$، ونقسم كل وحدة على سعتها.</span><span lang="en">$e^{0}=1$; divide each by its amplitude.</span></p>
+      <p class="why"><span lang="ar">نوقف في نقطة وحدة عشان نشوف وش يرسم الرأس مع الزمن. $e^{0}=1$، وبعدين نقسم كل وحدة على سعتها عشان يبقى cos و sin "نظيفين" (بدون أرقام قدامهم).</span><span lang="en">We stand at one point to see what the tip draws over time. $e^{0}=1$; then divide each by its amplitude so cos and sin are left "clean" (no numbers in front).</span></p>
       <div class="m">\[\begin{aligned}\tfrac{1}{4}E_x(0,t)&=\cos\omega t\\ \tfrac{1}{3}E_y(0,t)&=\sin\omega t\end{aligned}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">نربّع ونجمع</span><span lang="en">Square and add</span></h4>
+      <p class="why"><span lang="ar">ليش؟ عشان نتخلّص من $t$. لأن $\cos^2\omega t+\sin^2\omega t=1$ دايماً. اللي يبقى معادلة تربط $E_x$ بـ $E_y$ بدون زمن، وهذي بالضبط معادلة <b>المسار</b> اللي يرسمه رأس $\X{\mathbf E}$.</span><span lang="en">Why? To get rid of $t$, because $\cos^2\omega t+\sin^2\omega t=1$ always. What remains links $E_x$ and $E_y$ with no time, and that is exactly the equation of the <b>path</b> the tip of $\X{\mathbf E}$ draws.</span></p>
       <div class="m">\[\frac{1}{16}E_x^2(0,t)+\frac{1}{9}E_y^2(0,t)=1\]</div>
     </li>
     <li class="step final">
@@ -219,7 +310,7 @@
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">المعطى فيزر</span><span lang="en">The given field is a phasor</span></h4>
-      <p class="why"><span lang="ar">حوّله للزمن مباشرة. وسعة $\Y{\mathbf H}$ هي $H_o=E_o/|\eta|$.</span><span lang="en">Convert it straight to the time domain. The amplitude of $\Y{\mathbf H}$ is $H_o=E_o/|\eta|$.</span></p>
+      <p class="why"><span lang="ar">الفيزر يخبّي الزمن، والاستقطاب أصلاً عن حركة الرأس <b>مع الزمن</b>، فلازم نرجّعه للزمن. والدكتور قال: لا تستخدم الكيرل، حوّل مباشرة بطريقة "حقيقي مع حقيقي". وما يهمّنا كم $H_o$ (سعة $\Y{\mathbf H}$، وتساوي $E_o/|\eta|$)، لأن النوع يتحدد بالطور والنسبة بين المركّبتين مو بالقيمة.</span><span lang="en">A phasor hides time, and polarization is about how the tip moves <b>over time</b>, so we must bring time back. The professor said: no curl, convert directly "real with real". The value of $H_o$ (the amplitude of $\Y{\mathbf H}$, equal to $E_o/|\eta|$) doesn't matter: the type depends on the phase and the ratio of the components, not on the size.</span></p>
       <div class="m">\[\Y{\mathbf H_s}=H_oe^{-j\beta z}\,\mathbf a_x-2H_oe^{-j\beta z}\,\mathbf a_y\]</div>
     </li>
     <li class="step">
@@ -286,20 +377,37 @@
 <section class="card" id="poynting" data-num="02" data-nav="بوينتنج|Poynting">
   <h2><span lang="ar">10.8 القدرة ومتجه بوينتنج (Poynting vector)</span><span lang="en">10.8 Power and the Poynting vector</span></h2>
   <p class="sub"><span lang="ar">السلايدات 11 إلى 15</span><span lang="en">Slides 11 to 15</span></p>
-  <p><span lang="ar">الموجة الكهرومغناطيسية <b>تنقل طاقة</b> من المرسل للمستقبل. معدل هالنقل نطلّعه من معادلتين ماكسويل:</span><span lang="en">EM waves <b>carry energy</b> from a transmitter to a receiver. The rate comes from Maxwell's two curl equations:</span></p>
-  <div class="m">\[\begin{aligned}\nabla\times\X{\mathbf E}&=-\mu\frac{\partial\Y{\mathbf H}}{\partial t}\\ \nabla\times\Y{\mathbf H}&=\sigma\X{\mathbf E}+\varepsilon\frac{\partial\X{\mathbf E}}{\partial t}\end{aligned}\]</div>
-  <p><span lang="ar">وبعد الاشتقاق (ما هو مطلوب) تطلع <b>نظرية بوينتنج</b>:</span><span lang="en">After the derivation (not required) we get <b>Poynting's theorem</b>:</span></p>
-  <div class="m big">\[\begin{aligned}&\oint_S(\X{\mathbf E}\times\Y{\mathbf H})\cdot d\mathbf S\\&=-\frac{\partial}{\partial t}\int_v\left[\tfrac12\varepsilon E^2+\tfrac12\mu H^2\right]dv\\&\quad-\int_v\sigma E^2\,dv\end{aligned}\]</div>
-  <ol class="recipe">
-    <li><b><span lang="ar">الطرف اليسار</span><span lang="en">Left side</span></b><span class="why"><span lang="ar">القدرة الكلية <b>الطالعة</b> من الحجم $v$.</span><span lang="en">Total power <b>leaving</b> the volume $v$.</span></span></li>
-    <li><b><span lang="ar">الحد الأول يمين</span><span lang="en">First term on the right</span></b><span class="why"><span lang="ar">معدل <b>نقص الطاقة المخزنة</b> في المجال الكهربائي ($\tfrac12\varepsilon E^2$) والمغناطيسي ($\tfrac12\mu H^2$).</span><span lang="en">Rate of <b>decrease of stored energy</b> in the electric ($\tfrac12\varepsilon E^2$) and magnetic ($\tfrac12\mu H^2$) fields.</span></span></li>
-    <li><b><span lang="ar">الحد الثاني يمين</span><span lang="en">Second term on the right</span></b><span class="why"><span lang="ar">القدرة <b>الضايعة كحرارة</b> (ohmic losses)، وتساوي صفر لو $\sigma=0$.</span><span lang="en">Power <b>dissipated as heat</b> (ohmic losses); zero when $\sigma=0$.</span></span></li>
-  </ol>
-  <div class="callout key"><strong><span lang="ar">🔑 نص النظرية (سؤال نظري متوقع)</span><span lang="en">🔑 The statement (likely theory question)</span></strong>
-    <p><span lang="ar">القدرة الصافية الطالعة من حجم $v$ = معدل نقص الطاقة المخزنة داخل $v$ <b>ناقص</b> الفقد الأومي. ($\mathcal P$ هو كثافة القدرة اللحظية عند نقطة، وتكامله على سطح مغلق = القدرة الصافية الطالعة منه.)</span><span lang="en">The net power flowing out of a volume $v$ = the rate of decrease of energy stored in $v$ <b>minus</b> the ohmic losses. ($\mathcal P$ is the instantaneous power density at a point; its integral over a closed surface = the net power out.)</span></p>
+
+  <h3><span lang="ar">ليش نهتم؟</span><span lang="en">Why do we care?</span></h3>
+  <p><span lang="ar">الهدف كله من المرسل إنه <b>يوصّل طاقة</b> (ومعها معلومة) لمستقبل بعيد. فالسؤال العملي: لو حطيت هوائي مساحته $A$ في مكان ما، <b>كم واط يوصله؟</b> عشان نجاوب نحتاج نعرف "كم قدرة تعبر كل متر مربع". هذا اللي يعطينا إياه متجه بوينتنج.</span><span lang="en">The whole point of a transmitter is to <b>deliver energy</b> (and information with it) to a distant receiver. The practical question: put an antenna of area $A$ somewhere, <b>how many watts reach it?</b> To answer we need "how much power crosses each square meter". That is what the Poynting vector gives.</span></p>
+
+  <h3><span lang="ar">وش يعني W/m² (كثافة القدرة)؟</span><span lang="en">What does W/m² (power density) mean?</span></h3>
+  <div class="callout good"><strong><span lang="ar">💡 تشبيه الشمس</span><span lang="en">💡 The sunlight picture</span></strong>
+    <p><span lang="ar">ضوء الشمس موجة كهرومغناطيسية. فوق الغلاف الجوي يوصل تقريباً <span dir="ltr">1360 W/m²</span>: يعني لو مسكت لوح مساحته متر مربع وجهته للشمس، يعبره <span dir="ltr">1360</span> جول كل ثانية. لوح مساحته 2 م² ياخذ الضعف. فـ <b>W/m² = قدرة لكل متر مربع عمودي على اتجاه السير</b>، ولو ضربتها في المساحة تطلع واط.</span><span lang="en">Sunlight is an EM wave. Above the atmosphere it delivers about 1360 W/m²: hold a 1 m² panel facing the sun and 1360 joules cross it every second. A 2 m² panel gets twice that. So <b>W/m² = power per square meter facing the flow</b>; multiply by the area to get watts.</span></p>
   </div>
+
+  <h3><span lang="ar">من وين جات؟ نظرية بوينتنج = حفظ الطاقة</span><span lang="en">Where does it come from? Poynting's theorem = conservation of energy</span></h3>
+  <p><span lang="ar">تخيل صندوق (حجم $v$) في مكان فيه موجة. الطاقة اللي جوّا الصندوق تقدر تسوي ثلاث أشياء بس:</span><span lang="en">Imagine a box (volume $v$) where a wave passes. The energy inside the box can only do three things:</span></p>
+  <ol class="recipe">
+    <li><b><span lang="ar">تنخزن في المجالات</span><span lang="en">Be stored in the fields</span></b><span class="why"><span lang="ar">المجال الكهربائي نفسه يخزن طاقة (زي المكثف) بكثافة $\tfrac12\varepsilon E^2$ جول لكل م³، والمغناطيسي (زي الملف) $\tfrac12\mu H^2$.</span><span lang="en">The electric field itself stores energy (like a capacitor) at $\tfrac12\varepsilon E^2$ joules per m³, and the magnetic field (like an inductor) $\tfrac12\mu H^2$.</span></span></li>
+    <li><b><span lang="ar">تحترق كحرارة</span><span lang="en">Burn as heat</span></b><span class="why"><span lang="ar">لو الوسط موصل شوي ($\sigma\ne0$)، $\X{\mathbf E}$ يحرّك شحنات فتسخن (زي المقاومة). هذا الفقد الأومي: $\sigma E^2$ واط لكل م³.</span><span lang="en">If the medium conducts a bit ($\sigma\ne0$), $\X{\mathbf E}$ drives charges that heat up (like a resistor). This is the ohmic loss: $\sigma E^2$ watts per m³.</span></span></li>
+    <li><b><span lang="ar">تطلع من جدران الصندوق</span><span lang="en">Leave through the walls</span></b><span class="why"><span lang="ar">هذا اللي نبي نحسبه: القدرة اللي تعبر السطح.</span><span lang="en">This is what we want: the power crossing the surface.</span></span></li>
+  </ol>
+  <div class="callout good"><strong><span lang="ar">💡 زي الحساب البنكي</span><span lang="en">💡 Like a bank account</span></strong>
+    <p><span lang="ar">الفلوس اللي طلعت من حسابك = قد إيش نقص الرصيد − اللي انصرف على رسوم. نفس الشي: <b>القدرة الطالعة = معدل نقص الطاقة المخزنة − الفقد كحرارة</b>.</span><span lang="en">Money that left your account = how much the balance dropped − what went on fees. Same idea: <b>power out = rate of decrease of stored energy − heat loss</b>.</span></p>
+  </div>
+  <p><span lang="ar">ولما نكتب هالكلام بمعادلات ماكسويل (الاشتقاق مو مطلوب):</span><span lang="en">Written with Maxwell's equations (the derivation is not required):</span></p>
+  <div class="m">\[\begin{aligned}\nabla\times\X{\mathbf E}&=-\mu\frac{\partial\Y{\mathbf H}}{\partial t}\\ \nabla\times\Y{\mathbf H}&=\sigma\X{\mathbf E}+\varepsilon\frac{\partial\X{\mathbf E}}{\partial t}\end{aligned}\]</div>
+  <div class="m big">\[\begin{aligned}&\oint_S(\X{\mathbf E}\times\Y{\mathbf H})\cdot d\mathbf S\\&=-\frac{\partial}{\partial t}\int_v\left[\tfrac12\varepsilon E^2+\tfrac12\mu H^2\right]dv\\&\quad-\int_v\sigma E^2\,dv\end{aligned}\]</div>
+  <p><span lang="ar">اقرأها بنفس ترتيب البنك: <b>يسار</b> = القدرة الطالعة من السطح. <b>أول حد يمين</b> = نقص الطاقة المخزنة (السالب لأنه "نقص"). <b>ثاني حد</b> = الحرارة. والمهم: الشي اللي نكامله على السطح عشان نطلع القدرة هو $\X{\mathbf E}\times\Y{\mathbf H}$. يعني $\X{\mathbf E}\times\Y{\mathbf H}$ هو "القدرة لكل متر مربع". هذا هو متجه بوينتنج:</span><span lang="en">Read it like the bank: <b>left</b> = power leaving the surface. <b>First right term</b> = decrease of stored energy (minus because it is a decrease). <b>Second</b> = heat. Key point: what we integrate over the surface to get power is $\X{\mathbf E}\times\Y{\mathbf H}$. So $\X{\mathbf E}\times\Y{\mathbf H}$ is "power per square meter". That is the Poynting vector:</span></p>
   <div class="m big">\[\mathcal P=\X{\mathbf E}\times\Y{\mathbf H}\qquad(\text{W/m}^2)\]</div>
-  <p><span lang="ar">$\mathcal P$ عمودي على $\X{\mathbf E}$ وعلى $\Y{\mathbf H}$، فهو على <b>اتجاه الانتشار</b> نفسه:</span><span lang="en">$\mathcal P$ is normal to both $\X{\mathbf E}$ and $\Y{\mathbf H}$, so it lies along the <b>direction of propagation</b>:</span></p>
+  <p><span lang="ar">تأكد من الوحدة: V/m × A/m = V·A/m² = W/m² ✓ (لأن فولت × أمبير = واط).</span><span lang="en">Unit check: V/m × A/m = V·A/m² = W/m² ✓ (volt × amp = watt).</span></p>
+  <div class="callout key"><strong><span lang="ar">🔑 نص النظرية (سؤال نظري متوقع)</span><span lang="en">🔑 The statement (likely theory question)</span></strong>
+    <p><span lang="ar">القدرة الصافية الطالعة من حجم $v$ = معدل نقص الطاقة المخزنة داخل $v$ <b>ناقص</b> الفقد الأومي. و $\mathcal P$ هو كثافة القدرة اللحظية عند نقطة، وتكامله على سطح مغلق = القدرة الصافية الطالعة منه.</span><span lang="en">The net power flowing out of a volume $v$ = the rate of decrease of energy stored in $v$ <b>minus</b> the ohmic losses. $\mathcal P$ is the instantaneous power density at a point; its integral over a closed surface = the net power out.</span></p>
+  </div>
+
+  <h3><span lang="ar">اتجاهه: وين تروح الطاقة</span><span lang="en">Its direction: where the energy goes</span></h3>
+  <p><span lang="ar">الضرب الاتجاهي يطلع سهم <b>عمودي على الاثنين</b>. و $\X{\mathbf E}$ و $\Y{\mathbf H}$ عموديين على اتجاه السير، فالعمودي عليهم الاثنين هو اتجاه السير نفسه. منطقي: الطاقة تمشي مع الموجة:</span><span lang="en">A cross product gives an arrow <b>perpendicular to both</b>. $\X{\mathbf E}$ and $\Y{\mathbf H}$ are perpendicular to the travel direction, so what is perpendicular to both is the travel direction itself. Makes sense: energy moves with the wave:</span></p>
   <div class="m">\[\mathbf a_k=\mathbf a_E\times\mathbf a_H\]</div>
   <div class="callout key" id="p-dir"><strong><span lang="ar">🎯 اتجاه $\mathcal P$ بسرعة (من الدكتور)</span><span lang="en">🎯 Direction of $\mathcal P$ fast (from the professor)</span></strong>
     <p><span lang="ar">اتجاه متجه بوينتنج = <b>المتغير اللي جنب $\beta$</b>، وإشارته عكس إشارة $\omega t$ في الطور:</span><span lang="en">The Poynting vector points along <b>the variable next to $\beta$</b>, with sign opposite to $\omega t$'s in the phase:</span></p>
@@ -312,35 +420,44 @@
     </table></div>
   </div>
 
-  <h3><span lang="ar">$\mathcal P$ اللحظي لموجة عامة (السلايد 13)</span><span lang="en">Instantaneous $\mathcal P$ for a general wave (slide 13)</span></h3>
+  <h3><span lang="ar">$\mathcal P$ اللحظي: ليش يتذبذب؟ (السلايد 13)</span><span lang="en">Instantaneous $\mathcal P$: why does it pulse? (slide 13)</span></h3>
+  <p><span lang="ar">$\X{\mathbf E}$ و $\Y{\mathbf H}$ الاثنين يتذبذبون، فحاصل ضربهم يتذبذب كمان: الطاقة توصل على <b>دفعات</b> زي موج البحر على الشاطئ، مو بتدفق ثابت. نشوف كيف:</span><span lang="en">$\X{\mathbf E}$ and $\Y{\mathbf H}$ both oscillate, so their product oscillates too: energy arrives in <b>pulses</b>, like waves on a beach, not as a steady stream. Let's see how:</span></p>
   <ol class="solve">
     <li class="step read">
-      <h4><span lang="ar">المجالين (من المحاضرة 5)</span><span lang="en">The two fields (from Lecture 5)</span></h4>
+      <h4><span lang="ar">المجالين لموجة عامة (من المحاضرة 5)</span><span lang="en">The fields of a general wave (from Lecture 5)</span></h4>
+      <p class="why"><span lang="ar">$\Y{\mathbf H}$ سعته $E_o/|\eta|$ (تعريف $\eta$)، ومتأخر بـ $\theta_\eta$.</span><span lang="en">$\Y{\mathbf H}$ has amplitude $E_o/|\eta|$ (definition of $\eta$) and lags by $\theta_\eta$.</span></p>
       <div class="m">\[\begin{aligned}\X{\mathbf E}&=E_oe^{-\Z{\alpha}z}\cos(\omega t-\beta z)\,\mathbf a_x\\ \Y{\mathbf H}&=\frac{E_o}{|\eta|}e^{-\Z{\alpha}z}\cos(\omega t-\beta z-\theta_\eta)\,\mathbf a_y\end{aligned}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">نضرب ضرب اتجاهي</span><span lang="en">Take the cross product</span></h4>
-      <p class="why"><span lang="ar">$\mathbf a_x\times\mathbf a_y=\mathbf a_z$، والأُسّين يتجمعون: $e^{-\alpha z}e^{-\alpha z}=e^{-2\alpha z}$.</span><span lang="en">$\mathbf a_x\times\mathbf a_y=\mathbf a_z$, and the exponents add: $e^{-\alpha z}e^{-\alpha z}=e^{-2\alpha z}$.</span></p>
+      <p class="why"><span lang="ar">الأرقام تنضرب عادي، والاتجاهات $\mathbf a_x\times\mathbf a_y=\mathbf a_z$، والأُسّين يتجمعون: $e^{-\alpha z}e^{-\alpha z}=e^{-2\alpha z}$.</span><span lang="en">Numbers multiply normally, directions $\mathbf a_x\times\mathbf a_y=\mathbf a_z$, and exponents add: $e^{-\alpha z}e^{-\alpha z}=e^{-2\alpha z}$.</span></p>
       <div class="m">\[\begin{aligned}\mathcal P=\ &\frac{E_o^2}{|\eta|}e^{-2\Z{\alpha}z}\cos(\omega t-\beta z)\\&\times\cos(\omega t-\beta z-\theta_\eta)\,\mathbf a_z\end{aligned}\]</div>
     </li>
     <li class="step">
-      <h4><span lang="ar">قانون ضرب جيبين التمام</span><span lang="en">Product-to-sum identity</span></h4>
+      <h4><span lang="ar">نفك ضرب الـ cos لجمع</span><span lang="en">Turn the product of cosines into a sum</span></h4>
+      <p class="why"><span lang="ar">ليش؟ لأن الجمع أسهل نشوف منه وش ثابت ووش يتذبذب.</span><span lang="en">Why? A sum makes it easy to see what is constant and what oscillates.</span></p>
       <div class="m">\[\begin{aligned}&\cos A\cos B\\&=\tfrac12[\cos(A-B)+\cos(A+B)]\end{aligned}\]</div>
       <p class="why"><span lang="ar">هنا $A-B=\theta_\eta$ و $A+B=2\omega t-2\beta z-\theta_\eta$.</span><span lang="en">Here $A-B=\theta_\eta$ and $A+B=2\omega t-2\beta z-\theta_\eta$.</span></p>
       <div class="m">\[\begin{aligned}\mathcal P=\ &\frac{E_o^2}{2|\eta|}e^{-2\Z{\alpha}z}\big[\cos\theta_\eta\\&+\cos(2\omega t-2\beta z-\theta_\eta)\big]\mathbf a_z\end{aligned}\]</div>
     </li>
     <li class="step final">
-      <p class="sanity"><span lang="ar">جزء ثابت ($\cos\theta_\eta$) + جزء يتذبذب بضعف التردد ($2\omega$). المتوسط على دورة كاملة للجزء المتذبذب = صفر، فيبقى الثابت بس.</span><span lang="en">A constant part ($\cos\theta_\eta$) + a part oscillating at twice the frequency ($2\omega$). Over a full cycle the oscillating part averages to zero, leaving only the constant.</span></p>
+      <p class="sanity"><span lang="ar">طلع جزئين: <b>جزء ثابت</b> ($\cos\theta_\eta$، ما فيه $t$) و<b>جزء يتذبذب</b> بضعف التردد ($2\omega$). ليش ضعف؟ لأن القدرة تعتمد على حاصل ضرب، و $\X{\mathbf E}$ يوصل قمة موجبة وقمة سالبة في كل دورة، والاثنين يعطون قدرة. فالقدرة توصل قمتها مرتين كل دورة.</span><span lang="en">Two parts: a <b>constant part</b> ($\cos\theta_\eta$, no $t$) and an <b>oscillating part</b> at twice the frequency ($2\omega$). Why twice? Power depends on a product, and $\X{\mathbf E}$ hits a positive and a negative peak each cycle, both giving power, so power peaks twice per cycle.</span></p>
     </li>
   </ol>
 
-  <h3><span lang="ar">المتوسط الزمني $\mathcal P_{ave}$ (السلايد 14)</span><span lang="en">Time average $\mathcal P_{ave}$ (slide 14)</span></h3>
-  <p><span lang="ar">نكامل على دورة $T=2\pi/\omega$ ونقسم على $T$:</span><span lang="en">Integrate over one period $T=2\pi/\omega$ and divide by $T$:</span></p>
+  <h3><span lang="ar">المتوسط الزمني $\mathcal P_{ave}$: الرقم اللي يهمنا (السلايد 14)</span><span lang="en">The time average $\mathcal P_{ave}$: the number that matters (slide 14)</span></h3>
+  <p><span lang="ar">الدفعات سريعة جداً (ملايين المرات بالثانية)، فالأجهزة تحس <b>بالمتوسط</b> بس. والمتوسط على الزمن = اجمع كل القيم اللحظية خلال دورة واقسم على زمن الدورة، زي متوسط السرعة في مشوار. ليش دورة وحدة؟ لأن الشكل يتكرر، فمتوسط دورة = متوسط أي عدد دورات.</span><span lang="en">The pulses are very fast (millions per second), so devices only feel <b>the average</b>. The time average = add up all instantaneous values over one cycle and divide by the cycle time, like average speed on a trip. Why one cycle? The pattern repeats, so one cycle's average = any number of cycles' average.</span></p>
   <div class="m">\[\mathcal P_{ave}(z)=\frac1T\int_0^T\mathcal P(z,t)\,dt\]</div>
-  <div class="m big">\[\mathcal P_{ave}(z)=\frac12\mathrm{Re}\left(\X{\mathbf E_s}\times\Y{\mathbf H_s^*}\right)\]</div>
+  <p><span lang="ar">الجزء المتذبذب متوسطه <b>صفر</b> (نصه موجب ونصه سالب ويلغون بعض)، فيبقى الثابت بس:</span><span lang="en">The oscillating part averages to <b>zero</b> (half positive, half negative, they cancel), leaving only the constant:</span></p>
   <div class="m big">\[\mathcal P_{ave}(z)=\frac{E_o^2}{2|\eta|}e^{-2\Z{\alpha}z}\cos\theta_\eta\,\mathbf a_z\]</div>
-  <p><span lang="ar">والقدرة الكلية اللي تعبر سطح $S$ (بالواط):</span><span lang="en">And the total power crossing a surface $S$ (in watts):</span></p>
-  <div class="m big">\[P_{ave}=\int_S\mathcal P_{ave}\cdot d\mathbf S\]</div>
+  <p><span lang="ar">لا تحفظ القانون كحروف، افهم كل قطعة:</span><span lang="en">Don't memorize it as letters; understand each piece:</span></p>
+  <ul class="checks">
+    <li><span lang="ar"><b>$E_o^2/|\eta|$:</b> القدرة تتناسب مع <b>مربع</b> المجال (زي $V^2/R$ في الدوائر: $E$ مكان الجهد و $\eta$ مكان المقاومة).</span><span lang="en"><b>$E_o^2/|\eta|$:</b> power goes as the <b>square</b> of the field (like $V^2/R$ in circuits: $E$ in place of voltage, $\eta$ in place of resistance).</span></li>
+    <li><span lang="ar"><b>الـ $\tfrac12$:</b> متوسط $\cos^2$ على دورة = $\tfrac12$ (زي ما $V_{rms}^2=V_m^2/2$).</span><span lang="en"><b>The $\tfrac12$:</b> the average of $\cos^2$ over a cycle is $\tfrac12$ (like $V_{rms}^2=V_m^2/2$).</span></li>
+    <li><span lang="ar"><b>$e^{-2\Z{\alpha}z}$:</b> المجال يضعف $e^{-\alpha z}$، والقدرة مربع المجال، فتضعف $e^{-2\alpha z}$ (أسرع مرتين).</span><span lang="en"><b>$e^{-2\Z{\alpha}z}$:</b> the field decays as $e^{-\alpha z}$ and power is the field squared, so it decays as $e^{-2\alpha z}$ (twice as fast).</span></li>
+    <li><span lang="ar"><b>$\cos\theta_\eta$:</b> لو $\Y{\mathbf H}$ متأخر عن $\X{\mathbf E}$، في بعض اللحظات واحد موجب والثاني سالب، فحاصل الضرب سالب = الطاقة <b>ترجع للخلف</b> شوي. فالصافي يقل. $\theta_\eta=0$ (عازل مثالي): $\cos0=1$ كامل. $\theta_\eta=45^\circ$ (موصل جيد): $\times0.707$. نفس معامل القدرة $\cos\theta$ في الدوائر.</span><span lang="en"><b>$\cos\theta_\eta$:</b> if $\Y{\mathbf H}$ lags $\X{\mathbf E}$, at some instants one is positive and the other negative, so the product is negative = energy <b>flows back</b> briefly, and the net drops. $\theta_\eta=0$ (lossless): $\cos0=1$, full. $\theta_\eta=45^\circ$ (good conductor): $\times0.707$. Same as the power factor $\cos\theta$ in circuits.</span></li>
+  </ul>
+  <p class="sub"><span lang="ar">وفيه صيغة بالفيزر $\mathcal P_{ave}=\tfrac12\mathrm{Re}(\X{\mathbf E_s}\times\Y{\mathbf H_s^*})$ تعطي نفس الجواب، بس الدكتور يبي طريقة الزمن (تحت)</span><span lang="en">There is also a phasor form $\mathcal P_{ave}=\tfrac12\mathrm{Re}(\X{\mathbf E_s}\times\Y{\mathbf H_s^*})$ giving the same answer, but the professor wants the time-domain way (below)</span></p>
 
   <div class="callout key" id="p-time"><strong><span lang="ar">🎯 في الاختبار: القدرة بمعادلات الزمن بس (من الدكتور)</span><span lang="en">🎯 On the exam: power with time-domain equations only (from the professor)</span></strong>
     <p><span lang="ar">لا تشتغل بالفيزر ($\tfrac12\mathrm{Re}(\X{\mathbf E_s}\times\Y{\mathbf H_s^*})$). اشتغل بالمعادلات اللي فيها $t$: اضرب $\X{\mathbf E}\times\Y{\mathbf H}$، وبعدين خذ المتوسط على دورة.</span><span lang="en">Don't use the phasor form ($\tfrac12\mathrm{Re}(\X{\mathbf E_s}\times\Y{\mathbf H_s^*})$). Work with the equations that contain $t$: multiply $\X{\mathbf E}\times\Y{\mathbf H}$, then average over one cycle.</span></p>
@@ -369,7 +486,6 @@
       <p class="sanity"><span lang="ar">تأكد: $\dfrac{E_o^2}{2|\eta|}=\dfrac{400}{10}=40$ ✓. والقاعدة السريعة: $\mathcal P_{avg}=\tfrac12E_oH_o=\tfrac12(20)(4)$ لما $\X{\mathbf E}$ و $\Y{\mathbf H}$ في نفس الطور.</span><span lang="en">Check: $\dfrac{E_o^2}{2|\eta|}=\dfrac{400}{10}=40$ ✓. Shortcut: $\mathcal P_{avg}=\tfrac12E_oH_o=\tfrac12(20)(4)$ when $\X{\mathbf E}$ and $\Y{\mathbf H}$ are in phase.</span></p>
     </li>
   </ol>
-
   <div class="wlab" id="pv-lab">
     <div class="lab-controls">
       <div class="field"><label><span lang="ar">زاوية الممانعة</span><span lang="en">Impedance angle</span> <span class="ltr">θ<sub>η</sub></span> · <span class="rv ltr" data-o="th">0°</span></label><input type="range" min="0" max="45" step="1" value="0" aria-label="theta eta in degrees"></div>
@@ -386,8 +502,15 @@
       <div><span class="k"><span lang="ar">أقل قيمة لحظية</span><span lang="en">Lowest instant</span></span><span class="v" data-o="min">0</span></div>
     </div>
   </div>
+  <h3><span lang="ar">القدرة الكلية $P_{ave}$: من W/m² إلى واط</span><span lang="en">Total power $P_{ave}$: from W/m² to watts</span></h3>
+  <p><span lang="ar">$\mathcal P_{ave}$ "لكل متر مربع". عشان تعرف كم واط يعبر سطح كامل (هوائي، نافذة)، تجمع على المساحة:</span><span lang="en">$\mathcal P_{ave}$ is "per square meter". To get the watts crossing a whole surface (an antenna, a window), add it up over the area:</span></p>
+  <div class="m big">\[P_{ave}=\int_S\mathcal P_{ave}\cdot d\mathbf S\]</div>
+  <p><span lang="ar">$d\mathbf S$ سهم عمودي على السطح. الضرب النقطي ياخذ بس الجزء من $\mathcal P_{ave}$ اللي <b>يعبر</b> السطح: لو السطح مواجه للموجة تاخذ الكل، ولو مايل تاخذ أقل، ولو موازي للموجة ما يعبره شي. وأسهل حالة (تجي في الاختبار): سطح مستوي مساحته $A$ ومواجه للموجة و $\mathcal P_{ave}$ ثابت عليه ← $P_{ave}=\mathcal P_{ave}\times A$.</span><span lang="en">$d\mathbf S$ is an arrow normal to the surface. The dot product keeps only the part of $\mathcal P_{ave}$ that <b>crosses</b> the surface: facing the wave you get all of it, tilted you get less, parallel to the wave nothing crosses. Easiest case (exam-style): a flat area $A$ facing the wave with uniform $\mathcal P_{ave}$ → $P_{ave}=\mathcal P_{ave}\times A$.</span></p>
 
   <h3><span lang="ar">لا تخلط بين الثلاثة (السلايد 15)</span><span lang="en">Don't mix up the three (slide 15)</span></h3>
+  <div class="callout good"><strong><span lang="ar">💡 تشبيه المطر على سطح بيتك</span><span lang="en">💡 Rain on your roof</span></strong>
+    <p><span lang="ar">$\mathcal P$ = شدة المطر <b>في هاللحظة</b> (تزيد وتنقص). $\mathcal P_{ave}$ = <b>متوسط</b> شدة المطر لكل متر مربع. $P_{ave}$ = <b>كمية المطر الكلية</b> اللي تنزل على السطح كله بالثانية.</span><span lang="en">$\mathcal P$ = rain intensity <b>right now</b> (goes up and down). $\mathcal P_{ave}$ = the <b>average</b> intensity per square meter. $P_{ave}$ = the <b>total</b> rain landing on the whole roof per second.</span></p>
+  </div>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span lang="ar">الرمز</span><span lang="en">Symbol</span></th><th><span lang="ar">الوحدة</span><span lang="en">Unit</span></th><th><span lang="ar">النوع</span><span lang="en">Kind</span></th></tr>
     <tr><td>$\mathcal P(x,y,z,t)$</td><td class="ltr">W/m²</td><td><span lang="ar">متجه، <b>يتغير مع الزمن</b></span><span lang="en">vector, <b>time-varying</b></span></td></tr>
@@ -407,6 +530,16 @@
   <div class="m big">\[\X{\mathbf E}=4\sin(2\pi\times10^7t-0.8x)\,\mathbf a_z\ \ \text{V/m}\]</div>
   <p><span lang="ar">أوجد (a) $\varepsilon_r$ و $\eta$، (b) القدرة المتوسطة اللي تشيلها الموجة.</span><span lang="en">Find (a) $\varepsilon_r$ and $\eta$, (b) the time-average power carried by the wave.</span></p>
 
+  <div class="callout key plan"><strong><span lang="ar">🧭 قبل ما نحل: نفكّر أول</span><span lang="en">🧭 Before solving: think first</span></strong>
+    <ol class="recipe">
+      <li><b><span lang="ar">وش المعطى؟</span><span lang="en">What is given?</span></b><span class="why"><span lang="ar">$\X{\mathbf E}$ بالزمن، والوسط "غير مغناطيسي" يعني $\mu=\mu_0$ ($\mu_r=1$).</span><span lang="en">$\X{\mathbf E}$ in the time domain, in a "nonmagnetic" medium, meaning $\mu=\mu_0$ ($\mu_r=1$).</span></span></li>
+      <li><b><span lang="ar">وش المطلوب؟</span><span lang="en">What is asked?</span></b><span class="why"><span lang="ar">$\varepsilon_r$ (كم مرة العازل "أثقل" كهربائياً من الفراغ)، و $\eta$ (نسبة $E/H$ في هالوسط)، والقدرة المتوسطة لكل متر مربع.</span><span lang="en">$\varepsilon_r$ (how many times "heavier" electrically the dielectric is than free space), $\eta$ (the $E/H$ ratio in this medium), and the average power per square metre.</span></span></li>
+      <li><b><span lang="ar">وش الفكرة؟</span><span lang="en">What is the idea?</span></b><span class="why"><span lang="ar">كل شي مخبّى داخل المعادلة نفسها. معامل $t$ = $\omega$، ومعامل $x$ = $\beta$. و $\beta$ يعتمد على الوسط: $\beta=\omega\sqrt{\mu\varepsilon}$. فلو عرفت $\beta$ و $\omega$ و $\mu$، يبقى مجهول واحد: $\varepsilon$. وبعدها $\eta$ تطلع من $\varepsilon_r$، والقدرة من $E_o$ و $\eta$.</span><span lang="en">Everything is hidden in the equation itself. The coefficient of $t$ = $\omega$, of $x$ = $\beta$. And $\beta$ depends on the medium: $\beta=\omega\sqrt{\mu\varepsilon}$. Knowing $\beta$, $\omega$ and $\mu$ leaves one unknown: $\varepsilon$. Then $\eta$ follows from $\varepsilon_r$, and the power from $E_o$ and $\eta$.</span></span></li>
+      <li><b><span lang="ar">كيف أعرف إنه بدون فقد؟</span><span lang="en">How do I know it is lossless?</span></b><span class="why"><span lang="ar">ما فيه $e^{-\alpha x}$ قدام الـ sin، يعني السعة ما تصغر وهي تمشي ← $\Z{\alpha}=0$ ← $\sigma=0$. وهذا يعطينا ثلاث هدايا: $\eta$ حقيقي ($\theta_\eta=0$)، و $\Y{\mathbf H}$ بنفس طور $\X{\mathbf E}$، وقانون القدرة يصير أبسط شي: $E_o^2/2\eta$.</span><span lang="en">There is no $e^{-\alpha x}$ in front of the sin, so the amplitude doesn't shrink as it travels → $\Z{\alpha}=0$ → $\sigma=0$. That gives three gifts: $\eta$ is real ($\theta_\eta=0$), $\Y{\mathbf H}$ is in phase with $\X{\mathbf E}$, and the power law is the simplest: $E_o^2/2\eta$.</span></span></li>
+      <li><b><span lang="ar">الخطة</span><span lang="en">The plan</span></b><span class="why"><span lang="ar">$\beta$ و $\omega$ من المعادلة ← $\sqrt{\varepsilon_r}=\beta c/\omega$ ← $\eta=120\pi/\sqrt{\varepsilon_r}$ ← $\mathcal P_{ave}=E_o^2/2\eta$ ← الاتجاه من المتغير اللي جنب $\beta$.</span><span lang="en">$\beta$ and $\omega$ from the equation → $\sqrt{\varepsilon_r}=\beta c/\omega$ → $\eta=120\pi/\sqrt{\varepsilon_r}$ → $\mathcal P_{ave}=E_o^2/2\eta$ → direction from the variable next to $\beta$.</span></span></li>
+    </ol>
+  </div>
+
   <h3><span lang="ar">(a) $\varepsilon_r$ و $\eta$</span><span lang="en">(a) $\varepsilon_r$ and $\eta$</span></h3>
   <ol class="solve">
     <li class="step read">
@@ -421,6 +554,7 @@
     </li>
     <li class="step">
       <h4><span lang="ar">نطلّع $\sqrt{\varepsilon_r}$</span><span lang="en">Solve for $\sqrt{\varepsilon_r}$</span></h4>
+      <p class="why"><span lang="ar">نقلب القانون اللي فوق: نضرب الطرفين في $c$ ونقسم على $\omega$. و $c=3\times10^8$ m/s لأن $\mu_0\varepsilon_0=1/c^2$.</span><span lang="en">Invert the law above: multiply both sides by $c$ and divide by $\omega$. $c=3\times10^8$ m/s because $\mu_0\varepsilon_0=1/c^2$.</span></p>
       <div class="m">\[\sqrt{\varepsilon_r}=\frac{\beta c}{\omega}=\frac{0.8(3\times10^8)}{2\pi\times10^7}=\frac{12}{\pi}\]</div>
     </li>
     <li class="step">
@@ -429,7 +563,7 @@
     </li>
     <li class="step">
       <h4><span lang="ar">الممانعة</span><span lang="en">Impedance</span></h4>
-      <p class="why"><span lang="ar">$\eta=120\pi/\sqrt{\varepsilon_r}$، والقسمة على $12/\pi$ = ضرب في $\pi/12$.</span><span lang="en">$\eta=120\pi/\sqrt{\varepsilon_r}$; dividing by $12/\pi$ = multiplying by $\pi/12$.</span></p>
+      <p class="why"><span lang="ar">ليش $120\pi/\sqrt{\varepsilon_r}$؟ لأن $\eta=\sqrt{\mu/\varepsilon}$، ونكتبها $\sqrt{\mu_0/\varepsilon_0}$ ضرب $\sqrt{\mu_r/\varepsilon_r}$. الأولى $=120\pi$ (ممانعة الفراغ)، و $\mu_r=1$. والقسمة على $12/\pi$ = ضرب في $\pi/12$.</span><span lang="en">Why $120\pi/\sqrt{\varepsilon_r}$? Because $\eta=\sqrt{\mu/\varepsilon}$, written as $\sqrt{\mu_0/\varepsilon_0}$ times $\sqrt{\mu_r/\varepsilon_r}$. The first is $120\pi$ (free-space impedance) and $\mu_r=1$. Dividing by $12/\pi$ = multiplying by $\pi/12$.</span></p>
       <div class="m">\[\eta=\frac{120\pi}{\sqrt{\varepsilon_r}}=120\pi\cdot\frac{\pi}{12}=10\pi^2\]</div>
     </li>
     <li class="step final">
@@ -441,12 +575,12 @@
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">$\mathcal P$ اللحظي</span><span lang="en">Instantaneous $\mathcal P$</span></h4>
-      <p class="why"><span lang="ar">بدون فقد ← $\Y{\mathbf H}$ بنفس الدالة والطور، وسعته $E_o/\eta$. والاتجاه دايماً $\mathbf a_k=+\mathbf a_x$.</span><span lang="en">Lossless → $\Y{\mathbf H}$ has the same function and phase, amplitude $E_o/\eta$. Direction is always $\mathbf a_k=+\mathbf a_x$.</span></p>
+      <p class="why"><span lang="ar">بدون فقد ← $\theta_\eta=0$ ← $\Y{\mathbf H}$ ما يتأخر عن $\X{\mathbf E}$، فهو بنفس الدالة (sin) ونفس الطور، وسعته $E_o/\eta$. اتجاهه: لازم $\mathbf a_E\times\mathbf a_H=\mathbf a_k$، يعني $\mathbf a_z\times\mathbf a_H=\mathbf a_x$، فـ $\mathbf a_H=-\mathbf a_y$. والضرب: sin في sin = $\sin^2$، و $\mathbf a_z\times(-\mathbf a_y)=+\mathbf a_x$.</span><span lang="en">Lossless → $\theta_\eta=0$ → $\Y{\mathbf H}$ doesn't lag $\X{\mathbf E}$: same function (sin), same phase, amplitude $E_o/\eta$. Its direction: $\mathbf a_E\times\mathbf a_H=\mathbf a_k$ means $\mathbf a_z\times\mathbf a_H=\mathbf a_x$, so $\mathbf a_H=-\mathbf a_y$. Multiplying: sin times sin = $\sin^2$, and $\mathbf a_z\times(-\mathbf a_y)=+\mathbf a_x$.</span></p>
       <div class="m">\[\mathcal P=\X{\mathbf E}\times\Y{\mathbf H}=\frac{E_o^2}{\eta}\sin^2(\omega t-\beta x)\,\mathbf a_x\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">المتوسط</span><span lang="en">The average</span></h4>
-      <p class="why"><span lang="ar">متوسط $\sin^2$ على دورة = $\tfrac12$.</span><span lang="en">The average of $\sin^2$ over a cycle = $\tfrac12$.</span></p>
+      <p class="why"><span lang="ar">متوسط $\sin^2$ على دورة = $\tfrac12$. ليش؟ $\sin^2u=\tfrac12-\tfrac12\cos2u$، والـ cos يتذبذب فوق وتحت الصفر بالتساوي فمتوسطه صفر، ويبقى النص.</span><span lang="en">The average of $\sin^2$ over a cycle = $\tfrac12$. Why? $\sin^2u=\tfrac12-\tfrac12\cos2u$, and the cos swings equally above and below zero so it averages to zero, leaving one half.</span></p>
       <div class="m">\[\mathcal P_{ave}=\frac{E_o^2}{2\eta}\,\mathbf a_x=\frac{16}{2\times10\pi^2}\,\mathbf a_x\]</div>
     </li>
     <li class="step final">
@@ -460,8 +594,13 @@
 <section class="card" id="reflect" data-num="03" data-nav="الانعكاس|Reflection">
   <h2><span lang="ar">10.9 انعكاس الموجة عند السقوط العمودي</span><span lang="en">10.9 Reflection of a plane wave at normal incidence</span></h2>
   <p class="sub"><span lang="ar">السلايدات 18 إلى 22</span><span lang="en">Slides 18 to 22</span></p>
-  <p><span lang="ar">لين الحين الموجة كانت تمشي في وسط واحد لا نهائي. لما توصل لوسط <b>مختلف</b>، جزء منها <b>ينعكس</b> وجزء <b>ينفذ</b>. كم ينعكس وكم ينفذ يعتمد على $(\varepsilon,\mu,\sigma)$ للوسطين. هنا الموجة تضرب الحد <b>عمودي</b>.</span><span lang="en">Until now the wave lived in one unbounded medium. When it meets a <b>different</b> medium, part is <b>reflected</b> and part <b>transmitted</b>. How much of each depends on $(\varepsilon,\mu,\sigma)$ of both media. Here the wave hits the boundary <b>normally</b>.</span></p>
 
+  <h3><span lang="ar">ليش ينعكس شي أصلاً؟</span><span lang="en">Why does anything reflect at all?</span></h3>
+  <div class="callout good"><strong><span lang="ar">💡 الحبل الرفيع والحبل الثقيل</span><span lang="en">💡 A thin rope tied to a heavy rope</span></strong>
+    <p><span lang="ar">اربط حبل رفيع بحبل ثقيل وهز الرفيع. النبضة توصل للعقدة، وجزء منها يكمل في الثقيل، وجزء <b>يرجع</b> لك. ليش؟ لأن الحبلين "يتجاوبون" مع نفس الهزة بشكل مختلف، والعقدة لازم تكون نقطة وحدة تتحرك بحركة وحدة. ما ينفع النبضة تكمل زي ما هي، فالطبيعة تصلّح الفرق بنبضة راجعة.</span><span lang="en">Tie a thin rope to a heavy one and shake the thin one. The pulse reaches the knot; part continues into the heavy rope and part <b>comes back</b>. Why? The two ropes respond differently to the same shake, yet the knot is one point with one motion. The pulse can't simply continue unchanged, so nature fixes the mismatch with a returning pulse.</span></p>
+  </div>
+  <p><span lang="ar">في الموجة الكهرومغناطيسية "طريقة التجاوب" هي $\eta$: النسبة $E/H$. في الوسط 1 لازم $E/H=\eta_1$، وفي الوسط 2 لازم $E/H=\eta_2$، وعند الحد المجالات لازم تتطابق. لو $\eta_1\ne\eta_2$، موجة وحدة ما تقدر تحقق الشرطين، فيطلع <b>موجة منعكسة</b> تصلّح الفرق. ولو $\eta_1=\eta_2$ ما فيه انعكاس أبداً، حتى لو المادتين مختلفتين (مثلاً $\varepsilon$ و $\mu$ الاثنين تضاعفوا).</span><span lang="en">For EM waves the "response" is $\eta$: the ratio $E/H$. In medium 1 we need $E/H=\eta_1$, in medium 2 $E/H=\eta_2$, and at the boundary the fields must match. If $\eta_1\ne\eta_2$, one wave can't satisfy both, so a <b>reflected wave</b> appears to fix the mismatch. If $\eta_1=\eta_2$ there is no reflection at all, even if the materials differ (e.g. $\varepsilon$ and $\mu$ both doubled).</span></p>
+  <p><span lang="ar"><b>السقوط العمودي</b> (normal incidence) يعني الموجة جاية <b>عمودية</b> على السطح، مو مايلة. الوسط 1 في $z\lt0$ والوسط 2 في $z\gt0$، والحد عند $z=0$. وكل وسط معرّف بثلاث خصائص $(\varepsilon,\mu,\sigma)$، ومنها يطلع $\eta$ و $\gamma$ حقه.</span><span lang="en"><b>Normal incidence</b> means the wave arrives <b>perpendicular</b> to the surface, not tilted. Medium 1 is $z\lt0$, medium 2 is $z\gt0$, boundary at $z=0$. Each medium is set by $(\varepsilon,\mu,\sigma)$, which give its own $\eta$ and $\gamma$.</span></p>
   <svg viewBox="0 0 320 170" role="img" aria-label="Figure 10.12: medium 1 for z less than 0 holds the incident wave toward +z and the reflected wave toward -z; medium 2 for z greater than 0 holds the transmitted wave toward +z" style="display:block;margin:8px auto;max-width:340px;width:100%">
     <rect x="160" y="10" width="150" height="140" fill="color-mix(in srgb, var(--accent) 12%, transparent)"/>
     <line x1="160" y1="6" x2="160" y2="156" stroke="var(--ink-2)" stroke-width="1.5"/>
@@ -478,35 +617,40 @@
     <text x="235" y="77" text-anchor="middle" font-size="12" fill="var(--w-a)">t : +a_z</text>
   </svg>
 
-  <h3><span lang="ar">الموجات الثلاث (بدون $e^{j\omega t}$)</span><span lang="en">The three waves (time factor $e^{j\omega t}$ suppressed)</span></h3>
+  <h3><span lang="ar">الموجات الثلاث: كل وحدة وليش شكلها كذا</span><span lang="en">The three waves: each one and why it looks that way</span></h3>
+  <p class="sub"><span lang="ar">بالفيزر (بدون $e^{j\omega t}$). الحرف $i$ = incident ساقطة، $r$ = reflected منعكسة، $t$ = transmitted نافذة</span><span lang="en">As phasors (no $e^{j\omega t}$). $i$ = incident, $r$ = reflected, $t$ = transmitted</span></p>
   <ol class="recipe">
-    <li><b><span lang="ar">الساقطة (incident) في الوسط 1 على $+\mathbf a_z$</span><span lang="en">Incident, medium 1, along $+\mathbf a_z$</span></b><span class="why"><div class="m">\[\begin{aligned}\X{\mathbf E_{is}}&=E_{io}e^{-\gamma_1z}\,\mathbf a_x\\ \Y{\mathbf H_{is}}&=\frac{E_{io}}{\eta_1}e^{-\gamma_1z}\,\mathbf a_y\end{aligned}\]</div></span></li>
-    <li><b><span lang="ar">المنعكسة (reflected) في الوسط 1 على $-\mathbf a_z$</span><span lang="en">Reflected, medium 1, along $-\mathbf a_z$</span></b><span class="why"><span lang="ar">الأُس صار $+\gamma_1z$ لأنها راجعة. و $\Y{\mathbf H}$ انقلب لـ $-\mathbf a_y$ عشان $\mathbf a_E\times\mathbf a_H=\mathbf a_x\times(-\mathbf a_y)=-\mathbf a_z$ ✓.</span><span lang="en">The exponent is $+\gamma_1z$ because it travels back. $\Y{\mathbf H}$ flips to $-\mathbf a_y$ so that $\mathbf a_E\times\mathbf a_H=\mathbf a_x\times(-\mathbf a_y)=-\mathbf a_z$ ✓.</span><div class="m">\[\begin{aligned}\X{\mathbf E_{rs}}&=E_{ro}e^{\gamma_1z}\,\mathbf a_x\\ \Y{\mathbf H_{rs}}&=-\frac{E_{ro}}{\eta_1}e^{\gamma_1z}\,\mathbf a_y\end{aligned}\]</div></span></li>
-    <li><b><span lang="ar">النافذة (transmitted) في الوسط 2 على $+\mathbf a_z$</span><span lang="en">Transmitted, medium 2, along $+\mathbf a_z$</span></b><span class="why"><div class="m">\[\begin{aligned}\X{\mathbf E_{ts}}&=E_{to}e^{-\gamma_2z}\,\mathbf a_x\\ \Y{\mathbf H_{ts}}&=\frac{E_{to}}{\eta_2}e^{-\gamma_2z}\,\mathbf a_y\end{aligned}\]</div></span></li>
+    <li><b><span lang="ar">الساقطة: في الوسط 1، رايحة $+z$</span><span lang="en">Incident: medium 1, going $+z$</span></b><span class="why"><span lang="ar">موجة عادية: $e^{-\gamma_1z}$ لأنها تمشي لـ $+z$ في الوسط 1، و $\Y{H}=E/\eta_1$، والاتجاه $\mathbf a_z\times\mathbf a_x=\mathbf a_y$.</span><span lang="en">An ordinary wave: $e^{-\gamma_1z}$ since it moves toward $+z$ in medium 1, $\Y{H}=E/\eta_1$, direction $\mathbf a_z\times\mathbf a_x=\mathbf a_y$.</span><div class="m">\[\begin{aligned}\X{\mathbf E_{is}}&=E_{io}e^{-\gamma_1z}\,\mathbf a_x\\ \Y{\mathbf H_{is}}&=\frac{E_{io}}{\eta_1}e^{-\gamma_1z}\,\mathbf a_y\end{aligned}\]</div></span></li>
+    <li><b><span lang="ar">المنعكسة: في الوسط 1، راجعة $-z$</span><span lang="en">Reflected: medium 1, going back $-z$</span></b><span class="why"><span lang="ar">نفس الوسط، فنفس $\gamma_1$ و $\eta_1$. بس راجعة، فالأُس <b>$+\gamma_1z$</b> (إشارة الطور انقلبت). و $\Y{\mathbf H}$ <b>ينقلب</b> لـ $-\mathbf a_y$: ليش؟ لأن $\mathbf a_E\times\mathbf a_H$ لازم يطلع اتجاه المشي الجديد $-\mathbf a_z$، و $\mathbf a_x\times(-\mathbf a_y)=-\mathbf a_z$ ✓.</span><span lang="en">Same medium, so the same $\gamma_1$ and $\eta_1$. But it goes back, so the exponent is <b>$+\gamma_1z$</b> (phase sign flips). And $\Y{\mathbf H}$ <b>flips</b> to $-\mathbf a_y$: why? $\mathbf a_E\times\mathbf a_H$ must give the new travel direction $-\mathbf a_z$, and $\mathbf a_x\times(-\mathbf a_y)=-\mathbf a_z$ ✓.</span><div class="m">\[\begin{aligned}\X{\mathbf E_{rs}}&=E_{ro}e^{\gamma_1z}\,\mathbf a_x\\ \Y{\mathbf H_{rs}}&=-\frac{E_{ro}}{\eta_1}e^{\gamma_1z}\,\mathbf a_y\end{aligned}\]</div></span></li>
+    <li><b><span lang="ar">النافذة: في الوسط 2، رايحة $+z$</span><span lang="en">Transmitted: medium 2, going $+z$</span></b><span class="why"><span lang="ar">نفس شكل الساقطة بس بخصائص الوسط 2: $\gamma_2$ و $\eta_2$.</span><span lang="en">Same form as the incident wave but with medium 2's $\gamma_2$ and $\eta_2$.</span><div class="m">\[\begin{aligned}\X{\mathbf E_{ts}}&=E_{to}e^{-\gamma_2z}\,\mathbf a_x\\ \Y{\mathbf H_{ts}}&=\frac{E_{to}}{\eta_2}e^{-\gamma_2z}\,\mathbf a_y\end{aligned}\]</div></span></li>
   </ol>
-  <p><span lang="ar">نفترض إن $\X{\mathbf E_i}$ و $\X{\mathbf E_r}$ و $\X{\mathbf E_t}$ <b>لهم نفس الاستقطاب</b> (كلهم على $\mathbf a_x$) عشان تتحقق شروط الحدود. و $E_{io},E_{ro},E_{to}$ هي السعات عند $z=0$. المجال الكلي:</span><span lang="en">We assume $\X{\mathbf E_i}$, $\X{\mathbf E_r}$, $\X{\mathbf E_t}$ <b>share the same polarization</b> (all along $\mathbf a_x$) to satisfy the boundary conditions. $E_{io},E_{ro},E_{to}$ are the amplitudes at $z=0$. Total fields:</span></p>
+  <ul class="checks">
+    <li><span lang="ar"><b>$E_{io},E_{ro},E_{to}$</b>: سعة كل موجة <b>عند الحد</b> $z=0$ (لأن $e^0=1$ هناك). هذي المجاهيل اللي نبي نربطها ببعض.</span><span lang="en"><b>$E_{io},E_{ro},E_{to}$</b>: each wave's amplitude <b>at the boundary</b> $z=0$ (where $e^0=1$). These are the unknowns we want to link.</span></li>
+    <li><span lang="ar"><b>ليش كلهم على $\mathbf a_x$؟</b> شروط الحدود تطابق كل مركّبة مع نفسها: $\X{\mathbf E}$ ساقط على $x$ ما يقدر يولّد إلا $x$ منعكس ونافذ. يعني نفس الاستقطاب.</span><span lang="en"><b>Why all along $\mathbf a_x$?</b> The boundary conditions match each component with itself: an incident $x$ field can only create reflected and transmitted $x$ fields. Same polarization.</span></li>
+  </ul>
+  <p><span lang="ar">المجال الكلي في كل وسط = مجموع الموجات اللي فيه. الوسط 1 فيه موجتين (رايحة وراجعة)، والوسط 2 فيه وحدة بس (ما فيه شي يرجّعها):</span><span lang="en">The total field in each medium = the sum of the waves there. Medium 1 has two (going and returning); medium 2 has only one (nothing sends it back):</span></p>
   <div class="m big">\[\begin{aligned}\X{\mathbf E_1}&=\X{\mathbf E_i}+\X{\mathbf E_r},&\Y{\mathbf H_1}&=\Y{\mathbf H_i}+\Y{\mathbf H_r}\\ \X{\mathbf E_2}&=\X{\mathbf E_t},&\Y{\mathbf H_2}&=\Y{\mathbf H_t}\end{aligned}\]</div>
 
-  <h3><span lang="ar">نطلّع $\Gamma$ و $\tau$ من شروط الحدود</span><span lang="en">Deriving $\Gamma$ and $\tau$ from the boundary conditions</span></h3>
+  <h3><span lang="ar">شروط الحدود: ليش لازم تتساوى؟</span><span lang="en">Boundary conditions: why must they match?</span></h3>
+  <p><span lang="ar">المركّبة <b>المماسية</b> (اللي موازية للسطح) من $\X{\mathbf E}$ لازم تكون نفسها فوق السطح وتحته مباشرة. ليش؟ من قانون فاراداي: لو رسمت مستطيل صغير جداً نصه في الوسط 1 ونصه في الوسط 2 وضيّقته لين مساحته صفر، $\oint\X{\mathbf E}\cdot d\mathbf l$ لازم يصير صفر، وهذا ما يصير إلا إذا $E_{tan}$ نفسه على الجهتين. يعني المجال ما يقدر "يقفز" فجأة على طول السطح. ونفس الكلام لـ $\Y{\mathbf H}$ المماسي من قانون أمبير (لما ما فيه تيار على السطح). والموجة مستعرضة (كل مجالاتها عمودية على $z$)، فكل $\X{\mathbf E}$ و $\Y{\mathbf H}$ موازيين للسطح، يعني <b>المجال كله لازم يتطابق</b>:</span><span lang="en">The <b>tangential</b> part of $\X{\mathbf E}$ (parallel to the surface) must be the same just above and just below it. Why? Faraday's law: draw a tiny rectangle half in each medium and squeeze it to zero area; $\oint\X{\mathbf E}\cdot d\mathbf l$ must vanish, which only happens if $E_{tan}$ is equal on both sides. The field can't suddenly "jump" along the surface. The same holds for tangential $\Y{\mathbf H}$ from Ampère's law (with no surface current). The wave is transverse (all fields normal to $z$), so all of $\X{\mathbf E}$ and $\Y{\mathbf H}$ is parallel to the surface: <b>the whole field must match</b>:</span></p>
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">الشرط</span><span lang="en">The condition</span></h4>
-      <p class="why"><span lang="ar">عند $z=0$ المركّبات <b>المماسية</b> لـ $\X{\mathbf E}$ و $\Y{\mathbf H}$ لازم تكون متصلة. والموجة مستعرضة، فالمجالين كلهم مماسيين للحد.</span><span lang="en">At $z=0$ the <b>tangential</b> components of $\X{\mathbf E}$ and $\Y{\mathbf H}$ must be continuous. The waves are transverse, so both fields are entirely tangential.</span></p>
       <div class="m">\[E_{1\,tan}=E_{2\,tan},\qquad H_{1\,tan}=H_{2\,tan}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">شرط $\X{\mathbf E}$ عند $z=0$</span><span lang="en">The $\X{\mathbf E}$ condition at $z=0$</span></h4>
-      <p class="why"><span lang="ar">كل الأُسس تصير $e^0=1$.</span><span lang="en">Every exponential becomes $e^0=1$.</span></p>
+      <p class="why"><span lang="ar">نعوّض $z=0$ في المجال الكلي لكل وسط، وكل الأُسس تصير 1.</span><span lang="en">Put $z=0$ into each medium's total field; every exponential becomes 1.</span></p>
       <div class="m">\[E_{io}+E_{ro}=E_{to}\qquad(1)\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">شرط $\Y{\mathbf H}$ عند $z=0$</span><span lang="en">The $\Y{\mathbf H}$ condition at $z=0$</span></h4>
-      <p class="why"><span lang="ar">لاحظ السالب من $\Y{\mathbf H_r}$.</span><span lang="en">Note the minus from $\Y{\mathbf H_r}$.</span></p>
+      <p class="why"><span lang="ar">نفس الشي لـ $\Y{\mathbf H}$. والسالب جاي من $\Y{\mathbf H_r}$ اللي اتجاهه $-\mathbf a_y$.</span><span lang="en">Same for $\Y{\mathbf H}$. The minus comes from $\Y{\mathbf H_r}$ pointing along $-\mathbf a_y$.</span></p>
       <div class="m">\[\frac{1}{\eta_1}(E_{io}-E_{ro})=\frac{E_{to}}{\eta_2}\qquad(2)\]</div>
     </li>
     <li class="step">
-      <h4><span lang="ar">نعوّض (1) في (2)</span><span lang="en">Substitute (1) into (2)</span></h4>
-      <p class="why"><span lang="ar">نضرب الطرفين في $\eta_1\eta_2$.</span><span lang="en">Multiply both sides by $\eta_1\eta_2$.</span></p>
+      <h4><span lang="ar">معادلتين ومجهولين: نعوّض (1) في (2)</span><span lang="en">Two equations, two unknowns: put (1) into (2)</span></h4>
+      <p class="why"><span lang="ar">$E_{io}$ معروف (الموجة اللي أرسلناها)، والمجهول $E_{ro}$ و $E_{to}$. نشيل $E_{to}$ بـ (1)، ونضرب الطرفين في $\eta_1\eta_2$ عشان نتخلص من الكسور.</span><span lang="en">$E_{io}$ is known (the wave we sent); unknowns are $E_{ro}$ and $E_{to}$. Remove $E_{to}$ using (1), then multiply both sides by $\eta_1\eta_2$ to clear fractions.</span></p>
       <div class="m">\[\eta_2(E_{io}-E_{ro})=\eta_1(E_{io}+E_{ro})\]</div>
     </li>
     <li class="step">
@@ -514,26 +658,46 @@
       <div class="m">\[(\eta_2-\eta_1)E_{io}=(\eta_2+\eta_1)E_{ro}\]</div>
     </li>
     <li class="step">
-      <h4><span lang="ar">معامل الانعكاس</span><span lang="en">Reflection coefficient</span></h4>
+      <h4><span lang="ar">معامل الانعكاس $\Gamma$</span><span lang="en">Reflection coefficient $\Gamma$</span></h4>
       <div class="m">\[\Gamma=\frac{E_{ro}}{E_{io}}=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}\]</div>
     </li>
     <li class="step">
-      <h4><span lang="ar">معامل النفاذ من (1)</span><span lang="en">Transmission coefficient from (1)</span></h4>
+      <h4><span lang="ar">معامل النفاذ $\tau$ من (1)</span><span lang="en">Transmission coefficient $\tau$ from (1)</span></h4>
       <p class="why"><span lang="ar">نقسم (1) على $E_{io}$: $\tau=1+\Gamma$، ونوحّد المقام.</span><span lang="en">Divide (1) by $E_{io}$: $\tau=1+\Gamma$, then use a common denominator.</span></p>
       <div class="m">\[\tau=\frac{E_{to}}{E_{io}}=1+\frac{\eta_2-\eta_1}{\eta_2+\eta_1}=\frac{2\eta_2}{\eta_2+\eta_1}\]</div>
     </li>
     <li class="step final">
-      <div class="result" data-label="Γ و τ|Γ and τ">$\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1},\quad \tau=\dfrac{2\eta_2}{\eta_2+\eta_1}$</div>
-      <p class="sanity"><span lang="ar">$E_{ro}=\Gamma E_{io}$ و $E_{to}=\tau E_{io}$. وانتبه للترتيب: <b>الوسط 2 أولاً</b> في البسط ($\eta_2-\eta_1$).</span><span lang="en">$E_{ro}=\Gamma E_{io}$ and $E_{to}=\tau E_{io}$. Watch the order: <b>medium 2 first</b> in the numerator ($\eta_2-\eta_1$).</span></p>
+      <div class="result" data-label="Γ و τ|Γ and τ">$\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$<br>$\tau=\dfrac{2\eta_2}{\eta_2+\eta_1}$</div>
+      <p class="sanity"><span lang="ar">وانتبه للترتيب: <b>الوسط 2 (اللي رايحين له) أول</b> في البسط ($\eta_2-\eta_1$). لو عكسته تطلع الإشارة غلط.</span><span lang="en">Watch the order: <b>medium 2 (where we're going) first</b> in the numerator ($\eta_2-\eta_1$). Reverse it and the sign comes out wrong.</span></p>
     </li>
   </ol>
-  <div class="callout key"><strong><span lang="ar">🔑 ثلاث ملاحظات (السلايد 22)</span><span lang="en">🔑 Three notes (slide 22)</span></strong>
+
+  <h3><span lang="ar">وش يعني $\Gamma$ و $\tau$ بالكلام؟</span><span lang="en">What do $\Gamma$ and $\tau$ mean in words?</span></h3>
+  <ul class="checks">
+    <li><span lang="ar"><b>$\Gamma$ (جاما، معامل الانعكاس):</b> "كم من $\X{\mathbf E}$ الساقط يرجع، وبأي إشارة". $\Gamma=0.5$ ← يرجع نصه بنفس الاتجاه. $\Gamma=-0.5$ ← يرجع نصه <b>مقلوب</b>.</span><span lang="en"><b>$\Gamma$ (reflection coefficient):</b> "how much of the incident $\X{\mathbf E}$ comes back, and with what sign". $\Gamma=0.5$ → half returns, same direction. $\Gamma=-0.5$ → half returns <b>flipped</b>.</span></li>
+    <li><span lang="ar"><b>$\tau$ (تاو، معامل النفاذ):</b> "سعة $\X{\mathbf E}$ اللي دخلت الوسط 2 نسبةً للساقط".</span><span lang="en"><b>$\tau$ (transmission coefficient):</b> "the amplitude of $\X{\mathbf E}$ that entered medium 2, relative to the incident one".</span></li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span lang="ar">الحالة</span><span lang="en">Case</span></th><th>$\Gamma$</th><th>$\tau$</th><th><span lang="ar">المعنى</span><span lang="en">Meaning</span></th></tr>
+    <tr><td>$\eta_2=\eta_1$</td><td>$0$</td><td>$1$</td><td><span lang="ar">ما فيه انعكاس (متوافق matched)</span><span lang="en">no reflection (matched)</span></td></tr>
+    <tr><td><span lang="ar">موصل مثالي $\eta_2=0$</span><span lang="en">perfect conductor $\eta_2=0$</span></td><td>$-1$</td><td>$0$</td><td><span lang="ar">يرجع كله ومقلوب</span><span lang="en">all returns, flipped</span></td></tr>
+    <tr><td>$\eta_2\to\infty$</td><td>$+1$</td><td>$2$</td><td><span lang="ar">يرجع كله بنفس الإشارة</span><span lang="en">all returns, same sign</span></td></tr>
+    <tr><td>$\eta_2\gt\eta_1$</td><td><span lang="ar">موجب</span><span lang="en">positive</span></td><td>$\gt1$</td><td><span lang="ar">حالة 1 تحت</span><span lang="en">case 1 below</span></td></tr>
+    <tr><td>$\eta_2\lt\eta_1$</td><td><span lang="ar">سالب</span><span lang="en">negative</span></td><td>$\lt1$</td><td><span lang="ar">حالة 2 تحت</span><span lang="en">case 2 below</span></td></tr>
+  </table></div>
+  <div class="callout key"><strong><span lang="ar">🔑 ثلاث ملاحظات (السلايد 22) وليش</span><span lang="en">🔑 Three notes (slide 22) and why</span></strong>
     <ul class="checks">
-      <li>$1+\Gamma=\tau$</li>
-      <li><span lang="ar">$\Gamma$ و $\tau$ بدون وحدات، وممكن يكونون أعداد مركّبة (لو فيه وسط فقّاد).</span><span lang="en">$\Gamma$ and $\tau$ are dimensionless and may be complex (if a medium is lossy).</span></li>
-      <li>$0\le|\Gamma|\le1$</li>
+      <li><span lang="ar">$1+\Gamma=\tau$: هي نفسها المعادلة (1) مقسومة على $E_{io}$. يعني "اللي قبل الحد = اللي بعده".</span><span lang="en">$1+\Gamma=\tau$: just equation (1) divided by $E_{io}$, i.e. "what's before the boundary = what's after".</span></li>
+      <li><span lang="ar">$\Gamma$ و $\tau$ بدون وحدات (نسبة V/m على V/m)، وممكن يكونون مركّبين لو فيه وسط فقّاد ($\eta$ مركّب)، يعني الموجة المنعكسة تتزحزح في الطور كمان.</span><span lang="en">$\Gamma$ and $\tau$ have no units (V/m over V/m), and may be complex if a medium is lossy (complex $\eta$), meaning the reflected wave is also shifted in phase.</span></li>
+      <li><span lang="ar">$0\le|\Gamma|\le1$: ما يقدر يرجع أكثر من اللي جا.</span><span lang="en">$0\le|\Gamma|\le1$: you can't get back more than you sent.</span></li>
     </ul>
   </div>
+  <div class="callout warn"><strong><span lang="ar">⚠️ $\tau$ أكبر من 1؟ مو غلط!</span><span lang="en">⚠️ $\tau$ bigger than 1? Not a mistake!</span></strong>
+    <p><span lang="ar">لما $\eta_2\gt\eta_1$، $\tau\gt1$: المجال النافذ <b>أكبر</b> من الساقط. هذا ما يخالف حفظ الطاقة، لأن القدرة مو $E^2$ بس، هي $E^2/2\eta$، و $\eta_2$ أكبر فتقسم على رقم أكبر. تأكد بنفسك (للوسطين بدون فقد): القدرة المنعكسة + النافذة = الساقطة:</span><span lang="en">When $\eta_2\gt\eta_1$, $\tau\gt1$: the transmitted field is <b>bigger</b> than the incident one. No energy law is broken, because power is not $E^2$ alone but $E^2/2\eta$, and the larger $\eta_2$ divides it down. Check (both media lossless): reflected + transmitted power = incident:</span></p>
+    <div class="m">\[|\Gamma|^2+\frac{\eta_1}{\eta_2}|\tau|^2=1\]</div>
+    <p><span lang="ar">مثال 10.9 تحت: $\tfrac19+\tfrac12\cdot\tfrac{16}{9}=\tfrac19+\tfrac89=1$ ✓.</span><span lang="en">Example 10.9 below: $\tfrac19+\tfrac12\cdot\tfrac{16}{9}=\tfrac19+\tfrac89=1$ ✓.</span></p>
+  </div>
+  <p><span lang="ar"><b>متى تستخدم هالكلام؟</b> أي سؤال فيه "موجة تسقط عمودياً على وسط ثاني": احسب $\eta_1$ و $\eta_2$ ← $\Gamma$ و $\tau$ ← سعة المنعكسة $E_{ro}=\Gamma E_{io}$ والنافذة $E_{to}=\tau E_{io}$.</span><span lang="en"><b>When do you use this?</b> Any question with "a wave hits another medium normally": compute $\eta_1$ and $\eta_2$ → $\Gamma$ and $\tau$ → reflected amplitude $E_{ro}=\Gamma E_{io}$ and transmitted $E_{to}=\tau E_{io}$.</span></p>
 </section>
 
 <!-- ================= 04 الموجة الواقفة ================= -->
@@ -541,87 +705,115 @@
   <h2><span lang="ar">الموجة الواقفة (Standing wave)</span><span lang="en">Standing waves</span></h2>
   <p class="sub"><span lang="ar">السلايدات 23 إلى 28</span><span lang="en">Slides 23 to 28</span></p>
 
-  <h3><span lang="ar">حالة خاصة: عازل مثالي ← موصل مثالي</span><span lang="en">Special case: perfect dielectric → perfect conductor</span></h3>
-  <p><span lang="ar">الوسط 1 بدون فقد ($\sigma_1=0$)، والوسط 2 موصل مثالي ($\sigma_2\simeq\infty$) ← $\eta_2=0$:</span><span lang="en">Medium 1 lossless ($\sigma_1=0$), medium 2 a perfect conductor ($\sigma_2\simeq\infty$) → $\eta_2=0$:</span></p>
+  <h3><span lang="ar">وش يعني موجة "واقفة"؟</span><span lang="en">What does "standing" mean?</span></h3>
+  <div class="callout good"><strong><span lang="ar">💡 حبل مربوط في جدار</span><span lang="en">💡 A rope tied to a wall</span></strong>
+    <p><span lang="ar">اربط حبل في جدار وهزه باستمرار. الموجة تروح للجدار وترجع مقلوبة، وتتقابل مع الموجات الجاية. اللي تشوفه: شكل <b>ما يمشي</b>. فيه نقاط في الحبل ما تتحرك أبداً (اسمها <b>عُقد</b> nodes)، ونقاط تتحرك أكثر شي (اسمها <b>بطون</b> antinodes). الشكل "واقف" في مكانه، بس يكبر ويصغر مع الزمن.</span><span lang="en">Tie a rope to a wall and keep shaking. The wave reaches the wall, comes back flipped and meets the incoming waves. What you see is a pattern that <b>doesn't move along</b>: some points never move (<b>nodes</b>), others move the most (<b>antinodes</b>). The pattern "stands" in place, just growing and shrinking in time.</span></p>
+  </div>
+  <p><span lang="ar">نفس الشي يصير لـ $\X{\mathbf E}$ قدام موصل مثالي: الموجة الساقطة والمنعكسة <b>بنفس السعة وعكس الاتجاه</b> يتجمعون ويطلع شكل واقف.</span><span lang="en">The same happens to $\X{\mathbf E}$ in front of a perfect conductor: the incident and reflected waves, <b>equal in size and opposite in direction</b>, add up to a standing pattern.</span></p>
+
+  <h3><span lang="ar">الحالة الأولى: عازل مثالي ← موصل مثالي</span><span lang="en">Case one: perfect dielectric → perfect conductor</span></h3>
+  <p><span lang="ar">ليش $\eta_2=0$ في الموصل المثالي؟ لأن $\sigma=\infty$: أي $\X{\mathbf E}$ صغير داخله يسبب تيار لا نهائي، فالمجال داخله لازم يكون <b>صفر</b>. و $\eta=E/H$ مع $E=0$ يعطي صفر. نعوّض:</span><span lang="en">Why $\eta_2=0$ in a perfect conductor? Because $\sigma=\infty$: any small $\X{\mathbf E}$ inside would drive an infinite current, so the field inside must be <b>zero</b>. And $\eta=E/H$ with $E=0$ is zero. Substitute:</span></p>
   <div class="m">\[\Gamma=\frac{0-\eta_1}{0+\eta_1}=-1,\qquad \tau=\frac{0}{0+\eta_1}=0\]</div>
-  <p><span lang="ar">الموجة <b>تنعكس كلها</b>. منطقي: المجالات داخل الموصل المثالي لازم تكون صفر، فما فيه موجة نافذة ($\X{\mathbf E_2}=0$). والمنعكسة تتجمع مع الساقطة وتكوّن <b>موجة واقفة</b>: موجتين بنفس السعة بس عكس بعض في الاتجاه.</span><span lang="en">The wave is <b>totally reflected</b>. Makes sense: fields inside a perfect conductor must vanish, so there is no transmitted wave ($\X{\mathbf E_2}=0$). The reflected wave combines with the incident one into a <b>standing wave</b>: two equal-amplitude waves traveling in opposite directions.</span></p>
+  <p><span lang="ar">$\tau=0$: ما يدخل شي ($\X{\mathbf E_2}=0$). $\Gamma=-1$: كل الموجة ترجع <b>مقلوبة</b>. والمقلوبة مع الساقطة عند السطح يلغون بعض تماماً، وهذا اللي يخلي $\X{\mathbf E}=0$ عند الموصل. نحسب المجال الكلي:</span><span lang="en">$\tau=0$: nothing enters ($\X{\mathbf E_2}=0$). $\Gamma=-1$: the whole wave returns <b>flipped</b>. At the surface the flipped one cancels the incident one exactly, which is what makes $\X{\mathbf E}=0$ at the conductor. Compute the total field:</span></p>
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">المجال الكلي في الوسط 1</span><span lang="en">Total field in medium 1</span></h4>
+      <p class="why"><span lang="ar">ساقطة + منعكسة.</span><span lang="en">Incident + reflected.</span></p>
       <div class="m">\[\X{\mathbf E_{1s}}=\left(E_{io}e^{-\gamma_1z}+E_{ro}e^{\gamma_1z}\right)\mathbf a_x\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">نعوّض الحالة</span><span lang="en">Plug in the case</span></h4>
-      <p class="why"><span lang="ar">$E_{ro}=\Gamma E_{io}=-E_{io}$. وبدون فقد: $\Z{\alpha_1}=0$ فـ $\gamma_1=j\beta_1$. وطلّعنا $-E_{io}$ عامل مشترك.</span><span lang="en">$E_{ro}=\Gamma E_{io}=-E_{io}$. Lossless: $\Z{\alpha_1}=0$ so $\gamma_1=j\beta_1$. Factor out $-E_{io}$.</span></p>
+      <p class="why"><span lang="ar">$E_{ro}=\Gamma E_{io}=-E_{io}$. والوسط 1 بدون فقد: $\Z{\alpha_1}=0$ فـ $\gamma_1=j\beta_1$. وطلّعنا $-E_{io}$ عامل مشترك.</span><span lang="en">$E_{ro}=\Gamma E_{io}=-E_{io}$. Medium 1 is lossless: $\Z{\alpha_1}=0$ so $\gamma_1=j\beta_1$. Factor out $-E_{io}$.</span></p>
       <div class="m">\[\X{\mathbf E_{1s}}=-E_{io}\left(e^{j\beta_1z}-e^{-j\beta_1z}\right)\mathbf a_x\]</div>
     </li>
     <li class="step">
-      <h4><span lang="ar">قانون أويلر</span><span lang="en">Euler's identity</span></h4>
-      <p class="why"><span lang="ar">$e^{j\theta}-e^{-j\theta}=2j\sin\theta$.</span><span lang="en">$e^{j\theta}-e^{-j\theta}=2j\sin\theta$.</span></p>
+      <h4><span lang="ar">أويلر يحوّل الفرق إلى sin</span><span lang="en">Euler turns the difference into sin</span></h4>
+      <p class="why"><span lang="ar">$e^{j\theta}=\cos\theta+j\sin\theta$ و $e^{-j\theta}=\cos\theta-j\sin\theta$. نطرح: الـ cos يروح ويبقى $2j\sin\theta$.</span><span lang="en">$e^{j\theta}=\cos\theta+j\sin\theta$ and $e^{-j\theta}=\cos\theta-j\sin\theta$. Subtract: the cos cancels, leaving $2j\sin\theta$.</span></p>
       <div class="m">\[\X{\mathbf E_{1s}}=-2jE_{io}\sin\beta_1z\,\mathbf a_x\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">نرجع للزمن</span><span lang="en">Back to the time domain</span></h4>
-      <p class="why"><span lang="ar">نضرب في $e^{j\omega t}=\cos\omega t+j\sin\omega t$ وناخذ الجزء الحقيقي ($-2j\cdot j=+2$):</span><span lang="en">Multiply by $e^{j\omega t}=\cos\omega t+j\sin\omega t$ and take the real part ($-2j\cdot j=+2$):</span></p>
-      <div class="m">\[\begin{aligned}&\mathrm{Re}(-2j\,e^{j\omega t})\\&=\mathrm{Re}(-2j\cos\omega t+2\sin\omega t)\\&=2\sin\omega t\end{aligned}\]</div>
+      <p class="why"><span lang="ar">نضرب في $e^{j\omega t}=\cos\omega t+j\sin\omega t$ وناخذ الحقيقي. الحقيقي من $-2j(\cos\omega t+j\sin\omega t)$: $-2j\cdot j\sin\omega t=+2\sin\omega t$ (لأن $j^2=-1$).</span><span lang="en">Multiply by $e^{j\omega t}=\cos\omega t+j\sin\omega t$ and keep the real part. The real part of $-2j(\cos\omega t+j\sin\omega t)$ is $-2j\cdot j\sin\omega t=+2\sin\omega t$ (since $j^2=-1$).</span></p>
       <div class="m">\[\X{\mathbf E_1}=\mathrm{Re}\left(\X{\mathbf E_{1s}}e^{j\omega t}\right)\]</div>
     </li>
     <li class="step final">
       <div class="result" data-label="موجة واقفة|Standing wave">$\X{\mathbf E_1}=2E_{io}\sin\beta_1z\,\sin\omega t\,\mathbf a_x$</div>
       <div class="result">$\Y{\mathbf H_1}=\dfrac{2E_{io}}{\eta_1}\cos\beta_1z\,\cos\omega t\,\mathbf a_y$</div>
-      <p class="sanity"><span lang="ar">$z$ و $t$ <b>منفصلين</b> (مو $\omega t-\beta z$)، يعني الموجة <b>ما تمشي</b>، بس تتذبذب في مكانها. و $\X{\mathbf E_1}=0$ عند $z=0$ ✓ (سطح الموصل).</span><span lang="en">$z$ and $t$ are <b>separated</b> (not $\omega t-\beta z$), so the wave <b>does not travel</b>; it just oscillates in place. And $\X{\mathbf E_1}=0$ at $z=0$ ✓ (the conductor surface).</span></p>
     </li>
   </ol>
-  <p><span lang="ar">في شكل 10.13: $\X{\mathbf E_1}$ صفر دايماً عند $z=0,-\lambda/2,-\lambda,\dots$ (العُقد nodes)، وأكبر شي $2E_{io}$ عند $z=-\lambda/4,-3\lambda/4,\dots$. و $\Y{\mathbf H_1}$ بالعكس: أكبر شي عند السطح.</span><span lang="en">In Fig 10.13: $\X{\mathbf E_1}$ is always zero at $z=0,-\lambda/2,-\lambda,\dots$ (nodes) and peaks at $2E_{io}$ at $z=-\lambda/4,-3\lambda/4,\dots$. $\Y{\mathbf H_1}$ is the opposite: largest at the surface.</span></p>
+  <h3><span lang="ar">اقرأ النتيجة: ليش "ما تمشي"؟</span><span lang="en">Reading the result: why "it doesn't travel"</span></h3>
+  <ul class="checks">
+    <li><span lang="ar"><b>$z$ و $t$ منفصلين:</b> في الموجة الماشية يجون مع بعض $\cos(\omega t-\beta z)$، فالقمة تتحرك. هنا $\sin\beta_1z$ (شكل ثابت في المكان) <b>مضروب في</b> $\sin\omega t$ (رقم يكبر ويصغر مع الزمن). يعني نفس الشكل، بس يتنفس في مكانه.</span><span lang="en"><b>$z$ and $t$ are separated:</b> in a traveling wave they come together, $\cos(\omega t-\beta z)$, so the crest moves. Here $\sin\beta_1z$ (a fixed shape in space) is <b>multiplied by</b> $\sin\omega t$ (a number growing and shrinking in time). Same shape, just breathing in place.</span></li>
+    <li><span lang="ar"><b>العُقد</b> (وين $\X{\mathbf E}=0$ دايماً): لما $\sin\beta_1z=0$، يعني $\beta_1z=-n\pi$، يعني $z=0,-\lambda/2,-\lambda,\dots$ (لأن $\beta=2\pi/\lambda$). أولها <b>على سطح الموصل</b>، منطقي لأن $\X{\mathbf E}$ لازم صفر هناك.</span><span lang="en"><b>Nodes</b> (where $\X{\mathbf E}=0$ always): where $\sin\beta_1z=0$, i.e. $\beta_1z=-n\pi$, i.e. $z=0,-\lambda/2,-\lambda,\dots$ (since $\beta=2\pi/\lambda$). The first is <b>on the conductor's surface</b>, as it must be since $\X{\mathbf E}=0$ there.</span></li>
+    <li><span lang="ar"><b>البطون</b> (أكبر سعة $2E_{io}$): في النص بين العُقد، $z=-\lambda/4,-3\lambda/4,\dots$. ليش $2E_{io}$؟ لأن الموجتين هناك يتجمعون بنفس الإشارة.</span><span lang="en"><b>Antinodes</b> (largest amplitude $2E_{io}$): halfway between nodes, $z=-\lambda/4,-3\lambda/4,\dots$. Why $2E_{io}$? The two waves add with the same sign there.</span></li>
+    <li><span lang="ar"><b>$\Y{\mathbf H}$ بالعكس:</b> فيه $\cos\beta_1z$، فأكبر شي <b>عند السطح</b>. وفيه $\cos\omega t$ مكان $\sin\omega t$، يعني لما $\X{\mathbf E}$ في القمة $\Y{\mathbf H}$ صفر. الطاقة تتنقل رايح جاي بين $\X{\mathbf E}$ و $\Y{\mathbf H}$ وما تمشي لقدام: عشان كذا متوسط القدرة صفر (شف مثال 10.10 d).</span><span lang="en"><b>$\Y{\mathbf H}$ is the opposite:</b> it has $\cos\beta_1z$, so it is largest <b>at the surface</b>, and $\cos\omega t$ instead of $\sin\omega t$, so when $\X{\mathbf E}$ peaks $\Y{\mathbf H}$ is zero. Energy sloshes between $\X{\mathbf E}$ and $\Y{\mathbf H}$ without moving forward, which is why the average power is zero (see Example 10.10 d).</span></li>
+  </ul>
+  <p><span lang="ar">وهذا اللي يرسمه شكل 10.13: منحنيات $\X{\mathbf E_1}$ عند لحظات مختلفة ($t=0,T/8,T/4,\dots$)، كلها تمر بنفس العُقد.</span><span lang="en">That is what Fig 10.13 draws: curves of $\X{\mathbf E_1}$ at different instants ($t=0,T/8,T/4,\dots$), all passing through the same nodes.</span></p>
 
-  <h3><span lang="ar">الوسطين بدون فقد ($\sigma_1=\sigma_2=0$)</span><span lang="en">Both media lossless ($\sigma_1=\sigma_2=0$)</span></h3>
-  <p><span lang="ar">هنا $\eta_1$ و $\eta_2$ حقيقيين، فـ $\Gamma$ و $\tau$ حقيقيين. فيه موجة واقفة <b>جزئية</b> في الوسط 1 (السعتين مو متساويات) + موجة نافذة في الوسط 2.</span><span lang="en">Now $\eta_1$, $\eta_2$ are real, so $\Gamma$, $\tau$ are real. Medium 1 has a <b>partial</b> standing wave (unequal amplitudes) plus a transmitted wave in medium 2.</span></p>
+  <h3><span lang="ar">الحالة الثانية: الوسطين بدون فقد ($\sigma_1=\sigma_2=0$)</span><span lang="en">Case two: both media lossless ($\sigma_1=\sigma_2=0$)</span></h3>
+  <p><span lang="ar">هنا $\eta_1$ و $\eta_2$ أرقام حقيقية، فـ $\Gamma$ و $\tau$ حقيقيين. بس $|\Gamma|\lt1$: المنعكسة <b>أضعف</b> من الساقطة، فما تقدر تلغيها كلها. النتيجة <b>موجة واقفة جزئية</b>: فيها قمم وقيعان بس القاع مو صفر، وجزء من الطاقة يكمل في الوسط 2.</span><span lang="en">Now $\eta_1$ and $\eta_2$ are real, so $\Gamma$ and $\tau$ are real. But $|\Gamma|\lt1$: the reflected wave is <b>weaker</b> than the incident one and can't cancel it fully. The result is a <b>partial standing wave</b>: maxima and minima, but the minima aren't zero, and part of the energy continues into medium 2.</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">المجال الكلي ونطلّع الساقطة عامل مشترك</span><span lang="en">Total field, factoring out the incident wave</span></h4>
+      <p class="why"><span lang="ar">$E_{ro}=\Gamma E_{io}$، و $e^{j\beta_1z}=e^{-j\beta_1z}\cdot e^{j2\beta_1z}$.</span><span lang="en">$E_{ro}=\Gamma E_{io}$, and $e^{j\beta_1z}=e^{-j\beta_1z}\cdot e^{j2\beta_1z}$.</span></p>
+      <div class="m">\[\X{E_{1s}}=E_{io}e^{-j\beta_1z}\left(1+\Gamma e^{j2\beta_1z}\right)\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">وش يعني $e^{j2\beta_1z}$؟</span><span lang="en">What does $e^{j2\beta_1z}$ mean?</span></h4>
+      <p class="why"><span lang="ar">هذا <b>الطور الزيادة</b> اللي اكتسبته المنعكسة: من النقطة $z$ راحت للحد ورجعت، يعني مشت $2|z|$. فعند كل نقطة: المنعكسة إما توصل "متماشية" مع الساقطة فيتجمعون، أو "معاكسة" فيطرحون.</span><span lang="en">This is the <b>extra phase</b> the reflected wave picked up: from point $z$ it went to the boundary and back, a trip of $2|z|$. So at each point the reflected wave arrives either "in step" with the incident one (they add) or "out of step" (they subtract).</span></p>
+      <div class="m">\[|E_1|=E_{io}\left|1+\Gamma e^{j2\beta_1z}\right|\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">أكبر وأصغر قيمة</span><span lang="en">Largest and smallest value</span></h4>
+      <p class="why"><span lang="ar">لما يتجمعون: $1+|\Gamma|$. لما يطرحون: $1-|\Gamma|$.</span><span lang="en">When they add: $1+|\Gamma|$. When they subtract: $1-|\Gamma|$.</span></p>
+      <div class="m">\[\begin{aligned}|E_1|_{max}&=E_{io}(1+|\Gamma|)\\ |E_1|_{min}&=E_{io}(1-|\Gamma|)\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <p class="sanity"><span lang="ar">$|\Gamma|=1$ (موصل): القاع صفر = موجة واقفة كاملة. $\Gamma=0$: لا قمم ولا قيعان، الخط مستوي = موجة ماشية بس.</span><span lang="en">$|\Gamma|=1$ (conductor): the minimum is zero = a full standing wave. $\Gamma=0$: no maxima or minima, a flat line = a pure traveling wave.</span></p>
+    </li>
+  </ol>
+
+  <h3><span lang="ar">وين القمم ووين القيعان؟ ليش يختلف حسب إشارة $\Gamma$</span><span lang="en">Where are the maxima and minima? Why it depends on the sign of $\Gamma$</span></h3>
+  <p><span lang="ar">ابدأ من الحد $z=0$: هناك المنعكسة = $\Gamma\times$ الساقطة بالضبط (ما مشت شي زيادة).</span><span lang="en">Start at the boundary $z=0$: there the reflected wave = exactly $\Gamma\times$ the incident one (no extra trip).</span></p>
+  <ul class="checks">
+    <li><span lang="ar"><b>حالة 1: $\eta_2\gt\eta_1$ ← $\Gamma\gt0$:</b> نفس الإشارة عند الحد ← يتجمعون ← <b>قمة عند $z=0$</b>.</span><span lang="en"><b>Case 1: $\eta_2\gt\eta_1$ → $\Gamma\gt0$:</b> same sign at the boundary → they add → <b>a maximum at $z=0$</b>.</span></li>
+    <li><span lang="ar"><b>حالة 2: $\eta_2\lt\eta_1$ ← $\Gamma\lt0$:</b> المنعكسة مقلوبة عند الحد ← يطرحون ← <b>قاع عند $z=0$</b>.</span><span lang="en"><b>Case 2: $\eta_2\lt\eta_1$ → $\Gamma\lt0$:</b> the reflected wave is flipped at the boundary → they subtract → <b>a minimum at $z=0$</b>.</span></li>
+    <li><span lang="ar"><b>لو رجعت $\lambda/4$ للخلف:</b> المنعكسة تمشي زيادة $2\times\lambda/4=\lambda/2$ = نص دورة = تنقلب. فالقمة تصير قاع والعكس. ولو رجعت $\lambda/2$: تمشي زيادة $\lambda$ = دورة كاملة = نفس الشي. عشان كذا القمم كل $\lambda/2$، وبين القمة والقاع $\lambda/4$.</span><span lang="en"><b>Step back $\lambda/4$:</b> the reflected wave travels an extra $2\times\lambda/4=\lambda/2$ = half a cycle = it flips. So a maximum becomes a minimum and vice versa. Step back $\lambda/2$: an extra $\lambda$ = a full cycle = same again. Hence maxima every $\lambda/2$, with $\lambda/4$ between a max and a min.</span></li>
+  </ul>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th></th><th><span lang="ar">حالة 1: $\eta_2\gt\eta_1$ ($\Gamma\gt0$)</span><span lang="en">Case 1: $\eta_2\gt\eta_1$ ($\Gamma\gt0$)</span></th><th><span lang="ar">حالة 2: $\eta_2\lt\eta_1$ ($\Gamma\lt0$)</span><span lang="en">Case 2: $\eta_2\lt\eta_1$ ($\Gamma\lt0$)</span></th></tr>
     <tr><td>$|\X{E_1}|_{max}$</td><td>$z=-\dfrac{n\lambda_1}{2}$</td><td>$z=-\dfrac{(2n+1)\lambda_1}{4}$</td></tr>
     <tr><td>$|\X{E_1}|_{min}$</td><td>$z=-\dfrac{(2n+1)\lambda_1}{4}$</td><td>$z=-\dfrac{n\lambda_1}{2}$</td></tr>
   </table></div>
-  <ol class="solve">
-    <li class="step read">
-      <h4><span lang="ar">من وين جات؟ (حالة 1)</span><span lang="en">Where do they come from? (case 1)</span></h4>
-      <p class="why"><span lang="ar">القمة لما الطور $-\beta_1z$ يكون مضاعف $\pi$، والقاع لما يكون مضاعف فردي لـ $\pi/2$. و $\beta_1=2\pi/\lambda_1$.</span><span lang="en">A maximum when the phase $-\beta_1z$ is a multiple of $\pi$, a minimum at an odd multiple of $\pi/2$. And $\beta_1=2\pi/\lambda_1$.</span></p>
-      <div class="m">\[\begin{aligned}-\beta_1z_{max}&=n\pi\\ \Rightarrow\ z_{max}&=-\frac{n\pi}{\beta_1}=-\frac{n\lambda_1}{2}\end{aligned}\]</div>
-      <div class="m">\[\begin{aligned}-\beta_1z_{min}&=(2n+1)\frac{\pi}{2}\\ \Rightarrow\ z_{min}&=-\frac{(2n+1)\pi}{2\beta_1}\\&=-\frac{(2n+1)\lambda_1}{4}\end{aligned}\]</div>
-    </li>
-    <li class="step final">
-      <p class="sanity"><span lang="ar">حالة 1 ($\Gamma\gt0$): عند الحد $z=0$ قمة (الساقطة والمنعكسة يتجمعون). حالة 2 ($\Gamma\lt0$): عند الحد قاع (يطرحون)، فالمواقع تتبدّل. والمسافة بين قمة وقاع جنبها دايماً $\lambda_1/4$.</span><span lang="en">Case 1 ($\Gamma\gt0$): the boundary $z=0$ is a maximum (incident and reflected add). Case 2 ($\Gamma\lt0$): the boundary is a minimum (they subtract), so the positions swap. A max and its neighboring min are always $\lambda_1/4$ apart.</span></p>
-    </li>
-  </ol>
-  <div class="callout key"><strong><span lang="ar">🔑 ملاحظات (السلايد 28)</span><span lang="en">🔑 Notes (slide 28)</span></strong>
+  <p><span lang="ar">وهذي نفس معادلات السلايد، بس بالطور: القمة (حالة 1) لما $-\beta_1z=n\pi$، والقاع لما $-\beta_1z=(2n+1)\pi/2$. نعوّض $\beta_1=2\pi/\lambda_1$:</span><span lang="en">These are the slide's equations, written with the phase: a maximum (case 1) when $-\beta_1z=n\pi$, a minimum when $-\beta_1z=(2n+1)\pi/2$. Substitute $\beta_1=2\pi/\lambda_1$:</span></p>
+  <div class="m">\[\begin{aligned}-\beta_1z_{max}&=n\pi\\ \Rightarrow\ z_{max}&=-\frac{n\pi}{\beta_1}=-\frac{n\lambda_1}{2}\end{aligned}\]</div>
+  <div class="m">\[\begin{aligned}-\beta_1z_{min}&=(2n+1)\frac{\pi}{2}\\ \Rightarrow\ z_{min}&=-\frac{(2n+1)\pi}{2\beta_1}\\&=-\frac{(2n+1)\lambda_1}{4}\end{aligned}\]</div>
+  <p class="sub"><span lang="ar">$z$ سالب لأن الوسط 1 في $z\lt0$ (قبل الحد)</span><span lang="en">$z$ is negative because medium 1 is at $z\lt0$ (before the boundary)</span></p>
+  <div class="callout key"><strong><span lang="ar">🔑 ملاحظات (السلايد 28) وليش</span><span lang="en">🔑 Notes (slide 28) and why</span></strong>
     <ul class="checks">
-      <li><span lang="ar">$|\Y{\mathbf H_1}|$ أقل شي وين $|\X{\mathbf E_1}|$ أكبر شي، والعكس.</span><span lang="en">$|\Y{\mathbf H_1}|$ is minimum wherever $|\X{\mathbf E_1}|$ is maximum, and vice versa.</span></li>
-      <li><span lang="ar">الموجة النافذة في الوسط 2 <b>موجة ماشية بس</b>، فما فيها قمم ولا قيعان.</span><span lang="en">The transmitted wave in medium 2 is <b>purely traveling</b>, so there are no maxima or minima there.</span></li>
+      <li><span lang="ar"><b>$|\Y{\mathbf H_1}|$ أقل شي وين $|\X{\mathbf E_1}|$ أكبر شي، والعكس.</b> ليش؟ $\Y{\mathbf H_r}$ عليه سالب زيادة (اتجاهه انقلب لأن الموجة راجعة). فوين ما $\X{\mathbf E}$ الساقط والمنعكس يتجمعون، $\Y{\mathbf H}$ الساقط والمنعكس يطرحون.</span><span lang="en"><b>$|\Y{\mathbf H_1}|$ is minimum where $|\X{\mathbf E_1}|$ is maximum, and vice versa.</b> Why? $\Y{\mathbf H_r}$ carries an extra minus (its direction flipped because the wave goes back). So wherever the $\X{\mathbf E}$ waves add, the $\Y{\mathbf H}$ waves subtract.</span></li>
+      <li><span lang="ar"><b>الموجة النافذة في الوسط 2 ماشية بس</b>، ما فيها قمم ولا قيعان، لأن ما فيه شي يرجّعها فما فيه موجتين يتداخلون.</span><span lang="en"><b>The transmitted wave in medium 2 just travels</b>, with no maxima or minima, because nothing sends it back, so there are no two waves to interfere.</span></li>
     </ul>
   </div>
 
-  <h3><span lang="ar">نسبة الموجة الواقفة $s$ (SWR)</span><span lang="en">Standing wave ratio $s$</span></h3>
+  <h3><span lang="ar">نسبة الموجة الواقفة $s$ (SWR)</span><span lang="en">The standing wave ratio $s$ (SWR)</span></h3>
+  <p><span lang="ar"><b>وش تقيس؟</b> قد إيش الشكل "متموج". $s=1$ يعني خط مستوي (ما فيه انعكاس، كل الطاقة دخلت). $s$ كبير يعني تموج قوي (انعكاس كبير). <b>ليش نحتاجها؟</b> لأن $\Gamma$ ما ينقاس مباشرة، بس تقدر تحرك مجس على طول الوسط 1 وتقيس أكبر وأصغر $|E|$ بسهولة، ومن $s$ تطلع $|\Gamma|$.</span><span lang="en"><b>What it measures:</b> how "wavy" the pattern is. $s=1$ = flat (no reflection, all energy went in). Large $s$ = strongly wavy (big reflection). <b>Why we need it:</b> $\Gamma$ can't be measured directly, but you can slide a probe along medium 1 and easily read the largest and smallest $|E|$; from $s$ you get $|\Gamma|$.</span></p>
   <ol class="solve">
     <li class="step read">
-      <h4><span lang="ar">أكبر وأصغر سعة</span><span lang="en">Largest and smallest amplitude</span></h4>
-      <p class="why"><span lang="ar">في القمة الساقطة والمنعكسة يتجمعون، وفي القاع يطرحون.</span><span lang="en">At a maximum the incident and reflected add; at a minimum they subtract.</span></p>
-      <div class="m">\[\begin{aligned}|E_1|_{max}&=E_{io}(1+|\Gamma|)\\ |E_1|_{min}&=E_{io}(1-|\Gamma|)\end{aligned}\]</div>
-    </li>
-    <li class="step">
-      <h4><span lang="ar">النسبة</span><span lang="en">The ratio</span></h4>
-      <p class="why"><span lang="ar">$E_{io}$ تروح مع $E_{io}$.</span><span lang="en">$E_{io}$ cancels.</span></p>
+      <h4><span lang="ar">التعريف</span><span lang="en">Definition</span></h4>
+      <p class="why"><span lang="ar">نقسم أكبر قيمة على أصغر قيمة (من الخطوات فوق)، و $E_{io}$ يروح.</span><span lang="en">Divide the largest value by the smallest (from the steps above); $E_{io}$ cancels.</span></p>
       <div class="m">\[s=\frac{|E_1|_{max}}{|E_1|_{min}}=\frac{|H_1|_{max}}{|H_1|_{min}}=\frac{1+|\Gamma|}{1-|\Gamma|}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">بالعكس: $|\Gamma|$ من $s$</span><span lang="en">Inverted: $|\Gamma|$ from $s$</span></h4>
-      <p class="why"><span lang="ar">$s(1-|\Gamma|)=1+|\Gamma|$ ← $s-1=|\Gamma|(s+1)$.</span><span lang="en">$s(1-|\Gamma|)=1+|\Gamma|$ → $s-1=|\Gamma|(s+1)$.</span></p>
+      <p class="why"><span lang="ar">نضرب في المقام: $s(1-|\Gamma|)=1+|\Gamma|$، نجمع حدود $|\Gamma|$: $s-1=|\Gamma|(s+1)$.</span><span lang="en">Multiply out: $s(1-|\Gamma|)=1+|\Gamma|$, collect $|\Gamma|$: $s-1=|\Gamma|(s+1)$.</span></p>
       <div class="m">\[|\Gamma|=\frac{s-1}{s+1}\]</div>
     </li>
     <li class="step final">
       <div class="result" data-label="SWR">$1\le s\le\infty$<br>$s_{dB}=20\log_{10}s$</div>
-      <p class="sanity"><span lang="ar">بما إن $|\Gamma|\le1$: $\Gamma=0$ (ما فيه انعكاس) ← $s=1$. و $|\Gamma|=1$ (انعكاس كامل) ← $s=\infty$. و $s$ بدون وحدة.</span><span lang="en">Since $|\Gamma|\le1$: $\Gamma=0$ (no reflection) → $s=1$; $|\Gamma|=1$ (total reflection) → $s=\infty$. $s$ is dimensionless.</span></p>
+      <p class="sanity"><span lang="ar">$\Gamma=0$ ← $s=1$ (أقل شي). $|\Gamma|=1$ ← المقام صفر ← $s=\infty$. و $s$ بدون وحدة لأنه نسبة. وليش 20 مو 10 في الـ dB؟ لأن $s$ نسبة <b>مجالات</b> مو قدرات، والقدرة مربع المجال.</span><span lang="en">$\Gamma=0$ → $s=1$ (the minimum). $|\Gamma|=1$ → zero denominator → $s=\infty$. $s$ has no unit since it is a ratio. Why 20, not 10, in dB? Because $s$ is a ratio of <b>fields</b>, not powers, and power is the field squared.</span></p>
     </li>
   </ol>
-
   <div class="wlab" id="sw-lab">
     <div class="lab-controls">
       <div class="seg" role="group" aria-label="Presets"><button type="button" data-g="-1"><span lang="ar">موصل مثالي</span><span lang="en">Perfect conductor</span></button><button type="button" data-g="0.333"><span lang="ar">حالة 1</span><span lang="en">Case 1</span></button><button type="button" data-g="-0.333"><span lang="ar">حالة 2</span><span lang="en">Case 2</span></button><button type="button" data-g="0"><span lang="ar">بدون انعكاس</span><span lang="en">Matched</span></button></div>
@@ -651,14 +843,25 @@
   <p><span lang="ar">في الفراغ ($z\le0$) موجة:</span><span lang="en">In free space ($z\le0$) a plane wave</span></p>
   <div class="m big">\[\Y{\mathbf H_i}=10\cos(10^8t-\beta z)\,\mathbf a_x\ \ \text{mA/m}\]</div>
   <p><span lang="ar">تسقط عمودياً على عازل بدون فقد ($\varepsilon=2\varepsilon_0$، $\mu=8\mu_0$) في $z\ge0$. أوجد $\Y{\mathbf H_r}$ و $\X{\mathbf E_r}$ و $\Y{\mathbf H_t}$ و $\X{\mathbf E_t}$.</span><span lang="en">is incident normally on a lossless medium ($\varepsilon=2\varepsilon_0$, $\mu=8\mu_0$) in $z\ge0$. Find $\Y{\mathbf H_r}$, $\X{\mathbf E_r}$, $\Y{\mathbf H_t}$ and $\X{\mathbf E_t}$.</span></p>
+  <div class="callout key plan"><strong><span lang="ar">🧭 قبل ما نحل: نفكّر أول</span><span lang="en">🧭 Before solving: think first</span></strong>
+    <ol class="recipe">
+      <li><b><span lang="ar">وش المعطى؟</span><span lang="en">What is given?</span></b><span class="why"><span lang="ar">$\Y{\mathbf H_i}$ في الفراغ (الوسط 1، $z\le0$)، وخصائص الوسط 2: $\varepsilon=2\varepsilon_0$ و $\mu=8\mu_0$ وبدون فقد. والحد عند $z=0$.</span><span lang="en">$\Y{\mathbf H_i}$ in free space (medium 1, $z\le0$), and medium 2's properties: $\varepsilon=2\varepsilon_0$, $\mu=8\mu_0$, lossless. The boundary is at $z=0$.</span></span></li>
+      <li><b><span lang="ar">وش المطلوب؟</span><span lang="en">What is asked?</span></b><span class="why"><span lang="ar">الموجة المنعكسة والنافذة، $\X{\mathbf E}$ و $\Y{\mathbf H}$ لكل وحدة.</span><span lang="en">The reflected and transmitted waves, $\X{\mathbf E}$ and $\Y{\mathbf H}$ of each.</span></span></li>
+      <li><b><span lang="ar">وش الفكرة؟</span><span lang="en">What is the idea?</span></b><span class="why"><span lang="ar">عندنا قانونين يربطون الثلاث موجات: $\Gamma=E_{ro}/E_{io}$ و $\tau=E_{to}/E_{io}$، والاثنين يعتمدون على $\eta_1$ و $\eta_2$ بس. بس انتبه: هم معرّفين على <b>$\X{\mathbf E}$ مو $\Y{\mathbf H}$</b>، والمعطى $\Y{\mathbf H}$، فلازم نطلّع $\X{\mathbf E_i}$ أول.</span><span lang="en">Two laws link the three waves: $\Gamma=E_{ro}/E_{io}$ and $\tau=E_{to}/E_{io}$, both depending only on $\eta_1$ and $\eta_2$. Careful: they are defined on <b>$\X{\mathbf E}$, not $\Y{\mathbf H}$</b>, and we are given $\Y{\mathbf H}$, so find $\X{\mathbf E_i}$ first.</span></span></li>
+      <li><b><span lang="ar">وش يتغير ووش يبقى؟</span><span lang="en">What changes, what stays?</span></b><span class="why"><span lang="ar">$\omega$ <b>نفسها</b> في الثلاث موجات، لأن الحد يهز الوسط 2 بنفس تردد الموجة الساقطة. اللي يتغير: السعة (من $\Gamma$ و $\tau$)، و $\beta$ (كل وسط له $\beta$)، وإشارة الطور (المنعكسة $+\beta_1z$ لأنها راجعة).</span><span lang="en">$\omega$ is the <b>same</b> in all three waves, because the boundary shakes medium 2 at the incident wave's frequency. What changes: the amplitude (from $\Gamma$ and $\tau$), $\beta$ (each medium has its own), and the phase sign (reflected has $+\beta_1z$ since it goes back).</span></span></li>
+      <li><b><span lang="ar">الخطة</span><span lang="en">The plan</span></b><span class="why"><span lang="ar">$\beta$ و $\eta$ لكل وسط ← $\X{\mathbf E_i}$ من $\Y{\mathbf H_i}$ ← $\Gamma$ و $\tau$ ← اضرب السعات ← المنعكسة بـ $+\beta_1z$ والنافذة بـ $\beta_2$ ← كل $\Y{\mathbf H}$ من $\X{\mathbf E}$ حقه: السعة $E/\eta$ والاتجاه $\mathbf a_k\times\mathbf a_E$.</span><span lang="en">$\beta$ and $\eta$ for each medium → $\X{\mathbf E_i}$ from $\Y{\mathbf H_i}$ → $\Gamma$ and $\tau$ → multiply amplitudes → reflected with $+\beta_1z$, transmitted with $\beta_2$ → each $\Y{\mathbf H}$ from its $\X{\mathbf E}$: amplitude $E/\eta$, direction $\mathbf a_k\times\mathbf a_E$.</span></span></li>
+    </ol>
+  </div>
+
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">الوسط 1 (فراغ)</span><span lang="en">Medium 1 (free space)</span></h4>
+      <p class="why"><span lang="ar">في الفراغ الموجة تمشي بسرعة الضوء، فـ $\beta=\omega/c$. و $\omega=10^8$ هو معامل $t$. والممانعة $\eta_0=120\pi\approx377\ \Omega$.</span><span lang="en">In free space the wave moves at light speed, so $\beta=\omega/c$. $\omega=10^8$ is the coefficient of $t$. The impedance is $\eta_0=120\pi\approx377\ \Omega$.</span></p>
       <div class="m">\[\begin{aligned}\beta_1&=\frac{\omega}{c}=\frac{10^8}{3\times10^8}=\frac13\\ \eta_1&=\eta_0=120\pi\end{aligned}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">الوسط 2 (عازل)</span><span lang="en">Medium 2 (dielectric)</span></h4>
-      <p class="why"><span lang="ar">$\mu_r\varepsilon_r=8\times2=16$ وجذرها 4. و $\mu_r/\varepsilon_r=8/2=4$ وجذرها 2.</span><span lang="en">$\mu_r\varepsilon_r=8\times2=16$, root 4. $\mu_r/\varepsilon_r=8/2=4$, root 2.</span></p>
+      <p class="why"><span lang="ar">$\beta=\omega\sqrt{\mu\varepsilon}$ فنطلّع منها $\frac{\omega}{c}$ ويبقى $\sqrt{\mu_r\varepsilon_r}$. و $\eta=\sqrt{\mu/\varepsilon}$ فنطلّع منها $\eta_0$ ويبقى $\sqrt{\mu_r/\varepsilon_r}$. والأرقام: $\mu_r\varepsilon_r=8\times2=16$ وجذرها 4، و $\mu_r/\varepsilon_r=8/2=4$ وجذرها 2.</span><span lang="en">$\beta=\omega\sqrt{\mu\varepsilon}$: pull out $\frac{\omega}{c}$, leaving $\sqrt{\mu_r\varepsilon_r}$. $\eta=\sqrt{\mu/\varepsilon}$: pull out $\eta_0$, leaving $\sqrt{\mu_r/\varepsilon_r}$. Numbers: $\mu_r\varepsilon_r=8\times2=16$, root 4; $\mu_r/\varepsilon_r=8/2=4$, root 2.</span></p>
       <div class="m">\[\beta_2=\frac{\omega}{c}\sqrt{\mu_r\varepsilon_r}=4\beta_1=\frac43\]</div>
       <div class="m">\[\eta_2=\eta_0\sqrt{\frac{\mu_r}{\varepsilon_r}}=2\eta_0\]</div>
     </li>
@@ -669,11 +872,13 @@
     </li>
     <li class="step">
       <h4><span lang="ar">السعة والمجال</span><span lang="en">Amplitude and field</span></h4>
+      <p class="why"><span lang="ar">$\eta_1=E/H$ في الوسط 1، فـ $E=\eta_1H$. والطور نفسه لأن الفراغ بدون فقد.</span><span lang="en">$\eta_1=E/H$ in medium 1, so $E=\eta_1H$. The phase is the same since free space is lossless.</span></p>
       <div class="m">\[E_{io}=\eta_1H_{io}=10\eta_0\]</div>
       <div class="m">\[\begin{aligned}\X{\mathbf E_i}=&-10\eta_0\cos\!\left(10^8t-\tfrac{z}{3}\right)\mathbf a_y\\&\text{mV/m}\end{aligned}\]</div>
     </li>
     <li class="step">
       <h4><span lang="ar">معامل الانعكاس</span><span lang="en">Reflection coefficient</span></h4>
+      <p class="why"><span lang="ar">يقول كم جزء من سعة $\X{\mathbf E}$ يرجع. $\eta_2\gt\eta_1$ ← $\Gamma$ موجب ← $\X{\mathbf E}$ المنعكس بنفس اتجاه الساقط.</span><span lang="en">It says what fraction of the $\X{\mathbf E}$ amplitude comes back. $\eta_2\gt\eta_1$ → $\Gamma$ positive → reflected $\X{\mathbf E}$ points the same way as the incident one.</span></p>
       <div class="m">\[\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}=\frac{2\eta_0-\eta_0}{2\eta_0+\eta_0}=\frac13\]</div>
     </li>
     <li class="step">
@@ -688,6 +893,7 @@
     </li>
     <li class="step">
       <h4><span lang="ar">معامل النفاذ</span><span lang="en">Transmission coefficient</span></h4>
+      <p class="why"><span lang="ar">$\tau=1+\Gamma$ لأن $\X{\mathbf E}$ لازم يتصل عند الحد: $E_i+E_r=E_t$ عند $z=0$. و $\tau=\tfrac43\gt1$ عادي (شف <a href="#reflect">قسم الانعكاس</a>): السعة أكبر بس القدرة أقل لأن $\eta_2$ أكبر.</span><span lang="en">$\tau=1+\Gamma$ because $\X{\mathbf E}$ must be continuous at the boundary: $E_i+E_r=E_t$ at $z=0$. $\tau=\tfrac43\gt1$ is fine (see <a href="#reflect">the reflection section</a>): a bigger amplitude but less power, since $\eta_2$ is bigger.</span></p>
       <div class="m">\[\begin{aligned}\tau&=1+\Gamma=\frac43\\ \Rightarrow\ E_{to}&=\frac43E_{io}=\frac{40}{3}\eta_0\end{aligned}\]</div>
     </li>
     <li class="step">
@@ -713,6 +919,16 @@
   <p><span lang="ar">موجة مستوية منتظمة في الهواء:</span><span lang="en">A uniform plane wave in air:</span></p>
   <div class="m big">\[\begin{aligned}\X{\mathbf E_i}=\ &40\cos(\omega t-\beta z)\,\mathbf a_x\\&+30\sin(\omega t-\beta z)\,\mathbf a_y\ \ \text{V/m}\end{aligned}\]</div>
   <p><span lang="ar">(a) أوجد $\Y{\mathbf H_i}$. (b) لو ضربت لوح موصل مثالي عمودي على $z$ عند $z=0$، أوجد $\X{\mathbf E_r}$ و $\Y{\mathbf H_r}$. (c) المجالات الكلية لـ $z\le0$. (d) $\mathcal P_{ave}$ لـ $z\le0$ و $z\ge0$.</span><span lang="en">(a) Find $\Y{\mathbf H_i}$. (b) If it meets a perfectly conducting plate normal to $z$ at $z=0$, find $\X{\mathbf E_r}$ and $\Y{\mathbf H_r}$. (c) Total fields for $z\le0$. (d) $\mathcal P_{ave}$ for $z\le0$ and $z\ge0$.</span></p>
+
+  <div class="callout key plan"><strong><span lang="ar">🧭 قبل ما نحل: نفكّر أول</span><span lang="en">🧭 Before solving: think first</span></strong>
+    <ol class="recipe">
+      <li><b><span lang="ar">وش المعطى؟</span><span lang="en">What is given?</span></b><span class="why"><span lang="ar">$\X{\mathbf E_i}$ في الهواء بمركّبتين: $x$ بـ cos و $y$ بـ sin (يعني موجة بيضاوية). وبعدين لوح <b>موصل مثالي</b> عند $z=0$.</span><span lang="en">$\X{\mathbf E_i}$ in air with two components: $x$ with cos and $y$ with sin (an elliptical wave). Then a <b>perfect conductor</b> plate at $z=0$.</span></span></li>
+      <li><b><span lang="ar">وش المطلوب؟</span><span lang="en">What is asked?</span></b><span class="why"><span lang="ar">$\Y{\mathbf H_i}$، والموجة المنعكسة، والمجالات الكلية، والقدرة المتوسطة في الجهتين.</span><span lang="en">$\Y{\mathbf H_i}$, the reflected wave, the total fields, and the average power on both sides.</span></span></li>
+      <li><b><span lang="ar">وش الفكرة؟</span><span lang="en">What is the idea?</span></b><span class="why"><span lang="ar">موصل مثالي ← $\sigma=\infty$ ← $\eta_2=0$ ← $\Gamma=-1$ و $\tau=0$. يعني كل شي يرجع ولا شي يدخل، والنتيجة موجة واقفة في الهواء.</span><span lang="en">Perfect conductor → $\sigma=\infty$ → $\eta_2=0$ → $\Gamma=-1$, $\tau=0$. Everything comes back and nothing enters, so the result is a standing wave in the air.</span></span></li>
+      <li><b><span lang="ar">ليش نقسم $\X{\mathbf E}$ لحدّين؟</span><span lang="en">Why split $\X{\mathbf E}$ into two terms?</span></b><span class="why"><span lang="ar">لأن كل مركّبة موجة خطية لحالها، وقاعدة الاتجاه $\mathbf a_H=\mathbf a_k\times\mathbf a_E$ تشتغل على اتجاه واحد في كل مرة. نطلّع $\Y{\mathbf H}$ لكل حد ونجمع. هذا اسمه <b>التراكب</b> (superposition)، ويصلح لأن معادلات ماكسويل خطية.</span><span lang="en">Because each component is a linear wave on its own, and the direction rule $\mathbf a_H=\mathbf a_k\times\mathbf a_E$ works on one direction at a time. Find $\Y{\mathbf H}$ for each term and add. This is <b>superposition</b>, valid because Maxwell's equations are linear.</span></span></li>
+      <li><b><span lang="ar">الخطة</span><span lang="en">The plan</span></b><span class="why"><span lang="ar">(a) لكل حد: السعة $E/\eta_0$ والاتجاه $\mathbf a_k\times\mathbf a_E$. (b) $\Gamma=-1$: اقلب إشارة $\X{\mathbf E}$ وخلّ $-\beta z$ تصير $+\beta z$، و $\mathbf a_k=-\mathbf a_z$ لـ $\Y{\mathbf H}$. (c) اجمع. (d) القدرة = الساقطة − المنعكسة.</span><span lang="en">(a) For each term: amplitude $E/\eta_0$, direction $\mathbf a_k\times\mathbf a_E$. (b) $\Gamma=-1$: flip the sign of $\X{\mathbf E}$, turn $-\beta z$ into $+\beta z$, and use $\mathbf a_k=-\mathbf a_z$ for $\Y{\mathbf H}$. (c) Add. (d) Power = incident − reflected.</span></span></li>
+    </ol>
+  </div>
 
   <h3><span lang="ar">(a) $\Y{\mathbf H_i}$: كل حد لحاله</span><span lang="en">(a) $\Y{\mathbf H_i}$: one term at a time</span></h3>
   <ol class="solve">
@@ -750,7 +966,7 @@
     </li>
     <li class="step">
       <h4><span lang="ar">$\X{\mathbf E_r}$</span><span lang="en">$\X{\mathbf E_r}$</span></h4>
-      <p class="why"><span lang="ar">$E_{ro}=\Gamma E_{io}=-E_{io}$: نقلب إشارة كل حد، ونقلب $-\beta z$ إلى $+\beta z$.</span><span lang="en">$E_{ro}=\Gamma E_{io}=-E_{io}$: flip the sign of each term and turn $-\beta z$ into $+\beta z$.</span></p>
+      <p class="why"><span lang="ar">$E_{ro}=\Gamma E_{io}=-E_{io}$: نقلب إشارة كل حد. ونقلب $-\beta z$ إلى $+\beta z$ لأن المنعكسة تمشي على $-z$. و $\beta$ نفسها لأنها في نفس الوسط (الهواء).</span><span lang="en">$E_{ro}=\Gamma E_{io}=-E_{io}$: flip the sign of each term. Turn $-\beta z$ into $+\beta z$ because the reflected wave travels along $-z$. $\beta$ is the same since it is in the same medium (air).</span></p>
       <div class="m">\[\begin{aligned}\X{\mathbf E_r}=&-40\cos(\omega t+\beta z)\,\mathbf a_x\\&-30\sin(\omega t+\beta z)\,\mathbf a_y\ \ \text{V/m}\end{aligned}\]</div>
     </li>
     <li class="step">
@@ -778,7 +994,7 @@
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">لـ $z\le0$: الساقطة ناقص المنعكسة</span><span lang="en">For $z\le0$: incident minus reflected</span></h4>
-      <p class="why"><span lang="ar">الساقطة تحمل قدرة على $+\mathbf a_z$ والمنعكسة على $-\mathbf a_z$. و $E_{io}^2=40^2+30^2$ (مجموع مربعات المركّبتين).</span><span lang="en">The incident wave carries power along $+\mathbf a_z$ and the reflected along $-\mathbf a_z$. $E_{io}^2=40^2+30^2$ (sum of squared components).</span></p>
+      <p class="why"><span lang="ar">في الوسط 1 فيه موجتين: الساقطة تحمل قدرة على $+\mathbf a_z$ والمنعكسة على $-\mathbf a_z$، فالصافي = الفرق. و $E_{io}^2=40^2+30^2$: ليش نجمع المربعات؟ لأن المركّبتين متعامدات ($x$ و $y$)، وكل وحدة تحمل قدرتها لحالها: $\frac{40^2}{2\eta_0}+\frac{30^2}{2\eta_0}$.</span><span lang="en">Medium 1 has two waves: the incident carries power along $+\mathbf a_z$ and the reflected along $-\mathbf a_z$, so the net is the difference. $E_{io}^2=40^2+30^2$: why add squares? The components are perpendicular ($x$ and $y$), and each carries its own power: $\frac{40^2}{2\eta_0}+\frac{30^2}{2\eta_0}$.</span></p>
       <div class="m">\[\mathcal P_{1ave}=\frac{1}{2\eta_0}\left[E_{io}^2\,\mathbf a_z-E_{ro}^2\,\mathbf a_z\right]\]</div>
     </li>
     <li class="step">
