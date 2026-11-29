@@ -15,16 +15,10 @@
 <style>
   .pol-svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; }
   .pol-svg text { font: 600 12px var(--f-mono, monospace); fill: var(--ink-2); }
-  .rf-fig { margin: 12px 0 6px; }
-  .rf-fig figcaption { font-size: .85rem; color: var(--ink-3); margin-top: 4px; }
-  .r3d-cv { display: block; width: 100%; height: 290px; touch-action: pan-y; cursor: grab; border-radius: 10px; background: var(--surface); }
-  .r3d-cv:active { cursor: grabbing; }
-  #r3d-lab .lab-controls + .lab-controls { margin-top: 6px; }
   .pu-bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 8px 0 10px; background: var(--surface); border: 1px solid var(--line); }
   .pu-bar span { display: flex; align-items: center; justify-content: center; gap: 4px; color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; transition: width .3s; }
   .pu-r { background: var(--w-a); } .pu-t { background: var(--w-e); }
   .wlab .seg button span[lang="ar"] { direction: rtl; unicode-bidi: isolate; }
-  @media (max-width: 600px) { .r3d-cv { height: 240px; } }
 </style>
 </head>
 <body>
@@ -611,163 +605,21 @@
   </div>
   <p><span lang="ar">في الموجة الكهرومغناطيسية "طريقة التجاوب" هي $\eta$: النسبة $E/H$. في الوسط 1 لازم $E/H=\eta_1$، وفي الوسط 2 لازم $E/H=\eta_2$، وعند الحد المجالات لازم تتطابق. لو $\eta_1\ne\eta_2$، موجة وحدة ما تقدر تحقق الشرطين، فيطلع <b>موجة منعكسة</b> تصلّح الفرق. ولو $\eta_1=\eta_2$ ما فيه انعكاس أبداً، حتى لو المادتين مختلفتين (مثلاً $\varepsilon$ و $\mu$ الاثنين تضاعفوا).</span><span lang="en">For EM waves the "response" is $\eta$: the ratio $E/H$. In medium 1 we need $E/H=\eta_1$, in medium 2 $E/H=\eta_2$, and at the boundary the fields must match. If $\eta_1\ne\eta_2$, one wave can't satisfy both, so a <b>reflected wave</b> appears to fix the mismatch. If $\eta_1=\eta_2$ there is no reflection at all, even if the materials differ (e.g. $\varepsilon$ and $\mu$ both doubled).</span></p>
   <p><span lang="ar"><b>السقوط العمودي</b> (normal incidence) يعني الموجة جاية <b>عمودية</b> على السطح، مو مايلة. الوسط 1 في $z\lt0$ والوسط 2 في $z\gt0$، والحد عند $z=0$. وكل وسط معرّف بثلاث خصائص $(\varepsilon,\mu,\sigma)$، ومنها يطلع $\eta$ و $\gamma$ حقه.</span><span lang="en"><b>Normal incidence</b> means the wave arrives <b>perpendicular</b> to the surface, not tilted. Medium 1 is $z\lt0$, medium 2 is $z\gt0$, boundary at $z=0$. Each medium is set by $(\varepsilon,\mu,\sigma)$, which give its own $\eta$ and $\gamma$.</span></p>
-  <h3 id="refl-figs"><span lang="ar">الرسمة بالتفصيل: وش يصير بالضبط عند الحد؟</span><span lang="en">The picture in detail: what exactly happens at the boundary?</span></h3>
-  <p><span lang="ar">رسمة السلايد (شكل 10.12) فيها ثلاث أسهم بس: وين تروح كل موجة. تحت نفس الرسمة بثلاث نماذج. وقبلها كلمتين: <b>$\Gamma$</b> (معامل الانعكاس) = كم جزء من سعة $\X{\mathbf E}$ يرجع، و<b>$\tau$</b> (معامل النفاذ) = كم جزء يكمل في الوسط 2. بنشتقهم تحت، بس هنا تشوف معناهم بعينك. النماذج: <b>2D</b> مفصّلة فيها المجالات نفسها، و<b>3D</b> تلفّها وتشوف $\X{\mathbf E}$ و $\Y{\mathbf H}$ مع بعض، و<b>نبضة</b> وحدة تشوفها تنقسم قدام عيونك.</span><span lang="en">The slide's figure (Fig. 10.12) has only three arrows: where each wave goes. Below is the same picture as three models. Two words first: <b>$\Gamma$</b> (reflection coefficient) = what fraction of the $\X{\mathbf E}$ amplitude comes back, and <b>$\tau$</b> (transmission coefficient) = what fraction goes on into medium 2. We derive them below; here you see what they mean. The models: a detailed <b>2D</b> one with the fields themselves, a <b>3D</b> one you can rotate to see $\X{\mathbf E}$ and $\Y{\mathbf H}$ together, and a single <b>pulse</b> you can watch split in two.</span></p>
-
-  <h3><span lang="ar">نموذج 1 (2D): الرسمة المفصّلة</span><span lang="en">Model 1 (2D): the detailed figure</span></h3>
-  <figure class="rf-fig">
-    <svg class="rf2d" viewBox="0 0 360 300" role="img" aria-label="Detailed side view of reflection at normal incidence: the incident wave in medium 1 travels toward +z with E along x and H out of the page; the reflected wave travels back toward -z with amplitude Gamma times the incident one and H into the page; the transmitted wave in medium 2 has amplitude tau times the incident one and a shorter wavelength. At z = 0 the incident plus reflected E equals the transmitted E, so 1 + Gamma = tau." style="display:block;margin:10px auto;max-width:520px;width:100%;direction:ltr;font-family:var(--f-mono)">
-    <rect x="180" y="40" width="172" height="200" rx="4" fill="color-mix(in srgb, var(--accent) 12%, transparent)"/>
-    <text x="97" y="17" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-2)">z &lt; 0 · medium 1</text>
-    <text x="266" y="17" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-2)">z &gt; 0 · medium 2</text>
-    <text x="97" y="32" text-anchor="middle" font-size="10" fill="var(--ink-3)">(ε₁, μ₁, σ₁) → η₁, γ₁</text>
-    <text x="266" y="32" text-anchor="middle" font-size="10" fill="var(--ink-3)">(ε₂, μ₂, σ₂) → η₂, γ₂</text>
-    <line x1="14" y1="88" x2="180" y2="88" stroke="var(--ink-3)" stroke-width=".8" stroke-dasharray="3 3"/>
-    <line x1="14" y1="206" x2="180" y2="206" stroke="var(--ink-3)" stroke-width=".8" stroke-dasharray="3 3"/>
-    <line x1="180" y1="148" x2="350" y2="148" stroke="var(--ink-3)" stroke-width=".8" stroke-dasharray="3 3"/>
-    <path d="M14.0 111.9 L15.5 112.0 L17.0 111.6 L18.5 110.7 L20.0 109.3 L21.5 107.5 L23.0 105.4 L24.5 102.8 L26.0 100.0 L27.5 96.9 L29.0 93.7 L30.5 90.3 L32.0 86.9 L33.5 83.5 L35.0 80.2 L36.5 77.0 L38.0 74.1 L39.5 71.4 L41.0 69.1 L42.5 67.2 L44.0 65.7 L45.5 64.7 L47.0 64.1 L48.5 64.0 L50.0 64.4 L51.5 65.3 L53.0 66.7 L54.5 68.5 L56.0 70.6 L57.5 73.2 L59.0 76.0 L60.5 79.1 L62.0 82.3 L63.5 85.7 L65.0 89.1 L66.5 92.5 L68.0 95.8 L69.5 99.0 L71.0 101.9 L72.5 104.6 L74.0 106.9 L75.5 108.8 L77.0 110.3 L78.5 111.3 L80.0 111.9 L81.5 112.0 L83.0 111.6 L84.5 110.7 L86.0 109.3 L87.5 107.5 L89.0 105.4 L90.5 102.8 L92.0 100.0 L93.5 96.9 L95.0 93.7 L96.5 90.3 L98.0 86.9 L99.5 83.5 L101.0 80.2 L102.5 77.0 L104.0 74.1 L105.5 71.4 L107.0 69.1 L108.5 67.2 L110.0 65.7 L111.5 64.7 L113.0 64.1 L114.5 64.0 L116.0 64.4 L117.5 65.3 L119.0 66.7 L120.5 68.5 L122.0 70.6 L123.5 73.2 L125.0 76.0 L126.5 79.1 L128.0 82.3 L129.5 85.7 L131.0 89.1 L132.5 92.5 L134.0 95.8 L135.5 99.0 L137.0 101.9 L138.5 104.6 L140.0 106.9 L141.5 108.8 L143.0 110.3 L144.5 111.3 L146.0 111.9 L147.5 112.0 L149.0 111.6 L150.5 110.7 L152.0 109.3 L153.5 107.5 L155.0 105.4 L156.5 102.8 L158.0 100.0 L159.5 96.9 L161.0 93.7 L162.5 90.3 L164.0 86.9 L165.5 83.5 L167.0 80.2 L168.5 77.0 L170.0 74.1 L171.5 71.4 L173.0 69.1 L174.5 67.2 L176.0 65.7 L177.5 64.7 L179.0 64.1" fill="none" stroke="var(--w-e)" stroke-width="2.2"/>
-    <path d="M14.0 214.0 L15.5 214.0 L17.0 213.9 L18.5 213.6 L20.0 213.1 L21.5 212.5 L23.0 211.8 L24.5 210.9 L26.0 210.0 L27.5 209.0 L29.0 207.9 L30.5 206.8 L32.0 205.6 L33.5 204.5 L35.0 203.4 L36.5 202.3 L38.0 201.4 L39.5 200.5 L41.0 199.7 L42.5 199.1 L44.0 198.6 L45.5 198.2 L47.0 198.0 L48.5 198.0 L50.0 198.1 L51.5 198.4 L53.0 198.9 L54.5 199.5 L56.0 200.2 L57.5 201.1 L59.0 202.0 L60.5 203.0 L62.0 204.1 L63.5 205.2 L65.0 206.4 L66.5 207.5 L68.0 208.6 L69.5 209.7 L71.0 210.6 L72.5 211.5 L74.0 212.3 L75.5 212.9 L77.0 213.4 L78.5 213.8 L80.0 214.0 L81.5 214.0 L83.0 213.9 L84.5 213.6 L86.0 213.1 L87.5 212.5 L89.0 211.8 L90.5 210.9 L92.0 210.0 L93.5 209.0 L95.0 207.9 L96.5 206.8 L98.0 205.6 L99.5 204.5 L101.0 203.4 L102.5 202.3 L104.0 201.4 L105.5 200.5 L107.0 199.7 L108.5 199.1 L110.0 198.6 L111.5 198.2 L113.0 198.0 L114.5 198.0 L116.0 198.1 L117.5 198.4 L119.0 198.9 L120.5 199.5 L122.0 200.2 L123.5 201.1 L125.0 202.0 L126.5 203.0 L128.0 204.1 L129.5 205.2 L131.0 206.4 L132.5 207.5 L134.0 208.6 L135.5 209.7 L137.0 210.6 L138.5 211.5 L140.0 212.3 L141.5 212.9 L143.0 213.4 L144.5 213.8 L146.0 214.0 L147.5 214.0 L149.0 213.9 L150.5 213.6 L152.0 213.1 L153.5 212.5 L155.0 211.8 L156.5 210.9 L158.0 210.0 L159.5 209.0 L161.0 207.9 L162.5 206.8 L164.0 205.6 L165.5 204.5 L167.0 203.4 L168.5 202.3 L170.0 201.4 L171.5 200.5 L173.0 199.7 L174.5 199.1 L176.0 198.6 L177.5 198.2 L179.0 198.0" fill="none" stroke="var(--w-e)" stroke-width="2.2"/>
-    <path d="M180.0 116.0 L181.5 117.3 L183.0 121.1 L184.5 127.0 L186.0 134.7 L187.5 143.4 L189.0 152.6 L190.5 161.3 L192.0 169.0 L193.5 174.9 L195.0 178.7 L196.5 180.0 L198.0 178.7 L199.5 174.9 L201.0 169.0 L202.5 161.3 L204.0 152.6 L205.5 143.4 L207.0 134.7 L208.5 127.0 L210.0 121.1 L211.5 117.3 L213.0 116.0 L214.5 117.3 L216.0 121.1 L217.5 127.0 L219.0 134.7 L220.5 143.4 L222.0 152.6 L223.5 161.3 L225.0 169.0 L226.5 174.9 L228.0 178.7 L229.5 180.0 L231.0 178.7 L232.5 174.9 L234.0 169.0 L235.5 161.3 L237.0 152.6 L238.5 143.4 L240.0 134.7 L241.5 127.0 L243.0 121.1 L244.5 117.3 L246.0 116.0 L247.5 117.3 L249.0 121.1 L250.5 127.0 L252.0 134.7 L253.5 143.4 L255.0 152.6 L256.5 161.3 L258.0 169.0 L259.5 174.9 L261.0 178.7 L262.5 180.0 L264.0 178.7 L265.5 174.9 L267.0 169.0 L268.5 161.3 L270.0 152.6 L271.5 143.4 L273.0 134.7 L274.5 127.0 L276.0 121.1 L277.5 117.3 L279.0 116.0 L280.5 117.3 L282.0 121.1 L283.5 127.0 L285.0 134.7 L286.5 143.4 L288.0 152.6 L289.5 161.3 L291.0 169.0 L292.5 174.9 L294.0 178.7 L295.5 180.0 L297.0 178.7 L298.5 174.9 L300.0 169.0 L301.5 161.3 L303.0 152.6 L304.5 143.4 L306.0 134.7 L307.5 127.0 L309.0 121.1 L310.5 117.3 L312.0 116.0 L313.5 117.3 L315.0 121.1 L316.5 127.0 L318.0 134.7 L319.5 143.4 L321.0 152.6 L322.5 161.3 L324.0 169.0 L325.5 174.9 L327.0 178.7 L328.5 180.0 L330.0 178.7 L331.5 174.9 L333.0 169.0 L334.5 161.3 L336.0 152.6 L337.5 143.4 L339.0 134.7 L340.5 127.0 L342.0 121.1 L343.5 117.3 L345.0 116.0 L346.5 117.3 L348.0 121.1 L349.5 127.0" fill="none" stroke="var(--w-e)" stroke-width="2.2"/>
-    <circle cx="114.0" cy="88" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="114.0" cy="88" r="1.3" fill="var(--w-h)"/>
-    <circle cx="48.0" cy="88" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="48.0" cy="88" r="1.3" fill="var(--w-h)"/>
-    <circle cx="147.0" cy="88" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M144.1 85.1L149.9 90.9M144.1 90.9L149.9 85.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="81.0" cy="88" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M78.1 85.1L83.9 90.9M78.1 90.9L83.9 85.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="15.0" cy="88" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M12.1 85.1L17.9 90.9M12.1 90.9L17.9 85.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="114.0" cy="206" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M111.1 203.1L116.9 208.9M111.1 208.9L116.9 203.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="48.0" cy="206" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M45.1 203.1L50.9 208.9M45.1 208.9L50.9 203.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="147.0" cy="206" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="147.0" cy="206" r="1.3" fill="var(--w-h)"/>
-    <circle cx="81.0" cy="206" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="81.0" cy="206" r="1.3" fill="var(--w-h)"/>
-    <circle cx="15.0" cy="206" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="15.0" cy="206" r="1.3" fill="var(--w-h)"/>
-    <circle cx="213.0" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="213.0" cy="148" r="1.3" fill="var(--w-h)"/>
-    <circle cx="246.0" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="246.0" cy="148" r="1.3" fill="var(--w-h)"/>
-    <circle cx="279.0" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="279.0" cy="148" r="1.3" fill="var(--w-h)"/>
-    <circle cx="312.0" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="312.0" cy="148" r="1.3" fill="var(--w-h)"/>
-    <circle cx="345.0" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="345.0" cy="148" r="1.3" fill="var(--w-h)"/>
-    <circle cx="196.5" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M193.6 145.1L199.4 150.9M193.6 150.9L199.4 145.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="229.5" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M226.6 145.1L232.4 150.9M226.6 150.9L232.4 145.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="262.5" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M259.6 145.1L265.4 150.9M259.6 150.9L265.4 145.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="295.5" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M292.6 145.1L298.4 150.9M292.6 150.9L298.4 145.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <circle cx="328.5" cy="148" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><path d="M325.6 145.1L331.4 150.9M325.6 150.9L331.4 145.1" stroke="var(--w-h)" stroke-width="1.3"/>
-    <text x="22" y="52" font-size="12" fill="var(--w-e)" font-weight="600">E<tspan font-size="9" dy="3">i</tspan><tspan dy="-3"> </tspan> incident</text>
-    <line x1="112" y1="56" x2="154" y2="56" stroke="var(--ink-2)" stroke-width="1.6"/><path d="M160 56L153 52.5L153 59.5Z" fill="var(--ink-2)"/>
-    <text x="136" y="50" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">+a<tspan font-size="8" dy="2">z</tspan></text>
-    <text x="22" y="182" font-size="12" fill="var(--w-e)" font-weight="600">E<tspan font-size="9" dy="3">r</tspan><tspan dy="-3"> </tspan>= ΓE<tspan font-size="9" dy="3">io</tspan><tspan dy="-3"> </tspan></text>
-    <line x1="160" y1="186" x2="118" y2="186" stroke="var(--ink-2)" stroke-width="1.6"/><path d="M112 186L119 182.5L119 189.5Z" fill="var(--ink-2)"/>
-    <text x="136" y="180" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">−a<tspan font-size="8" dy="2">z</tspan></text>
-    <text x="196" y="105" font-size="12" fill="var(--w-e)" font-weight="600">E<tspan font-size="9" dy="3">t</tspan><tspan dy="-3"> </tspan>= τE<tspan font-size="9" dy="3">io</tspan><tspan dy="-3"> </tspan></text>
-    <line x1="296" y1="101" x2="336" y2="101" stroke="var(--ink-2)" stroke-width="1.6"/><path d="M342 101L335 97.5L335 104.5Z" fill="var(--ink-2)"/>
-    <text x="319" y="95" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">+a<tspan font-size="8" dy="2">z</tspan></text>
-    <path d="M48 120V124H114V120" fill="none" stroke="var(--ink-2)" stroke-width="1"/><text x="81.0" y="136" text-anchor="middle" font-size="10" fill="var(--ink-2)">λ₁ = 2π/β₁</text>
-    <path d="M279 184V188H312V184" fill="none" stroke="var(--ink-2)" stroke-width="1"/><text x="295.5" y="200" text-anchor="middle" font-size="10" fill="var(--ink-2)">λ₂ = 2π/β₂</text>
-    <line x1="180" y1="38" x2="180" y2="244" stroke="var(--ink)" stroke-width="1.8"/>
-    <text x="174" y="258" text-anchor="end" font-size="11" fill="var(--ink-2)">z = 0</text>
-    <circle cx="180" cy="64.0" r="3" fill="var(--w-a)"/>
-    <circle cx="180" cy="198.0" r="3" fill="var(--w-a)"/>
-    <circle cx="180" cy="116.0" r="3" fill="var(--w-a)"/>
-    <line x1="30" y1="262" x2="30" y2="238" stroke="var(--ink-2)" stroke-width="1.4"/><path d="M30 233L26.5 240L33.5 240Z" fill="var(--ink-2)"/>
-    <text x="36" y="240" font-size="10" fill="var(--w-e)">x · E</text>
-    <line x1="30" y1="262" x2="54" y2="262" stroke="var(--ink-2)" stroke-width="1.4"/><path d="M59 262L52 258.5L52 265.5Z" fill="var(--ink-2)"/>
-    <text x="63" y="266" font-size="10" fill="var(--ink-2)">z · k</text>
-    <circle cx="30.0" cy="262" r="4.2" fill="var(--surface)" stroke="var(--w-h)" stroke-width="1.4"/><circle cx="30.0" cy="262" r="1.3" fill="var(--w-h)"/>
-    <text x="22" y="280" font-size="10" fill="var(--w-h)">y · H ⊙ out</text>
-    <text x="266" y="272" text-anchor="middle" font-size="10.5" fill="var(--ink)">at z = 0:</text>
-    <text x="266" y="288" text-anchor="middle" font-size="10.5" fill="var(--ink)">E<tspan font-size="9" dy="3">io</tspan><tspan dy="-3"> </tspan>+E<tspan font-size="9" dy="3">ro</tspan><tspan dy="-3"> </tspan>=E<tspan font-size="9" dy="3">to</tspan><tspan dy="-3"> </tspan> ⇒ 1+Γ=τ</text>
-    
-    <circle cx="192" cy="254" r="7.5" fill="var(--accent)"/><text x="192" y="257.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
-    <circle cx="10" cy="48" r="7.5" fill="var(--accent)"/><text x="10" y="51.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
-    <circle cx="10" cy="178" r="7.5" fill="var(--accent)"/><text x="10" y="181.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
-    <circle cx="348" cy="120" r="7.5" fill="var(--accent)"/><text x="348" y="123.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
-    <circle cx="166" cy="52" r="7.5" fill="var(--accent)"/><text x="166" y="55.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
-    <circle cx="40" cy="128" r="7.5" fill="var(--accent)"/><text x="40" y="131.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
-    <circle cx="12" cy="236" r="7.5" fill="var(--accent)"/><text x="12" y="239.6" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
-    </svg>
-    <figcaption><span lang="ar">لقطة في لحظة وحدة ($t=0$) لمثال فيه $\eta_2=2\eta_1$ (يعني $\Gamma=\tfrac13$ و $\tau=\tfrac43$) و $\beta_2=2\beta_1$. الخط المتموّج = $\X{\mathbf E}$ (على $x$، فوق وتحت). الدوائر = $\Y{\mathbf H}$ (على $y$، عمودي على الشاشة): ⊙ طالع لك، ⊗ داخل في الشاشة. فصلنا الموجات فوق بعض عشان تبان، بس في الحقيقة كلها على نفس محور $z$.</span><span lang="en">A snapshot at one instant ($t=0$) for a case with $\eta_2=2\eta_1$ (so $\Gamma=\tfrac13$, $\tau=\tfrac43$) and $\beta_2=2\beta_1$. The wavy line = $\X{\mathbf E}$ (along $x$, up and down). The circles = $\Y{\mathbf H}$ (along $y$, perpendicular to the screen): ⊙ out of the screen, ⊗ into it. The waves are drawn apart so you can see them; really they all share the same $z$ axis.</span></figcaption>
-  </figure>
-  <p class="sub"><span lang="ar">اقرأ الرسمة بالأرقام:</span><span lang="en">Read the figure by its numbers:</span></p>
-  <ol class="recipe">
-    <li><b><span lang="ar">① الحد $z=0$</span><span lang="en">① The boundary $z=0$</span></b><span class="why"><span lang="ar">هو سطح مستوي كامل (المستوى $xy$) يفصل بين مادتين، واحنا نشوفه من الجنب فيبان خط. يساره الوسط 1، ويمينه الوسط 2 (المظلل). كل وسط يتعرّف بـ $(\varepsilon,\mu,\sigma)$، ومنها نحسب $\eta$ (نسبة $E/H$ فيه) و $\gamma=\alpha+j\beta$ (كيف تمشي الموجة فيه). هذول الاثنين بس اللي يقررون كل شي يصير عند الحد.</span><span lang="en">It is a whole flat surface (the $xy$ plane) between two materials; we see it edge-on, so it looks like a line. Left is medium 1, right is medium 2 (shaded). Each medium is set by $(\varepsilon,\mu,\sigma)$, from which we get $\eta$ (its $E/H$ ratio) and $\gamma=\alpha+j\beta$ (how a wave travels in it). Those two alone decide everything at the boundary.</span></span></li>
-    <li><b><span lang="ar">② الساقطة $\X{\mathbf E_i}$</span><span lang="en">② The incident wave $\X{\mathbf E_i}$</span></b><span class="why"><span lang="ar">هي الموجة اللي جايبينها احنا، رايحة $+z$. $\X{\mathbf E}$ يهتز على $x$، و $\Y{\mathbf H}$ على $y$. عند كل قمة موجبة لـ $\X{\mathbf E}$ تلقى ⊙، وعند كل قاع ⊗. ليش؟ لأن $\mathbf a_E\times\mathbf a_H$ لازم يطلع اتجاه المشي: $\mathbf a_x\times\mathbf a_y=\mathbf a_z$ ✓. وسعتها عند الحد اسمها $E_{io}$.</span><span lang="en">The wave we send in, going $+z$. $\X{\mathbf E}$ oscillates along $x$ and $\Y{\mathbf H}$ along $y$. Every positive crest of $\X{\mathbf E}$ has a ⊙, every trough a ⊗. Why? Because $\mathbf a_E\times\mathbf a_H$ must give the travel direction: $\mathbf a_x\times\mathbf a_y=\mathbf a_z$ ✓. Its amplitude at the boundary is $E_{io}$.</span></span></li>
-    <li><b><span lang="ar">③ المنعكسة $\X{\mathbf E_r}$</span><span lang="en">③ The reflected wave $\X{\mathbf E_r}$</span></b><span class="why"><span lang="ar">نفس الوسط، فنفس الطول الموجي $\lambda_1$، بس راجعة لـ $-z$ وسعتها $\Gamma E_{io}$ (هنا ثلث). شف الدوائر: عند القمة صارت <b>⊗ مو ⊙</b>. يعني $\Y{\mathbf H}$ انقلب. ليش؟ لأن اتجاه المشي انقلب لـ $-\mathbf a_z$، و $\mathbf a_x\times(-\mathbf a_y)=-\mathbf a_z$ ✓. ولو $\Gamma$ سالب، اللي ينقلب هو $\X{\mathbf E}$ نفسه (القمة تصير قاع).</span><span lang="en">Same medium, so the same wavelength $\lambda_1$, but going back toward $-z$ with amplitude $\Gamma E_{io}$ (one third here). Look at the circles: at a crest there is now <b>⊗, not ⊙</b>. So $\Y{\mathbf H}$ flipped. Why? The travel direction flipped to $-\mathbf a_z$, and $\mathbf a_x\times(-\mathbf a_y)=-\mathbf a_z$ ✓. If $\Gamma$ is negative, it is $\X{\mathbf E}$ itself that flips (crest becomes trough).</span></span></li>
-    <li><b><span lang="ar">④ النافذة $\X{\mathbf E_t}$</span><span lang="en">④ The transmitted wave $\X{\mathbf E_t}$</span></b><span class="why"><span lang="ar">تكمل في الوسط 2 لـ $+z$ بسعة $\tau E_{io}$ (هنا $\tfrac43$، أكبر من الساقطة وهذا عادي، القدرة أقل لأن $\eta_2$ أكبر). والدوائر رجعت ⊙ عند القمة لأنها رايحة $+z$ مثل الساقطة. ولو الوسط 2 فيه فقد ($\sigma_2\ne0$) تصغر وهي تمشي مع $e^{-\alpha_2z}$.</span><span lang="en">It continues into medium 2 toward $+z$ with amplitude $\tau E_{io}$ (here $\tfrac43$: bigger than the incident one, which is fine; the power is less because $\eta_2$ is bigger). The circles are back to ⊙ at a crest since it goes $+z$ like the incident wave. If medium 2 is lossy ($\sigma_2\ne0$) it shrinks as it goes, with $e^{-\alpha_2z}$.</span></span></li>
-    <li><b><span lang="ar">⑤ النقاط البرتقالية عند الحد</span><span lang="en">⑤ The orange dots at the boundary</span></b><span class="why"><span lang="ar">هنا الثلاث موجات تتقابل. $\X{\mathbf E}$ المماسي ما يقدر "يقفز" عند الحد، فلازم: (الساقطة + المنعكسة) يسار الحد = (النافذة) يمينه. في الرسمة: ارتفاع الساقطة $1$ + ارتفاع المنعكسة $\tfrac13$ = ارتفاع النافذة $\tfrac43$. وهذا بالضبط ليش $\tau=1+\Gamma$.</span><span lang="en">This is where the three waves meet. Tangential $\X{\mathbf E}$ can't "jump" at the boundary, so (incident + reflected) on the left = (transmitted) on the right. In the figure: incident height $1$ + reflected height $\tfrac13$ = transmitted height $\tfrac43$. That is exactly why $\tau=1+\Gamma$.</span></span></li>
-    <li><b><span lang="ar">⑥ الطول الموجي يتغير، والتردد لا</span><span lang="en">⑥ The wavelength changes, the frequency doesn't</span></b><span class="why"><span lang="ar">$\lambda=2\pi/\beta$، وكل وسط له $\beta$ حقه، فالموجة النافذة أقصر هنا ($\beta_2=2\beta_1$ ← $\lambda_2=\tfrac12\lambda_1$). بس $\omega$ نفسها في الثلاث، لأن الحد "يهز" الوسط 2 بنفس إيقاع الموجة الساقطة. زي ما تمشي من رصيف لرمل: خطواتك في الدقيقة نفسها، بس كل خطوة أقصر.</span><span lang="en">$\lambda=2\pi/\beta$ and each medium has its own $\beta$, so the transmitted wave is shorter here ($\beta_2=2\beta_1$ → $\lambda_2=\tfrac12\lambda_1$). But $\omega$ is the same in all three, because the boundary "shakes" medium 2 at the incident wave's rhythm. Like walking from pavement onto sand: the same steps per minute, but each step shorter.</span></span></li>
-    <li><b><span lang="ar">⑦ المحاور</span><span lang="en">⑦ The axes</span></b><span class="why"><span lang="ar">$x$ لفوق (اتجاه $\X{\mathbf E}$)، $z$ لليمين (اتجاه المشي)، و $y$ طالع لك من الشاشة (اتجاه $\Y{\mathbf H}$). وهذا يحقق قاعدة اليد اليمنى $\mathbf a_z\times\mathbf a_x=\mathbf a_y$. عشان كذا $\Y{\mathbf H}$ ما يبان في الرسمة كخط: هو عمودي على الورقة، فنرسمه نقاط ⊙ و ⊗.</span><span lang="en">$x$ points up ($\X{\mathbf E}$'s direction), $z$ to the right (travel direction), and $y$ out of the screen toward you ($\Y{\mathbf H}$'s direction). This satisfies the right-hand rule $\mathbf a_z\times\mathbf a_x=\mathbf a_y$. That's why $\Y{\mathbf H}$ can't be drawn as a line here: it is perpendicular to the page, so we draw it as ⊙ and ⊗ dots.</span></span></li>
-  </ol>
-
-  <h3><span lang="ar">نموذج 2 (3D): لفّ الرسمة وشوف $\Y{\mathbf H}$</span><span lang="en">Model 2 (3D): rotate it and see $\Y{\mathbf H}$</span></h3>
-  <div class="wlab" id="r3d-lab">
-    <p class="lab-note"><span lang="ar">اسحب الرسمة يمين ويسار عشان تلفّها (وبالماوس فوق وتحت كمان)، أو اختر زاوية جاهزة.</span><span lang="en">Drag sideways to rotate (and up/down with a mouse), or pick a preset view.</span></p>
-    <div class="lab-controls">
-      <div class="seg" role="group" aria-label="Medium 2" data-grp="med"><button type="button" class="on" data-p="4,1"><span lang="ar">زي الرسمة (η₂=2η₁)</span><span lang="en">Like the figure (η₂=2η₁)</span></button><button type="button" data-p="1,4"><span lang="ar">زجاج εr=4</span><span lang="en">Glass εr=4</span></button><button type="button" data-p="2,2">η₁ = η₂</button><button type="button" data-p="pec"><span lang="ar">موصل مثالي</span><span lang="en">Perfect conductor</span></button></div>
-    </div>
-    <div class="lab-controls">
-      <div class="seg" role="group" aria-label="Which wave" data-grp="mode"><button type="button" data-m="i"><span lang="ar">الساقطة</span><span lang="en">Incident</span></button><button type="button" data-m="r"><span lang="ar">المنعكسة</span><span lang="en">Reflected</span></button><button type="button" data-m="t"><span lang="ar">النافذة</span><span lang="en">Transmitted</span></button><button type="button" class="on" data-m="sum"><span lang="ar">المجموع الحقيقي</span><span lang="en">Real total</span></button></div>
-    </div>
-    <div class="lab-controls">
-      <div class="seg" role="group" aria-label="View" data-grp="view"><button type="button" data-v="0,0"><span lang="ar">من الجنب</span><span lang="en">Side</span></button><button type="button" class="on" data-v="0.55,0.32"><span lang="ar">مايل</span><span lang="en">Tilted</span></button><button type="button" data-v="0,1.5"><span lang="ar">من فوق</span><span lang="en">Top</span></button></div>
-      <div class="seg" role="group" aria-label="Fields" data-grp="fld"><button type="button" class="on" data-f="E">E</button><button type="button" class="on" data-f="H">H</button></div>
-      <button type="button" class="btn primary" data-play></button>
-    </div>
-    <figure class="wv">
-      <div class="wv-head"><div class="wv-title"><span lang="ar">$\X{\mathbf E}$ و $\Y{\mathbf H}$ في الوسطين</span><span lang="en">$\X{\mathbf E}$ and $\Y{\mathbf H}$ in both media</span></div>
-        <div class="legend"><span><i class="c-e"></i>E · x</span><span><i class="c-h"></i>H · y</span></div></div>
-      <canvas class="r3d-cv" aria-label="3D view of the incident, reflected and transmitted waves: E along x, H along y, both moving along z, with the boundary plane at z = 0"></canvas>
-      <figcaption><span lang="ar">المستوى الشفاف = الحد $z=0$. يساره الوسط 1 ويمينه الوسط 2. $\Y{\mathbf H}$ مرسوم مضروب في $\eta_1$ عشان يكون بنفس مقياس $\X{\mathbf E}$.</span><span lang="en">The see-through plane = the boundary $z=0$. Medium 1 is left of it, medium 2 right. $\Y{\mathbf H}$ is drawn times $\eta_1$ so it shares $\X{\mathbf E}$'s scale.</span></figcaption>
-    </figure>
-    <div class="ml-read">
-      <div><span class="k">η₂/η₁</span><span class="v" data-o="n">2</span></div>
-      <div class="hl"><span class="k">Γ</span><span class="v" data-o="g">0.33</span></div>
-      <div><span class="k">τ = 1 + Γ</span><span class="v" data-o="t">1.33</span></div>
-      <div><span class="k">λ₂/λ₁</span><span class="v" data-o="l">0.5</span></div>
-    </div>
-  </div>
-  <div class="callout key"><strong><span lang="ar">👀 وش تلاحظ في الـ 3D</span><span lang="en">👀 What to notice in 3D</span></strong>
-    <ul class="checks">
-      <li><span lang="ar">اختر <b>"من الجنب"</b>: تطلع لك رسمة نموذج 1 بالضبط، و $\Y{\mathbf H}$ يختفي لأنه يأشّر عليك. لفّها شوي ويطلع $\Y{\mathbf H}$ على المحور الثالث.</span><span lang="en">Pick <b>"Side"</b>: you get Model 1 exactly, and $\Y{\mathbf H}$ vanishes because it points at you. Rotate a little and $\Y{\mathbf H}$ appears on the third axis.</span></li>
-      <li><span lang="ar">$\X{\mathbf E}$ و $\Y{\mathbf H}$ دايماً متعامدين على بعض وعلى اتجاه المشي. هذا معنى "موجة مستعرضة" (TEM).</span><span lang="en">$\X{\mathbf E}$ and $\Y{\mathbf H}$ are always perpendicular to each other and to the travel direction. That's what "transverse" (TEM) means.</span></li>
-      <li><span lang="ar">اختر <b>"المنعكسة"</b>: $\Y{\mathbf H}$ معكوس مقارنة بالساقطة (لما $\Gamma\gt0$)، لأن الموجة راجعة.</span><span lang="en">Pick <b>"Reflected"</b>: $\Y{\mathbf H}$ is reversed compared with the incident wave (when $\Gamma\gt0$), because the wave goes back.</span></li>
-      <li><span lang="ar"><b>موصل مثالي + المجموع</b>: $\X{\mathbf E}$ صفر عند الحد دايماً و $\Y{\mathbf H}$ أكبر شي هناك، والشكل "يتنفس" في مكانه ما يمشي. هذي الموجة الواقفة (القسم الجاي).</span><span lang="en"><b>Perfect conductor + total</b>: $\X{\mathbf E}$ is always zero at the boundary and $\Y{\mathbf H}$ is largest there, and the pattern "breathes" in place instead of moving. That's the standing wave (next section).</span></li>
-      <li><span lang="ar"><b>η₁ = η₂</b>: ما فيه منعكسة أبداً، بس الطول الموجي يتغير. يعني الانعكاس يجي من فرق $\eta$، مو من إن المادة اختلفت.</span><span lang="en"><b>η₁ = η₂</b>: no reflection at all, yet the wavelength changes. Reflection comes from a mismatch in $\eta$, not from the material just being different.</span></li>
-    </ul>
-  </div>
-
-  <h3><span lang="ar">نموذج 3 (من عندي): نبضة وحدة تضرب الحد</span><span lang="en">Model 3 (my pick): one pulse hits the boundary</span></h3>
-  <p><span lang="ar">بدل موجة طويلة ما لها أول ولا آخر، نرسل <b>نبضة وحدة</b> (هزة قصيرة زي ما تهز الحبل مرة وحدة). كذا تشوف بعينك وش يرجع ووش يكمل ووش يصير للطاقة. غيّر الوسط 2 بالمؤشرات وشغّل.</span><span lang="en">Instead of an endless wave, send <b>a single pulse</b> (one short shake, like flicking a rope once). That way you see with your own eyes what comes back, what goes on, and what happens to the energy. Change medium 2 with the sliders and press play.</span></p>
-  <div class="wlab" id="pulse-lab">
-    <div class="lab-controls">
-      <div class="seg" role="group" aria-label="Presets"><button type="button" class="on" data-p="1,4"><span lang="ar">زجاج</span><span lang="en">Glass</span></button><button type="button" data-p="8,2"><span lang="ar">مثال 10.9</span><span lang="en">Ex 10.9</span></button><button type="button" data-p="3,3">η₁ = η₂</button><button type="button" data-p="pec"><span lang="ar">موصل مثالي</span><span lang="en">Perfect conductor</span></button></div>
-      <button type="button" class="btn primary" data-play></button>
-    </div>
-    <div class="lab-controls">
-      <div class="field"><label>εr₂ · <span class="rv ltr" data-o="ep">4</span></label><input type="range" data-k="ep" min="1" max="9" step="0.5" value="4" aria-label="relative permittivity of medium 2"></div>
-      <div class="field"><label>μr₂ · <span class="rv ltr" data-o="mu">1</span></label><input type="range" data-k="mu" min="1" max="9" step="0.5" value="1" aria-label="relative permeability of medium 2"></div>
-    </div>
-    <figure class="wv">
-      <div class="wv-head"><div class="wv-title"><span lang="ar">$\X{E}$ على طول $z$ (الوسط 1 فراغ)</span><span lang="en">$\X{E}$ along $z$ (medium 1 is free space)</span></div>
-        <div class="legend"><span><i class="c-e"></i><span lang="ar">المجموع</span><span lang="en">total</span></span><span><i class="c-k dash"></i><span lang="ar">الساقطة</span><span lang="en">incident</span></span><span><i class="c-a dash"></i><span lang="ar">المنعكسة</span><span lang="en">reflected</span></span></div></div>
-      <div class="wv-plot" id="pulse-plot"></div>
-      <figcaption><span lang="ar">بوحدات سعة النبضة الساقطة. الوسط 2 مظلل. لاحظ اللحظة اللي النبضة فيها على الحد: الساقطة والمنعكسة يتجمعون فوق بعض، ومجموعهم يساوي النافذة.</span><span lang="en">In units of the incident pulse height. Medium 2 is shaded. Watch the instant the pulse sits on the boundary: incident and reflected add up there, and their sum equals the transmitted one.</span></figcaption>
-    </figure>
-    <div class="pu-bar" aria-label="Energy split"><span class="pu-r" data-o="br"></span><span class="pu-t" data-o="bt"></span></div>
-    <div class="ml-read">
-      <div><span class="k">η₂/η₁</span><span class="v" data-o="n">0.5</span></div>
-      <div><span class="k">v₂/v₁</span><span class="v" data-o="v">0.5</span></div>
-      <div class="hl"><span class="k">Γ</span><span class="v" data-o="g">−0.33</span></div>
-      <div><span class="k">τ</span><span class="v" data-o="t">0.67</span></div>
-      <div><span class="k"><span lang="ar">طاقة ترجع</span><span lang="en">energy back</span> Γ²</span><span class="v" data-o="er">11%</span></div>
-      <div><span class="k"><span lang="ar">طاقة تكمل</span><span lang="en">energy on</span></span><span class="v" data-o="et">89%</span></div>
-    </div>
-  </div>
-  <div class="callout good"><strong><span lang="ar">👀 جرّب وشوف</span><span lang="en">👀 Try and see</span></strong>
-    <ul class="checks">
-      <li><span lang="ar"><b>زجاج</b> ($\eta_2\lt\eta_1$): النبضة الراجعة <b>مقلوبة</b> (لتحت)، لأن $\Gamma$ سالب. زي الحبل الرفيع لما يضرب حبل ثقيل.</span><span lang="en"><b>Glass</b> ($\eta_2\lt\eta_1$): the returning pulse is <b>upside down</b>, because $\Gamma$ is negative. Like a thin rope hitting a heavy one.</span></li>
-      <li><span lang="ar"><b>مثال 10.9</b> ($\eta_2\gt\eta_1$): الراجعة <b>معدولة</b> ($\Gamma=+\tfrac13$)، والنافذة أطول من الساقطة ($\tau=\tfrac43$) بس الطاقة اللي تكمل $\tfrac89$ بس.</span><span lang="en"><b>Ex 10.9</b> ($\eta_2\gt\eta_1$): the returning pulse is <b>upright</b> ($\Gamma=+\tfrac13$), and the transmitted one is taller than the incident ($\tau=\tfrac43$), yet only $\tfrac89$ of the energy goes on.</span></li>
-      <li><span lang="ar">في الوسط 2 النبضة <b>تضيق وتبطّئ</b>: سرعتها $v_2=c/\sqrt{\mu_r\varepsilon_r}$. ومقدّمتها تنضغط لأن ذيلها لسا في الوسط السريع.</span><span lang="en">In medium 2 the pulse gets <b>narrower and slower</b>: its speed is $v_2=c/\sqrt{\mu_r\varepsilon_r}$. Its front squeezes because its tail is still in the fast medium.</span></li>
-      <li><span lang="ar"><b>η₁ = η₂</b> ($\varepsilon_r=\mu_r$): ولا شي يرجع، مع إن النبضة تبطّئ. الحد "غير مرئي" للموجة.</span><span lang="en"><b>η₁ = η₂</b> ($\varepsilon_r=\mu_r$): nothing comes back, even though the pulse slows down. The boundary is "invisible" to the wave.</span></li>
-      <li><span lang="ar"><b>موصل مثالي</b>: كلها ترجع مقلوبة ($\Gamma=-1$) ولا شي يدخل. زي حبل مربوط في جدار.</span><span lang="en"><b>Perfect conductor</b>: all of it comes back upside down ($\Gamma=-1$) and nothing enters. Like a rope tied to a wall.</span></li>
-      <li><span lang="ar">الشريط الملوّن: الطاقة الراجعة $\Gamma^2$ + الطاقة اللي تكمل = 100% دايماً. الطاقة ما تضيع، بس تتقسم.</span><span lang="en">The coloured bar: energy back $\Gamma^2$ + energy on = 100% always. Energy isn't lost, only split.</span></li>
-    </ul>
-  </div>
+  <svg viewBox="0 0 320 170" role="img" aria-label="Figure 10.12: medium 1 for z less than 0 holds the incident wave toward +z and the reflected wave toward -z; medium 2 for z greater than 0 holds the transmitted wave toward +z" style="display:block;margin:8px auto;max-width:340px;width:100%">
+    <rect x="160" y="10" width="150" height="140" fill="color-mix(in srgb, var(--accent) 12%, transparent)"/>
+    <line x1="160" y1="6" x2="160" y2="156" stroke="var(--ink-2)" stroke-width="1.5"/>
+    <text x="160" y="168" text-anchor="middle" font-size="11" fill="var(--ink-2)">z = 0</text>
+    <text x="80" y="24" text-anchor="middle" font-size="11" fill="var(--ink-2)">(ε₁, μ₁, σ₁)</text>
+    <text x="235" y="24" text-anchor="middle" font-size="11" fill="var(--ink-2)">(ε₂, μ₂, σ₂)</text>
+    <g fill="none" stroke-width="2.2">
+      <line x1="30" y1="60" x2="130" y2="60" stroke="var(--w-e)"/><path d="M130 55 L140 60 L130 65Z" fill="var(--w-e)"/>
+      <line x1="140" y1="110" x2="40" y2="110" stroke="var(--w-h)"/><path d="M40 105 L30 110 L40 115Z" fill="var(--w-h)"/>
+      <line x1="180" y1="85" x2="280" y2="85" stroke="var(--w-a)"/><path d="M280 80 L290 85 L280 90Z" fill="var(--w-a)"/>
+    </g>
+    <text x="80" y="52" text-anchor="middle" font-size="12" fill="var(--w-e)">i : +a_z</text>
+    <text x="90" y="128" text-anchor="middle" font-size="12" fill="var(--w-h)">r : −a_z</text>
+    <text x="235" y="77" text-anchor="middle" font-size="12" fill="var(--w-a)">t : +a_z</text>
+  </svg>
 
   <h3><span lang="ar">الموجات الثلاث: كل وحدة وليش شكلها كذا</span><span lang="en">The three waves: each one and why it looks that way</span></h3>
   <p class="sub"><span lang="ar">بالفيزر (بدون $e^{j\omega t}$). الحرف $i$ = incident ساقطة، $r$ = reflected منعكسة، $t$ = transmitted نافذة</span><span lang="en">As phasors (no $e^{j\omega t}$). $i$ = incident, $r$ = reflected, $t$ = transmitted</span></p>
@@ -850,6 +702,44 @@
     <p><span lang="ar">مثال 10.9 تحت: $\tfrac19+\tfrac12\cdot\tfrac{16}{9}=\tfrac19+\tfrac89=1$ ✓.</span><span lang="en">Example 10.9 below: $\tfrac19+\tfrac12\cdot\tfrac{16}{9}=\tfrac19+\tfrac89=1$ ✓.</span></p>
   </div>
   <p><span lang="ar"><b>متى تستخدم هالكلام؟</b> أي سؤال فيه "موجة تسقط عمودياً على وسط ثاني": احسب $\eta_1$ و $\eta_2$ ← $\Gamma$ و $\tau$ ← سعة المنعكسة $E_{ro}=\Gamma E_{io}$ والنافذة $E_{to}=\tau E_{io}$.</span><span lang="en"><b>When do you use this?</b> Any question with "a wave hits another medium normally": compute $\eta_1$ and $\eta_2$ → $\Gamma$ and $\tau$ → reflected amplitude $E_{ro}=\Gamma E_{io}$ and transmitted $E_{to}=\tau E_{io}$.</span></p>
+
+  <h3 id="refl-pulse"><span lang="ar">شوفها تصير: نبضة وحدة تضرب الحد</span><span lang="en">Watch it happen: one pulse hits the boundary</span></h3>
+  <p><span lang="ar">بدل موجة طويلة ما لها أول ولا آخر، نرسل <b>نبضة وحدة</b> (هزة قصيرة زي ما تهز الحبل مرة وحدة). كذا تشوف بعينك وش يرجع (بسعة $\Gamma$) ووش يكمل (بسعة $\tau$) ووش يصير للطاقة. غيّر الوسط 2 بالمؤشرات وشغّل.</span><span lang="en">Instead of an endless wave, send <b>a single pulse</b> (one short shake, like flicking a rope once). That way you see with your own eyes what comes back (height $\Gamma$), what goes on (height $\tau$), and what happens to the energy. Change medium 2 with the sliders and press play.</span></p>
+  <div class="wlab" id="pulse-lab">
+    <div class="lab-controls">
+      <div class="seg" role="group" aria-label="Presets"><button type="button" class="on" data-p="1,4"><span lang="ar">زجاج</span><span lang="en">Glass</span></button><button type="button" data-p="8,2"><span lang="ar">مثال 10.9</span><span lang="en">Ex 10.9</span></button><button type="button" data-p="3,3">η₁ = η₂</button><button type="button" data-p="pec"><span lang="ar">موصل مثالي</span><span lang="en">Perfect conductor</span></button></div>
+      <button type="button" class="btn primary" data-play></button>
+    </div>
+    <div class="lab-controls">
+      <div class="field"><label>εr₂ · <span class="rv ltr" data-o="ep">4</span></label><input type="range" data-k="ep" min="1" max="9" step="0.5" value="4" aria-label="relative permittivity of medium 2"></div>
+      <div class="field"><label>μr₂ · <span class="rv ltr" data-o="mu">1</span></label><input type="range" data-k="mu" min="1" max="9" step="0.5" value="1" aria-label="relative permeability of medium 2"></div>
+    </div>
+    <figure class="wv">
+      <div class="wv-head"><div class="wv-title"><span lang="ar">$\X{E}$ على طول $z$ (الوسط 1 فراغ)</span><span lang="en">$\X{E}$ along $z$ (medium 1 is free space)</span></div>
+        <div class="legend"><span><i class="c-e"></i><span lang="ar">المجموع</span><span lang="en">total</span></span><span><i class="c-k dash"></i><span lang="ar">الساقطة</span><span lang="en">incident</span></span><span><i class="c-a dash"></i><span lang="ar">المنعكسة</span><span lang="en">reflected</span></span></div></div>
+      <div class="wv-plot" id="pulse-plot"></div>
+      <figcaption><span lang="ar">بوحدات سعة النبضة الساقطة. الوسط 2 مظلل. لاحظ اللحظة اللي النبضة فيها على الحد: الساقطة والمنعكسة يتجمعون فوق بعض، ومجموعهم يساوي النافذة.</span><span lang="en">In units of the incident pulse height. Medium 2 is shaded. Watch the instant the pulse sits on the boundary: incident and reflected add up there, and their sum equals the transmitted one.</span></figcaption>
+    </figure>
+    <div class="pu-bar" aria-label="Energy split"><span class="pu-r" data-o="br"></span><span class="pu-t" data-o="bt"></span></div>
+    <div class="ml-read">
+      <div><span class="k">η₂/η₁</span><span class="v" data-o="n">0.5</span></div>
+      <div><span class="k">v₂/v₁</span><span class="v" data-o="v">0.5</span></div>
+      <div class="hl"><span class="k">Γ</span><span class="v" data-o="g">−0.33</span></div>
+      <div><span class="k">τ</span><span class="v" data-o="t">0.67</span></div>
+      <div><span class="k"><span lang="ar">طاقة ترجع</span><span lang="en">energy back</span> Γ²</span><span class="v" data-o="er">11%</span></div>
+      <div><span class="k"><span lang="ar">طاقة تكمل</span><span lang="en">energy on</span></span><span class="v" data-o="et">89%</span></div>
+    </div>
+  </div>
+  <div class="callout good"><strong><span lang="ar">👀 جرّب وشوف</span><span lang="en">👀 Try and see</span></strong>
+    <ul class="checks">
+      <li><span lang="ar"><b>زجاج</b> ($\eta_2\lt\eta_1$): النبضة الراجعة <b>مقلوبة</b> (لتحت)، لأن $\Gamma$ سالب. زي الحبل الرفيع لما يضرب حبل ثقيل.</span><span lang="en"><b>Glass</b> ($\eta_2\lt\eta_1$): the returning pulse is <b>upside down</b>, because $\Gamma$ is negative. Like a thin rope hitting a heavy one.</span></li>
+      <li><span lang="ar"><b>مثال 10.9</b> ($\eta_2\gt\eta_1$): الراجعة <b>معدولة</b> ($\Gamma=+\tfrac13$)، والنافذة أطول من الساقطة ($\tau=\tfrac43$) بس الطاقة اللي تكمل $\tfrac89$ بس.</span><span lang="en"><b>Ex 10.9</b> ($\eta_2\gt\eta_1$): the returning pulse is <b>upright</b> ($\Gamma=+\tfrac13$), and the transmitted one is taller than the incident ($\tau=\tfrac43$), yet only $\tfrac89$ of the energy goes on.</span></li>
+      <li><span lang="ar">في الوسط 2 النبضة <b>تضيق وتبطّئ</b>: سرعتها $v_2=c/\sqrt{\mu_r\varepsilon_r}$. ومقدّمتها تنضغط لأن ذيلها لسا في الوسط السريع.</span><span lang="en">In medium 2 the pulse gets <b>narrower and slower</b>: its speed is $v_2=c/\sqrt{\mu_r\varepsilon_r}$. Its front squeezes because its tail is still in the fast medium.</span></li>
+      <li><span lang="ar"><b>η₁ = η₂</b> ($\varepsilon_r=\mu_r$): ولا شي يرجع، مع إن النبضة تبطّئ. الحد "غير مرئي" للموجة.</span><span lang="en"><b>η₁ = η₂</b> ($\varepsilon_r=\mu_r$): nothing comes back, even though the pulse slows down. The boundary is "invisible" to the wave.</span></li>
+      <li><span lang="ar"><b>موصل مثالي</b>: كلها ترجع مقلوبة ($\Gamma=-1$) ولا شي يدخل. زي حبل مربوط في جدار.</span><span lang="en"><b>Perfect conductor</b>: all of it comes back upside down ($\Gamma=-1$) and nothing enters. Like a rope tied to a wall.</span></li>
+      <li><span lang="ar">الشريط الملوّن: الطاقة الراجعة $\Gamma^2$ + الطاقة اللي تكمل = 100% دايماً. الطاقة ما تضيع، بس تتقسم.</span><span lang="en">The coloured bar: energy back $\Gamma^2$ + energy on = 100% always. Energy isn't lost, only split.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- ================= 04 الموجة الواقفة ================= -->
@@ -1478,7 +1368,7 @@
 })();
 </script>
 <script>
-/* ---------- نماذج رسمة الانعكاس: 3D والنبضة ---------- */
+/* ---------- مختبر النبضة ---------- */
 (function () {
   'use strict';
   const { $, $$, L, N, TAU, chart, player, grid, path, P, axName } = EM;
@@ -1488,96 +1378,6 @@
     const [mu, ep] = p.split(',').map(Number), n = Math.sqrt(mu / ep);
     return { pec: false, mu, ep, n, g: (n - 1) / (n + 1), tau: 2 * n / (n + 1), k: Math.sqrt(mu * ep) };
   };
-
-  /* ===== 3D ===== */
-  const r3 = $('#r3d-lab');
-  if (r3) {
-    const cv = $('canvas', r3), cx = cv.getContext('2d'), o3 = k => $(`[data-o="${k}"]`, r3);
-    const S3 = { m: med('4,1'), mode: 'sum', E: true, H: true, yaw: 0.55, pitch: 0.32, t: 0.08 };
-    const ZL = 2, AMP = 0.62;
-    function out3() {
-      const m = S3.m;
-      o3('n').textContent = m.pec ? '0' : N(m.n, 2);
-      o3('g').textContent = N(m.g, 2);
-      o3('t').textContent = N(m.tau, 2);
-      o3('l').innerHTML = m.pec ? L('ما فيه موجة', 'no wave') : N(1 / m.k, 2);
-    }
-    function draw3() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 320, Hh = cv.clientHeight || 260;
-      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, Hh);
-      const cs = getComputedStyle(r3), col = v => cs.getPropertyValue(v).trim() || '#888';
-      const cE = col('--w-e'), cH = col('--w-h'), cA = col('--accent'), ink2 = col('--ink-2'), ink3 = col('--ink-3');
-      const sc = Math.min(W / 4.9, Hh / 2.25), cyw = Math.cos(S3.yaw), syw = Math.sin(S3.yaw), cp = Math.cos(S3.pitch), sp = Math.sin(S3.pitch);
-      const X0 = W / 2, Y0 = Hh / 2 + 4;
-      // (z, x, y): x = اتجاه E لفوق، y = اتجاه H، z = اتجاه المشي
-      const pr = (z, x, y) => { const u = z * cyw - y * syw, w = z * syw + y * cyw, up = x * cp - w * sp; return [X0 + u * sc, Y0 - up * sc]; };
-      const line = (a, b, c, w, al) => { cx.globalAlpha = al == null ? 1 : al; cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); cx.globalAlpha = 1; };
-      const txt = (p, s, c) => { cx.fillStyle = c; cx.font = '600 12px ' + (col('--f-mono') || 'monospace'); cx.textAlign = 'center'; cx.fillText(s, p[0], p[1]); };
-      // المستوى الحدّي z = 0
-      const B = 0.95, q = [pr(0, B, B), pr(0, B, -B), pr(0, -B, -B), pr(0, -B, B)];
-      cx.fillStyle = cA; cx.globalAlpha = 0.13; cx.beginPath(); q.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill();
-      cx.globalAlpha = 0.6; cx.strokeStyle = cA; cx.lineWidth = 1; cx.stroke(); cx.globalAlpha = 1;
-      // محور z
-      line(pr(-ZL, 0, 0), pr(ZL + 0.15, 0, 0), ink3, 1);
-      txt(pr(ZL + 0.3, 0.06, 0), 'z', ink2);
-      txt(pr(-ZL / 2, 1.08, 0), 'η₁', ink2); txt(pr(ZL / 2, 1.08, 0), 'η₂', ink2);
-      txt(pr(0, -1.12, 0), 'z = 0', ink3);
-      // المجالات
-      const m = S3.m, wt = TAU * S3.t, b1 = TAU;
-      const f1 = z => {
-        const ei = Math.cos(wt - b1 * z), er = m.g * Math.cos(wt + b1 * z);
-        if (S3.mode === 'i') return [ei, ei];
-        if (S3.mode === 'r') return [er, -er];
-        if (S3.mode === 't') return null;
-        return [ei + er, ei - er];
-      };
-      const f2 = z => {
-        if (m.pec || S3.mode === 'i' || S3.mode === 'r') return null;
-        const et = m.tau * Math.cos(wt - b1 * m.k * z);
-        return [et, et / m.n];          // H × η₁ = E_t (η₁/η₂)
-      };
-      const seg = (f, z0, z1, n) => {
-        const pts = [];
-        for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * i / n, v = f(z); if (v) pts.push([z, v[0], v[1]]); }
-        return pts;
-      };
-      const field = (pts, idx, c) => {
-        if (!pts.length) return;
-        const P2 = idx === 1 ? (p => pr(p[0], AMP * p[1], 0)) : (p => pr(p[0], 0, AMP * p[2]));
-        pts.forEach((p, i) => { if (i % 3 === 0) line(pr(p[0], 0, 0), P2(p), c, 1.2, 0.45); });
-        cx.strokeStyle = c; cx.lineWidth = 2.2; cx.beginPath();
-        pts.forEach((p, i) => { const s = P2(p); i ? cx.lineTo(s[0], s[1]) : cx.moveTo(s[0], s[1]); }); cx.stroke();
-      };
-      const p1 = seg(f1, -ZL, 0, 120), p2 = seg(f2, 0, ZL, 200);
-      if (S3.H) { field(p1, 2, cH); field(p2, 2, cH); }
-      if (S3.E) { field(p1, 1, cE); field(p2, 1, cE); }
-      // ثلاثي المحاور
-      const o = [26, Hh - 24], ax = (v, c, s) => { const a = pr(0, 0, 0), b = pr(v[0], v[1], v[2]), dx = (b[0] - a[0]) / sc * 22, dy = (b[1] - a[1]) / sc * 22; line(o, [o[0] + dx, o[1] + dy], c, 1.6); txt([o[0] + dx * 1.45, o[1] + dy * 1.45 + 4], s, c); };
-      ax([1, 0, 0], ink2, 'z'); ax([0, 1, 0], cE, 'x'); ax([0, 0, 1], cH, 'y');
-    }
-    // تحكّم
-    $$('[data-grp="med"] button', r3).forEach(b => b.addEventListener('click', () => { segOn(b.parentNode, b); S3.m = med(b.dataset.p); out3(); draw3(); }));
-    $$('[data-grp="mode"] button', r3).forEach(b => b.addEventListener('click', () => { segOn(b.parentNode, b); S3.mode = b.dataset.m; draw3(); }));
-    $$('[data-grp="view"] button', r3).forEach(b => b.addEventListener('click', () => { segOn(b.parentNode, b); [S3.yaw, S3.pitch] = b.dataset.v.split(',').map(Number); draw3(); }));
-    $$('[data-grp="fld"] button', r3).forEach(b => b.addEventListener('click', () => {
-      const k = b.dataset.f, on = !S3[k];
-      if (!on && !S3[k === 'E' ? 'H' : 'E']) return;     // خلّ واحد على الأقل
-      S3[k] = on; b.classList.toggle('on', on); draw3();
-    }));
-    let drag = null;
-    cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
-    cv.addEventListener('pointermove', e => {
-      if (!drag) return;
-      S3.yaw += (e.clientX - drag[0]) * 0.01;
-      if (e.pointerType === 'mouse') S3.pitch = Math.max(-1.5, Math.min(1.5, S3.pitch + (e.clientY - drag[1]) * 0.01));
-      drag = [e.clientX, e.clientY]; $$('[data-grp="view"] button', r3).forEach(x => x.classList.remove('on')); draw3();
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { drag = null; }));
-    window.addEventListener('resize', draw3);
-    player($('[data-play]', r3), r3, dt => { S3.t = (S3.t + dt * 0.22) % 1; draw3(); }, true);
-    out3(); draw3();
-  }
 
   /* ===== النبضة ===== */
   const pu = $('#pulse-lab');
