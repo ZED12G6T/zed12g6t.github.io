@@ -194,6 +194,17 @@
     <div class="tile"><div class="t-top"><span lang="ar">ليش يستاهل؟</span><span lang="en">Why is it worth it?</span></div><div class="t-desc"><span lang="ar">نفس $P$ بتيار أقل. وخسارة الأسلاك $I^2R$، يعني لو التيار نزل شوي، الخسارة تنزل بالتربيع. ينفع الشركة والمستهلك.</span><span lang="en">The same $P$ with less current. Wire loss is $I^2R$, so if the current drops a little, the loss drops with the square. It helps both the company and the customer.</span></div></div>
   </div>
 
+  <h3><span lang="ar">طريقة ثانية: عن طريق $X_C$ (طريقة الشرح في القاعة)</span><span lang="en">A second route: through $X_C$ (the in-class method)</span></h3>
+  <p><span lang="ar">بعد ما تطلع $Q_C$، تقدر توصل للمكثف على خطوتين بدل القانون المختصر. أول شي: المكثف عنصر متفاعل بس، وقدرته $Q_C = V^2/X_C$ (مثل $P = V^2/R$ للمقاومة). نطلّع منها $X_C$:</span><span lang="en">Once you have $Q_C$, you can reach the capacitor in two steps instead of the short formula. First: the capacitor is purely reactive, and its power is $Q_C = V^2/X_C$ (just like $P = V^2/R$ for a resistor). We get $X_C$ from it:</span></p>
+  <div class="m">\[\begin{gathered}Q_C = \frac{V_{rms}^2}{X_C} \\ X_C = \frac{V_{rms}^2}{Q_C}\end{gathered}\]</div>
+  <p><span lang="ar">بعدها من المحاضرة 4: $X_C = \dfrac{1}{\omega C} = \dfrac{1}{2\pi f C}$. نطلّع منها $C$:</span><span lang="en">Then from lecture 4: $X_C = \dfrac{1}{\omega C} = \dfrac{1}{2\pi f C}$. We get $C$ from it:</span></p>
+  <div class="m">\[C = \frac{1}{2\pi f X_C}\]</div>
+  <p><span lang="ar">لو عوّضت $X_C$ في $C$ ترجع لنفس القانون المختصر $C = \dfrac{Q_C}{\omega V_{rms}^2}$. يعني الطريقتين <b>نفس الجواب</b>، اختر اللي ترتاح له.</span><span lang="en">If you substitute $X_C$ into $C$, you get back the same short formula $C = \dfrac{Q_C}{\omega V_{rms}^2}$. So both routes give <b>the same answer</b>; pick the one you're comfortable with.</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">التصحيح الكامل: pf $= 1$</span><span lang="en">Full correction: pf $= 1$</span></div><div class="t-desc"><span lang="ar">$\theta_2 = 0$ فـ $Q_2 = 0$، يعني $Q_C = Q_L$: المكثف يلغي كل $Q$ الملف. وقتها $Q = 0$ و $P = S$.</span><span lang="en">$\theta_2 = 0$ so $Q_2 = 0$, meaning $Q_C = Q_L$: the capacitor cancels all of the inductor's $Q$. Then $Q = 0$ and $P = S$.</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">خسارة الخط (Line loss)</span><span lang="en">Line loss</span></div><div class="t-desc"><span lang="ar">التيار $I = S/V$. لما $S$ تنزل، ينزل التيار، وخسارة الخط $P_{loss} = I^2R_{line}$ تنزل بالتربيع. وهبوط الجهد على الخط $V = IR_{line}$ يقل بعد.</span><span lang="en">The current is $I = S/V$. When $S$ drops, the current drops, and the line loss $P_{loss} = I^2R_{line}$ drops with the square. The voltage drop on the line, $V = IR_{line}$, also shrinks.</span></div></div>
+  </div>
+
   <h3><span lang="ar">لو الحمل سعوي (متقدم)</span><span lang="en">If the load is capacitive (leading)</span></h3>
   <p><span lang="ar">أقل شيوعًا، بس ممكن. وقتها نحط <b>ملف</b> على التوازي بدل المكثف:</span><span lang="en">Less common, but possible. Then we put an <b>inductor</b> in parallel instead of the capacitor:</span></p>
   <div class="m">\[\begin{gathered}Q_L = \frac{V_{rms}^2}{X_L} = \frac{V_{rms}^2}{\omega L} \\ L = \frac{V_{rms}^2}{\omega Q_L}\end{gathered}\]</div>
@@ -271,7 +282,7 @@
     <svg class="fb-lines" aria-hidden="true"></svg>
     <h3><span lang="ar">الشجرة 2: تصحيح معامل القدرة</span><span lang="en">Tree 2: power factor correction</span></h3>
     <div class="fb-paths">
-      <button class="btn small" type="button" data-path="r2 pp an qd cc o2"><span lang="ar">مسار: حمل حثي (مكثف)</span><span lang="en">Path: inductive load (capacitor)</span></button>
+      <button class="btn small" type="button" data-path="r2 pp an qd xc cc o2"><span lang="ar">مسار: حمل حثي (مكثف)</span><span lang="en">Path: inductive load (capacitor)</span></button>
       <button class="btn small" type="button" data-path="r2 pp an qd cl o2"><span lang="ar">مسار: حمل سعوي (ملف)</span><span lang="en">Path: capacitive load (inductor)</span></button>
     </div>
     <div class="fb-grid">
@@ -279,8 +290,9 @@
       <button type="button" class="fb-node prev c12" data-id="pp" data-from="r2"><span class="fb-k"><span lang="ar">جهّز $P$ (ما تتغير بالتصحيح)</span><span lang="en">Get $P$ (it doesn't change with correction)</span></span><span class="fb-f">$P = S_1\cos\theta_1$</span><span class="fb-b"><span lang="ar">المحاضرة 10</span><span lang="en">Lecture 10</span></span></button>
       <button type="button" class="fb-node trick c12" data-id="an" data-from="pp"><span class="fb-k"><span lang="ar">الزاويتين</span><span lang="en">The two angles</span></span><span class="fb-f"><span lang="ar">$\theta_1 = \cos^{-1}\text{pf}_1$ و $\theta_2 = \cos^{-1}\text{pf}_2$</span><span lang="en">$\theta_1 = \cos^{-1}\text{pf}_1$ and $\theta_2 = \cos^{-1}\text{pf}_2$</span></span></button>
       <button type="button" class="fb-node c12" data-id="qd" data-from="an"><span class="fb-k"><span lang="ar">الـ $Q$ اللي لازم نلغيها</span><span lang="en">The $Q$ we must cancel</span></span><span class="fb-f">$Q_1 - Q_2 = P(\tan\theta_1 - \tan\theta_2)$</span></button>
-      <button type="button" class="fb-node c1" data-id="cc" data-from="qd"><span class="fb-k"><span lang="ar">حثي: مكثف على التوازي</span><span lang="en">Inductive: a capacitor in parallel</span></span><span class="fb-f">$C = \dfrac{Q_C}{\omega V^2}$</span></button>
+      <button type="button" class="fb-node trick c1" data-id="xc" data-from="qd"><span class="fb-k"><span lang="ar">حثي: مكثف على التوازي، ممانعته</span><span lang="en">Inductive: a parallel capacitor, its reactance</span></span><span class="fb-f">$X_C = \dfrac{V^2}{Q_C}$</span></button>
       <button type="button" class="fb-node c2" data-id="cl" data-from="qd"><span class="fb-k"><span lang="ar">سعوي: ملف على التوازي</span><span lang="en">Capacitive: an inductor in parallel</span></span><span class="fb-f">$L = \dfrac{V^2}{\omega Q_L}$</span></button>
+      <button type="button" class="fb-node c1" data-id="cc" data-from="xc"><span class="fb-k"><span lang="ar">سعة المكثف</span><span lang="en">The capacitance</span></span><span class="fb-f">$C = \dfrac{1}{2\pi f X_C}$</span></button>
       <button type="button" class="fb-node out c12" data-id="o2" data-from="cc cl"><span class="fb-k"><span lang="ar">الناتج: $C$ بالفاراد أو $L$ بالهنري</span><span lang="en">Result: $C$ in farads or $L$ in henries</span></span></button>
     </div>
     <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
@@ -300,10 +312,15 @@
       <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">من مثلث القدرة: $Q = P\tan\theta$. نحسبها مرة بالزاوية القديمة ومرة بالجديدة ونطرح.</span><span lang="en">From the power triangle: $Q = P\tan\theta$. We compute it once with the old angle and once with the new one, and subtract.</span></dd>
       <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$P = 4000$: $Q_1 = 3000$ و $Q_2 = 1314.7$، فـ $Q_C = 1685.3\ \text{VAR}$.</span><span lang="en">$P = 4000$: $Q_1 = 3000$ and $Q_2 = 1314.7$, so $Q_C = 1685.3\ \text{VAR}$.</span></dd>
       <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تحسب $Q_2 = S_1\sin\theta_2$ بالقدرة الظاهرية القديمة. الصح من $P$ لأن $S$ تغيرت.</span><span lang="en">Computing $Q_2 = S_1\sin\theta_2$ with the old apparent power. The right way is from $P$, because $S$ changed.</span></dd></dl></div>
-    <div class="fb-info" data-for="cc" hidden><h4><span lang="ar">المكثف: $C = \dfrac{Q_C}{\omega V_{rms}^2}$</span><span lang="en">The capacitor: $C = \dfrac{Q_C}{\omega V_{rms}^2}$</span></h4><dl>
+    <div class="fb-info" data-for="xc" hidden><h4><span lang="ar">ممانعة المكثف: $X_C = \dfrac{V_{rms}^2}{Q_C}$</span><span lang="en">The capacitor's reactance: $X_C = \dfrac{V_{rms}^2}{Q_C}$</span></h4><dl>
+      <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">قدرة المكثف $Q_C = V^2/X_C$، مثل $P = V^2/R$ للمقاومة.</span><span lang="en">The capacitor's power is $Q_C = V^2/X_C$, like $P = V^2/R$ for a resistor.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$\dfrac{120^2}{1685.3} = 8.545\ \Omega$.</span><span lang="en">$\dfrac{120^2}{1685.3} = 8.545\ \Omega$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تحط $Q_1$ كاملة بدل الفرق $Q_C$ (إلا لو المطلوب pf $= 1$).</span><span lang="en">Using all of $Q_1$ instead of the difference $Q_C$ (unless pf $= 1$ is asked for).</span></dd></dl></div>
+    <div class="fb-info" data-for="cc" hidden><h4><span lang="ar">المكثف: $C = \dfrac{1}{2\pi f X_C}$</span><span lang="en">The capacitor: $C = \dfrac{1}{2\pi f X_C}$</span></h4><dl>
+      <dt><span lang="ar">اختصار</span><span lang="en">Shortcut</span></dt><dd><span lang="ar">تقدر تدمج الخطوتين: $C = \dfrac{Q_C}{\omega V_{rms}^2}$، نفس الجواب.</span><span lang="en">You can merge the two steps: $C = \dfrac{Q_C}{\omega V_{rms}^2}$, same answer.</span></dd>
       <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">الحمل حثي (pf متأخر)، وهذي أغلب المسائل.</span><span lang="en">The load is inductive (lagging pf), which is most problems.</span></dd>
       <dt><span lang="ar">الرموز</span><span lang="en">Symbols</span></dt><dd><span lang="ar">$\omega = 2\pi f$. مع 60 Hz: $\omega = 377\ \text{rad/s}$. و $V_{rms}$ جهد الحمل.</span><span lang="en">$\omega = 2\pi f$. At 60 Hz: $\omega = 377\ \text{rad/s}$. And $V_{rms}$ is the load voltage.</span></dd>
-      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{1685.3}{377 \times 120^2} = 310.4\ \mu\text{F}$.</dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{1}{2\pi(60)(8.545)} = 310.4\ \mu\text{F}$</dd>
       <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تحط $f$ بدل $\omega$، أو تنسى تربّع الجهد، أو تستخدم القيمة العظمى للجهد.</span><span lang="en">Putting $f$ instead of $\omega$, forgetting to square the voltage, or using the peak voltage.</span></dd></dl></div>
     <div class="fb-info" data-for="cl" hidden><h4><span lang="ar">الملف: $L = \dfrac{V_{rms}^2}{\omega Q_L}$</span><span lang="en">The inductor: $L = \dfrac{V_{rms}^2}{\omega Q_L}$</span></h4><dl>
       <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">الحمل سعوي (pf متقدم). أقل شيوعًا.</span><span lang="en">The load is capacitive (leading pf). Less common.</span></dd>
@@ -480,7 +497,7 @@
   <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 3</span></span><span lang="en"><span class="ex-badge">Example 3</span></span><h2><span lang="ar">مكثف يرفع pf إلى 0.95</span><span lang="en">A capacitor raising pf to 0.95</span></h2></div>
   <div class="tags"><span class="tag">Example 11.15</span><span class="tag"><span lang="ar">تصحيح بمكثف</span><span lang="en">correction with a capacitor</span></span></div>
   <p><span lang="ar">حمل موصول على خط <span class="ltr">120 V rms</span> و <span class="ltr">60 Hz</span>، ياخذ <span class="ltr">4 kW</span> بمعامل قدرة 0.8 متأخر. أوجد قيمة المكثف اللازمة عشان يرتفع معامل القدرة إلى 0.95.</span><span lang="en">A load connected to a <span class="ltr">120 V rms</span>, <span class="ltr">60 Hz</span> line takes <span class="ltr">4 kW</span> at a power factor of 0.8 lagging. Find the capacitor value needed to raise the power factor to 0.95.</span></p>
-  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 pp an qd cc o2">$P$، ثم الزاويتين، ثم $Q_C$، ثم $C$</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 pp an qd cc o2">$P$, then the two angles, then $Q_C$, then $C$</a></span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 pp an qd xc cc o2">القدرة الحقيقية، ثم الزاويتين، ثم قدرة المكثف، ثم ممانعته، ثم سعته</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 pp an qd xc cc o2">real power, then the two angles, then the capacitor's power, then its reactance, then its capacitance</a></span></p>
   <ol class="solve">
     <li class="step read">
       <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
@@ -509,13 +526,65 @@
     </li>
     <li class="step">
       <h4><span lang="ar">سعة المكثف</span><span lang="en">Capacitance</span></h4>
-      <p class="why"><span lang="ar">$\omega = 2\pi(60) = 377\ \text{rad/s}$، والجهد يتربع.</span><span lang="en">$\omega = 2\pi(60) = 377\ \text{rad/s}$, and the voltage is squared.</span></p>
-      <div class="m">\[\begin{gathered}C = \frac{Q_C}{\omega V_{rms}^2} \\ = \frac{1685.3}{2\pi \times 60 \times 120^2}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">بطريقة $X_C$: أول شي الممانعة، بعدها السعة.</span><span lang="en">Using the $X_C$ route: first the reactance, then the capacitance.</span></p>
+      <div class="m">\[\begin{gathered}X_C = \frac{V_{rms}^2}{Q_C} = \frac{120^2}{1685.3} \\ = 8.545\ \Omega \\[6pt] C = \frac{1}{2\pi f X_C} \\ = \frac{1}{2\pi \times 60 \times 8.545}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">أو مباشرة بالقانون المختصر: $C = \dfrac{Q_C}{\omega V_{rms}^2} = \dfrac{1685.3}{377 \times 120^2}$، نفس الجواب.</span><span lang="en">Or directly with the short formula: $C = \dfrac{Q_C}{\omega V_{rms}^2} = \dfrac{1685.3}{377 \times 120^2}$, same answer.</span></p>
     </li>
     <li class="step final">
       <div class="result"><span lang="ar">$C = 310.4\ \mu$F على التوازي مع الحمل</span><span lang="en">$C = 310.4\ \mu$F in parallel with the load</span></div>
       <p class="sanity"><span lang="ar">إضافة: تيار الخط كان $5000/120 = 41.7\ \text{A}$ وصار $4210.5/120 = 35.1\ \text{A}$، والقدرة الحقيقية نفسها 4 kW ✓ (الكتاب يقرّب فيطلع 1314.4 و 310.5 μF.)</span><span lang="en">Extra: the line current was $5000/120 = 41.7\ \text{A}$ and became $4210.5/120 = 35.1\ \text{A}$, with the same real power of 4 kW ✓ (The textbook rounds to get 1314.4 and 310.5 μF.)</span></p>
       <p class="sanity"><span lang="ar">ملاحظة الكتاب: القيمة العظمى لجهد المكثف $120\sqrt{2} \approx 170\ \text{V}$، فيشتري مكثف يتحمل 200 V مثلًا.</span><span lang="en">A note from the textbook: the capacitor's peak voltage is $120\sqrt{2} \approx 170\ \text{V}$, so you'd buy a capacitor rated for, say, 200 V.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex4" data-nav="مثال 4|Ex 4">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 4</span></span><span lang="en"><span class="ex-badge">Example 4</span></span><h2><span lang="ar">من 0.8 إلى 0.9 ثم إلى 1، وخسارة الخط</span><span lang="en">From 0.8 to 0.9, then to 1, and the line loss</span></h2></div>
+  <div class="tags"><span class="tag"><span lang="ar">إضافي، على طريقة الشرح في القاعة</span><span lang="en">extra, in the in-class style</span></span><span class="tag"><span lang="ar">طريقة $X_C$</span><span lang="en">the $X_C$ route</span></span></div>
+  <p><span lang="ar">نفس حمل المثال 3: <span class="ltr">4 kW</span> بمعامل قدرة 0.8 متأخر على <span class="ltr">120 V rms</span> و <span class="ltr">60 Hz</span>، والخط بينه وبين المصدر مقاومته <span class="ltr">0.2 Ω</span>. أوجد: (أ) المكثف اللي يرفع pf إلى 0.9، (ب) المكثف اللي يرفعه إلى 1، (ج) خسارة الخط في الحالات الثلاث.</span><span lang="en">The same load as Example 3: <span class="ltr">4 kW</span> at a power factor of 0.8 lagging on <span class="ltr">120 V rms</span>, <span class="ltr">60 Hz</span>, and the line between it and the source has a resistance of <span class="ltr">0.2 Ω</span>. Find: (a) the capacitor that raises pf to 0.9, (b) the capacitor that raises it to 1, (c) the line loss in all three cases.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 pp an qd xc cc o2">القدرة الحقيقية، ثم الزاويتين، ثم قدرة المكثف، ثم ممانعته، ثم سعته</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 pp an qd xc cc o2">real power, then the two angles, then the capacitor's power, then its reactance, then its capacitance</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">الحمل حثي، فـ $Q_L > 0$ والتيار متأخر. نحتاج مكثف $Q_C$ يلغي جزء من $Q_L$. و $P = 4000\ \text{W}$ ثابتة في كل الحالات.</span><span lang="en">The load is inductive, so $Q_L > 0$ and the current lags. We need a capacitor $Q_C$ that cancels part of $Q_L$. And $P = 4000\ \text{W}$ is fixed in every case.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$Q_{L1}$ قبل التصحيح</span><span lang="en">$Q_{L1}$ before correction</span></h4>
+      <p class="why"><span lang="ar">من مثلث القدرة: $\tan\phi = Q/P$، فـ $Q = P\tan\phi$.</span><span lang="en">From the power triangle: $\tan\phi = Q/P$, so $Q = P\tan\phi$.</span></p>
+      <div class="m">\[\begin{gathered}\phi_1 = \cos^{-1}(0.8) = 36.87^\circ \\ Q_{L1} = P\tan\phi_1 \\ = 4000 \times 0.75 \\ = 3000\ \text{VAR}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$Q_{L2}$ بعد التصحيح إلى 0.9</span><span lang="en">$Q_{L2}$ after correcting to 0.9</span></h4>
+      <div class="m">\[\begin{gathered}\phi_2 = \cos^{-1}(0.9) = 25.84^\circ \\ Q_{L2} = P\tan\phi_2 \\ = 4000 \times 0.4843 \\ = 1937.3\ \text{VAR}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$Q_C$ اللي يعطيها المكثف</span><span lang="en">$Q_C$ provided by the capacitor</span></h4>
+      <p class="why"><span lang="ar">بالمقدار: الفرق بين القديمة والجديدة.</span><span lang="en">In magnitude: the difference between the old and the new.</span></p>
+      <div class="m">\[\begin{gathered}Q_C = Q_{L1} - Q_{L2} \\ = 3000 - 1937.3 \\ = 1062.7\ \text{VAR}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$X_C$ ثم $C$</span><span lang="en">$X_C$, then $C$</span></h4>
+      <div class="m">\[\begin{gathered}X_C = \frac{V^2}{Q_C} = \frac{120^2}{1062.7} \\ = 13.55\ \Omega \\[6pt] C = \frac{1}{2\pi f X_C} \\ = \frac{1}{2\pi \times 60 \times 13.55}\end{gathered}\]</div>
+      <div class="result"><span lang="ar">$C = 195.8\ \mu$F في الفرع (أ)</span><span lang="en">(a) $C = 195.8\ \mu$F</span></div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ب) التصحيح الكامل إلى 1</span><span lang="en">(b) Full correction to 1</span></h4>
+      <p class="why"><span lang="ar">$\phi = 0$ فـ $Q_{L2} = 0$، يعني $Q_C = Q_{L1}$ كاملة.</span><span lang="en">$\phi = 0$ so $Q_{L2} = 0$, meaning $Q_C = Q_{L1}$ in full.</span></p>
+      <div class="m">\[\begin{gathered}Q_C = 3000\ \text{VAR} \\ X_C = \frac{120^2}{3000} = 4.8\ \Omega \\[6pt] C = \frac{1}{2\pi \times 60 \times 4.8}\end{gathered}\]</div>
+      <div class="result"><span lang="ar">$C = 552.6\ \mu$F في الفرع (ب)، وتصير $P = S$</span><span lang="en">(b) $C = 552.6\ \mu$F and $P = S$</span></div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) تيار الخط</span><span lang="en">(c) The line current</span></h4>
+      <p class="why"><span lang="ar">$I = \dfrac{S}{V} = \dfrac{P}{V\,\text{pf}}$. نفس $P$، فكل ما زاد pf قل التيار.</span><span lang="en">$I = \dfrac{S}{V} = \dfrac{P}{V\,\text{pf}}$. Same $P$, so the higher the pf, the lower the current.</span></p>
+      <div class="m">\[\begin{gathered}I_{0.8} = \frac{4000}{120 \times 0.8} = 41.67\ \text{A} \\ I_{0.9} = \frac{4000}{120 \times 0.9} = 37.04\ \text{A} \\ I_{1} = \frac{4000}{120} = 33.33\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">خسارة الخط $I^2R_{line}$</span><span lang="en">Line loss $I^2R_{line}$</span></h4>
+      <div class="m">\[\begin{gathered}41.67^2 \times 0.2 = 347.2\ \text{W} \\ 37.04^2 \times 0.2 = 274.3\ \text{W} \\ 33.33^2 \times 0.2 = 222.2\ \text{W}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span lang="ar">الخسارة تنزل $347.2 \to 274.3$ ثم $222.2\ \text{W}$</span><span lang="en">The loss drops $347.2 \to 274.3$ then $222.2\ \text{W}$</span></div>
+      <p class="sanity"><span lang="ar">التصحيح لـ 1 وفّر 125 W في الأسلاك (36%) بدون ما يتغير الحمل. وهذي فايدة تصحيح معامل القدرة كلها ✓</span><span lang="en">Correcting to 1 saved 125 W in the wires (36%) without changing the load. That's the whole point of power factor correction ✓</span></p>
     </li>
   </ol>
 </section>
