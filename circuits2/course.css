@@ -127,20 +127,28 @@ details.ex-video > summary { cursor: pointer; padding: 10px 0; font-weight: 600;
 details.ex-video[open] > summary { margin-bottom: 8px; }
 details.ex-video .video-wrap { margin-bottom: 12px; }
 
-/* بطاقة تعريف الرمز: أول ما يظهر رمز جديد في الدرس (الرمز، اسمه بلغتين، قانونه، وحدته، معناه) */
-.sym { --fb-prev: #2563eb; --fb-prev-soft: rgba(37, 99, 235, .12); }
-.sym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 14px 0; }
-.sym { border: 1px solid var(--line-2); border-inline-start: 4px solid var(--accent); border-radius: 12px; background: var(--surface-2); padding: 10px 12px; margin: 14px 0; min-width: 0; }
+/* بطاقة تعريف الرمز (شكل "بطاقة هوية"): أول ما يظهر رمز جديد في الدرس.
+   عمود ملوّن فيه الرمز، وجنبه: الاسم بلغتين، القانون في مربع، الوحدة والمصدر في كبسولات، والمعنى.
+   نحاسي = جديد في هذا الدرس، أزرق (.prev) = من درس سابق */
+.sym { --sym-c: var(--accent); --sym-soft: var(--accent-soft);
+  display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr);
+  border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: var(--surface); margin: 14px 0; }
+.sym.prev { --sym-c: #2563eb; --sym-soft: rgba(37, 99, 235, .1); }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]) .sym.prev { --sym-c: #6fa8ff; --sym-soft: rgba(111, 168, 255, .13); } }
+html:root[data-theme="dark"] .sym.prev { --sym-c: #6fa8ff; --sym-soft: rgba(111, 168, 255, .13); }
+.sym-s { display: grid; place-items: center; padding: 8px 6px; background: var(--sym-c); color: var(--surface); font-size: 1.45em; line-height: 1.5; direction: ltr; text-align: center; }
+.sym-s mjx-container { color: inherit; }
+.sym-c { padding: 10px 12px; min-width: 0; }
+.sym-n b { display: block; font-size: 1.08em; line-height: 1.4; color: var(--ink); }
+.sym-n i { display: block; font-style: normal; font-size: .88em; color: var(--ink-2); direction: ltr; unicode-bidi: plaintext; text-align: start; }
+html[dir="rtl"] .sym-n i { text-align: right; }
+.sym-k { display: block; font-size: .74em; font-weight: 600; color: var(--sym-c); margin-bottom: 1px; }
+.sym-f { margin: 8px 0; padding: 6px 10px; border-radius: 10px; background: var(--sym-soft); }
+.sym-fv { display: block; direction: ltr; text-align: center; overflow-x: auto; overflow-y: hidden; }
+.sym-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: .86em; }
+.sym-chips > span { padding: 1px 10px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--ink); }
+.sym-chips b { color: var(--sym-c); font-weight: 600; }
+.sym-chips .sym-tag { border-color: var(--sym-c); color: var(--sym-c); }
+.sym-m { margin: 8px 0 0; font-size: .95em; line-height: 1.75; color: var(--ink); }
+.sym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; margin: 14px 0; }
 .sym-grid .sym { margin: 0; }
-.sym.prev { border-inline-start-color: var(--fb-prev, #6b737c); }
-.sym-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-.sym-s { font-size: 1.35em; min-width: 2.2em; text-align: center; padding: 2px 8px; border-radius: 8px; background: var(--accent-soft); direction: ltr; }
-.sym.prev .sym-s { background: var(--fb-prev-soft, var(--accent-soft)); }
-.sym-n { display: flex; flex-direction: column; line-height: 1.35; flex: 1; min-width: 0; }
-.sym-n b { font-size: 1.02em; }
-.sym-n i { font-style: normal; color: var(--ink-3); font-size: .86em; direction: ltr; text-align: start; unicode-bidi: plaintext; }
-.sym-b { font-size: .7rem; padding: 0 8px; border-radius: 99px; background: var(--fb-prev-soft, var(--accent-soft)); color: var(--fb-prev, var(--ink-2)); }
-.sym-row { display: flex; gap: 8px; align-items: baseline; font-size: .93em; padding: 3px 0; border-top: 1px dashed var(--line); min-width: 0; }
-.sym-k { flex: 0 0 4.6em; color: var(--ink-3); font-size: .9em; }
-.sym-v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.sym-v.f { direction: ltr; text-align: center; overflow-x: auto; }
