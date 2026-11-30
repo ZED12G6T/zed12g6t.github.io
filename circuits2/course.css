@@ -126,3 +126,21 @@ details.ex-video { margin: 12px 0; border: 1px solid var(--line-2); border-radiu
 details.ex-video > summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
 details.ex-video[open] > summary { margin-bottom: 8px; }
 details.ex-video .video-wrap { margin-bottom: 12px; }
+
+/* بطاقة تعريف الرمز: أول ما يظهر رمز جديد في الدرس (الرمز، اسمه بلغتين، قانونه، وحدته، معناه) */
+.sym { --fb-prev: #2563eb; --fb-prev-soft: rgba(37, 99, 235, .12); }
+.sym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 14px 0; }
+.sym { border: 1px solid var(--line-2); border-inline-start: 4px solid var(--accent); border-radius: 12px; background: var(--surface-2); padding: 10px 12px; margin: 14px 0; min-width: 0; }
+.sym-grid .sym { margin: 0; }
+.sym.prev { border-inline-start-color: var(--fb-prev, #6b737c); }
+.sym-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.sym-s { font-size: 1.35em; min-width: 2.2em; text-align: center; padding: 2px 8px; border-radius: 8px; background: var(--accent-soft); direction: ltr; }
+.sym.prev .sym-s { background: var(--fb-prev-soft, var(--accent-soft)); }
+.sym-n { display: flex; flex-direction: column; line-height: 1.35; flex: 1; min-width: 0; }
+.sym-n b { font-size: 1.02em; }
+.sym-n i { font-style: normal; color: var(--ink-3); font-size: .86em; direction: ltr; text-align: start; unicode-bidi: plaintext; }
+.sym-b { font-size: .7rem; padding: 0 8px; border-radius: 99px; background: var(--fb-prev-soft, var(--accent-soft)); color: var(--fb-prev, var(--ink-2)); }
+.sym-row { display: flex; gap: 8px; align-items: baseline; font-size: .93em; padding: 3px 0; border-top: 1px dashed var(--line); min-width: 0; }
+.sym-k { flex: 0 0 4.6em; color: var(--ink-3); font-size: .9em; }
+.sym-v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sym-v.f { direction: ltr; text-align: center; overflow-x: auto; }
