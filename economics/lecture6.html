@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-laws="laws6.html" data-topic="الاقتصاد الهندسي" data-title-en="Chapter 6 - Comparison and Selection Among Alternatives" data-ar-only>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الفصل 6 - المقارنة والاختيار بين البدائل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css?v=5">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">الفصل 6 · الاقتصاد الهندسي · <span class="ltr">Ch 6</span></p>
+  <h1><span>المقارنة والاختيار بين البدائل</span> <span class="h1-math ltr">$PW_{B-A} \ge 0$</span></h1>
+  <p class="lead">في الفصل 5 كان عندنا مشروع واحد: نقبله ولا لا. هنا عندنا كذا خيار، ولازم نختار <b>واحد بس</b>. نفس الأدوات ($PW$ و $AW$ و $FW$ عند MARR)، بس السؤال صار: أيهم أحسن؟ وهل الفلوس الزيادة في الخيار الأغلى تستاهل؟</p>
+  <div class="xyz-bar">
+    <span class="x">الحالية $PW$</span><span class="y">السنوية $AW$</span><span class="z">المستقبلية $FW$ والفرق $\Delta$</span>
+    <small>← نفس ألوان الفصل 5</small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title">⚡ الزبدة في 30 ثانية</div>
+    <ol>
+      <li>البدائل متنافية (MEAs): اختيارك لواحد يلغي الباقي، وكلهم يعطون نفس الفائدة تقريباً.</li>
+      <li>بدائل استثمار (فيها إيراد): كل واحد لازم $PW \ge 0$، ونختار <b>أكبر</b> $PW$. بدائل تكلفة (كلها سالبة): نختار $PW$ <b>الأقرب للصفر</b>.</li>
+      <li>الفلوس الزيادة لازم تبرر نفسها: $PW_{B-A} \ge 0$ ← نختار $B$. ولو أعمارهم متساوية، $PW$ و $AW$ و $FW$ يعطون نفس الترتيب.</li>
+      <li>لا تقارن IRR بـ IRR أبداً: قارن IRR بـ MARR بس. والأعمار المختلفة تحتاج فترة دراسة: التكرار أو coterminated.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 01 كيف تقرأ المعادلة ================= -->
+<section class="card" id="read" data-num="01" data-nav="كيف تقرأ المعادلة|Read it">
+  <h2>كيف تقرأ المعادلة</h2>
+  <p class="sub">المعادلة اللي يقوم عليها الفصل: هل الفرق يستاهل؟</p>
+  <div class="m big wide">\[\X{PW}_{B-A}(\text{MARR}) = \X{PW}_B - \X{PW}_A \ \ge\ 0 \ \Rightarrow\ \text{choose } B\]</div>
+  <div class="m big narrow">\[\begin{gathered}\X{PW}_{B-A}(\text{MARR}) = \X{PW}_B - \X{PW}_A \\ \ge 0 \ \Rightarrow\ \text{choose } B\end{gathered}\]</div>
+  <ul class="checks">
+    <li>$A$: البديل الأساسي (Base alternative)، يعني الأرخص استثمار اللي يعطي نتيجة مقبولة. هو الخيار «الافتراضي» لو ما فيه سبب نصرف أكثر.</li>
+    <li>$B$: البديل اللي استثماره أكبر. يكلف زيادة، والمفروض يعطي فوائد زيادة.</li>
+    <li>$B - A$: نطرح تدفقات $A$ من تدفقات $B$ <b>سنة بسنة</b>. اللي يطلع هو «المشروع الصغير» حق الزيادة: فلوس زيادة نحطها، وفوائد زيادة نكسبها.</li>
+    <li>$\ge 0$: لو $PW$ لهالفرق موجب عند MARR، الفلوس الزيادة تكسب على الأقل اللي كانت بتكسبه في أي مكان ثاني في الشركة، فنختار $B$.</li>
+  </ul>
+  <div class="callout key"><strong>🔑 الفكرة كلها:</strong> مو السؤال «أي واحد أغلى» أو «أي واحد يربح أكثر بالسنة». السؤال: <b>كل ريال زيادة أحطه، هل يرجع لي بـ MARR أو أكثر؟</b></div>
+
+  <h3>رموز الفصل</h3>
+  <div class="sym-grid">
+    <div class="sym"><div class="sym-s">MEA</div><div class="sym-c"><div class="sym-n"><b>بدائل متنافية</b><i>Mutually exclusive alternatives</i></div><p class="sym-m"><span class="sym-k">يعني</span>مجموعة خيارات، لو اخترت واحد منها ما تقدر تختار الباقي. مثل تصاميم مختلفة لنفس الفرن.</p></div></div>
+    <div class="sym"><div class="sym-s">Base</div><div class="sym-c"><div class="sym-n"><b>البديل الأساسي</b><i>Base alternative</i></div><p class="sym-m"><span class="sym-k">يعني</span>أقل استثمار يعطي نتيجة مقبولة. نبدأ منه، وما نتركه إلا لو الزيادة مبررة.</p></div></div>
+    <div class="sym x"><div class="sym-s">$PW_j$</div><div class="sym-c"><div class="sym-n"><b>القيمة الحالية للبديل j</b><i>Present worth of alternative j</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$PW_j = \sum F_{j,k}(1+i)^{-k}$</span></div><div class="sym-chips"><span><b>الوحدة:</b> ريال / دولار</span></div><p class="sym-m"><span class="sym-k">يعني</span>نفس $PW$ حق الفصل 5، بس لكل بديل لحاله.</p></div></div>
+    <div class="sym z"><div class="sym-s">$\Delta$</div><div class="sym-c"><div class="sym-n"><b>الفرق (الزيادة)</b><i>Increment, e.g. Δ(B − A)</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$\Delta_k = F_{B,k} - F_{A,k}$</span></div><p class="sym-m"><span class="sym-k">يعني</span>التدفق الإضافي اللي يجيك لو اخترت $B$ بدل $A$، سنة بسنة.</p></div></div>
+    <div class="sym"><div class="sym-s">IRR</div><div class="sym-c"><div class="sym-n"><b>معدل العائد الداخلي</b><i>Internal rate of return</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$PW(i = \text{IRR}) = 0$</span></div><div class="sym-chips"><span><b>الوحدة:</b> % بالسنة</span></div><p class="sym-m"><span class="sym-k">يعني</span>النسبة اللي يكسبها المشروع نفسه. تنقارن بـ MARR بس.</p></div></div>
+    <div class="sym"><div class="sym-s">$T$</div><div class="sym-c"><div class="sym-n"><b>فترة الدراسة</b><i>Study period (planning horizon)</i></div><div class="sym-chips"><span><b>الوحدة:</b> سنين</span></div><p class="sym-m"><span class="sym-k">يعني</span>المدة اللي نقارن البدائل عليها. لازم تكون نفسها للكل، وإلا المقارنة ظالمة.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 البدائل المتنافية ================= -->
+<section class="card" id="mea" data-num="02" data-nav="البدائل المتنافية|MEAs">
+  <h2>البدائل المتنافية وقاعدة البديل الأساسي</h2>
+  <p class="sub">القرار يعني مقارنة، والمقارنة لها قاعدة</p>
+  <p>السلايدات تقول إن القرارات في هالفصل اختيار من مجموعة بدائل متنافية: لما تختار واحد، الباقي ينلغى. ونقارنها على أساس اقتصادي بس، وبشرط إن كلها تعطي «فائدة» متقاربة (أداء، جودة...). والاستثمار الأولي والإيراد والتكاليف ممكن تختلف من بديل لبديل.</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأن أغلب قرارات المهندس مو «نسوي ولا لا»، هي «أي تصميم نسوي»: أي مكينة، أي فرن، أي نظام.</p></div>
+    <div><h4>صورة من الواقع</h4><p>تبي جوال: الأرخص يكفيك. ما تاخذ الأغلى إلا لو المميزات الزيادة تستاهل الفرق في السعر. هذا بالضبط البديل الأساسي والزيادة.</p></div>
+    <div><h4>من وين جا؟</h4><p>من المبدأ 2 في الفصل 1: الفرق بين البدائل هو اللي يهم في القرار، مو الأشياء المشتركة بينهم.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>كل ما عندك أكثر من خيار ولازم تختار واحد بس.</p></div>
+  </div>
+  <div class="callout key"><strong>🔑 القاعدة من السلايد:</strong> البديل اللي يحتاج أقل رأس مال ويعطي نتيجة مقبولة هو اللي نختاره، <b>إلا لو</b> رأس المال الزيادة في البديل الأغلى ينبرر بالفوائد الزيادة. والزيادة تنبرر لو الفوائد اللي تجي منها أحسن من اللي كنا بنكسبه لو حطينا نفس الفلوس في مكان ثاني في الشركة عند MARR.</div>
+  <h3>نوعين من البدائل</h3>
+  <div class="grid-2">
+    <div class="tile y"><div class="t-name">بدائل استثمار (Investment)</div><div class="t-desc">فيها استثمار أولي يجيب تدفقات <b>موجبة</b>: إيراد زيادة، أو توفير في التكاليف، أو الاثنين.</div></div>
+    <div class="tile z"><div class="t-name">بدائل تكلفة (Cost)</div><div class="t-desc">كل تدفقاتها <b>سالبة</b>، إلا يمكن تدفق موجب واحد لما نبيع الأصل في نهاية عمره.</div></div>
+  </div>
+  <div class="callout good"><strong>✅ «اختار اللي يعطيك أكثر فلوس»:</strong> في بدائل الاستثمار، كل بديل لازم $PW \ge 0$ عند MARR عشان يكون جذاب، ونختار <b>أكبر</b> $PW$. وفي بدائل التكلفة كل الـ $PW$ سالبة، فنختار <b>الأكبر</b> برضو، يعني الأصغر بالقيمة المطلقة.</div>
+</section>
+
+<!-- مثال 1 -->
+<section class="card" id="ex1" data-nav="مثال 1|Ex 1">
+  <div class="ex-head"><span class="ex-badge">مثال 1</span><h2>بديلين استثمار A و B</h2></div>
+  <div class="tags"><span class="tag">Investment alternative example</span><span class="tag">أكبر PW</span></div>
+  <p>بـ MARR = 10% وعمر 5 سنين، اختار بين بديلين الاستثمار:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th class="n">A</th><th class="n">B</th></tr>
+    <tr><td>الاستثمار (Capital investment)</td><td class="n">−100,000</td><td class="n">−125,000</td></tr>
+    <tr><td>الإيراد ناقص المصاريف بالسنة</td><td class="n">34,000</td><td class="n">41,000</td></tr>
+  </table></div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">بديلين، لكل واحد استثمار وصافي سنوي موجب، ونفس العمر 5 سنين، و MARR = 10%.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">أيهم أحسن اقتصادياً.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">التدفقات موجبة (إيراد ناقص مصاريف)، فهذي بدائل استثمار: $PW$ لكل واحد، ونختار الأكبر بشرط يكون $\ge 0$.</span></li>
+      <li><b>الخطة</b><span class="why">$(P/A, 10\%, 5)$ مرة وحدة للاثنين ← $PW_A$ و $PW_B$ ← قارن.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>PW لكل بديل</h4>
+      <p class="why"><b class="lyh">ليش نفس العامل؟</b> نفس النسبة ونفس العمر، فالعامل $(P/A, 10\%, 5) = 3.7908$ نفسه للاثنين.</p>
+      <div class="m">\[\X{PW}_A = -100{,}000 + 34{,}000\,(P/A, 10\%, 5) = 28{,}887\]</div>
+      <div class="m">\[\X{PW}_B = -125{,}000 + 41{,}000\,(P/A, 10\%, 5) = 30{,}423\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">الاثنين جذابين، بس $B$ أكبر $PW$ ← نختار $B$</div>
+      <p class="sanity">✔️ $B$ يحتاج 25,000 زيادة ويعطي 7,000 زيادة بالسنة. والفرق في $PW$ = $30{,}423 - 28{,}887 = 1{,}536 > 0$، يعني الزيادة مبررة. هذي نفسها فكرة التحليل الإضافي اللي جاية.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 2 -->
+<section class="card" id="ex2" data-nav="مثال 2|Ex 2">
+  <div class="ex-head"><span class="ex-badge">مثال 2</span><h2>بديلين تكلفة C و D</h2></div>
+  <div class="tags"><span class="tag">Cost alternative example</span><span class="tag">PW الأقرب للصفر</span></div>
+  <p>بـ MARR = 12% وعمر 4 سنين، اختار بين بديلين التكلفة:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th class="n">C</th><th class="n">D</th></tr>
+    <tr><td>الاستثمار</td><td class="n">−80,000</td><td class="n">−60,000</td></tr>
+    <tr><td>المصاريف السنوية</td><td class="n">−25,000</td><td class="n">−30,000</td></tr>
+  </table></div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">بديلين كل تدفقاتهم سالبة، نفس العمر 4 سنين، و MARR = 12%.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">الأوفر.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">ما فيه إيراد، فـ $PW$ بيطلع سالب للاثنين. هذا ما يعني نرفض: الخدمة لازمة على كل حال. نختار اللي يكلف أقل بفلوس اليوم، يعني $PW$ الأكبر (الأقل سالبية).</span></li>
+      <li><b>الخطة</b><span class="why">$(P/A, 12\%, 4)$ ← $PW_C$ و $PW_D$ ← اختار الأقرب للصفر.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>PW لكل بديل</h4>
+      <div class="m">\[\X{PW}_C = -80{,}000 - 25{,}000\,(P/A, 12\%, 4) = -155{,}933\]</div>
+      <div class="m">\[\X{PW}_D = -60{,}000 - 30{,}000\,(P/A, 12\%, 4) = -151{,}119\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$D$ يكلف أقل ($PW$ أكبر) ← نختار $D$</div>
+      <p class="sanity">✔️ $C$ يوفر 5,000 بالسنة بس يحتاج 20,000 زيادة اليوم. والـ 5,000 لمدة 4 سنين بفلوس اليوم $= 5{,}000 \times 3.0373 = 15{,}187$ بس، أقل من 20,000. فالزيادة ما تستاهل.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 03 التحليل الإضافي ================= -->
+<section class="card" id="incr" data-num="03" data-nav="التحليل الإضافي|Δ">
+  <h2>التحليل الإضافي (Incremental analysis)</h2>
+  <p class="sub">بدل ما نقارن البديلين، نقيّم الفرق بينهم كأنه مشروع لحاله</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأنه يجاوب السؤال الحقيقي: الفلوس الزيادة في البديل الأغلى، هل تكسب MARR؟ وهو الأساس لما نستخدم معدلات العائد بعدين.</p></div>
+    <div><h4>صورة من الواقع</h4><p>معك موديل عادي وموديل «برو» بفرق 13,000. الفرق هذا كأنه مشروع صغير: تدفع 13,000 الحين وتاخذ فوائد زيادة كل سنة. يستاهل؟</p></div>
+    <div><h4>من وين جا؟</h4><p>$PW$ عملية جمع، فـ $PW_B - PW_A = PW(B - A)$. يعني $PW$ للفرق هو نفسه الفرق بين الـ $PW$.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>لما السؤال يقول «is the extra/incremental capital justified?»، أو عندك أكثر من بديلين ونطلع خطوة خطوة.</p></div>
+  </div>
+  <div class="m big wide">\[\X{PW}_{B-A} = \sum_{k=0}^{N} (F_{B,k} - F_{A,k})(1+i)^{-k} = \X{PW}_B - \X{PW}_A\]</div>
+  <div class="m big narrow">\[\begin{aligned}\X{PW}_{B-A} &= \sum_{k=0}^{N} (F_{B,k} - F_{A,k})(1+i)^{-k} \\ &= \X{PW}_B - \X{PW}_A\end{aligned}\]</div>
+  <ol class="recipe">
+    <li><b>رتب البدائل حسب الاستثمار</b><span class="why">من الأرخص للأغلى.</span></li>
+    <li><b>الأرخص المقبول هو الأساس</b><span class="why">في بدائل الاستثمار لازم $PW \ge 0$.</span></li>
+    <li><b>قيّم الفرق مع اللي بعده</b><span class="why">$PW_\Delta \ge 0$ ← الأغلى يصير الأساس الجديد. غير كذا نبقى على القديم.</span></li>
+    <li><b>كمّل لين تخلص البدائل</b><span class="why">آخر أساس هو الجواب.</span></li>
+  </ol>
+</section>
+
+<!-- مثال 3 -->
+<section class="card" id="ex3" data-nav="مثال 3|Ex 3">
+  <div class="ex-head"><span class="ex-badge">مثال 3</span><h2>هل الـ 13,000 الزيادة مبررة؟ (مثال 6.1)</h2></div>
+  <div class="tags"><span class="tag">Example 6.1</span><span class="tag">Δ(B − A)</span></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th class="n">A</th><th class="n">B</th><th class="n">Δ(B − A)</th></tr>
+    <tr><td>الاستثمار</td><td class="n">−60,000</td><td class="n">−73,000</td><td class="n">−13,000</td></tr>
+    <tr><td>الإيراد ناقص المصاريف بالسنة</td><td class="n">22,000</td><td class="n">26,225</td><td class="n">4,225</td></tr>
+  </table></div>
+  <p>العمر 4 سنين، و MARR = 10%.</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="4|0:-13000:$13,000:x|1-4:4225:A = $4,225:z" data-i="i = 10%" role="img" aria-label="مخطط الفرق: سهم 13000 لتحت عند 0 وأسهم 4225 لفوق من 1 إلى 4"></svg>
+    <figcaption>مخطط الفرق $B - A$ (الشكل 6-1، المخطط 3): مشروع صغير لحاله.</figcaption>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">بديلين استثمار، نفس العمر، والجدول معطينا عمود الفرق جاهز.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">أيهم نختار، وليش.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">$A$ أرخص، فهو الأساس لو $PW_A \ge 0$. وبعدين نسأل: الـ 13,000 الزيادة في $B$ ترجع بـ 10%؟</span></li>
+      <li><b>الخطة</b><span class="why">$PW_A$ (تأكد إنه مقبول) ← $PW_B$ ← $PW$ للفرق ← احكم.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>الأساس مقبول؟</h4>
+      <p class="why"><b class="lyh">ليش نبدأ بـ $A$؟</b> لأنه أقل استثمار. لو هو نفسه ما يغطي MARR، ما يصلح أساس.</p>
+      <div class="m">\[\X{PW}(10\%)_A = -60{,}000 + 22{,}000\,(P/A, 10\%, 4) = \$9{,}738 \ \ge 0\]</div>
+      <div class="m">\[\X{PW}(10\%)_B = -73{,}000 + 26{,}225\,(P/A, 10\%, 4) = \$10{,}131\]</div>
+    </li>
+    <li class="step">
+      <h4>قيّم الفرق</h4>
+      <p class="why"><b class="lyh">ليش نفس الجواب بطريقتين؟</b> لأن $PW$ للفرق = الفرق بين الـ $PW$: $10{,}131 - 9{,}738 = 393$.</p>
+      <div class="m">\[\X{PW}(10\%)_{\text{Diff}} = -13{,}000 + 4{,}225\,(P/A, 10\%, 4) = \$393\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$PW_{B-A} = \$393 \ge 0$ ← رأس المال الزيادة في $B$ مبرر، نختار $B$</div>
+      <p class="sanity">✔️ الـ 393 صغيرة، يعني الزيادة تكسب أكثر من 10% بشوي بس. ولو MARR كان أعلى شوي، ممكن يرجع $A$ هو الأحسن.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 4 -->
+<section class="card" id="ex4" data-nav="مثال 4|Ex 4">
+  <div class="ex-head"><span class="ex-badge">مثال 4</span><h2>بديلين تكلفة على 3 سنين (مثال 6.2)</h2></div>
+  <div class="tags"><span class="tag">Example 6.2</span><span class="tag">تكلفة</span><span class="tag">Δ(D − C)</span></div>
+  <p>$C$ و $D$ بديلين تكلفة متنافيين على عمر ثلاث سنين. بدائل التكلفة كل تدفقاتها سالبة، إلا يمكن تدفق موجب من بيع الأصل في النهاية. (MARR في الكتاب = 10%.)</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>نهاية السنة</th><th class="n">C</th><th class="n">D</th><th class="n">Δ(D − C)</th></tr>
+    <tr><td>0</td><td class="n">−380,000</td><td class="n">−415,000</td><td class="n">−35,000</td></tr>
+    <tr><td>1</td><td class="n">−38,100</td><td class="n">−27,400</td><td class="n">10,700</td></tr>
+    <tr><td>2</td><td class="n">−39,100</td><td class="n">−27,400</td><td class="n">11,700</td></tr>
+    <tr><td>3</td><td class="n">−40,100</td><td class="n">−27,400</td><td class="n">12,700</td></tr>
+    <tr><td>3 (قيمة البيع)</td><td class="n">0</td><td class="n">26,000</td><td class="n">26,000</td></tr>
+  </table></div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">تكاليف سنة بسنة، وتكاليف $C$ مو متساوية (تزيد 1,000 كل سنة)، و $D$ له قيمة بيع 26,000 في النهاية.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">أي بديل أرخص.</span></li>
+      <li><b>ليش الفرق موجب في السنين 1 لين 3؟</b><span class="why">لأن $D$ مصاريفه أقل من $C$. الفرق «توفير» نكسبه لو اخترنا $D$، مقابل 35,000 زيادة اليوم.</span></li>
+      <li><b>الخطة</b><span class="why">$C$ أرخص استثمار فهو الأساس ← $PW$ لعمود الفرق ← لو $\ge 0$ نختار $D$. ونتأكد بـ $PW$ لكل واحد.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>PW للفرق</h4>
+      <p class="why"><b class="lyh">ليش كل سنة بعاملها؟</b> المبالغ مو متساوية، فما ينفع $(P/A)$. نرجع كل وحدة بـ $(P/F, 10\%, k)$: 0.9091 و 0.8264 و 0.7513. وفي السنة 3 نجمع 12,700 + 26,000 = 38,700.</p>
+      <div class="m wide">\[\X{PW}_{D-C} = -35{,}000 + 10{,}700(0.9091) + 11{,}700(0.8264) + 38{,}700(0.7513) = 13{,}472\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_{D-C} &= -35{,}000 + 10{,}700(0.9091) \\ &\quad + 11{,}700(0.8264) + 38{,}700(0.7513) \\ &= 13{,}472\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4>تأكد بـ PW لكل واحد</h4>
+      <div class="m wide">\[\X{PW}_C = -380{,}000 - 38{,}100(0.9091) - 39{,}100(0.8264) - 40{,}100(0.7513) = -477{,}076\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_C &= -380{,}000 - 38{,}100(0.9091) \\ &\quad - 39{,}100(0.8264) - 40{,}100(0.7513) \\ &= -477{,}076\end{aligned}\]</div>
+      <div class="m wide">\[\X{PW}_D = -415{,}000 - 27{,}400\,(P/A, 10\%, 3) + 26{,}000(0.7513) = -463{,}607\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_D &= -415{,}000 - 27{,}400\,(P/A, 10\%, 3) \\ &\quad + 26{,}000(0.7513) = -463{,}607\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$PW_{D-C} \approx \$13{,}470 \ge 0$ ← نختار $D$</div>
+      <p class="sanity">✔️ $PW_D$ أقرب للصفر من $PW_C$ بحوالي 13,470، نفس رقم الفرق (والاختلاف البسيط بين 13,469 و 13,472 من تقريب العوامل).</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 5 -->
+<section class="card" id="ex5" data-nav="مثال 5|Ex 5">
+  <div class="ex-head"><span class="ex-badge">مثال 5</span><h2>أي فرن؟ (Pause and solve)</h2></div>
+  <div class="tags"><span class="tag">Pause and solve</span><span class="tag">3 بدائل تكلفة</span></div>
+  <p>مسبك (foundry) بيضيف فرن جديد، وعنده كذا نوع، فلازم يختار من بدائل متنافية. الاستثمار والمصاريف السنوية تحت، وما لأي واحد قيمة بيع في نهاية عمره. بـ MARR = 15%، أي فرن؟</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th class="n">F1</th><th class="n">F2</th><th class="n">F3</th></tr>
+    <tr><td>الاستثمار</td><td class="n">110,000</td><td class="n">125,000</td><td class="n">138,000</td></tr>
+    <tr><td>العمر</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+    <tr><td>المصاريف السنوية</td><td class="n">53,800</td><td class="n">51,625</td><td class="n">45,033</td></tr>
+  </table></div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">ثلاث أفران بنفس العمر، تكاليف بس (ما فيه إيراد)، وبدون قيمة بيع.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">الفرن الأوفر.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">بدائل تكلفة: $PW$ لكل فرن، ونختار الأقرب للصفر. الأعمار متساوية فالمقارنة عادلة مباشرة.</span></li>
+      <li><b>الخطة</b><span class="why">$(P/A, 15\%, 10) = 5.0188$ ← $PW = -I - E(P/A)$ لكل فرن ← اختار.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>PW لكل فرن</h4>
+      <div class="m">\[\X{PW}_{F1} = -110{,}000 - 53{,}800(5.0188) = -380{,}011\]</div>
+      <div class="m">\[\X{PW}_{F2} = -125{,}000 - 51{,}625(5.0188) = -384{,}096\]</div>
+      <div class="m">\[\X{PW}_{F3} = -138{,}000 - 45{,}033(5.0188) = -364{,}012\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$F3$ أقرب للصفر ← نختار $F3$</div>
+      <p class="sanity">✔️ بالتحليل الإضافي: $F2 - F1$ يوفر 2,175 بالسنة مقابل 15,000 زيادة: $-15{,}000 + 2{,}175(5.0188) = -4{,}084 &lt; 0$، نبقى على $F1$. وبعدين $F3 - F1$ يوفر 8,767 مقابل 28,000: $-28{,}000 + 8{,}767(5.0188) = 16{,}000 \ge 0$، فـ $F3$. نفس الجواب.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 6 -->
+<section class="card" id="ex6" data-nav="مثال 6|Ex 6">
+  <div class="ex-head"><span class="ex-badge">مثال 6</span><h2>كاونترات تسجيل الوصول بثلاث طرق (مثال 6.3)</h2></div>
+  <div class="tags"><span class="tag">Example 6.3</span><span class="tag">PW = AW = FW</span></div>
+  <p>شركة Best Flight تفكر في ثلاث بدائل متنافية لكاونتر تسجيل وصول آلي في المطار. كلها تعطي نفس الخدمة، بس تختلف في الاستثمار والتوفير. فترة الدراسة 10 سنين، وعمر الثلاثة 10 سنين، وقيمة البيع صفر. MARR = 10%.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th class="n">A</th><th class="n">B</th><th class="n">C</th></tr>
+    <tr><td>الاستثمار</td><td class="n">390,000</td><td class="n">920,000</td><td class="n">660,000</td></tr>
+    <tr><td>التوفير بالسنة</td><td class="n">69,000</td><td class="n">167,000</td><td class="n">133,500</td></tr>
+  </table></div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">ثلاث بدائل استثمار (التوفير تدفق موجب)، نفس العمر = فترة الدراسة.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">الأفضل، بـ $PW$ وبعدين $AW$ و $FW$.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">لما الأعمار متساوية، الثلاث طرق لازم تعطي نفس الترتيب، لأن $AW = PW(A/P)$ و $FW = PW(F/P)$، والعامل نفسه للكل وموجب.</span></li>
+      <li><b>الخطة</b><span class="why">$PW$ لكل واحد ← $AW$ ← $FW$ ← قارن الترتيب.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>بطريقة PW</h4>
+      <div class="m">\[\X{PW}_A = -390{,}000 + 69{,}000\,(P/A, 10\%, 10) = \$33{,}977\]</div>
+      <div class="m">\[\X{PW}_B = -920{,}000 + 167{,}000\,(P/A, 10\%, 10) = \$106{,}148\]</div>
+      <div class="m">\[\X{PW}_C = -660{,}000 + 133{,}500\,(P/A, 10\%, 10) = \$160{,}304\]</div>
+    </li>
+    <li class="step">
+      <h4>بطريقة AW</h4>
+      <p class="why"><b class="lyh">ليش ما نضرب التوفير بعامل؟</b> لأنه أصلاً سنوي. الاستثمار بس نحوله لسنوي بـ $(A/P)$.</p>
+      <div class="m">\[\Y{AW}_A = -390{,}000\,(A/P, 10\%, 10) + 69{,}000 = \$5{,}547\]</div>
+      <div class="m">\[\Y{AW}_B = -920{,}000\,(A/P, 10\%, 10) + 167{,}000 = \$17{,}316\]</div>
+      <div class="m">\[\Y{AW}_C = -660{,}000\,(A/P, 10\%, 10) + 133{,}500 = \$26{,}118\]</div>
+    </li>
+    <li class="step">
+      <h4>بطريقة FW</h4>
+      <div class="m wide">\[\Z{FW}_A = -390{,}000\,(F/P, 10\%, 10) + 69{,}000\,(F/A, 10\%, 10) = \$88{,}138\]</div>
+      <div class="m narrow">\[\begin{aligned}\Z{FW}_A &= -390{,}000\,(F/P, 10\%, 10) \\ &\quad + 69{,}000\,(F/A, 10\%, 10) = \$88{,}138\end{aligned}\]</div>
+      <div class="m">\[\Z{FW}_B = \$275{,}342 \qquad \Z{FW}_C = \$415{,}801\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$C \succ B \succ A$ بالثلاث طرق ← نختار $C$</div>
+      <p class="sanity">✔️ $B$ أغلى استثمار وأكبر توفير، بس $C$ يفوز. والسبب: $B - C$ يحتاج 260,000 زيادة ويوفر 33,500 بالسنة بس، و $-260{,}000 + 33{,}500(6.1446) = -54{,}156 &lt; 0$.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 04 فترة الدراسة ================= -->
+<section class="card" id="study" data-num="04" data-nav="فترة الدراسة|Study period">
+  <h2>تحديد فترة الدراسة</h2>
+  <p class="sub">ما تقدر تقارن شي يعيش 4 سنين بشي يعيش 6 سنين على طول</p>
+  <p>فترة الدراسة (Study period أو Planning horizon) هي المدة اللي نقارن عليها البدائل، ولازم تناسب القرار. البدائل ممكن تكون <b>أعمارها متساوية</b> (فترة الدراسة = هالعمر)، أو <b>مختلفة</b> وواحد منها على الأقل ما يطابق فترة الدراسة. والأعمار المتساوية سهلة، وهي اللي استخدمناها في الأمثلة اللي فاتت.</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأن $PW$ على عمر أطول يجمع سنين أكثر من التكاليف أو الأرباح. فالمقارنة تصير ظالمة لو كل بديل على مدة.</p></div>
+    <div><h4>صورة من الواقع</h4><p>تقارن جزمة 200 ريال تعيش سنة، بجزمة 500 تعيش 3 سنين. ما تقارن 200 بـ 500، تقارن تكلفة السنة.</p></div>
+    <div><h4>من وين جا؟</h4><p>لازم كل البدائل تغطي نفس الحاجة لنفس المدة. فإما نكرر البدائل لين تتساوى، أو نقطعها عند مدة وحدة.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>كل ما الأعمار مختلفة.</p></div>
+  </div>
+  <h3>طريقتين للأعمار المختلفة</h3>
+  <div class="grid-2">
+    <div class="tile y"><div class="t-name">افتراض التكرار (Repeatability)</div><div class="t-desc">فترة الدراسة مفتوحة، أو مضاعف مشترك لأعمار البدائل. ونفترض إن اللي صار في عمر البديل الأول بيتكرر في كل بديل جديد يجي مكانه.</div></div>
+    <div class="tile z"><div class="t-name">افتراض الإنهاء المشترك (Coterminated)</div><div class="t-desc">فترة دراسة محددة ونفسها لكل البدائل، ونعدل التدفقات عشان كل بديل يغطي الحاجة طول الفترة (مثلاً قيمة بيع لو انقطع بدري).</div></div>
+  </div>
+  <div class="callout key"><strong>🔑 الأعمار المتساوية:</strong> ما نحتاج أي تعديل. نقارن القيمة المكافئة ($PW$ أو $FW$ أو $AW$) عند MARR مباشرة، والقرار نفسه بأي طريقة.</div>
+</section>
+
+<!-- مثال 7 -->
+<section class="card" id="ex7" data-nav="مثال 7|Ex 7">
+  <div class="ex-head"><span class="ex-badge">مثال 7</span><h2>أربع بدائل بأعمار متساوية</h2></div>
+  <div class="tags"><span class="tag">Comparing MEAs with equal lives</span><span class="tag">PW = AW</span></div>
+  <p>بـ MARR = 12%، اختار من البدائل المتنافية:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>بالدولار</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th></tr>
+    <tr><td>الاستثمار</td><td class="n">−150,000</td><td class="n">−85,000</td><td class="n">−75,000</td><td class="n">−120,000</td></tr>
+    <tr><td>الإيراد السنوي</td><td class="n">28,000</td><td class="n">16,000</td><td class="n">15,000</td><td class="n">22,000</td></tr>
+    <tr><td>المصاريف السنوية</td><td class="n">−1,000</td><td class="n">−550</td><td class="n">−500</td><td class="n">−700</td></tr>
+    <tr><td>قيمة البيع</td><td class="n">20,000</td><td class="n">10,000</td><td class="n">6,000</td><td class="n">11,000</td></tr>
+    <tr><td>العمر (سنين)</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+  </table></div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">أربع بدائل استثمار، كلها 10 سنين، ولكل واحد إيراد ومصاريف وقيمة بيع.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">الأفضل، بـ $PW$ وبعدين نتأكد بـ $AW$.</span></li>
+      <li><b>ليش الخطوة الأولى طرح؟</b><span class="why">الإيراد والمصاريف كلهم سنويين ونفس العامل، فنطرحهم أول ونشتغل بالصافي: $A$ = 27,000، و $B$ = 15,450، و $C$ = 14,500، و $D$ = 21,300.</span></li>
+      <li><b>الخطة</b><span class="why">الصافي ← $PW = -I + \text{net}(P/A) + S(P/F)$ ← $AW$ ← الترتيب.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>بطريقة PW</h4>
+      <div class="m wide">\[\X{PW}_A = -150{,}000 + 27{,}000\,(P/A, 12\%, 10) + 20{,}000\,(P/F, 12\%, 10) = 8{,}995\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_A &= -150{,}000 + 27{,}000\,(P/A, 12\%, 10) \\ &\quad + 20{,}000\,(P/F, 12\%, 10) = 8{,}995\end{aligned}\]</div>
+      <div class="m wide">\[\X{PW}_B = -85{,}000 + 15{,}450\,(P/A, 12\%, 10) + 10{,}000\,(P/F, 12\%, 10) = 5{,}516\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_B &= -85{,}000 + 15{,}450\,(P/A, 12\%, 10) \\ &\quad + 10{,}000\,(P/F, 12\%, 10) = 5{,}516\end{aligned}\]</div>
+      <div class="m wide">\[\X{PW}_C = -75{,}000 + 14{,}500\,(P/A, 12\%, 10) + 6{,}000\,(P/F, 12\%, 10) = 8{,}860\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_C &= -75{,}000 + 14{,}500\,(P/A, 12\%, 10) \\ &\quad + 6{,}000\,(P/F, 12\%, 10) = 8{,}860\end{aligned}\]</div>
+      <div class="m wide">\[\X{PW}_D = -120{,}000 + 21{,}300\,(P/A, 12\%, 10) + 11{,}000\,(P/F, 12\%, 10) = 3{,}891\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}_D &= -120{,}000 + 21{,}300\,(P/A, 12\%, 10) \\ &\quad + 11{,}000\,(P/F, 12\%, 10) = 3{,}891\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4>بطريقة AW</h4>
+      <p class="why"><b class="lyh">ليش لازم يطلع نفس الترتيب؟</b> لأن $AW_j = PW_j\,(A/P, 12\%, 10)$، ونفس العامل 0.1770 يضرب الأربعة.</p>
+      <div class="m">\[\Y{AW}_A = \$1{,}592 \quad \Y{AW}_B = \$976 \quad \Y{AW}_C = \$1{,}568 \quad \Y{AW}_D = \$689\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$A \succ C \succ B \succ D$ ← نختار $A$ (و $C$ قريب منه)</div>
+      <p class="sanity">✔️ $8{,}995 \times 0.1770 = 1{,}592$ ✓. و $C$ قريب من $A$ لأنه يحتاج نص الاستثمار تقريباً بربح أقل. والفرق $A - C$ يعطي $PW = 8{,}995 - 8{,}860 = 135$ بس، يعني الـ 75,000 الزيادة تكسب أكثر من 12% بشوي.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 8 -->
+<section class="card" id="ex8" data-nav="مثال 8|Ex 8">
+  <div class="ex-head"><span class="ex-badge">مثال 8</span><h2>أي مكبس؟ (مثال 6.4)</h2></div>
+  <div class="tags"><span class="tag">Example 6.4</span><span class="tag">4 بدائل</span><span class="tag">Δ خطوة خطوة</span></div>
+  <p>شركة بتركب مكبس قوالب بلاستيك آلي، وعندها أربع مكابس:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>بالدولار</th><th class="n">P1</th><th class="n">P2</th><th class="n">P3</th><th class="n">P4</th></tr>
+    <tr><td>الاستثمار</td><td class="n">24,000</td><td class="n">30,400</td><td class="n">49,600</td><td class="n">52,000</td></tr>
+    <tr><td>العمر (سنين)</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">5</td></tr>
+    <tr><td>الكهرباء</td><td class="n">2,720</td><td class="n">2,720</td><td class="n">4,800</td><td class="n">5,040</td></tr>
+    <tr><td>العمالة</td><td class="n">26,400</td><td class="n">24,000</td><td class="n">16,800</td><td class="n">14,800</td></tr>
+    <tr><td>الصيانة</td><td class="n">1,600</td><td class="n">1,800</td><td class="n">2,600</td><td class="n">2,000</td></tr>
+    <tr><td>ضرائب وتأمين</td><td class="n">480</td><td class="n">608</td><td class="n">992</td><td class="n">1,040</td></tr>
+    <tr><td><b>المصاريف الكلية</b></td><td class="n">31,200</td><td class="n">29,128</td><td class="n">25,192</td><td class="n">22,880</td></tr>
+  </table></div>
+  <p>كل مكبس يطلع 120,000 وحدة سليمة بالسنة وكلها تنباع بـ <span dir="ltr">\$0.375</span> للوحدة، وما له قيمة بيع في نهاية عمره. فترة الدراسة 5 سنين، وأي رأس مال زيادة لازم يكسب 10% على الأقل. أي مكبس نختار؟</p>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">أربع بدائل بنفس العمر ونفس الإنتاج، فالإيراد نفسه للكل. اللي يختلف الاستثمار والمصاريف.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">أفضل مكبس.</span></li>
+      <li><b>ليش «أي رأس مال زيادة لازم يكسب 10%»؟</b><span class="why">هذي صياغة ثانية لـ MARR = 10%، وتلمح للتحليل الإضافي: كل خطوة لمكبس أغلى لازم تبرر نفسها.</span></li>
+      <li><b>الخطة</b><span class="why">الإيراد السنوي ← الصافي لكل مكبس ← رتب حسب الاستثمار ← $PW_\Delta$ خطوة خطوة ← تأكد بـ $PW$ لكل واحد.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>الإيراد والصافي</h4>
+      <p class="why"><b class="lyh">ليش نحسب الإيراد ونحن نعرف إنه نفسه؟</b> عشان نتأكد إن الأساس ($P1$) نفسه مقبول. لو كان الإيراد صغير، ممكن ولا مكبس يستاهل.</p>
+      <div class="m">\[R = 120{,}000 \times \$0.375 = \$45{,}000\ \text{per year}\]</div>
+      <div class="m">\[\text{net: } P1 = 13{,}800,\ \ P2 = 15{,}872,\ \ P3 = 19{,}808,\ \ P4 = 22{,}120\]</div>
+    </li>
+    <li class="step">
+      <h4>الأساس P1</h4>
+      <div class="m">\[\X{PW}_{P1} = -24{,}000 + 13{,}800\,(3.7908) = 28{,}313 \ \ge 0\]</div>
+    </li>
+    <li class="step">
+      <h4>P2 − P1</h4>
+      <p class="why"><b class="lyh">ليش نطرح الصافي؟</b> الفرق السنوي هو التوفير في المصاريف: $31{,}200 - 29{,}128 = 2{,}072$.</p>
+      <div class="m">\[\X{PW}_{P2-P1} = -6{,}400 + 2{,}072\,(3.7908) = 1{,}455 \ \ge 0 \ \Rightarrow\ P2\]</div>
+    </li>
+    <li class="step">
+      <h4>P3 − P2</h4>
+      <div class="m">\[\X{PW}_{P3-P2} = -19{,}200 + 3{,}936\,(3.7908) = -4{,}279 \ &lt; 0 \ \Rightarrow\ \text{keep } P2\]</div>
+    </li>
+    <li class="step">
+      <h4>P4 − P2</h4>
+      <p class="why"><b class="lyh">ليش نقارن بـ P2 مو P3؟</b> لأن P3 خسر، فالأساس لسا P2. نقارن دايم بالفايز الحالي.</p>
+      <div class="m">\[\X{PW}_{P4-P2} = -21{,}600 + 6{,}248\,(3.7908) = 2{,}085 \ \ge 0 \ \Rightarrow\ P4\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">نختار $P4$</div>
+      <p class="sanity">✔️ بـ $PW$ مباشرة: $P1 = 28{,}313$، و $P2 = 29{,}768$، و $P3 = 25{,}488$، و $P4 = 31{,}852$. أكبرها $P4$، نفس الجواب. و $P3$ هو اللي يوضح ليش لازم نقارن بالفايز الحالي.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 05 معدلات العائد ================= -->
+<section class="card" id="irr" data-num="05" data-nav="معدلات العائد|IRR">
+  <h2>المقارنة بمعدلات العائد</h2>
+  <p class="sub">طريقة مشهورة، وفيها فخ</p>
+  <p>السلايدات تقول إن العائد على الاستثمار (معدل العائد) مقياس مشهور لأداء الاستثمار. بس <b>اختيار البديل اللي عنده أكبر معدل عائد ممكن يوصلك لقرار غلط</b>: لا تقارن IRR بديل بـ IRR بديل ثاني. المقارنة الصحيحة الوحيدة: IRR مقابل MARR.</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأن الناس تحب النسب، وأول شي يجي في البال «خذ صاحب أعلى نسبة». وهذا ممكن يخسرك فلوس.</p></div>
+    <div><h4>صورة من الواقع</h4><p>تكسب 50% على 100 ريال (50 ريال)، أو 20% على 10,000 ريال (2,000 ريال). النسبة الأعلى مو دايم الفلوس الأكثر.</p></div>
+    <div><h4>من وين جا؟</h4><p>نفس منطق البديل الأساسي: الأساس لازم عائده أكبر من MARR، والاستثمار الزيادة في البدائل الثانية لازم <b>هو نفسه</b> يكسب عائد مقبول على هالزيادة.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>لما السؤال يعطيك أو يطلب معدلات عائد. وتقارن $\text{IRR}_\Delta$ بـ MARR.</p></div>
+  </div>
+  <div class="m big">\[\text{IRR}_{B-A} \ge \text{MARR} \ \Rightarrow\ \text{choose } B\]</div>
+  <h3>مثال 6.1 بمعدلات العائد</h3>
+  <p>نرجع لـ $A$ (−60,000، و +22,000 لمدة 4 سنين) و $B$ (−73,000، و +26,225). IRR هو النسبة اللي تخلي $PW = 0$:</p>
+  <div class="m">\[\text{IRR}_A \approx 17.3\% \qquad \text{IRR}_B \approx 16.3\% \qquad \text{IRR}_{B-A} \approx 11.4\%\]</div>
+  <div class="callout warn"><strong>⚠️ الفخ بالأرقام:</strong> $A$ عائده أعلى، بس في مثال 3 طلع $B$ هو الأحسن. السبب: الـ 13,000 الزيادة في $B$ تكسب 11.4%، وهذا أكبر من MARR = 10%. فالزيادة مبررة ونختار $B$. نفس جواب $PW_{B-A} = 393 \ge 0$.</div>
+</section>
+
+<!-- ================= الطريقة ================= -->
+<section class="card" id="method" data-num="✔" data-nav="الطريقة|Method">
+  <h2>طريقة حل مسائل الفصل 6</h2>
+  <p class="sub">كذا خيار، وواحد بس ينختار</p>
+  <ol class="recipe">
+    <li><b>استثمار ولا تكلفة؟</b><span class="why">فيه إيراد أو توفير موجب ← استثمار (لازم $PW \ge 0$). كله سالب ← تكلفة (نختار الأقرب للصفر).</span></li>
+    <li><b>الأعمار متساوية؟</b><span class="why">إيه ← قارن $PW$ أو $AW$ أو $FW$ مباشرة. لا ← التكرار ($AW$ على عمر كل واحد) أو فترة دراسة محددة مع قيمة البيع وقتها.</span></li>
+    <li><b>احسب لكل بديل</b><span class="why">نفس العوامل للكل لو نفس العمر، فاحسبها مرة وحدة.</span></li>
+    <li><b>اختار الأكبر</b><span class="why">أكبر $PW$ (أو $AW$ أو $FW$). وفي بدائل التكلفة الأكبر = الأقل سالبية.</span></li>
+    <li><b>لو السؤال عن الزيادة أو عن IRR</b><span class="why">رتب حسب الاستثمار، وقيّم الفرق مع الفايز الحالي: $PW_\Delta \ge 0$ أو $\text{IRR}_\Delta \ge \text{MARR}$.</span></li>
+  </ol>
+  <div class="callout good"><strong>✅ افحص جوابك</strong>
+    <ul class="checks">
+      <li>$PW_B - PW_A$ لازم يساوي $PW$ لعمود الفرق (مع فرق تقريب بسيط).</li>
+      <li>الترتيب بـ $PW$ و $AW$ و $FW$ لازم يكون نفسه لما الأعمار متساوية.</li>
+      <li>في بدائل التكلفة $PW$ سالب طبيعي، مو معناه نرفض.</li>
+      <li>لا تختار صاحب أعلى IRR، ولا صاحب أكبر استثمار، ولا صاحب أكبر ربح سنوي. اختار بالقاعدة.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<script src="econ.js?v=4"></script>
+<script src="nav.js"></script>
+</body>
+</html>

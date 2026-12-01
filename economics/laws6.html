@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقة قوانين الفصل ٦ · الاقتصاد الهندسي</title>
+<meta name="description" content="Chapter 6 formula sheet · Comparison and selection among alternatives: every formula, each symbol in English and Arabic, and worked examples in English with an Arabic translation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="laws.css?v=3">
+<script src="../site.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="laws.js?v=3"></script>
+</head>
+<body>
+<header class="lw-top">
+  <div class="lw-bar">
+    <div class="crumb"><a href="index.html">الاقتصاد الهندسي</a><span class="dot">·</span><b>الفصل ٦</b><span class="dot">·</span><span>ورقة القوانين</span></div>
+    <div class="bar-end">
+      <div class="legend" aria-label="ألوان الرموز"><span class="lg x"><i></i>\(PW\) القيمة الحالية</span><span class="lg y"><i></i>\(AW\) القيمة السنوية</span><span class="lg z"><i></i>\(FW,\ \Delta\) المستقبلية والفرق</span></div>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="الوضع الليلي" title="المظهر">◐</button>
+    </div>
+  </div>
+  <nav class="mode-tabs" aria-label="الشرح أو القوانين أو الاختبار"><a href="lecture6.html">📖 الشرح</a><span class="on" aria-current="page">📐 القوانين</span><a href="quiz6.html">🧠 الاختبار</a></nav>
+  <nav class="lw-tabs" aria-label="الفصول"><a class="tab" href="laws2.html">الفصل ٢ <small dir="ltr" lang="en">Ch 2</small></a><a class="tab" href="laws4-1.html">الفصل ٤ (١) <small dir="ltr" lang="en">Ch 4 · Part 1</small></a><a class="tab" href="laws4-2.html">الفصل ٤ (٢) <small dir="ltr" lang="en">Ch 4 · Part 2</small></a><a class="tab" href="laws5.html">الفصل ٥ <small dir="ltr" lang="en">Ch 5</small></a><a class="tab on" href="laws6.html" aria-current=page>الفصل ٦ <small dir="ltr" lang="en">Ch 6</small></a></nav>
+</header>
+
+<main class="lw-wrap">
+<section class="hero">
+  <div class="hero-t">
+    <span class="pill">ورقة القوانين · الفصل ٦</span>
+    <h1>قوانين المقارنة والاختيار بين البدائل</h1>
+    <p class="sub">بدائل الاستثمار وبدائل التكلفة، ونفس الترتيب بـ PW و AW و FW، والتحليل الإضافي Δ، وقاعدة معدل العائد، والأعمار المختلفة.</p>
+    <p class="sub-en" dir="ltr" lang="en">Chapter 6 formula sheet · Comparison and selection among alternatives</p>
+    <div class="stats"><span><b>٦</b> قوانين</span><span><b>١٤</b> مثال محلول</span><span>بالإنجليزي + ترجمة عربي</span></div>
+  </div>
+  <div class="hero-card">\[\X{PW}_{B-A}(\text{MARR}) \ge 0 \ \Rightarrow\ \text{choose } B\]</div>
+</section>
+
+<div class="cta-row">
+<a class="quiz-cta" href="quiz6.html">
+  <span class="qc-ic" aria-hidden="true">🧠</span>
+  <span class="qc-t"><b>اختبر نفسك: أي قانون تستخدم؟</b><small>30 سؤال سيناريو بالإنجليزي مع زر ترجمة · بدون خيارات · زر جواب وعداد نقاط</small></span>
+  <span class="qc-go">ابدأ الاختبار ←</span>
+</a>
+<a class="quiz-cta keys-cta" href="keys6.html">
+  <span class="qc-ic" aria-hidden="true">🔑</span>
+  <span class="qc-t"><b>الكلمات المفتاحية</b><small>وش الكلمات في السؤال اللي تقولك أي قانون؟ بالإنجليزي والعربي، مع خريطة سريعة</small></span>
+  <span class="qc-go">افتحها ←</span>
+</a>
+</div>
+
+<div class="view" role="group" aria-label="لغة الأمثلة">
+  <span class="view-l">اعرض:</span>
+  <button type="button" data-view="both" class="on">الاثنين</button>
+  <button type="button" data-view="en" dir="ltr" lang="en">English</button>
+  <button type="button" data-view="ar">عربي</button>
+  <button type="button" class="print" onclick="window.print()">🖨️ <span class="hide-sm">طباعة</span></button>
+</div>
+
+<section class="index" id="index">
+  <h2>الفهرس <span dir="ltr" lang="en">Index</span></h2>
+  <div class="ix-grid"><a class="ix" href="#invest"><span class="ix-n">١</span><b>بدائل الاستثمار: أكبر PW</b><small dir="ltr" lang="en">Investment alternatives: largest PW</small><span class="ix-m">\(\max PW_j\)</span></a><a class="ix" href="#cost"><span class="ix-n">٢</span><b>بدائل التكلفة: PW الأقرب للصفر</b><small dir="ltr" lang="en">Cost alternatives: PW closest to zero</small><span class="ix-m">\(\min |PW_j|\)</span></a><a class="ix" href="#awfw"><span class="ix-n">٣</span><b>نفس الاختيار بـ AW أو FW</b><small dir="ltr" lang="en">Same choice by AW or FW (equal lives)</small><span class="ix-m">\(\max AW_j\)</span></a><a class="ix" href="#incr"><span class="ix-n">٤</span><b>التحليل الإضافي (الفرق Δ)</b><small dir="ltr" lang="en">Incremental analysis (Δ investment)</small><span class="ix-m">\(PW_{B-A} \ge 0\)</span></a><a class="ix" href="#irr"><span class="ix-n">٥</span><b>قاعدة معدل العائد (IRR الإضافي)</b><small dir="ltr" lang="en">Rate-of-return rule (incremental IRR)</small><span class="ix-m">\(IRR_{\Delta} \ge MARR\)</span></a><a class="ix" href="#lives"><span class="ix-n">٦</span><b>الأعمار المختلفة وفترة الدراسة</b><small dir="ltr" lang="en">Unequal lives: study period</small><span class="ix-m">\(AW_j \text{ over } N_j\)</span></a></div>
+</section>
+
+<section class="law" id="invest">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">١</span>
+  <div class="law-t"><h2>بدائل الاستثمار: أكبر PW</h2><p class="law-en" dir="ltr" lang="en">Law 1 · Investment alternatives: largest PW</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq wide big">\[\text{choose } \max_j \X{PW}_j(\text{MARR}), \qquad \X{PW}_j \ge 0\]</div><div class="eq narrow big">\[\begin{gathered}\text{choose } \max_j \X{PW}_j(\text{MARR}) \\ \X{PW}_j \ge 0\end{gathered}\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(j\)</td><td class="en" dir="ltr" lang="en">One of the mutually exclusive alternatives (A, B, C…)</td><td class="ar">بديل من البدائل المتنافية (<bdi dir="ltr" class=nw>A</bdi>، <bdi dir="ltr" class=nw>B</bdi>، <bdi dir="ltr" class=nw>C</bdi>…)</td></tr><tr><td class="s">\(\X{PW}_j\)</td><td class="en" dir="ltr" lang="en">Present worth of alternative j at the MARR</td><td class="ar">القيمة الحالية للبديل <bdi dir="ltr" class=nw>j</bdi> عند <bdi dir="ltr" class=nw>MARR</bdi></td></tr><tr><td class="s">\(\text{MARR}\)</td><td class="en" dir="ltr" lang="en">Minimum attractive rate of return</td><td class="ar">أقل معدل عائد مقبول</td></tr><tr><td class="s">\(\text{MEA}\)</td><td class="en" dir="ltr" lang="en">Mutually exclusive alternatives: picking one rules out the others</td><td class="ar">بدائل متنافية: اختيارك لواحد يلغي الباقي</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">You must pick ONE of several projects that each need an investment and bring positive cash flows (revenue or savings), all with the same life. Each must have PW ≥ 0 to be attractive; choose the largest PW.</p><p class="ar ">لازم تختار واحد بس من كذا مشروع، كل واحد يحتاج استثمار ويجيب تدفقات موجبة (إيراد أو توفير)، وكلهم بنفس العمر. كل واحد لازم <bdi dir="ltr" class=nw>PW</bdi> حقه ≥ <bdi dir="ltr" class=nw>0</bdi> عشان يكون جذاب، وتختار أكبر <bdi dir="ltr" class=nw>PW</bdi>.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">The largest PW is not always the largest investment: compare the PW numbers, not the price tags.</p><p class="ar ">أكبر <bdi dir="ltr" class=nw>PW</bdi> مو دايم أكبر استثمار: قارن أرقام <bdi dir="ltr" class=nw>PW</bdi>، مو الأسعار.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>البديلين <bdi dir="ltr" class=nw>A</bdi> و <bdi dir="ltr" class=nw>B</bdi></b> <span dir="ltr" lang="en">Alternatives A and B</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 10%, life 5 years. A: invest $100,000, net $34,000 a year. B: invest $125,000, net $41,000 a year. Which is better?</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 10%</bdi> والعمر <bdi dir="ltr" class=nw>5</bdi> سنين. <bdi dir="ltr" class=nw>A</bdi>: استثمار <bdi dir="ltr" class=nw>100,000$</bdi> وصافي <bdi dir="ltr" class=nw>34,000$</bdi> بالسنة. <bdi dir="ltr" class=nw>B</bdi>: استثمار <bdi dir="ltr" class=nw>125,000$</bdi> وصافي <bdi dir="ltr" class=nw>41,000$</bdi> بالسنة. أيهم أحسن؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Same factor for both:</p><p class="ar ">نفس العامل للاثنين:</p><div class="eq ">\[(P/A, 10\%, 5) = 3.7908\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW of each:</p><p class="ar "><bdi dir="ltr" class=nw>PW</bdi> لكل واحد:</p><div class="eq wide ">\[\X{PW}_A = -100{,}000 + 34{,}000(3.7908) = 28{,}887,\qquad \X{PW}_B = -125{,}000 + 41{,}000(3.7908) = 30{,}423\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_A &= -100{,}000 + 34{,}000(3.7908) = 28{,}887 \\ \X{PW}_B &= -125{,}000 + 41{,}000(3.7908) = 30{,}423\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Both are attractive (PW &gt; 0), but B has the larger PW ($30,423): choose B.</p><p class="ar ">الجواب: الاثنين جذابين <bdi dir="ltr" class=nw>(PW &gt; 0)</bdi>، بس <bdi dir="ltr" class=nw>B</bdi> أكبر <bdi dir="ltr" class=nw>PW (30,423$)</bdi>: نختار <bdi dir="ltr" class=nw>B</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>كاونترات تسجيل الوصول (مثال <bdi dir="ltr" class=nw>6.3</bdi>)</b> <span dir="ltr" lang="en">Automated check-in counters (Example 6.3)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 10%, 10 years, zero market values. A: $390,000 and $69,000 a year. B: $920,000 and $167,000. C: $660,000 and $133,500. Choose by PW.</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 10%</bdi> و <bdi dir="ltr" class=nw>10</bdi> سنين وبدون قيمة بيع. <bdi dir="ltr" class=nw>A: 390,000$</bdi> و <bdi dir="ltr" class=nw>69,000$</bdi> بالسنة. <bdi dir="ltr" class=nw>B: 920,000$</bdi> و <bdi dir="ltr" class=nw>167,000$. C: 660,000$</bdi> و <bdi dir="ltr" class=nw>133,500$</bdi>. اختار بـ <bdi dir="ltr" class=nw>PW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factor:</p><p class="ar ">العامل:</p><div class="eq ">\[(P/A, 10\%, 10) = 6.1446\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW = −I + R(P/A):</p><p class="ar "><bdi dir="ltr" class=nw>PW = −I + R(P/A)</bdi>:</p><div class="eq ">\[\X{PW}:\quad \text{A}: 33{,}977,\quad \text{B}: 106{,}148,\quad \text{C}: 160{,}304\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: C has the largest PW ($160,304): C ≻ B ≻ A.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>C</bdi> عنده أكبر <bdi dir="ltr" class=nw>PW (160,304$): C</bdi> ≻ <bdi dir="ltr" class=nw>B</bdi> ≻ <bdi dir="ltr" class=nw>A</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٣ · <span dir="ltr" lang="en">Example 3</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>الأرخص يفوز</b> <span dir="ltr" lang="en">The cheaper option wins</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 12%, 6 years. X: 50,000 SAR, net 14,000 SAR a year. Y: 80,000 SAR, net 21,000 SAR a year. Which one?</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 12%</bdi> و <bdi dir="ltr" class=nw>6</bdi> سنين. <bdi dir="ltr" class=nw>X: 50,000</bdi> ريال وصافي <bdi dir="ltr" class=nw>14,000</bdi> ريال بالسنة. <bdi dir="ltr" class=nw>Y: 80,000</bdi> ريال وصافي <bdi dir="ltr" class=nw>21,000</bdi> ريال بالسنة. أيهم؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factor:</p><p class="ar ">العامل:</p><div class="eq ">\[(P/A, 12\%, 6) = 4.1114\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW of each:</p><p class="ar "><bdi dir="ltr" class=nw>PW</bdi> لكل واحد:</p><div class="eq wide ">\[\X{PW}_X = -50{,}000 + 14{,}000(4.1114) = 7{,}560,\qquad \X{PW}_Y = -80{,}000 + 21{,}000(4.1114) = 6{,}339\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_X &= -50{,}000 + 14{,}000(4.1114) = 7{,}560 \\ \X{PW}_Y &= -80{,}000 + 21{,}000(4.1114) = 6{,}339\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Choose X (PW 7,560 SAR). Y earns more per year, but its extra 30,000 SAR is not worth it at 12%.</p><p class="ar ">الجواب: نختار <bdi dir="ltr" class=nw>X (PW = 7,560</bdi> ريال). <bdi dir="ltr" class=nw>Y</bdi> يجيب أكثر بالسنة، بس الـ <bdi dir="ltr" class=nw>30,000</bdi> ريال الزيادة ما تستاهل بـ <bdi dir="ltr" class=nw>12%</bdi>.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="cost">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٢</span>
+  <div class="law-t"><h2>بدائل التكلفة: PW الأقرب للصفر</h2><p class="law-en" dir="ltr" lang="en">Law 2 · Cost alternatives: PW closest to zero</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq big">\[\text{choose } \max_j \X{PW}_j \ \ (\text{all } \X{PW}_j < 0)\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\X{PW}_j\)</td><td class="en" dir="ltr" lang="en">Present worth of alternative j: negative, because it is all costs</td><td class="ar">القيمة الحالية للبديل <bdi dir="ltr" class=nw>j</bdi>: سالبة لأنها كلها تكاليف</td></tr><tr><td class="s">\(\max_j \X{PW}_j\)</td><td class="en" dir="ltr" lang="en">The largest PW = the least negative = the smallest absolute value</td><td class="ar">أكبر <bdi dir="ltr" class=nw>PW</bdi> = الأقل سالبية = أصغر قيمة مطلقة</td></tr><tr><td class="s">\(S\)</td><td class="en" dir="ltr" lang="en">A possible positive market value at the end</td><td class="ar">قيمة بيع موجبة ممكن تكون بالنهاية</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">All alternatives give the same service and you only know their costs (all cash flows negative, except maybe a resale value at the end). Choose the one with the PW closest to zero, i.e. the cheapest in today's money.</p><p class="ar ">كل البدائل تعطي نفس الخدمة وتعرف تكاليفها بس (كل التدفقات سالبة، إلا يمكن قيمة بيع بالنهاية). اختار اللي <bdi dir="ltr" class=nw>PW</bdi> حقه أقرب للصفر، يعني الأرخص بفلوس اليوم.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">Here PW &lt; 0 does NOT mean reject: the service is needed anyway, so you just pick the cheapest.</p><p class="ar ">هنا <bdi dir="ltr" class=nw>PW &lt; 0</bdi> ما يعني نرفض: الخدمة لازمة على كل حال، فنختار الأرخص بس.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>البديلين <bdi dir="ltr" class=nw>C</bdi> و <bdi dir="ltr" class=nw>D</bdi></b> <span dir="ltr" lang="en">Alternatives C and D</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 12%, life 4 years. C: invest $80,000, expenses $25,000 a year. D: invest $60,000, expenses $30,000 a year. Which is cheaper?</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 12%</bdi> والعمر <bdi dir="ltr" class=nw>4</bdi> سنين. <bdi dir="ltr" class=nw>C</bdi>: استثمار <bdi dir="ltr" class=nw>80,000$</bdi> ومصاريف <bdi dir="ltr" class=nw>25,000$</bdi> بالسنة. <bdi dir="ltr" class=nw>D</bdi>: استثمار <bdi dir="ltr" class=nw>60,000$</bdi> ومصاريف <bdi dir="ltr" class=nw>30,000$</bdi> بالسنة. أيهم أرخص؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factor:</p><p class="ar ">العامل:</p><div class="eq ">\[(P/A, 12\%, 4) = 3.0373\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW of each:</p><p class="ar "><bdi dir="ltr" class=nw>PW</bdi> لكل واحد:</p><div class="eq wide ">\[\X{PW}_C = -80{,}000 - 25{,}000(3.0373) = -155{,}932,\qquad \X{PW}_D = -60{,}000 - 30{,}000(3.0373) = -151{,}119\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_C &= -80{,}000 - 25{,}000(3.0373) = -155{,}932 \\ \X{PW}_D &= -60{,}000 - 30{,}000(3.0373) = -151{,}119\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: D has the larger (less negative) PW: choose D, it costs less.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>D</bdi> عنده <bdi dir="ltr" class=nw>PW</bdi> أكبر (أقل سالبية): نختار <bdi dir="ltr" class=nw>D</bdi> لأنه أرخص.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>بديلين التكلفة <bdi dir="ltr" class=nw>C</bdi> و <bdi dir="ltr" class=nw>D</bdi> (مثال <bdi dir="ltr" class=nw>6.2</bdi>)</b> <span dir="ltr" lang="en">Cost alternatives C and D (Example 6.2)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Over 3 years at a MARR of 10%: C costs $380,000 then $38,100, $39,100, $40,100. D costs $415,000 then $27,400 a year, and sells for $26,000 at the end. Choose.</p><p class="ar ">على <bdi dir="ltr" class=nw>3</bdi> سنين و <bdi dir="ltr" class=nw>MARR = 10%: C</bdi> يكلف <bdi dir="ltr" class=nw>380,000$</bdi> وبعدها <bdi dir="ltr" class=nw>38,100$</bdi> و <bdi dir="ltr" class=nw>39,100$</bdi> و <bdi dir="ltr" class=nw>40,100$. D</bdi> يكلف <bdi dir="ltr" class=nw>415,000$</bdi> وبعدها <bdi dir="ltr" class=nw>27,400$</bdi> بالسنة، وينباع بـ <bdi dir="ltr" class=nw>26,000$</bdi> بالنهاية. اختار.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">C, year by year (uneven costs):</p><p class="ar "><bdi dir="ltr" class=nw>C</bdi> سنة سنة (التكاليف مو متساوية):</p><div class="eq wide ">\[\X{PW}_C = -380{,}000 - 38{,}100(0.9091) - 39{,}100(0.8264) - 40{,}100(0.7513) = -477{,}076\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_C &= -380{,}000 - 38{,}100(0.9091) \\ &\quad - 39{,}100(0.8264) - 40{,}100(0.7513) \\ &= -477{,}076\end{aligned}\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">D, with the resale value:</p><p class="ar "><bdi dir="ltr" class=nw>D</bdi> مع قيمة البيع:</p><div class="eq wide ">\[\X{PW}_D = -415{,}000 - 27{,}400(2.4869) + 26{,}000(0.7513) = -463{,}607\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_D &= -415{,}000 - 27{,}400(2.4869) \\ &\quad + 26{,}000(0.7513) = -463{,}607\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: PW<sub>D</sub> = -463,607 is closer to zero than PW<sub>C</sub> = -477,076: choose D.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>PW<sub>D</sub> = -463,607</bdi> أقرب للصفر من <bdi dir="ltr" class=nw>PW<sub>C</sub> = -477,076</bdi>: نختار <bdi dir="ltr" class=nw>D</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٣ · <span dir="ltr" lang="en">Example 3</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>أي فرن؟ <bdi dir="ltr" class=nw>(Pause and solve)</bdi></b> <span dir="ltr" lang="en">Which furnace? (Pause and solve)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 15%, 10 years, no market values. F1: $110,000 and $53,800 a year. F2: $125,000 and $51,625. F3: $138,000 and $45,033. Choose.</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 15%</bdi> و <bdi dir="ltr" class=nw>10</bdi> سنين وبدون قيمة بيع. <bdi dir="ltr" class=nw>F1: 110,000$</bdi> و <bdi dir="ltr" class=nw>53,800$</bdi> بالسنة. <bdi dir="ltr" class=nw>F2: 125,000$</bdi> و <bdi dir="ltr" class=nw>51,625$. F3: 138,000$</bdi> و <bdi dir="ltr" class=nw>45,033$</bdi>. اختار.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factor:</p><p class="ar ">العامل:</p><div class="eq ">\[(P/A, 15\%, 10) = 5.0188\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW = −I − E(P/A):</p><p class="ar "><bdi dir="ltr" class=nw>PW = −I − E(P/A)</bdi>:</p><div class="eq wide ">\[\X{PW}:\quad \text{F1}: -380{,}011,\quad \text{F2}: -384{,}096,\quad \text{F3}: -364{,}012\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_{\text{F1}} &= -380{,}011 \\ \X{PW}_{\text{F2}} &= -384{,}096 \\ \X{PW}_{\text{F3}} &= -364{,}012\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: F3 has the PW closest to zero (-364,012): choose F3.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>F3</bdi> عنده <bdi dir="ltr" class=nw>PW</bdi> أقرب للصفر <bdi dir="ltr" class=nw>(-364,012)</bdi>: نختار <bdi dir="ltr" class=nw>F3</bdi>.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="awfw">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٣</span>
+  <div class="law-t"><h2>نفس الاختيار بـ AW أو FW</h2><p class="law-en" dir="ltr" lang="en">Law 3 · Same choice by AW or FW (equal lives)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq wide big">\[\Y{AW}_j = \X{PW}_j\,(A/P,\ i\%,\ N), \qquad \Z{FW}_j = \X{PW}_j\,(F/P,\ i\%,\ N)\]</div><div class="eq narrow big">\[\begin{gathered}\Y{AW}_j = \X{PW}_j\,(A/P,\ i\%,\ N) \\ \Z{FW}_j = \X{PW}_j\,(F/P,\ i\%,\ N)\end{gathered}\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\Y{AW}_j\)</td><td class="en" dir="ltr" lang="en">Annual worth of alternative j</td><td class="ar">القيمة السنوية للبديل <bdi dir="ltr" class=nw>j</bdi></td></tr><tr><td class="s">\(\Z{FW}_j\)</td><td class="en" dir="ltr" lang="en">Future worth of alternative j at year N</td><td class="ar">القيمة المستقبلية للبديل <bdi dir="ltr" class=nw>j</bdi> عند السنة <bdi dir="ltr" class=nw>N</bdi></td></tr><tr><td class="s">\(N\)</td><td class="en" dir="ltr" lang="en">The common life = the study period</td><td class="ar">العمر المشترك = فترة الدراسة</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">Alternatives with EQUAL lives can be ranked by PW, AW or FW: all three give the same order, because each is PW times the same positive factor. Use AW when the data is yearly, FW when the question is about the end.</p><p class="ar ">البدائل اللي أعمارها متساوية تقدر ترتبها بـ <bdi dir="ltr" class=nw>PW</bdi> أو <bdi dir="ltr" class=nw>AW</bdi> أو <bdi dir="ltr" class=nw>FW</bdi>: الثلاثة يعطون نفس الترتيب، لأن كل وحدة هي <bdi dir="ltr" class=nw>PW</bdi> ضرب نفس العامل الموجب. استخدم <bdi dir="ltr" class=nw>AW</bdi> لو المعطيات سنوية، و <bdi dir="ltr" class=nw>FW</bdi> لو السؤال عن النهاية.</p>
+</div>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>أربع بدائل بأعمار متساوية</b> <span dir="ltr" lang="en">Four alternatives, equal lives</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 12%, 10 years. A: −$150,000, net $27,000/yr, MV $20,000. B: −$85,000, $15,450, $10,000. C: −$75,000, $14,500, $6,000. D: −$120,000, $21,300, $11,000. Rank by PW and AW.</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 12%</bdi> و <bdi dir="ltr" class=nw>10</bdi> سنين. <bdi dir="ltr" class=nw>A: ‎−150,000$</bdi> وصافي <bdi dir="ltr" class=nw>27,000$</bdi> بالسنة وقيمة بيع <bdi dir="ltr" class=nw>20,000$. B: ‎−85,000$</bdi> و <bdi dir="ltr" class=nw>15,450$</bdi> و <bdi dir="ltr" class=nw>10,000$. C: ‎−75,000$</bdi> و <bdi dir="ltr" class=nw>14,500$</bdi> و <bdi dir="ltr" class=nw>6,000$. D: ‎−120,000$</bdi> و <bdi dir="ltr" class=nw>21,300$</bdi> و <bdi dir="ltr" class=nw>11,000$</bdi>. رتبهم بـ <bdi dir="ltr" class=nw>PW</bdi> و <bdi dir="ltr" class=nw>AW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Net per year = revenue − expenses (e.g. A: 28,000 − 1,000). Then PW:</p><p class="ar ">الصافي بالسنة = الإيراد − المصاريف (مثلاً <bdi dir="ltr" class=nw>A: 28,000 − 1,000</bdi>). بعدين <bdi dir="ltr" class=nw>PW</bdi>:</p><div class="eq wide ">\[\X{PW}:\quad \text{A}: 8{,}995,\quad \text{B}: 5{,}516,\quad \text{C}: 8{,}860,\quad \text{D}: 3{,}891\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW}_A &= 8{,}995 \\ \X{PW}_B &= 5{,}516 \\ \X{PW}_C &= 8{,}860 \\ \X{PW}_D &= 3{,}891\end{aligned}\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">AW = −I(A/P) + net + S(A/F):</p><p class="ar "><bdi dir="ltr" class=nw>AW = −I(A/P)</bdi> + الصافي <bdi dir="ltr" class=nw>+ S(A/F)</bdi>:</p><div class="eq wide ">\[\Y{AW}:\quad \text{A}: 1{,}590,\quad \text{B}: 975,\quad \text{C}: 1{,}567,\quad \text{D}: 687\]</div><div class="eq narrow ">\[\begin{aligned}\Y{AW}_A &= 1{,}590 \\ \Y{AW}_B &= 975 \\ \Y{AW}_C &= 1{,}567 \\ \Y{AW}_D &= 687\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Same order both ways: A ≻ C ≻ B ≻ D. Choose A (C is close). The slide shows AW 1,592 / 976 / 1,568 / 689 from exact factors; 4-decimal tables move them by 1 or 2.</p><p class="ar ">الجواب: نفس الترتيب بالطريقتين: <bdi dir="ltr" class=nw>A</bdi> ≻ <bdi dir="ltr" class=nw>C</bdi> ≻ <bdi dir="ltr" class=nw>B</bdi> ≻ <bdi dir="ltr" class=nw>D</bdi>. نختار <bdi dir="ltr" class=nw>A</bdi> (و <bdi dir="ltr" class=nw>C</bdi> قريب منه). السلايد كاتب <bdi dir="ltr" class=nw>AW</bdi> ‏<bdi dir="ltr">1,592 / 976 / 1,568 / 689</bdi> بعوامل دقيقة، وبجداول <bdi dir="ltr" class=nw>4</bdi> خانات تفرق <bdi dir="ltr" class=nw>1</bdi> أو <bdi dir="ltr" class=nw>2</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>مثال <bdi dir="ltr" class=nw>6.3</bdi> بـ <bdi dir="ltr" class=nw>AW</bdi> و <bdi dir="ltr" class=nw>FW</bdi></b> <span dir="ltr" lang="en">Example 6.3 by AW and FW</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Redo the check-in counters (A: $390,000/$69,000, B: $920,000/$167,000, C: $660,000/$133,500; 10 years, 10%) with AW and FW.</p><p class="ar ">أعد كاونترات تسجيل الوصول (<bdi dir="ltr" class=nw>A</bdi>: ‏<bdi dir="ltr" class=nw>390,000$ / 69,000$</bdi>، و <bdi dir="ltr" class=nw>B</bdi>: ‏<bdi dir="ltr" class=nw>920,000$ / 167,000$</bdi>، و <bdi dir="ltr" class=nw>C</bdi>: ‏<bdi dir="ltr" class=nw>660,000$ / 133,500$</bdi>؛ <bdi dir="ltr" class=nw>10</bdi> سنين و <bdi dir="ltr" class=nw>10%</bdi>) بـ <bdi dir="ltr" class=nw>AW</bdi> و <bdi dir="ltr" class=nw>FW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">AW = −I(A/P) + R, with (A/P, 10%, 10) = 0.1627:</p><p class="ar "><bdi dir="ltr" class=nw>AW = −I(A/P) + R</bdi>، و <bdi dir="ltr" class=nw>(A/P, 10%, 10) = 0.1627</bdi>:</p><div class="eq ">\[\Y{AW}:\quad \text{A}: 5{,}547,\quad \text{B}: 17{,}316,\quad \text{C}: 26{,}118\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">FW = −I(F/P) + R(F/A), with 2.5937 and 15.9374:</p><p class="ar "><bdi dir="ltr" class=nw>FW = −I(F/P) + R(F/A)</bdi>، بالعوامل <bdi dir="ltr" class=nw>2.5937</bdi> و <bdi dir="ltr" class=nw>15.9374</bdi>:</p><div class="eq wide ">\[\Z{FW}:\quad \text{A}: 88{,}138,\quad \text{B}: 275{,}342,\quad \text{C}: 415{,}801\]</div><div class="eq narrow ">\[\begin{aligned}\Z{FW}_A &= 88{,}138 \\ \Z{FW}_B &= 275{,}342 \\ \Z{FW}_C &= 415{,}801\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: C again in both: C ≻ B ≻ A, exactly as with PW.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>C</bdi> مرة ثانية بالاثنين: <bdi dir="ltr" class=nw>C</bdi> ≻ <bdi dir="ltr" class=nw>B</bdi> ≻ <bdi dir="ltr" class=nw>A</bdi>، نفس <bdi dir="ltr" class=nw>PW</bdi> بالضبط.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="incr">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٤</span>
+  <div class="law-t"><h2>التحليل الإضافي (الفرق Δ)</h2><p class="law-en" dir="ltr" lang="en">Law 4 · Incremental analysis (Δ investment)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq wide big">\[\X{PW}_{B-A} = \X{PW}_B - \X{PW}_A \ \ge\ 0 \ \Rightarrow\ \text{choose } B\]</div><div class="eq narrow big">\[\begin{gathered}\X{PW}_{B-A} = \X{PW}_B - \X{PW}_A \ge 0 \\ \Rightarrow\ \text{choose } B\end{gathered}\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(A\)</td><td class="en" dir="ltr" lang="en">Base alternative: the smaller investment that is acceptable</td><td class="ar">البديل الأساسي: الاستثمار الأصغر المقبول</td></tr><tr><td class="s">\(B\)</td><td class="en" dir="ltr" lang="en">The alternative with the larger investment</td><td class="ar">البديل اللي استثماره أكبر</td></tr><tr><td class="s">\(B - A\)</td><td class="en" dir="ltr" lang="en">Year-by-year difference of the cash flows: the extra capital and the extra benefits</td><td class="ar">الفرق سنة بسنة بين التدفقات: رأس المال الزيادة والفوائد الزيادة</td></tr><tr><td class="s">\(\X{PW}_{B-A}\)</td><td class="en" dir="ltr" lang="en">PW of the increment at the MARR</td><td class="ar">القيمة الحالية للفرق عند <bdi dir="ltr" class=nw>MARR</bdi></td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">The question is about the EXTRA money: 'is the additional investment in B justified?'. Take the difference B − A year by year and find its PW at the MARR. If ≥ 0, the extra capital earns at least the MARR, so pick B. With more than two, go up in order of investment, keeping the winner as the new base.</p><p class="ar ">السؤال عن الفلوس الزيادة: «هل الاستثمار الإضافي في <bdi dir="ltr" class=nw>B</bdi> مبرر؟». خذ الفرق <bdi dir="ltr" class=nw>B − A</bdi> سنة بسنة وطلّع <bdi dir="ltr" class=nw>PW</bdi> حقه عند <bdi dir="ltr" class=nw>MARR</bdi>. لو ≥ <bdi dir="ltr" class=nw>0</bdi>، الفلوس الزيادة تكسب <bdi dir="ltr" class=nw>MARR</bdi> أو أكثر، فنختار <bdi dir="ltr" class=nw>B</bdi>. ولو أكثر من بديلين، اطلع بالترتيب حسب الاستثمار، والفايز يصير الأساس الجديد.</p>
+</div>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>هل الـ <bdi dir="ltr" class=nw>13,000$</bdi> الزيادة مبررة؟ (مثال <bdi dir="ltr" class=nw>6.1</bdi>)</b> <span dir="ltr" lang="en">Is the extra $13,000 justified? (Example 6.1)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">MARR = 10%, 4 years. A: −$60,000, +$22,000 a year. B: −$73,000, +$26,225 a year. Use the increment B − A.</p><p class="ar "><bdi dir="ltr" class=nw>MARR = 10%</bdi> و <bdi dir="ltr" class=nw>4</bdi> سنين. <bdi dir="ltr" class=nw>A: ‎−60,000$</bdi> و <bdi dir="ltr" class=nw>‎+22,000$</bdi> بالسنة. <bdi dir="ltr" class=nw>B: ‎−73,000$</bdi> و <bdi dir="ltr" class=nw>‎+26,225$</bdi> بالسنة. استخدم الفرق <bdi dir="ltr" class=nw>B − A</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">The increment: −$13,000 now, +$4,225 a year.</p><p class="ar ">الفرق: <bdi dir="ltr" class=nw>‎−13,000$</bdi> الحين، و <bdi dir="ltr" class=nw>‎+4,225$</bdi> بالسنة.</p><div class="eq ">\[(P/A, 10\%, 4) = 3.1699\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW of the increment:</p><p class="ar "><bdi dir="ltr" class=nw>PW</bdi> للفرق:</p><div class="eq ">\[\X{PW}_{B-A} = -13{,}000 + 4{,}225(3.1699) = 393\]</div></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">Check with the two PWs:</p><p class="ar ">تأكد من الـ <bdi dir="ltr" class=nw>PW</bdi> حقهم:</p><div class="eq ">\[\X{PW}_B - \X{PW}_A = 10{,}131 - 9{,}738 = 393\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: PW of the extra $13,000 is about $393 ≥ 0: the extra capital is justified, choose B.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>PW</bdi> للـ <bdi dir="ltr" class=nw>13,000$</bdi> الزيادة تقريباً <bdi dir="ltr" class=nw>393$ ≥ 0</bdi>: الفلوس الزيادة مبررة، نختار <bdi dir="ltr" class=nw>B</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>أي مكبس؟ (مثال <bdi dir="ltr" class=nw>6.4</bdi>)</b> <span dir="ltr" lang="en">Which press? (Example 6.4)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Four presses, 5 years, no market value, MARR 10%. Each sells 120,000 units at $0.375 ($45,000 a year). Investments / yearly expenses: P1 $24,000/$31,200, P2 $30,400/$29,128, P3 $49,600/$25,192, P4 $52,000/$22,880.</p><p class="ar ">أربع مكابس، <bdi dir="ltr" class=nw>5</bdi> سنين، بدون قيمة بيع، و <bdi dir="ltr" class=nw>MARR = 10%</bdi>. كل واحد يبيع <bdi dir="ltr" class=nw>120,000</bdi> وحدة بـ <bdi dir="ltr" class=nw>0.375$ (45,000$</bdi> بالسنة). الاستثمار / المصاريف السنوية: <bdi dir="ltr" class=nw>P1</bdi> ‏<bdi dir="ltr" class=nw>24,000$ / 31,200$</bdi>، و <bdi dir="ltr" class=nw>P2</bdi> ‏<bdi dir="ltr" class=nw>30,400$ / 29,128$</bdi>، و <bdi dir="ltr" class=nw>P3</bdi> ‏<bdi dir="ltr" class=nw>49,600$ / 25,192$</bdi>، و <bdi dir="ltr" class=nw>P4</bdi> ‏<bdi dir="ltr" class=nw>52,000$ / 22,880$</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">In order of investment, (P/A, 10%, 5) = 3.7908. P2 − P1: −6,400 now, +2,072 a year:</p><p class="ar ">بالترتيب حسب الاستثمار، و <bdi dir="ltr">(P/A, 10%, 5) = 3.7908. P2 − P1: ‎−6,400</bdi> الحين و <bdi dir="ltr" class=nw>‎+2,072</bdi> بالسنة:</p><div class="eq ">\[\X{PW}_{2-1} = -6{,}400 + 2{,}072(3.7908) = 1{,}455 \ \Rightarrow\ \text{P2}\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">P3 − P2: −19,200 now, +3,936 a year:</p><p class="ar "><bdi dir="ltr" class=nw>P3 − P2: ‎−19,200</bdi> الحين و <bdi dir="ltr" class=nw>‎+3,936</bdi> بالسنة:</p><div class="eq ">\[\X{PW}_{3-2} = -19{,}200 + 3{,}936(3.7908) = -4{,}279 \ \Rightarrow\ \text{keep P2}\]</div></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">P4 − P2: −21,600 now, +6,248 a year:</p><p class="ar "><bdi dir="ltr" class=nw>P4 − P2: ‎−21,600</bdi> الحين و <bdi dir="ltr" class=nw>‎+6,248</bdi> بالسنة:</p><div class="eq ">\[\X{PW}_{4-2} = -21{,}600 + 6{,}248(3.7908) = 2{,}085 \ \Rightarrow\ \text{P4}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Choose P4. Check: the PWs are P1 28,313, P2 29,768, P3 25,488, P4 31,852, and P4 is the largest.</p><p class="ar ">الجواب: نختار <bdi dir="ltr" class=nw>P4</bdi>. وتأكد: قيم <bdi dir="ltr" class=nw>PW</bdi> هي <bdi dir="ltr" class=nw>P1 28,313</bdi>، <bdi dir="ltr" class=nw>P2 29,768</bdi>، <bdi dir="ltr" class=nw>P3 25,488</bdi>، <bdi dir="ltr" class=nw>P4 31,852</bdi>، و <bdi dir="ltr" class=nw>P4</bdi> أكبرها.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="irr">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٥</span>
+  <div class="law-t"><h2>قاعدة معدل العائد (IRR الإضافي)</h2><p class="law-en" dir="ltr" lang="en">Law 5 · Rate-of-return rule (incremental IRR)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq big">\[\text{IRR}_{B-A} \ge \text{MARR} \ \Rightarrow\ \text{choose } B\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\text{IRR}\)</td><td class="en" dir="ltr" lang="en">Internal rate of return: the rate that makes PW = 0</td><td class="ar">معدل العائد الداخلي: النسبة اللي تخلي <bdi dir="ltr" class=nw>PW = 0</bdi></td></tr><tr><td class="s">\(\text{IRR}_{B-A}\)</td><td class="en" dir="ltr" lang="en">IRR of the increment B − A</td><td class="ar">معدل العائد للفرق <bdi dir="ltr" class=nw>B − A</bdi></td></tr><tr><td class="s">\(\text{MARR}\)</td><td class="en" dir="ltr" lang="en">The only fair yardstick for any IRR</td><td class="ar">المقياس العادل الوحيد لأي <bdi dir="ltr" class=nw>IRR</bdi></td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">The alternatives are described by their rates of return. Never pick the one with the largest IRR: compare an IRR only with the MARR. The base must have IRR ≥ MARR, and each extra investment must earn IRR_Δ ≥ MARR on the increment.</p><p class="ar ">البدائل موصوفة بمعدل العائد حقها. لا تختار صاحب أكبر <bdi dir="ltr" class=nw>IRR</bdi> أبداً: قارن أي <bdi dir="ltr" class=nw>IRR</bdi> بـ <bdi dir="ltr" class=nw>MARR</bdi> بس. الأساس لازم <bdi dir="ltr" class=nw>IRR</bdi> حقه ≥ <bdi dir="ltr" class=nw>MARR</bdi>، وكل استثمار زيادة لازم يكسب <bdi dir="ltr" class=nw>IRR</bdi>_Δ ≥ <bdi dir="ltr" class=nw>MARR</bdi> على الفرق.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">A higher IRR on a smaller investment can still lose: the bigger one may earn more money in total, as long as the extra money earns at least the MARR.</p><p class="ar "><bdi dir="ltr" class=nw>IRR</bdi> أعلى على استثمار أصغر ممكن يخسر: الأكبر ممكن يكسب فلوس أكثر بالمجموع، طالما الفلوس الزيادة تكسب <bdi dir="ltr" class=nw>MARR</bdi> أو أكثر.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>مثال <bdi dir="ltr" class=nw>6.1</bdi> بمعدلات العائد</b> <span dir="ltr" lang="en">Example 6.1 with rates of return</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A: −$60,000, +$22,000 for 4 years. B: −$73,000, +$26,225 for 4 years. MARR = 10%. A has the higher IRR. Should we pick A?</p><p class="ar "><bdi dir="ltr" class=nw>A: ‎−60,000$</bdi> و <bdi dir="ltr" class=nw>‎+22,000$</bdi> لمدة <bdi dir="ltr" class=nw>4</bdi> سنين. <bdi dir="ltr" class=nw>B: ‎−73,000$</bdi> و <bdi dir="ltr" class=nw>‎+26,225$</bdi> لمدة <bdi dir="ltr" class=nw>4</bdi> سنين. <bdi dir="ltr" class=nw>MARR = 10%. A</bdi> معدل عائده أعلى. نختار <bdi dir="ltr" class=nw>A</bdi>؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">IRR of each (PW = 0):</p><p class="ar "><bdi dir="ltr" class=nw>IRR</bdi> لكل واحد <bdi dir="ltr" class=nw>(PW = 0)</bdi>:</p><div class="eq ">\[\text{IRR}_A \approx 17.3\%,\qquad \text{IRR}_B \approx 16.3\%\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">IRR of the increment (−13,000, +4,225 a year):</p><p class="ar "><bdi dir="ltr" class=nw>IRR</bdi> للفرق (<bdi dir="ltr" class=nw>‎−13,000</bdi> و <bdi dir="ltr" class=nw>‎+4,225</bdi> بالسنة):</p><div class="eq ">\[(P/A,\ i,\ 4) = \frac{13{,}000}{4{,}225} = 3.0769 \ \Rightarrow\ \text{IRR}_{B-A} \approx 11.4\%\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: No. IRR<sub>B</sub>−A ≈ 11.4% ≥ 10%, so the extra $13,000 pays: choose B, the same answer as PW.</p><p class="ar ">الجواب: لا. <bdi dir="ltr" class=nw>IRR<sub>B</sub>−A ≈ 11.4% ≥ 10%</bdi>، فالـ <bdi dir="ltr" class=nw>13,000$</bdi> الزيادة توفي: نختار <bdi dir="ltr" class=nw>B</bdi>، نفس جواب <bdi dir="ltr" class=nw>PW</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>المكبسين <bdi dir="ltr" class=nw>P2</bdi> و <bdi dir="ltr" class=nw>P4</bdi></b> <span dir="ltr" lang="en">Presses P2 and P4</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">From Example 6.4: going from P2 to P4 costs 21,600 more and saves 6,248 more a year for 5 years. MARR = 10%. Is the step justified by rate of return?</p><p class="ar ">من مثال <bdi dir="ltr" class=nw>6.4</bdi>: الانتقال من <bdi dir="ltr" class=nw>P2</bdi> لـ <bdi dir="ltr" class=nw>P4</bdi> يكلف <bdi dir="ltr" class=nw>21,600</bdi> زيادة ويوفر <bdi dir="ltr" class=nw>6,248</bdi> زيادة بالسنة لمدة <bdi dir="ltr" class=nw>5</bdi> سنين. <bdi dir="ltr" class=nw>MARR = 10%</bdi>. هل الخطوة مبررة بمعدل العائد؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factor that makes PW of the increment zero:</p><p class="ar ">العامل اللي يخلي <bdi dir="ltr" class=nw>PW</bdi> للفرق صفر:</p><div class="eq ">\[(P/A,\ i,\ 5) = \frac{21{,}600}{6{,}248} = 3.4571 \ \Rightarrow\ \text{IRR}_{4-2} \approx 13.7\%\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: IRR ≈ 13.7% ≥ 10%: yes, choose P4.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>IRR ≈ 13.7% ≥ 10%</bdi>: إيه، نختار <bdi dir="ltr" class=nw>P4</bdi>.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="lives">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٦</span>
+  <div class="law-t"><h2>الأعمار المختلفة وفترة الدراسة</h2><p class="law-en" dir="ltr" lang="en">Law 6 · Unequal lives: study period</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq wide big">\[\text{repeatability: compare } \Y{AW}_j \text{ over each own life } N_j\]</div><div class="eq narrow big">\[\begin{gathered}\text{repeatability: compare } \Y{AW}_j \\ \text{over each own life } N_j\end{gathered}\]</div><div class="eq ">\[\text{coterminated: same study period } T, \ \text{adjust (e.g. MV at } T)\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(N_j\)</td><td class="en" dir="ltr" lang="en">Useful life of alternative j</td><td class="ar">العمر الإنتاجي للبديل <bdi dir="ltr" class=nw>j</bdi></td></tr><tr><td class="s">\(\text{LCM}\)</td><td class="en" dir="ltr" lang="en">Least common multiple of the lives (repeatability study period)</td><td class="ar">المضاعف المشترك الأصغر للأعمار (فترة الدراسة مع التكرار)</td></tr><tr><td class="s">\(T\)</td><td class="en" dir="ltr" lang="en">A finite study period, the same for all (coterminated)</td><td class="ar">فترة دراسة محددة ونفسها للكل <bdi dir="ltr" class=nw>(coterminated)</bdi></td></tr><tr><td class="s">\(\text{MV}_T\)</td><td class="en" dir="ltr" lang="en">Estimated market value when an alternative is cut at T</td><td class="ar">قيمة البيع المتوقعة لو قطعنا البديل عند <bdi dir="ltr" class=nw>T</bdi></td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">The alternatives have DIFFERENT lives. Repeatability (the default): assume each is replaced by an identical copy, so just compare AW (or EUAC) over each own life; it equals comparing PW over the LCM. Coterminated: the question fixes a study period, so cut every alternative there and use its market value at that time.</p><p class="ar ">البدائل أعمارها مختلفة. التكرار (الافتراضي): نفترض كل واحد يتبدل بنسخة مثله، فنقارن <bdi dir="ltr" class=nw>AW</bdi> (أو <bdi dir="ltr" class=nw>EUAC</bdi>) على عمر كل واحد، وهذا نفس مقارنة <bdi dir="ltr" class=nw>PW</bdi> على المضاعف المشترك. <bdi dir="ltr" class=nw>Coterminated</bdi>: السؤال يحدد فترة دراسة، فنقطع كل بديل عندها ونحسب قيمة بيعه وقتها.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">Never compare PWs over different lives directly: the longer one looks expensive only because it covers more years.</p><p class="ar ">لا تقارن <bdi dir="ltr" class=nw>PW</bdi> على أعمار مختلفة مباشرة: الأطول يبان غالي بس لأنه يغطي سنين أكثر.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>مضختين، <bdi dir="ltr" class=nw>4</bdi> و <bdi dir="ltr" class=nw>6</bdi> سنين (التكرار)</b> <span dir="ltr" lang="en">Two pumps, 4 and 6 years (repeatability)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Pump A: 10,000 SAR, 2,000 SAR a year, 4 years. Pump B: 15,000 SAR, 1,500 SAR a year, 6 years. No market values, MARR 10%. Which one?</p><p class="ar ">مضخة <bdi dir="ltr" class=nw>A</bdi>: ‏<bdi dir="ltr" class=nw>10,000</bdi> ريال و <bdi dir="ltr" class=nw>2,000</bdi> ريال بالسنة، <bdi dir="ltr" class=nw>4</bdi> سنين. مضخة <bdi dir="ltr" class=nw>B</bdi>: ‏<bdi dir="ltr" class=nw>15,000</bdi> ريال و <bdi dir="ltr" class=nw>1,500</bdi> ريال بالسنة، <bdi dir="ltr" class=nw>6</bdi> سنين. بدون قيمة بيع، و <bdi dir="ltr" class=nw>MARR = 10%</bdi>. أيهم؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">EUAC over each own life:</p><p class="ar "><bdi dir="ltr" class=nw>EUAC</bdi> على عمر كل وحدة:</p><div class="eq wide ">\[\text{EUAC}_A = 10{,}000(0.3155) + 2{,}000 = 5{,}155,\qquad \text{EUAC}_B = 15{,}000(0.2296) + 1{,}500 = 4{,}944\]</div><div class="eq narrow ">\[\begin{aligned}\text{EUAC}_A &= 10{,}000(0.3155) + 2{,}000 = 5{,}155 \\ \text{EUAC}_B &= 15{,}000(0.2296) + 1{,}500 = 4{,}944\end{aligned}\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Same answer over the LCM = 12 years:</p><p class="ar ">نفس الجواب على المضاعف المشترك = <bdi dir="ltr" class=nw>12</bdi> سنة:</p><div class="eq ">\[\X{PW}_{12}:\ A = 35{,}125,\quad B = 33{,}687 \quad (\times\,6.8137)\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: B costs less per year (4,944 vs 5,155 SAR): choose B.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>B</bdi> أرخص بالسنة (<bdi dir="ltr" class=nw>4,944</bdi> مقابل <bdi dir="ltr" class=nw>5,155</bdi> ريال): نختار <bdi dir="ltr" class=nw>B</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>نفس المضختين، فترة دراسة <bdi dir="ltr" class=nw>4</bdi> سنين <bdi dir="ltr" class=nw>(coterminated)</bdi></b> <span dir="ltr" lang="en">Same pumps, 4-year study period (coterminated)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Same pumps, but the plant closes after 4 years. Pump B can be sold for 6,000 SAR at year 4. Which one now?</p><p class="ar ">نفس المضختين، بس المصنع يقفل بعد <bdi dir="ltr" class=nw>4</bdi> سنين. مضخة <bdi dir="ltr" class=nw>B</bdi> تنباع بـ <bdi dir="ltr" class=nw>6,000</bdi> ريال في السنة <bdi dir="ltr" class=nw>4</bdi>. أيهم الحين؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Cut B at T = 4 with its market value:</p><p class="ar ">اقطع <bdi dir="ltr" class=nw>B</bdi> عند <bdi dir="ltr" class=nw>T = 4</bdi> مع قيمة بيعها:</p><div class="eq wide ">\[\text{EUAC}_B = 15{,}000(0.3155) - 6{,}000(0.2155) + 1{,}500 = 4{,}940\]</div><div class="eq narrow ">\[\begin{aligned}\text{EUAC}_B &= 15{,}000(0.3155) - 6{,}000(0.2155) \\ &\quad + 1{,}500 = 4{,}940\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: B still wins (4,940 vs 5,155 SAR a year). With a lower market value at year 4 the answer could flip.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>B</bdi> لسا يفوز (<bdi dir="ltr" class=nw>4,940</bdi> مقابل <bdi dir="ltr" class=nw>5,155</bdi> ريال بالسنة). ولو قيمة البيع عند السنة <bdi dir="ltr" class=nw>4</bdi> أقل ممكن ينقلب الجواب.</p></div></div>
+</article>
+</section>
+
+<nav class="pager"><a class="pg prev" href="laws5.html">→ قوانين الفصل ٥</a><a class="pg quiz" href="keys6.html">🔑 الكلمات المفتاحية</a><a class="pg quiz" href="quiz6.html">🧠 اختبر نفسك: أي قانون؟</a><a class="pg lec" href="lecture6.html">📖 ارجع لشرح الفصل ٦</a></nav>
+</main>
+<script src="econ.js?v=4"></script>
+</body>
+</html>

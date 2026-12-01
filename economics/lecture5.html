@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-laws="laws5.html" data-topic="الاقتصاد الهندسي" data-title-en="Chapter 5 - Evaluating a Single Project" data-ar-only>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الفصل 5 - تقييم مشروع واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css?v=5">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">الفصل 5 · الاقتصاد الهندسي · <span class="ltr">Ch 5</span></p>
+  <h1><span>تقييم مشروع واحد</span> <span class="h1-math ltr">$PW(\text{MARR}) \ge 0$</span></h1>
+  <p class="lead">في الفصل 4 تعلمنا ننقل الفلوس في الزمن بالعوامل. هنا نستخدمها عشان نجاوب سؤال واحد: <b>هالمشروع يستاهل ولا لا؟</b> نجيب كل فلوس المشروع، الطالعة والداخلة، لنقطة وحدة في الزمن بنسبة تحددها الشركة (MARR)، ونشوف الصافي موجب ولا سالب.</p>
+  <div class="xyz-bar">
+    <span class="x">الحالية $PW$</span><span class="y">السنوية $AW$</span><span class="z">المستقبلية $FW$</span>
+    <small>← نفس قرار واحد بثلاث طرق</small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title">⚡ الزبدة في 30 ثانية</div>
+    <ol>
+      <li>الشركة تحدد أقل عائد تقبله: $\text{MARR}$. المشروع لازم يكسب أكثر منه أو يساويه.</li>
+      <li>$PW$: انقل كل التدفقات للزمن 0 بـ MARR واجمعها. $PW \ge 0$ ← نقبل.</li>
+      <li>$FW$: نفس الشي بس للسنة الأخيرة $N$. والقرار دايم نفس قرار $PW$.</li>
+      <li>$AW = R - E - CR$، و $CR = I(A/P) - S(A/F)$ هي تكلفة امتلاك الأصل بالسنة. ولو ما فيه إيراد: $\text{EUAC} = E + CR$.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 01 كيف تقرأ المعادلة ================= -->
+<section class="card" id="read" data-num="01" data-nav="كيف تقرأ المعادلة|Read it">
+  <h2>كيف تقرأ المعادلة</h2>
+  <p class="sub">كل الفصل مبني على معادلة وحدة. نفككها رمز رمز قبل أي قانون</p>
+  <div class="m big">\[\X{PW}(i\%) = \sum_{k=0}^{N} F_k\,(1+i)^{-k}\]</div>
+  <ul class="checks">
+    <li>$F_k$: صافي الفلوس في نهاية السنة $k$. الداخل (إيراد، توفير، بيع الأصل بالنهاية) موجب، والطالع (الشراء، المصاريف) سالب. يعني المشروع كله مكتوب كسطر أرقام.</li>
+    <li>$(1+i)^{-k}$: كم يسوى الريال اللي يجي بعد $k$ سنة، بفلوس اليوم. هذا نفسه العامل $(P/F, i\%, k)$ من الفصل 4. كل ما بعد الريال في الزمن، قلّت قيمته اليوم.</li>
+    <li>$\sum_{k=0}^{N}$: نجمع كل السنين من اليوم ($k = 0$، وقت الشراء) لين آخر سنة $N$. بعد ما صار كل شي بفلوس اليوم، الجمع صار مسموح.</li>
+    <li>$i$: النسبة اللي نخصم فيها، وفي هالفصل هي <b>MARR</b>. يعني نسأل: هل المشروع يغلب «أحسن شي ثاني» كنا بنسوي بالفلوس؟</li>
+  </ul>
+  <div class="callout key"><strong>🔑 الفكرة كلها:</strong> ما نقدر نجمع ريال اليوم مع ريال بعد 5 سنين، لأنهم مو نفس القيمة. فننقل كل شي لنقطة وحدة أول، وبعدين نجمع. النقطة لو كانت 0 صارت $PW$، ولو كانت $N$ صارت $FW$، ولو وزعناها بالتساوي على السنين صارت $AW$.</div>
+
+  <h3>رموز الفصل</h3>
+  <div class="sym-grid">
+    <div class="sym"><div class="sym-s">MARR</div><div class="sym-c"><div class="sym-n"><b>أقل معدل عائد مقبول</b><i>Minimum attractive rate of return</i></div><div class="sym-chips"><span><b>الوحدة:</b> % بالسنة</span></div><p class="sym-m"><span class="sym-k">يعني</span>أقل نسبة ترضى فيها الشركة على أي استثمار. لو المشروع يعطي أقل منها، أحسن تحط الفلوس في مكان ثاني.</p></div></div>
+    <div class="sym x"><div class="sym-s">$PW$</div><div class="sym-c"><div class="sym-n"><b>القيمة الحالية</b><i>Present worth</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$PW = \sum F_k (1+i)^{-k}$</span></div><div class="sym-chips"><span><b>الوحدة:</b> ريال / دولار</span></div><p class="sym-m"><span class="sym-k">يعني</span>كم يزيد المشروع ثروتك اليوم، فوق اللي كان بيعطيك MARR.</p></div></div>
+    <div class="sym z"><div class="sym-s">$FW$</div><div class="sym-c"><div class="sym-n"><b>القيمة المستقبلية</b><i>Future worth</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$FW = \sum F_k (1+i)^{N-k}$</span></div><div class="sym-chips"><span><b>الوحدة:</b> ريال / دولار</span></div><p class="sym-m"><span class="sym-k">يعني</span>نفس الزيادة في الثروة، بس محسوبة في نهاية المشروع (السنة $N$).</p></div></div>
+    <div class="sym y"><div class="sym-s">$AW$</div><div class="sym-c"><div class="sym-n"><b>القيمة السنوية</b><i>Annual worth</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$AW = \underline{R} - \underline{E} - CR$</span></div><div class="sym-chips"><span><b>الوحدة:</b> ريال بالسنة</span></div><p class="sym-m"><span class="sym-k">يعني</span>نفس الزيادة في الثروة، بس موزعة مبلغ متساوي على كل سنة.</p></div></div>
+    <div class="sym"><div class="sym-s">$CR$</div><div class="sym-c"><div class="sym-n"><b>استرداد رأس المال</b><i>Capital recovery</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$CR = I(A/P) - S(A/F)$</span></div><div class="sym-chips"><span><b>الوحدة:</b> ريال بالسنة</span></div><p class="sym-m"><span class="sym-k">يعني</span>كم يكلفك <b>امتلاك</b> الأصل كل سنة: النقص في قيمته + فائدة الفلوس اللي حبستها فيه.</p></div></div>
+    <div class="sym"><div class="sym-s">EUAC</div><div class="sym-c"><div class="sym-n"><b>التكلفة السنوية المكافئة</b><i>Equivalent uniform annual cost</i></div><div class="sym-f"><span class="sym-k">القانون</span><span class="sym-fv">$\text{EUAC} = \underline{E} + CR$</span></div><div class="sym-chips"><span><b>الوحدة:</b> ريال بالسنة</span></div><p class="sym-m"><span class="sym-k">يعني</span>كم يكلفك امتلاك الأصل <b>وتشغيله</b> بالسنة، لما ما يجيب أي إيراد.</p></div></div>
+    <div class="sym"><div class="sym-s">$I,\ S$</div><div class="sym-c"><div class="sym-n"><b>الاستثمار وقيمة البيع</b><i>Initial investment, salvage (market) value</i></div><div class="sym-chips"><span><b>الوحدة:</b> ريال</span></div><p class="sym-m"><span class="sym-k">يعني</span>$I$ اللي تدفعه عند الزمن 0 عشان تشتري وتركب. و $S$ اللي ترجعه لما تبيع الأصل في نهاية السنة $N$.</p></div></div>
+    <div class="sym"><div class="sym-s">$\underline{R},\ \underline{E}$</div><div class="sym-c"><div class="sym-n"><b>الإيراد والمصاريف السنوية</b><i>Annual revenues (savings), annual expenses</i></div><div class="sym-chips"><span><b>الوحدة:</b> ريال بالسنة</span></div><p class="sym-m"><span class="sym-k">يعني</span>الخط تحت الحرف معناه «مبلغ سنوي مكافئ». $R$ اللي يدخل كل سنة، و $E$ اللي يطلع كل سنة.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 MARR ================= -->
+<section class="card" id="marr" data-num="02" data-nav="MARR والطرق|MARR">
+  <h2>MARR: الحد اللي لازم المشروع يتعداه</h2>
+  <p class="sub">قبل ما نحسب أي شي، لازم نعرف «ننجح» على أي درجة</p>
+  <p>السلايدات تقول إن المشروع عشان يكون جذاب لازم يعطي عائد <b>أكبر</b> من حد أدنى تحدده الشركة، وهذا الحد اسمه أقل معدل عائد مقبول (Minimum Attractive Rate of Return)، واختصاره MARR.</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأن نفس المشروع ممكن يكون ممتاز بـ 8% وخسران بـ 20%. MARR هو اللي يحدد «النجاح» قبل ما نبدأ.</p></div>
+    <div><h4>صورة من الواقع</h4><p>لو البنك يعطيك 10% مضمونة، ما تحط فلوسك في مشروع يعطي 7%. الـ 10% هنا هي MARR حقك.</p></div>
+    <div><h4>من وين جا؟</h4><p>الشركة عندها فرص ثانية للفلوس. MARR يمثل أقل شي ممكن تكسبه منها، فأي مشروع لازم يغلبها.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>في كل طريقة في الفصل: هو النسبة $i$ اللي نخصم فيها في $PW$ و $FW$ و $AW$.</p></div>
+  </div>
+  <h3>الطرق اللي نقيّم فيها المشروع</h3>
+  <div class="grid-3">
+    <div class="tile x"><div class="t-name">القيمة الحالية</div><div class="t-math">$PW$</div><div class="t-desc">كل شي للزمن 0. الأكثر استخداماً.</div></div>
+    <div class="tile z"><div class="t-name">القيمة المستقبلية</div><div class="t-math">$FW$</div><div class="t-desc">كل شي لنهاية فترة الدراسة.</div></div>
+    <div class="tile y"><div class="t-name">القيمة السنوية</div><div class="t-math">$AW$</div><div class="t-desc">كل شي كمبلغ متساوي كل سنة.</div></div>
+  </div>
+  <p>والسلايدات تذكر بعد معدل العائد الداخلي (IRR) والخارجي (ERR) وفترة الاسترداد (Payback period)، وتقول إن فترة الاسترداد عادة ما تصلح كقاعدة أساسية للقرار. هالفصل في السلايدات يشرح الثلاث الأولى بالأمثلة.</p>
+</section>
+
+<!-- ================= 03 PW ================= -->
+<section class="card" id="pw" data-num="03" data-nav="القيمة الحالية|PW">
+  <h2>طريقة القيمة الحالية (Present worth)</h2>
+  <p class="sub">أكثر طريقة مستخدمة: كل شي لليوم، واجمع</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأنها تعطيك رقم واحد بفلوس اليوم يقول لك كم المشروع يزيد ثروتك فوق MARR.</p></div>
+    <div><h4>صورة من الواقع</h4><p>تخيل حساب بنكي يعطي MARR. $PW$ هو الفرق بين فلوسك لو سويت المشروع، وفلوسك لو حطيتها في الحساب، والفرق محسوب اليوم.</p></div>
+    <div><h4>من وين جا؟</h4><p>من الفصل 4: كل تدفق $F_k$ نرجعه بـ $(P/F, i, k)$، والدفعات المتساوية نرجعها مرة وحدة بـ $(P/A, i, N)$.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>عندك مشروع واحد ويبي قرار: نقبل أو نرفض. والسؤال يقول «Use the PW method» أو «worth today».</p></div>
+  </div>
+  <div class="m big wide">\[\X{PW}(i\%) = -I + \Y{A}\,(P/A, i\%, N) + S\,(P/F, i\%, N)\]</div>
+  <div class="m big narrow">\[\begin{aligned}\X{PW}(i\%) &= -I + \Y{A}\,(P/A, i\%, N) \\ &\quad + S\,(P/F, i\%, N)\end{aligned}\]</div>
+  <p>هذي الصورة اللي تتكرر في أغلب الأمثلة: استثمار $I$ اليوم، ومبلغ صافي ثابت $A$ كل سنة، وقيمة بيع $S$ في النهاية.</p>
+  <div class="callout good"><strong>✅ قاعدة القرار:</strong> لو $PW(i = \text{MARR}) \ge 0$ فالمشروع مقبول اقتصادياً. والصفر نفسه مقبول: معناه المشروع يعطي MARR بالضبط.</div>
+</section>
+
+<!-- مثال 1 -->
+<section class="card" id="ex1" data-nav="مثال 1|Ex 1">
+  <div class="ex-head"><span class="ex-badge">مثال 1</span><h2>استثمار 50,000 يرجع 18,000 بالسنة</h2></div>
+  <div class="tags"><span class="tag">Present Worth Example (HW)</span><span class="tag">PW</span></div>
+  <p>مشروع استثماره الأولي <span dir="ltr">\$50,000</span>، ويرجع <span dir="ltr">\$18,000</span> كل سنة لمدة أربع سنين. لو MARR = 12%، هل هو استثمار زين؟</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="4|0:-50000:$50,000:x|1-4:18000:$18,000:y" data-i="i = 12%" role="img" aria-label="سهم 50000 لتحت عند 0 وأسهم 18000 لفوق من 1 إلى 4"></svg>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 50{,}000$ عند الزمن 0، ودفعات متساوية $A = 18{,}000$ من السنة 1 لين 4، و MARR = 12%. وما فيه قيمة بيع.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">قرار: نقبل ولا نرفض.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">$PW$ عند MARR. الدفعات متساوية، فبدل ما نرجع كل وحدة لحالها، العامل $(P/A)$ يرجعها كلها مرة وحدة.</span></li>
+      <li><b>الخطة</b><span class="why">طلّع $(P/A, 12\%, 4)$ ← اضرب في 18,000 ← اطرح الاستثمار ← شوف الإشارة.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>العامل</h4>
+      <p class="why"><b class="lyh">ليش؟</b> الأربع دفعات تبدأ من السنة 1، وهذا بالضبط شكل $(P/A)$: يحطهم كلهم عند الزمن 0.</p>
+      <div class="m">\[(P/A, 12\%, 4) = 3.0373\]</div>
+    </li>
+    <li class="step">
+      <h4>اجمع بفلوس اليوم</h4>
+      <p class="why"><b class="lyh">ليش نطرح 50,000 بدون عامل؟</b> لأنها أصلاً عند الزمن 0، يعني هي بفلوس اليوم.</p>
+      <div class="m">\[\X{PW} = -50{,}000 + 18{,}000\,(3.0373) = -50{,}000 + 54{,}671.40\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$PW = \$4{,}671.40 \ \ge 0$ ← استثمار زين</div>
+      <p class="sanity">✔️ مجموع الدفعات كاش 72,000، بس بفلوس اليوم تسوى 54,671 بس. وحتى بعد هالخصم تغطي الـ 50,000 ويزيد، فالمشروع يكسب أكثر من 12%.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 2 -->
+<section class="card" id="ex2" data-nav="مثال 2|Ex 2">
+  <div class="ex-head"><span class="ex-badge">مثال 2</span><h2>مشروع مقبول بالكاد (مثال 5.1)</h2></div>
+  <div class="tags"><span class="tag">Example 5.1</span><span class="tag">PW</span></div>
+  <p>استثمار <span dir="ltr">\$10,000</span> في مشروع يعطي إيراد سنوي ثابت <span dir="ltr">\$5,311</span> لمدة خمس سنين، وبعدها قيمة بيع <span dir="ltr">\$2,000</span>. والمصاريف السنوية <span dir="ltr">\$3,000</span>. بفائدة 10%، هل الاستثمار مرغوب؟ استخدم PW.</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="5|0:-10000:$10,000:x|1-5:5311:$5,311:y|1-5:-3000:$3,000:z|5:2000:+$2,000:y" data-i="i = 10%" role="img" aria-label="سهم 10000 لتحت عند 0، وأسهم 5311 لفوق و 3000 لتحت كل سنة، و 2000 لفوق عند 5"></svg>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 10{,}000$، وإيراد $5{,}311$ ومصاريف $3{,}000$ كل سنة لمدة 5 سنين، و $S = 2{,}000$ عند السنة 5، و $i = 10\%$.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">$PW$ وقرار.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">الحل في السلايد يقسم الأرقام لعمودين: طالع (Cash outflows) وداخل (Cash inflows)، ويرجع كل واحد بعامله. نفس $PW$، بس مرتب كجدول عشان ما تضيع إشارة.</span></li>
+      <li><b>الخطة</b><span class="why">رجّع الإيراد والمصاريف بـ $(P/A)$، وقيمة البيع بـ $(P/F)$ ← اجمع كل عمود ← الداخل ناقص الطالع.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>الداخل (Inflows)</h4>
+      <p class="why"><b class="lyh">ليش عاملين مختلفين؟</b> الإيراد يتكرر كل سنة فهو $A$، وقيمة البيع مرة وحدة في السنة 5 فهي $F$.</p>
+      <div class="m">\[5{,}311\,(P/A, 10\%, 5) = 5{,}311\,(3.7908) = 20{,}133\]</div>
+      <div class="m">\[2{,}000\,(P/F, 10\%, 5) = 2{,}000\,(0.6209) = 1{,}242\]</div>
+    </li>
+    <li class="step">
+      <h4>الطالع (Outflows)</h4>
+      <p class="why"><b class="lyh">ليش المصاريف لحالها؟</b> لأنها تدفقات طالعة كل سنة، فتنحسب بنفس العامل $(P/A)$ بس في عمود الطالع. والاستثمار عند 0 بدون عامل.</p>
+      <div class="m">\[10{,}000 + 3{,}000\,(3.7908) = 10{,}000 + 11{,}372 = 21{,}372\]</div>
+    </li>
+    <li class="step">
+      <h4>الصافي</h4>
+      <div class="m">\[\X{PW} = (20{,}133 + 1{,}242) - 21{,}372 = 21{,}375 - 21{,}372\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$PW(10\%) \approx \$3 \ > 0$ ← مقبول بالكاد</div>
+      <p class="sanity">✔️ PW قريب جداً من الصفر، يعني المشروع يكسب تقريباً 10% بالضبط. وبعوامل أدق يطلع $2.35$، نفس الحكم.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 3 -->
+<section class="card" id="ex3" data-nav="مثال 3|Ex 3">
+  <div class="ex-head"><span class="ex-badge">مثال 3</span><h2>معدات اللحام (مثال 5.2)</h2></div>
+  <div class="tags"><span class="tag">Example 5.2</span><span class="tag">PW</span></div>
+  <p>الهندسة اقترحت معدات جديدة ترفع إنتاجية عملية لحام يدوية. الاستثمار <span dir="ltr">\$25,000</span>، وقيمة البيع <span dir="ltr">\$5,000</span> في نهاية خمس سنين. وزيادة الإنتاجية تساوي <span dir="ltr">\$8,000</span> بالسنة بعد مصاريف التشغيل الزيادة. لو MARR = 20%، هل الاقتراح سليم؟</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="5|0:-25000:$25,000:x|1-5:8000:$8,000:y|5:5000:+$5,000:z" data-i="i = 20%" role="img" aria-label="سهم 25000 لتحت عند 0، وأسهم 8000 لفوق من 1 إلى 5، و 5000 لفوق عند 5"></svg>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 25{,}000$، و $A = 8{,}000$ صافي (بعد مصاريف التشغيل)، و $S = 5{,}000$ عند السنة 5، و MARR = 20%.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">هل الاقتراح سليم؟ يعني $PW \ge 0$؟</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">السلايد يكتبها: $PW$ = قيمة الداخل الحالية − قيمة الطالع الحالية. الـ 8,000 صافية أصلاً، فما نحتاج نطرح مصاريف.</span></li>
+      <li><b>الخطة</b><span class="why">$(P/A, 20\%, 5)$ للـ 8,000 ← $(P/F, 20\%, 5)$ للـ 5,000 ← اطرح 25,000.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>العوامل</h4>
+      <div class="m">\[(P/A, 20\%, 5) = 2.9906 \qquad (P/F, 20\%, 5) = 0.4019\]</div>
+    </li>
+    <li class="step">
+      <h4>الداخل ناقص الطالع</h4>
+      <p class="why"><b class="lyh">ليش ننتبه للـ 5,000؟</b> لأنها تجي مرة وحدة في السنة 5، فعاملها $(P/F)$ مو $(P/A)$. لو ضربتها في $(P/A)$ كأنك تبيع المعدات خمس مرات.</p>
+      <div class="m wide">\[\X{PW}(20\%) = 8{,}000\,(2.9906) + 5{,}000\,(0.4019) - 25{,}000\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}(20\%) &= 8{,}000\,(2.9906) \\ &\quad + 5{,}000\,(0.4019) - 25{,}000\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$PW(20\%) = \$934.29 \ \ge 0$ ← المعدات مبررة اقتصادياً</div>
+      <p class="sanity">✔️ بجداول 4 خانات يطلع 934.30، والفرق من التقريب بس. و MARR هنا عالي (20%)، ومع كذا المشروع نجح.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 4 -->
+<section class="card" id="ex4" data-nav="مثال 4|Ex 4">
+  <div class="ex-head"><span class="ex-badge">مثال 4</span><h2>نظام التدفئة (مثال 5.3)</h2></div>
+  <div class="tags"><span class="tag">Example 5.3</span><span class="tag">PW</span></div>
+  <p>نظام تدفئة معدّل لمبنى مكاتب صغير، سعره مع التركيب <span dir="ltr">\$110,000</span>، ويوفر 300,000 كيلوواط ساعة (kWh) من الكهرباء كل سنة لمدة ست سنين. الكيلوواط ساعة بـ <span dir="ltr">\$0.10</span>، و MARR = 15%. قيمة النظام في نهاية ست سنين <span dir="ltr">\$8,000</span>، ومصاريف التشغيل والصيانة الزيادة لا تذكر. هل نركبه؟</p>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 110{,}000$، والتوفير مكتوب بالكيلوواط مو بالفلوس، و $S = 8{,}000$، و $N = 6$، و MARR = 15%.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">نركب ولا لا، بطريقة $PW$.</span></li>
+      <li><b>ليش الخطوة الزيادة؟</b><span class="why">العوامل تشتغل على فلوس، مو على كيلوواط. فلازم نحول التوفير لريالات أول.</span></li>
+      <li><b>الخطة</b><span class="why">التوفير بالدولار ← $PW$ بنفس شكل المثال اللي قبله.</span></li>
+    </ol>
+  </div>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="6|0:-110000:$110,000:x|1-6:30000:$30,000:y|6:8000:+$8,000:z" data-i="i = 15%" role="img" aria-label="سهم 110000 لتحت عند 0، وأسهم 30000 لفوق من 1 إلى 6، و 8000 لفوق عند 6"></svg>
+  </figure>
+  <ol class="solve">
+    <li class="step">
+      <h4>حوّل التوفير لفلوس</h4>
+      <p class="why"><b class="lyh">ليش؟</b> كل كيلوواط ما نستهلكه = 0.10 دولار ما ندفعها. فالتوفير السنوي = الكمية × السعر.</p>
+      <div class="m">\[300{,}000\ \text{kWh} \times \$0.10/\text{kWh} = \$30{,}000\ \text{per year}\]</div>
+    </li>
+    <li class="step">
+      <h4>PW عند 15%</h4>
+      <div class="m wide">\[\X{PW}(15\%) = -110{,}000 + 30{,}000\,(3.7845) + 8{,}000\,(0.4323)\]</div>
+      <div class="m narrow">\[\begin{aligned}\X{PW}(15\%) &= -110{,}000 + 30{,}000\,(3.7845) \\ &\quad + 8{,}000\,(0.4323)\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$PW(15\%) = \$6{,}993.40 \ \ge 0$ ← نركب النظام</div>
+      <p class="sanity">✔️ التوفير وحده (113,535) يغطي الاستثمار، وقيمة البيع (3,458) زيادة فوقه. في مثال 6 بنشوف وش يصير لو قيمة البيع صفر.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 04 FW ================= -->
+<section class="card" id="fw" data-num="04" data-nav="القيمة المستقبلية|FW">
+  <h2>طريقة القيمة المستقبلية (Future worth)</h2>
+  <p class="sub">نفس الفكرة، بس النقطة اللي نجمع عندها هي نهاية المشروع</p>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>السلايدات تقول: الهدف الأساسي للشركة إنها تكبّر ثروة الملاك <b>في المستقبل</b>، فمنطقي نقيس هناك.</p></div>
+    <div><h4>صورة من الواقع</h4><p>بدل «كم يسوى المشروع اليوم؟» السؤال صار «لو مشينا فيه، كم بيكون معنا زيادة في آخر يوم؟».</p></div>
+    <div><h4>من وين جا؟</h4><p>كل تدفق $F_k$ نقدمه للسنة $N$ بـ $(F/P, i, N-k)$، والدفعات المتساوية بـ $(F/A, i, N)$.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>لما السؤال يقول «Use FW» أو يتكلم عن القيمة في نهاية فترة الدراسة.</p></div>
+  </div>
+  <div class="m big wide">\[\Z{FW}(i\%) = -I\,(F/P, i\%, N) + \Y{A}\,(F/A, i\%, N) + S\]</div>
+  <div class="m big narrow">\[\begin{aligned}\Z{FW}(i\%) &= -I\,(F/P, i\%, N) \\ &\quad + \Y{A}\,(F/A, i\%, N) + S\end{aligned}\]</div>
+  <div class="callout key"><strong>🔑 ليش $S$ بدون عامل؟</strong> لأن قيمة البيع أصلاً في السنة $N$، يعني هي نفسها «القيمة المستقبلية».</div>
+  <div class="callout good"><strong>✅ قاعدة القرار:</strong> $FW(\text{MARR}) \ge 0$ ← نقبل. والقرار بـ $FW$ و $PW$ <b>دايم نفسه</b>، لأن $FW = PW\,(F/P, i, N)$ والعامل موجب.</div>
+</section>
+
+<!-- مثال 5 -->
+<section class="card" id="ex5" data-nav="مثال 5|Ex 5">
+  <div class="ex-head"><span class="ex-badge">مثال 5</span><h2>السير الناقل</h2></div>
+  <div class="tags"><span class="tag">Future worth example</span><span class="tag">FW</span></div>
+  <p>استثمار <span dir="ltr">\$45,000</span> في نظام سير ناقل جديد متوقع يرفع الإنتاج ويزيد الإيراد <span dir="ltr">\$14,000</span> بالسنة لمدة خمس سنين. وقيمته في نهاية الخمس سنين <span dir="ltr">\$4,000</span>. بـ FW و MARR = 12%، هل هو استثمار زين؟</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="5|0:-45000:$45,000:x|1-5:14000:$14,000:y|5:4000:+$4,000:z" data-i="i = 12%" role="img" aria-label="سهم 45000 لتحت عند 0، وأسهم 14000 لفوق من 1 إلى 5، و 4000 لفوق عند 5"></svg>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 45{,}000$، و $A = 14{,}000$، و $S = 4{,}000$، و $N = 5$، و $i = 12\%$.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">قرار بطريقة $FW$.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">ننقل كل شي <b>للأمام</b> للسنة 5: الاستثمار يكبر بـ $(F/P)$ لأنه فلوس كانت بتكسب فائدة لو ما صرفناها، والدفعات تتجمع بـ $(F/A)$.</span></li>
+      <li><b>الخطة</b><span class="why">العاملين ← اضرب ← زد قيمة البيع كما هي.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>العوامل</h4>
+      <div class="m">\[(F/P, 12\%, 5) = 1.7623 \qquad (F/A, 12\%, 5) = 6.3528\]</div>
+    </li>
+    <li class="step">
+      <h4>انقل كل شي للسنة 5</h4>
+      <p class="why"><b class="lyh">ليش الاستثمار سالب ويكبر؟</b> الـ 45,000 لو خليتها عندك بـ 12% كانت بتصير 79,304 في السنة 5. فهذا اللي «خسرته» فعلياً بسبب المشروع، بفلوس السنة 5.</p>
+      <div class="m wide">\[\Z{FW} = -45{,}000\,(1.7623) + 14{,}000\,(6.3528) + 4{,}000\]</div>
+      <div class="m narrow">\[\begin{aligned}\Z{FW} &= -45{,}000\,(1.7623) \\ &\quad + 14{,}000\,(6.3528) + 4{,}000\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$FW = \$13{,}635.70 \ \ge 0$ ← استثمار زين</div>
+      <p class="sanity">✔️ لو رجعناها لليوم: $13{,}635.70 \times (P/F, 12\%, 5) = 13{,}635.70 \times 0.5674 \approx 7{,}737$، وهذا $PW$ موجب بعد. نفس القرار.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 6 -->
+<section class="card" id="ex6" data-nav="مثال 6|Ex 6">
+  <div class="ex-head"><span class="ex-badge">مثال 6</span><h2>العلاقة بين FW و PW (مثال 5.4)</h2></div>
+  <div class="tags"><span class="tag">Example 5.4</span><span class="tag">FW ↔ PW</span></div>
+  <p>احسب $FW$ لمعدات اللحام في مثال 5.2 (مثال 3 فوق)، ووضّح العلاقة بين $FW$ و $PW$.</p>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">نفس الأرقام: $I = 25{,}000$، و $A = 8{,}000$، و $S = 5{,}000$، و $N = 5$، و MARR = 20%. ونعرف من قبل إن $PW = 934.29$.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">$FW$، والعلاقة بينها وبين $PW$.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">نفس المشروع ونفس النسبة، بس نقطة الجمع تغيرت. فلازم يكون بينهم عامل نقل واحد.</span></li>
+      <li><b>الخطة</b><span class="why">$FW$ بالعوامل ← رجّعها بـ $(P/F)$ ← قارن مع $PW$.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>FW عند 20%</h4>
+      <div class="m wide">\[\Z{FW}(20\%) = -25{,}000\,(F/P, 20\%, 5) + 8{,}000\,(F/A, 20\%, 5) + 5{,}000 = \$2{,}324.80\]</div>
+      <div class="m narrow">\[\begin{aligned}\Z{FW}(20\%) &= -25{,}000\,(F/P, 20\%, 5) \\ &\quad + 8{,}000\,(F/A, 20\%, 5) + 5{,}000 \\ &= \$2{,}324.80\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4>رجّعها لليوم</h4>
+      <p class="why"><b class="lyh">ليش ترجع نفس الرقم؟</b> لأن $FW$ هو $PW$ بعد ما كبر 5 سنين بـ 20%. لو رجعناه 5 سنين بنفس النسبة، نرجع لنقطة البداية.</p>
+      <div class="m">\[\X{PW}(20\%) = 2{,}324.80\,(P/F, 20\%, 5) = \$934.29\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$FW = \$2{,}324.80$، و $PW = FW\,(P/F) = \$934.29$</div>
+      <p class="sanity">✔️ السلايد يقول إن $PW$ «مضاعف» من $FW$: الاثنين نفس القيمة في نقطتين مختلفة. وبجداول 4 خانات تطلع $FW = 2{,}325.30$، والفرق تقريب.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 7 -->
+<section class="card" id="ex7" data-nav="مثال 7|Ex 7">
+  <div class="ex-head"><span class="ex-badge">مثال 7</span><h2>التدفئة بدون قيمة بيع (مثال 5.5)</h2></div>
+  <div class="tags"><span class="tag">Example 5.5</span><span class="tag">FW</span></div>
+  <p>في مثال 5.3، نظام التدفئة بـ <span dir="ltr">\$110,000</span> متوقع يوفر <span dir="ltr">\$30,000</span> بالسنة في الكهرباء، وقيمته <span dir="ltr">\$8,000</span> في نهاية ست سنين. بطريقة FW، هل المشروع لسا مبرر لو النظام <b>ما يسوى شي</b> بعد ست سنين؟ MARR = 15%.</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="6|0:-110000:$110,000:x|1-6:30000:$30,000:y" data-i="i = 15%" role="img" aria-label="سهم 110000 لتحت عند 0، وأسهم 30000 لفوق من 1 إلى 6"></svg>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 110{,}000$، و $A = 30{,}000$، و $S = 0$ هالمرة، و $N = 6$، و $i = 15\%$.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">هل لسا $FW \ge 0$ بدون قيمة البيع؟</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">نشيل الـ 8,000 من المعادلة ونشوف هل التوفير لحاله يكفي. هذا سؤال «وش يصير لو؟».</span></li>
+      <li><b>الخطة</b><span class="why">$(F/P)$ و $(F/A)$ عند 15% و 6 ← احسب $FW$.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>FW بدون قيمة بيع</h4>
+      <div class="m wide">\[\Z{FW}(15\%) = -110{,}000\,(2.3131) + 30{,}000\,(8.7537)\]</div>
+      <div class="m narrow">\[\begin{aligned}\Z{FW}(15\%) &= -110{,}000\,(2.3131) \\ &\quad + 30{,}000\,(8.7537)\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$FW = \$8{,}170 \ \ge 0$ ← لسا مربح</div>
+      <p class="sanity">✔️ منطقي: في مثال 4 كان $PW = 6{,}993$، وقيمة البيع كانت تضيف $8{,}000 \times 0.4323 = 3{,}458$ بس. يعني بدونها يبقى $PW \approx 3{,}535$ موجب، و $3{,}535 \times 2.3131 \approx 8{,}177$، نفس الجواب تقريباً.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 05 AW و CR ================= -->
+<section class="card" id="aw" data-num="05" data-nav="القيمة السنوية|AW">
+  <h2>طريقة القيمة السنوية (Annual worth)</h2>
+  <p class="sub">الصافي كمبلغ متساوي كل سنة</p>
+  <p>السلايدات تعرّف $AW$ إنها سلسلة مبالغ متساوية كل فترة <b>تكافئ</b> كل التدفقات الداخلة والطالعة، عند نسبة هي عادة MARR. وتكتبها كذا: الإيراد السنوي المكافئ، ناقص المصاريف السنوية المكافئة، ناقص مبلغ استرداد رأس المال.</p>
+  <div class="m big">\[\Y{AW}(i\%) = \underline{R} - \underline{E} - CR(i\%)\]</div>
+  <div class="callout good"><strong>✅ قاعدة القرار:</strong> لو $AW(i = \text{MARR}) \ge 0$، المشروع مبرر اقتصادياً.</div>
+
+  <h3>استرداد رأس المال $CR$</h3>
+  <div class="idea4">
+    <div><h4>ليش يهمنا؟</h4><p>لأن $R - E$ لحالها تنسى الفلوس اللي دفعتها في البداية. $CR$ يحول هالاستثمار لتكلفة سنوية عشان نقدر نطرحه من الأرباح السنوية.</p></div>
+    <div><h4>صورة من الواقع</h4><p>زي قسط سيارة: تشتريها بالدين وتبيعها بعد سنين. القسط السنوي يغطي اللي نقص من قيمتها + الفائدة. هذا $CR$.</p></div>
+    <div><h4>من وين جا؟</h4><p>$I$ عند الزمن 0 نوزعه على $N$ سنة بـ $(A/P)$. و $S$ ترجع لنا في السنة $N$، فنوزعها بـ $(A/F)$ ونطرحها لأنها تخفف التكلفة.</p></div>
+    <div><h4>متى أستخدمه؟</h4><p>داخل $AW$ و EUAC، أو لما السؤال يسأل عن تكلفة رأس المال السنوية لأصل.</p></div>
+  </div>
+  <div class="m big">\[CR(i\%) = I\,(A/P, i\%, N) - S\,(A/F, i\%, N)\]</div>
+  <p>السلايدات تقول إن $CR$ هو التكلفة السنوية المكافئة لرأس المال المستثمر، ويغطي شيئين:</p>
+  <ul class="checks">
+    <li><b>النقص في قيمة الأصل</b> (Loss in value): اشتريته بـ $I$ وبتبيعه بـ $S$.</li>
+    <li><b>الفائدة على رأس المال المستثمر</b> عند MARR: الفلوس اللي حبستها في الأصل كان ممكن تكسب.</li>
+  </ul>
+</section>
+
+<!-- مثال 8 -->
+<section class="card" id="ex8" data-nav="مثال 8|Ex 8">
+  <div class="ex-head"><span class="ex-badge">مثال 8</span><h2>AW لمشروع 45,000</h2></div>
+  <div class="tags"><span class="tag">AW</span><span class="tag">CR</span></div>
+  <p>مشروع يحتاج استثمار أولي <span dir="ltr">\$45,000</span>، وقيمة بيعه <span dir="ltr">\$12,000</span> بعد ست سنين، ومصاريفه السنوية <span dir="ltr">\$6,000</span>، وإيراده السنوي <span dir="ltr">\$18,000</span>. بـ MARR = 10%، أوجد $AW$.</p>
+  <figure class="fig">
+    <svg class="cfd" data-cfd="6|0:-45000:$45,000:x|1-6:18000:$18,000:y|1-6:-6000:$6,000:z|6:12000:+$12,000:y" data-i="i = 10%" role="img" aria-label="سهم 45000 لتحت عند 0، وأسهم 18000 لفوق و 6000 لتحت كل سنة، و 12000 لفوق عند 6"></svg>
+  </figure>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 45{,}000$، و $S = 12{,}000$، و $\underline{E} = 6{,}000$، و $\underline{R} = 18{,}000$، و $N = 6$، و $i = 10\%$.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">$AW$.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">$R$ و $E$ أصلاً سنوية، فما تحتاج عوامل. الشي الوحيد اللي مو سنوي هو $I$ و $S$، وهذا شغل $CR$.</span></li>
+      <li><b>الخطة</b><span class="why">احسب $CR$ ← $AW = R - E - CR$.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>استرداد رأس المال</h4>
+      <p class="why"><b class="lyh">ليش نطرح $S$؟</b> لأن الـ 12,000 بترجع لنا في النهاية، فهي تخفف تكلفة الامتلاك.</p>
+      <div class="m wide">\[CR(10\%) = 45{,}000\,(A/P, 10\%, 6) - 12{,}000\,(A/F, 10\%, 6) = 8{,}777\]</div>
+      <div class="m narrow">\[\begin{aligned}CR(10\%) &= 45{,}000\,(A/P, 10\%, 6) \\ &\quad - 12{,}000\,(A/F, 10\%, 6) = 8{,}777\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4>القيمة السنوية</h4>
+      <div class="m">\[\Y{AW}(10\%) = 18{,}000 - 6{,}000 - 8{,}777\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$AW = \$3{,}223 \ > 0$ ← استثمار زين</div>
+      <p class="sanity">✔️ الربح التشغيلي 12,000 بالسنة، وامتلاك الأصل ياكل منه 8,777. يبقى 3,223 كل سنة فوق MARR.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 9 -->
+<section class="card" id="ex9" data-nav="مثال 9|Ex 9">
+  <div class="ex-head"><span class="ex-badge">مثال 9</span><h2>معدات اللحام بـ AW (مثال 5.6)</h2></div>
+  <div class="tags"><span class="tag">Example 5.6</span><span class="tag">AW</span></div>
+  <p>باستخدام طريقة $AW$، قرر هل نوصي بالمعدات في مثال 5.2 (استثمار <span dir="ltr">\$25,000</span>، و <span dir="ltr">\$8,000</span> بالسنة، وقيمة بيع <span dir="ltr">\$5,000</span> بعد 5 سنين، و MARR = 20%).</p>
+  <div class="callout warn"><strong>⚠️ غلطة في السلايد:</strong> الحل مكتوب فيه «The AW Method applied to Example 5-1»، بس الأرقام كلها (25,000 و 8,000 و 5,000 و 20%) حقت <b>مثال 5.2</b>، مثل ما يقول السؤال نفسه.</div>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$\underline{R} - \underline{E} = 8{,}000$ (صافي)، و $I = 25{,}000$، و $S = 5{,}000$، و $N = 5$، و $i = 20\%$.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">$AW$ وقرار.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">نفس المثال اللي قبله. والسلايد يحط قوس فوق $R - E$ وقوس فوق $CR$ عشان تشوف الجزئين.</span></li>
+      <li><b>الخطة</b><span class="why">$CR$ بـ $(A/P)$ و $(A/F)$ عند 20% ← اطرحه من 8,000.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>اكتب AW</h4>
+      <div class="m wide">\[\Y{AW}(20\%) = \overbrace{8{,}000}^{\underline{R} - \underline{E}} - \overbrace{[\,25{,}000\,(A/P, 20\%, 5) - 5{,}000\,(A/F, 20\%, 5)\,]}^{CR}\]</div>
+      <div class="m narrow">\[\begin{aligned}\Y{AW}(20\%) &= 8{,}000 - [\,25{,}000\,(A/P, 20\%, 5) \\ &\qquad - 5{,}000\,(A/F, 20\%, 5)\,]\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض</h4>
+      <p class="why"><b class="lyh">ليش صار $+671.90$؟</b> لأن السالب قدام القوس يقلب إشارة $-S(A/F)$ وتصير موجبة.</p>
+      <div class="m">\[\Y{AW} = 8{,}000 - 8{,}359.50 + 671.90\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$AW(20\%) = \$312.40 \ \ge 0$ ← نوصي فيها</div>
+      <p class="sanity">✔️ نفس قرار مثال 3. وتأكد بالعلاقة: $AW = PW\,(A/P, 20\%, 5) = 934.29 \times 0.3344 \approx 312.4$ ✓.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- مثال 10 -->
+<section class="card" id="ex10" data-nav="مثال 10|Ex 10">
+  <div class="ex-head"><span class="ex-badge">مثال 10</span><h2>طيارة الشركة: CR و EUAC (مثال 5.7)</h2></div>
+  <div class="tags"><span class="tag">Example 5.7</span><span class="tag">CR</span><span class="tag">EUAC</span></div>
+  <p>طيارة شركة سعرها <span dir="ltr">\$1,350,000</span>، وعليها <span dir="ltr">\$200,000</span> بالسنة تكاليف ثابتة (صيانة، رخص، تأمين، إيجار حظيرة)، و <span dir="ltr">\$277</span> لكل ساعة تكاليف متغيرة (وقود، طيار...). بتشتغل 1,200 ساعة بالسنة لمدة خمس سنين، وبعدها تنباع بـ <span dir="ltr">\$650,000</span>. MARR = 15%.</p>
+  <p>(أ) أوجد تكلفة استرداد رأس المال. (ب) كم EUAC للطيارة؟</p>
+  <div class="callout key plan"><strong>🧭 قبل ما نحل: نفكّر أول</strong>
+    <ol class="recipe">
+      <li><b>وش المعطى؟</b><span class="why">$I = 1{,}350{,}000$، و $S = 650{,}000$، و $N = 5$، و $i = 15\%$. وتكاليف ثابتة 200,000 بالسنة، ومتغيرة 277 للساعة × 1,200 ساعة.</span></li>
+      <li><b>وش المطلوب؟</b><span class="why">$CR$، وبعدها التكلفة السنوية الكلية EUAC.</span></li>
+      <li><b>وش الفكرة وليش؟</b><span class="why">الطيارة ما تجيب إيراد، كلها تكاليف. فبدل $AW = R - E - CR$ (اللي بتطلع سالبة)، نحسب التكلفة كرقم موجب: $\text{EUAC} = E + CR$.</span></li>
+      <li><b>الخطة</b><span class="why">$CR$ بالقانون ← $E$ = الثابتة + الساعات × سعر الساعة ← اجمعهم.</span></li>
+    </ol>
+  </div>
+  <ol class="solve">
+    <li class="step">
+      <h4>(أ) استرداد رأس المال</h4>
+      <p class="why"><b class="lyh">ليش؟</b> هذا اللي يكلفه <b>امتلاك</b> الطيارة بالسنة، حتى لو ما طارت ولا ساعة.</p>
+      <div class="m wide">\[CR = 1{,}350{,}000\,(A/P, 15\%, 5) - 650{,}000\,(A/F, 15\%, 5) = \$306{,}310\]</div>
+      <div class="m narrow">\[\begin{aligned}CR &= 1{,}350{,}000\,(A/P, 15\%, 5) \\ &\quad - 650{,}000\,(A/F, 15\%, 5) \\ &= \$306{,}310\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4>(ب) المصاريف السنوية</h4>
+      <p class="why"><b class="lyh">ليش نضرب؟</b> التكلفة المتغيرة مكتوبة لكل ساعة، والطيارة تطير 1,200 ساعة بالسنة. والثابتة تندفع كاملة كل سنة.</p>
+      <div class="m">\[\underline{E} = 200{,}000 + (1{,}200\ \text{hours})(\$277/\text{hour}) = \$532{,}400\]</div>
+    </li>
+    <li class="step">
+      <h4>EUAC</h4>
+      <div class="m">\[\text{EUAC}(15\%) = 532{,}400 + 306{,}310\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$CR = \$306{,}310$، و $\text{EUAC} = \$838{,}710$ بالسنة</div>
+      <p class="sanity">✔️ تقريباً 37% من التكلفة السنوية امتلاك (CR) والباقي تشغيل. يعني لو طارت أقل، التكلفة تنزل بس الـ 306,310 تبقى.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= الطريقة ================= -->
+<section class="card" id="method" data-num="✔" data-nav="الطريقة|Method">
+  <h2>طريقة حل مسائل الفصل 5</h2>
+  <p class="sub">مشروع واحد، وسؤال واحد: نقبل ولا لا؟</p>
+  <ol class="recipe">
+    <li><b>ارسم المخطط</b><span class="why">$I$ تحت عند 0، والصافي السنوي فوق، وقيمة البيع فوق في السنة $N$.</span></li>
+    <li><b>حدد MARR</b><span class="why">هو $i$ في كل العوامل.</span></li>
+    <li><b>اختار الطريقة من السؤال</b><span class="why">«PW / today» ← كل شي للصفر. «FW / end» ← كل شي للسنة $N$. «AW / per year» ← $R - E - CR$. «ما فيه إيراد» ← EUAC.</span></li>
+    <li><b>كل تدفق بعامله</b><span class="why">متكرر ← $(P/A)$ أو $(F/A)$ أو مباشرة في $AW$. مرة وحدة ← $(P/F)$ أو $(F/P)$. اللي عند نقطة الجمع ← بدون عامل.</span></li>
+    <li><b>احكم</b><span class="why">$\ge 0$ ← نقبل. والثلاث طرق دايم تتفق.</span></li>
+  </ol>
+  <div class="callout good"><strong>✅ افحص جوابك</strong>
+    <ul class="checks">
+      <li>قيمة البيع في $PW$ بـ $(P/F)$، وفي $FW$ بدون عامل، وفي $CR$ بـ $(A/F)$ وبإشارة سالبة.</li>
+      <li>$AW \approx PW \times (A/P)$ و $FW \approx PW \times (F/P)$. لو ما طلعت كذا، فيه غلط.</li>
+      <li>$CR$ أكبر من $(I - S)/N$ دايم، لأنه فيه فائدة فوق النقص.</li>
+      <li>الإيراد «بعد مصاريف التشغيل» صافي أصلاً: لا تطرح المصاريف مرتين.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<script src="econ.js?v=4"></script>
+<script src="nav.js"></script>
+</body>
+</html>
