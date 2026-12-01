@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقة قوانين الفصل ٥ · الاقتصاد الهندسي</title>
+<meta name="description" content="Chapter 5 formula sheet · Evaluating a single project (PW, FW, AW): every formula, each symbol in English and Arabic, and worked examples in English with an Arabic translation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="laws.css?v=3">
+<script src="../site.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="laws.js?v=3"></script>
+</head>
+<body>
+<header class="lw-top">
+  <div class="lw-bar">
+    <div class="crumb"><a href="index.html">الاقتصاد الهندسي</a><span class="dot">·</span><b>الفصل ٥</b><span class="dot">·</span><span>ورقة القوانين</span></div>
+    <div class="bar-end">
+      <div class="legend" aria-label="ألوان الرموز"><span class="lg x"><i></i>\(PW\) القيمة الحالية</span><span class="lg y"><i></i>\(AW\) القيمة السنوية</span><span class="lg z"><i></i>\(FW\) القيمة المستقبلية</span></div>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="الوضع الليلي" title="المظهر">◐</button>
+    </div>
+  </div>
+  <nav class="mode-tabs" aria-label="الشرح أو القوانين أو الاختبار"><a href="lecture5.html">📖 الشرح</a><span class="on" aria-current="page">📐 القوانين</span><a href="quiz5.html">🧠 الاختبار</a></nav>
+  <nav class="lw-tabs" aria-label="الفصول"><a class="tab" href="laws2.html">الفصل ٢ <small dir="ltr" lang="en">Ch 2</small></a><a class="tab" href="laws4-1.html">الفصل ٤ (١) <small dir="ltr" lang="en">Ch 4 · Part 1</small></a><a class="tab" href="laws4-2.html">الفصل ٤ (٢) <small dir="ltr" lang="en">Ch 4 · Part 2</small></a><a class="tab on" href="laws5.html" aria-current=page>الفصل ٥ <small dir="ltr" lang="en">Ch 5</small></a><a class="tab" href="laws6.html">الفصل ٦ <small dir="ltr" lang="en">Ch 6</small></a></nav>
+</header>
+
+<main class="lw-wrap">
+<section class="hero">
+  <div class="hero-t">
+    <span class="pill">ورقة القوانين · الفصل ٥</span>
+    <h1>قوانين تقييم مشروع واحد</h1>
+    <p class="sub">القيمة الحالية والمستقبلية والسنوية عند MARR، والعلاقة بينهم، واسترداد رأس المال CR، والتكلفة السنوية المكافئة EUAC.</p>
+    <p class="sub-en" dir="ltr" lang="en">Chapter 5 formula sheet · Evaluating a single project (PW, FW, AW)</p>
+    <div class="stats"><span><b>٦</b> قوانين</span><span><b>١٦</b> مثال محلول</span><span>بالإنجليزي + ترجمة عربي</span></div>
+  </div>
+  <div class="hero-card">\[\X{PW}(i) = \sum_{k=0}^{N} F_k\,(1+i)^{-k} \ \ge\ 0\]</div>
+</section>
+
+<div class="cta-row">
+<a class="quiz-cta" href="quiz5.html">
+  <span class="qc-ic" aria-hidden="true">🧠</span>
+  <span class="qc-t"><b>اختبر نفسك: أي قانون تستخدم؟</b><small>30 سؤال سيناريو بالإنجليزي مع زر ترجمة · بدون خيارات · زر جواب وعداد نقاط</small></span>
+  <span class="qc-go">ابدأ الاختبار ←</span>
+</a>
+<a class="quiz-cta keys-cta" href="keys5.html">
+  <span class="qc-ic" aria-hidden="true">🔑</span>
+  <span class="qc-t"><b>الكلمات المفتاحية</b><small>وش الكلمات في السؤال اللي تقولك أي قانون؟ بالإنجليزي والعربي، مع خريطة سريعة</small></span>
+  <span class="qc-go">افتحها ←</span>
+</a>
+</div>
+
+<div class="view" role="group" aria-label="لغة الأمثلة">
+  <span class="view-l">اعرض:</span>
+  <button type="button" data-view="both" class="on">الاثنين</button>
+  <button type="button" data-view="en" dir="ltr" lang="en">English</button>
+  <button type="button" data-view="ar">عربي</button>
+  <button type="button" class="print" onclick="window.print()">🖨️ <span class="hide-sm">طباعة</span></button>
+</div>
+
+<section class="index" id="index">
+  <h2>الفهرس <span dir="ltr" lang="en">Index</span></h2>
+  <div class="ix-grid"><a class="ix" href="#pw"><span class="ix-n">١</span><b>طريقة القيمة الحالية</b><small dir="ltr" lang="en">Present worth method (PW)</small><span class="ix-m">\(\textstyle\sum F_k(1+i)^{-k}\)</span></a><a class="ix" href="#fw"><span class="ix-n">٢</span><b>طريقة القيمة المستقبلية</b><small dir="ltr" lang="en">Future worth method (FW)</small><span class="ix-m">\(\textstyle\sum F_k(1+i)^{N-k}\)</span></a><a class="ix" href="#equiv"><span class="ix-n">٣</span><b>العلاقة بين PW و FW و AW</b><small dir="ltr" lang="en">Equivalence of PW, FW and AW</small><span class="ix-m">\(FW = PW(F/P)\)</span></a><a class="ix" href="#cr"><span class="ix-n">٤</span><b>استرداد رأس المال</b><small dir="ltr" lang="en">Capital recovery (CR)</small><span class="ix-m">\(I(A/P) - S(A/F)\)</span></a><a class="ix" href="#aw"><span class="ix-n">٥</span><b>طريقة القيمة السنوية</b><small dir="ltr" lang="en">Annual worth method (AW)</small><span class="ix-m">\(R - E - CR\)</span></a><a class="ix" href="#euac"><span class="ix-n">٦</span><b>التكلفة السنوية المكافئة</b><small dir="ltr" lang="en">Equivalent uniform annual cost (EUAC)</small><span class="ix-m">\(E + CR\)</span></a></div>
+</section>
+
+<section class="law" id="pw">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">١</span>
+  <div class="law-t"><h2>طريقة القيمة الحالية</h2><p class="law-en" dir="ltr" lang="en">Law 1 · Present worth method (PW)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card has-fig"><div class="fc-math"><div class="eq big">\[\X{PW}(i\%) = \sum_{k=0}^{N} F_k\,(1+i)^{-k}\]</div><div class="eq ">\[\X{PW}(\text{MARR}) \ge 0 \ \Rightarrow\ \text{accept}\]</div></div><figure class="fig"><svg class="cfd" data-cfd="5|0:-25000:−25,000:x|1-5:8000:8,000:y|5:5000:+5,000:z" data-i="i = 20%" role="img" aria-label="مخطط التدفق النقدي · cash-flow diagram"></svg><figcaption>مخطط التدفق النقدي · <span dir="ltr" lang="en">Cash-flow diagram</span></figcaption></figure></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\X{PW}\)</td><td class="en" dir="ltr" lang="en">Present worth: all cash flows moved to time 0</td><td class="ar">القيمة الحالية: كل التدفقات منقولة للزمن <bdi dir="ltr" class=nw>0</bdi></td></tr><tr><td class="s">\(F_k\)</td><td class="en" dir="ltr" lang="en">Net cash flow at the end of period k (+ in, − out)</td><td class="ar">صافي التدفق في نهاية الفترة <bdi dir="ltr" class=nw>k</bdi> (+ داخل، − طالع)</td></tr><tr><td class="s">\(i\)</td><td class="en" dir="ltr" lang="en">Interest rate, normally the MARR</td><td class="ar">نسبة الفائدة، وعادة هي <bdi dir="ltr" class=nw>MARR</bdi></td></tr><tr><td class="s">\(\text{MARR}\)</td><td class="en" dir="ltr" lang="en">Minimum attractive rate of return set by the firm</td><td class="ar">أقل معدل عائد مقبول تحدده الشركة</td></tr><tr><td class="s">\(N\)</td><td class="en" dir="ltr" lang="en">Study period (life of the project)</td><td class="ar">فترة الدراسة (عمر المشروع)</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">You have ONE project and must say if it is worth doing. Bring every cash flow to today at the MARR and add: PW ≥ 0 means the project earns at least the MARR, so accept it.</p><p class="ar ">عندك مشروع واحد وتبي تقول يستاهل أو لا. رجّع كل التدفقات لليوم بـ <bdi dir="ltr" class=nw>MARR</bdi> واجمعها: لو <bdi dir="ltr" class=nw>PW ≥ 0</bdi> يعني المشروع يعطي <bdi dir="ltr" class=nw>MARR</bdi> أو أكثر، فاقبله.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">PW = 0 is still acceptable: the project earns exactly the MARR. Example 5.1 gives PW = $3, 'marginally acceptable'.</p><p class="ar "><bdi dir="ltr" class=nw>PW = 0</bdi> مقبول بعد: المشروع يعطي <bdi dir="ltr" class=nw>MARR</bdi> بالضبط. مثال <bdi dir="ltr" class=nw>5.1</bdi> طلع فيه <bdi dir="ltr" class=nw>PW = 3$</bdi> بس، «مقبول بالكاد».</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>معدات اللحام (مثال <bdi dir="ltr" class=nw>5.2</bdi>)</b> <span dir="ltr" lang="en">Welding equipment (Example 5.2)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">New equipment costs $25,000, saves $8,000 per year for 5 years, and has a market value of $5,000 at the end. MARR = 20%. Is it a sound proposal? Use PW.</p><p class="ar ">معدات جديدة سعرها <bdi dir="ltr" class=nw>25,000$</bdi>، توفر <bdi dir="ltr" class=nw>8,000$</bdi> بالسنة لمدة <bdi dir="ltr" class=nw>5</bdi> سنين، وتنباع بـ <bdi dir="ltr" class=nw>5,000$</bdi> بالنهاية. <bdi dir="ltr" class=nw>MARR = 20%</bdi>. هل الاقتراح سليم؟ استخدم <bdi dir="ltr" class=nw>PW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 20%, N = 5:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>20%</bdi> و <bdi dir="ltr" class=nw>N = 5</bdi>:</p><div class="eq ">\[(P/A, 20\%, 5) = 2.9906,\qquad (P/F, 20\%, 5) = 0.4019\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Inflows minus the investment:</p><p class="ar ">الداخل ناقص الاستثمار:</p><div class="eq wide ">\[\X{PW} = 8{,}000\,(2.9906) + 5{,}000\,(0.4019) - 25{,}000 = \$934.30\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW} &= 8{,}000\,(2.9906) + 5{,}000\,(0.4019) \\ &\quad - 25{,}000 = \$934.30\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: PW(20%) ≈ $934.30 ≥ 0, so the equipment is justified.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>PW(20%) ≈ 934.30$</bdi> وهي ≥ <bdi dir="ltr" class=nw>0</bdi>، فالمعدات مبررة اقتصادياً.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>نظام التدفئة (مثال <bdi dir="ltr" class=nw>5.3</bdi>)</b> <span dir="ltr" lang="en">Space-heating system (Example 5.3)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A heating system costs $110,000 and saves 300,000 kWh a year for 6 years at $0.10/kWh. Market value $8,000 after 6 years. MARR = 15%. Install it?</p><p class="ar ">نظام تدفئة سعره <bdi dir="ltr" class=nw>110,000$</bdi> ويوفر <bdi dir="ltr" class=nw>300,000</bdi> كيلوواط ساعة بالسنة لمدة <bdi dir="ltr" class=nw>6</bdi> سنين، والكيلوواط بـ <bdi dir="ltr" class=nw>0.10$</bdi>. قيمته بالنهاية <bdi dir="ltr" class=nw>8,000$. MARR = 15%</bdi>. نركبه؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Yearly saving:</p><p class="ar ">التوفير السنوي:</p><div class="eq ">\[300{,}000 \times 0.10 = \$30{,}000\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW at 15%:</p><p class="ar "><bdi dir="ltr" class=nw>PW</bdi> عند <bdi dir="ltr" class=nw>15%</bdi>:</p><div class="eq wide ">\[\X{PW} = -110{,}000 + 30{,}000\,(3.7845) + 8{,}000\,(0.4323) = \$6{,}993.40\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW} &= -110{,}000 + 30{,}000\,(3.7845) \\ &\quad + 8{,}000\,(0.4323) = \$6{,}993.40\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: PW(15%) = $6,993.40 ≥ 0: install the system.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>PW(15%) = 6,993.40$</bdi> وهي ≥ <bdi dir="ltr" class=nw>0</bdi>: نركب النظام.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٣ · <span dir="ltr" lang="en">Example 3</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>ألواح شمسية ما تستاهل</b> <span dir="ltr" lang="en">Solar panels that do not pay</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Solar panels cost 60,000 SAR, cut the power bill by 11,000 SAR a year for 7 years, and sell for 5,000 SAR at the end. MARR = 10%. Accept?</p><p class="ar ">ألواح شمسية سعرها <bdi dir="ltr" class=nw>60,000</bdi> ريال، تخفض فاتورة الكهرباء <bdi dir="ltr" class=nw>11,000</bdi> ريال بالسنة لمدة <bdi dir="ltr" class=nw>7</bdi> سنين، وتنباع بـ <bdi dir="ltr" class=nw>5,000</bdi> ريال بالنهاية. <bdi dir="ltr" class=nw>MARR = 10%</bdi>. نقبل؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 10%, N = 7:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>10%</bdi> و <bdi dir="ltr" class=nw>N = 7</bdi>:</p><div class="eq ">\[(P/A, 10\%, 7) = 4.8684,\qquad (P/F, 10\%, 7) = 0.5132\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">PW:</p><p class="ar "><bdi dir="ltr" class=nw>PW</bdi>:</p><div class="eq wide ">\[\X{PW} = -60{,}000 + 11{,}000\,(4.8684) + 5{,}000\,(0.5132) = -3{,}881.60\]</div><div class="eq narrow ">\[\begin{aligned}\X{PW} &= -60{,}000 + 11{,}000\,(4.8684) \\ &\quad + 5{,}000\,(0.5132) = -3{,}881.60\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: PW = -3,881.60 SAR &lt; 0: reject. The savings add up to 77,000 SAR, but at 10% they are not worth 60,000 today.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>PW = -3,881.60</bdi> ريال &<bdi dir="ltr" class=nw>lt; 0</bdi>: نرفض. مجموع التوفير <bdi dir="ltr" class=nw>77,000</bdi> ريال، بس بـ <bdi dir="ltr" class=nw>10%</bdi> ما يسوى <bdi dir="ltr" class=nw>60,000</bdi> اليوم.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="fw">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٢</span>
+  <div class="law-t"><h2>طريقة القيمة المستقبلية</h2><p class="law-en" dir="ltr" lang="en">Law 2 · Future worth method (FW)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card has-fig"><div class="fc-math"><div class="eq big">\[\Z{FW}(i\%) = \sum_{k=0}^{N} F_k\,(1+i)^{N-k}\]</div><div class="eq ">\[\Z{FW}(\text{MARR}) \ge 0 \ \Rightarrow\ \text{accept}\]</div></div><figure class="fig"><svg class="cfd" data-cfd="5|0:-45000:−45,000:x|1-5:14000:14,000:y|5:4000:+4,000:z" data-i="i = 12%" role="img" aria-label="مخطط التدفق النقدي · cash-flow diagram"></svg><figcaption>مخطط التدفق النقدي · <span dir="ltr" lang="en">Cash-flow diagram</span></figcaption></figure></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\Z{FW}\)</td><td class="en" dir="ltr" lang="en">Future worth: all cash flows moved to the END of the study period</td><td class="ar">القيمة المستقبلية: كل التدفقات منقولة لنهاية فترة الدراسة</td></tr><tr><td class="s">\(F_k\)</td><td class="en" dir="ltr" lang="en">Net cash flow at the end of period k</td><td class="ar">صافي التدفق في نهاية الفترة <bdi dir="ltr" class=nw>k</bdi></td></tr><tr><td class="s">\(N - k\)</td><td class="en" dir="ltr" lang="en">Periods left from k to the end, so each amount grows (F/P, i, N − k)</td><td class="ar">الفترات الباقية من <bdi dir="ltr" class=nw>k</bdi> للنهاية، فكل مبلغ يكبر بـ <bdi dir="ltr" class=nw>(F/P, i, N − k)</bdi></td></tr><tr><td class="s">\((F/P),\ (F/A)\)</td><td class="en" dir="ltr" lang="en">The factors that carry P and A forward to N</td><td class="ar">العوامل اللي تنقل <bdi dir="ltr" class=nw>P</bdi> و <bdi dir="ltr" class=nw>A</bdi> للأمام لين <bdi dir="ltr" class=nw>N</bdi></td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">Same job as PW (one project, accept or not), but the question talks about wealth at the END: 'how much richer at the end of the study period?'. FW ≥ 0 means accept, and the decision always matches PW.</p><p class="ar ">نفس شغل <bdi dir="ltr" class=nw>PW</bdi> (مشروع واحد، نقبل أو لا)، بس السؤال يتكلم عن الثروة في النهاية: «كم بنكون أغنى في نهاية الفترة؟». <bdi dir="ltr" class=nw>FW ≥ 0</bdi> يعني نقبل، والقرار دايم نفس قرار <bdi dir="ltr" class=nw>PW</bdi>.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">The salvage (market) value is already at year N, so it is added as it is, with no factor.</p><p class="ar ">قيمة البيع بالنهاية أصلاً عند السنة <bdi dir="ltr" class=nw>N</bdi>، فتنضاف زي ما هي بدون عامل.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>نظام السير الناقل</b> <span dir="ltr" lang="en">Conveyor system</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A $45,000 conveyor adds $14,000 of revenue a year for 5 years and is worth $4,000 at the end. MARR = 12%. Good investment? Use FW.</p><p class="ar ">سير ناقل بـ <bdi dir="ltr" class=nw>45,000$</bdi> يزيد الإيراد <bdi dir="ltr" class=nw>14,000$</bdi> بالسنة لمدة <bdi dir="ltr" class=nw>5</bdi> سنين، وقيمته بالنهاية <bdi dir="ltr" class=nw>4,000$. MARR = 12%</bdi>. استثمار زين؟ استخدم <bdi dir="ltr" class=nw>FW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 12%, N = 5:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>12%</bdi> و <bdi dir="ltr" class=nw>N = 5</bdi>:</p><div class="eq ">\[(F/P, 12\%, 5) = 1.7623,\qquad (F/A, 12\%, 5) = 6.3528\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Move everything to year 5:</p><p class="ar ">انقل كل شي للسنة <bdi dir="ltr" class=nw>5</bdi>:</p><div class="eq wide ">\[\Z{FW} = -45{,}000\,(1.7623) + 14{,}000\,(6.3528) + 4{,}000 = \$13{,}635.70\]</div><div class="eq narrow ">\[\begin{aligned}\Z{FW} &= -45{,}000\,(1.7623) + 14{,}000\,(6.3528) \\ &\quad + 4{,}000 = \$13{,}635.70\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: FW = $13,635.70 ≥ 0: a good investment.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>FW = 13,635.70$</bdi> وهي ≥ <bdi dir="ltr" class=nw>0</bdi>: استثمار زين.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>نظام التدفئة بدون قيمة بيع (مثال <bdi dir="ltr" class=nw>5.5</bdi>)</b> <span dir="ltr" lang="en">Heating system with no market value (Example 5.5)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">The $110,000 heating system of Example 5.3 saves $30,000 a year for 6 years but is worth nothing at the end. MARR = 15%. Still justified? Use FW.</p><p class="ar ">نظام التدفئة حق مثال <bdi dir="ltr" class=nw>5.3</bdi> بـ <bdi dir="ltr" class=nw>110,000$</bdi> يوفر <bdi dir="ltr" class=nw>30,000$</bdi> بالسنة لمدة <bdi dir="ltr" class=nw>6</bdi> سنين، بس ما يسوى شي بالنهاية. <bdi dir="ltr" class=nw>MARR = 15%</bdi>. لسا مبرر؟ استخدم <bdi dir="ltr" class=nw>FW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 15%, N = 6:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>15%</bdi> و <bdi dir="ltr" class=nw>N = 6</bdi>:</p><div class="eq ">\[(F/P, 15\%, 6) = 2.3131,\qquad (F/A, 15\%, 6) = 8.7537\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">FW:</p><p class="ar "><bdi dir="ltr" class=nw>FW</bdi>:</p><div class="eq wide ">\[\Z{FW} = -110{,}000\,(2.3131) + 30{,}000\,(8.7537) = \$8{,}170.00\]</div><div class="eq narrow ">\[\begin{aligned}\Z{FW} &= -110{,}000\,(2.3131) \\ &\quad + 30{,}000\,(8.7537) = \$8{,}170.00\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: FW = $8,170 ≥ 0: still profitable even with zero market value.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>FW = 8,170$</bdi> وهي ≥ <bdi dir="ltr" class=nw>0</bdi>: لسا مربح حتى لو ما ينباع بشي.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٣ · <span dir="ltr" lang="en">Example 3</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>شاحنة توصيل</b> <span dir="ltr" lang="en">A delivery truck</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A delivery truck costs 80,000 SAR, brings in a net 18,000 SAR a year for 6 years, and is sold for 10,000 SAR. MARR = 8%. How much richer is the owner at the end of year 6?</p><p class="ar ">شاحنة توصيل بـ <bdi dir="ltr" class=nw>80,000</bdi> ريال، تجيب صافي <bdi dir="ltr" class=nw>18,000</bdi> ريال بالسنة لمدة <bdi dir="ltr" class=nw>6</bdi> سنين، وتنباع بـ <bdi dir="ltr" class=nw>10,000</bdi> ريال. <bdi dir="ltr" class=nw>MARR = 8%</bdi>. كم بيكون صاحبها أغنى في نهاية السنة <bdi dir="ltr" class=nw>6</bdi>؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 8%, N = 6:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>8%</bdi> و <bdi dir="ltr" class=nw>N = 6</bdi>:</p><div class="eq ">\[(F/P, 8\%, 6) = 1.5869,\qquad (F/A, 8\%, 6) = 7.3359\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">FW:</p><p class="ar "><bdi dir="ltr" class=nw>FW</bdi>:</p><div class="eq wide ">\[\Z{FW} = -80{,}000\,(1.5869) + 18{,}000\,(7.3359) + 10{,}000 = 15{,}094.20\]</div><div class="eq narrow ">\[\begin{aligned}\Z{FW} &= -80{,}000\,(1.5869) + 18{,}000\,(7.3359) \\ &\quad + 10{,}000 = 15{,}094.20\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: About 15,094 SAR more than investing the money at 8%, so buy the truck.</p><p class="ar ">الجواب: تقريباً <bdi dir="ltr" class=nw>15,094</bdi> ريال زيادة على لو استثمر الفلوس بـ <bdi dir="ltr" class=nw>8%</bdi>، فيشتري الشاحنة.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="equiv">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٣</span>
+  <div class="law-t"><h2>العلاقة بين PW و FW و AW</h2><p class="law-en" dir="ltr" lang="en">Law 3 · Equivalence of PW, FW and AW</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq wide big">\[\Z{FW} = \X{PW}\,(F/P,\ i\%,\ N), \qquad \Y{AW} = \X{PW}\,(A/P,\ i\%,\ N)\]</div><div class="eq narrow big">\[\begin{gathered}\Z{FW} = \X{PW}\,(F/P,\ i\%,\ N) \\ \Y{AW} = \X{PW}\,(A/P,\ i\%,\ N)\end{gathered}\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\X{PW}\)</td><td class="en" dir="ltr" lang="en">Present worth at the MARR</td><td class="ar">القيمة الحالية عند <bdi dir="ltr" class=nw>MARR</bdi></td></tr><tr><td class="s">\(\Z{FW}\)</td><td class="en" dir="ltr" lang="en">Future worth at the end of year N</td><td class="ar">القيمة المستقبلية في نهاية السنة <bdi dir="ltr" class=nw>N</bdi></td></tr><tr><td class="s">\(\Y{AW}\)</td><td class="en" dir="ltr" lang="en">Annual worth: the same value spread evenly over N years</td><td class="ar">القيمة السنوية: نفس القيمة موزعة بالتساوي على <bdi dir="ltr" class=nw>N</bdi> سنة</td></tr><tr><td class="s">\((F/P),\ (A/P)\)</td><td class="en" dir="ltr" lang="en">Positive factors, so the three always have the same sign</td><td class="ar">عوامل موجبة، فالثلاثة دايم بنفس الإشارة</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">You already have one of PW, FW or AW and need another one, or you must show that the three methods give the same decision. Multiply by one factor instead of redoing the whole cash flow.</p><p class="ar ">معك وحدة من <bdi dir="ltr" class=nw>PW</bdi> أو <bdi dir="ltr" class=nw>FW</bdi> أو <bdi dir="ltr" class=nw>AW</bdi> وتبي الثانية، أو مطلوب توضح إن الطرق الثلاث تعطي نفس القرار. اضرب بعامل واحد بدل ما تعيد التدفق كله.</p>
+</div>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b><bdi dir="ltr" class=nw>FW</bdi> و <bdi dir="ltr" class=nw>PW</bdi> لمعدات اللحام (مثال <bdi dir="ltr" class=nw>5.4</bdi>)</b> <span dir="ltr" lang="en">FW and PW of the welding equipment (Example 5.4)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Find the FW of the Example 5.2 equipment ($25,000, $8,000 a year for 5 years, $5,000 market value, MARR 20%) and show how it relates to PW.</p><p class="ar ">أوجد <bdi dir="ltr" class=nw>FW</bdi> لمعدات مثال <bdi dir="ltr" class=nw>5.2 (25,000$</bdi>، و <bdi dir="ltr" class=nw>8,000$</bdi> بالسنة لمدة <bdi dir="ltr" class=nw>5</bdi> سنين، وقيمة بيع <bdi dir="ltr" class=nw>5,000$</bdi>، و <bdi dir="ltr" class=nw>MARR = 20%</bdi>) ووضّح علاقتها بـ <bdi dir="ltr" class=nw>PW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">FW with (F/P) and (F/A):</p><p class="ar "><bdi dir="ltr" class=nw>FW</bdi> بالعوامل <bdi dir="ltr" class=nw>(F/P)</bdi> و <bdi dir="ltr" class=nw>(F/A)</bdi>:</p><div class="eq wide ">\[\Z{FW} = -25{,}000\,(2.4883) + 8{,}000\,(7.4416) + 5{,}000 = \$2{,}325.30\]</div><div class="eq narrow ">\[\begin{aligned}\Z{FW} &= -25{,}000\,(2.4883) + 8{,}000\,(7.4416) \\ &\quad + 5{,}000 = \$2{,}325.30\end{aligned}\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Bring it back 5 years:</p><p class="ar ">رجّعها <bdi dir="ltr" class=nw>5</bdi> سنين:</p><div class="eq ">\[\X{PW} = 2{,}325.30\,(P/F, 20\%, 5) = 2{,}325.30\,(0.4019) = \$934.54\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: FW ≈ $2,324.80 with exact factors (the slide's number; 4-decimal tables give $2,325.30), and FW × (P/F) gives back PW ≈ $934.28: same project, same decision.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>FW ≈ 2,324.80$</bdi> بالعوامل الدقيقة (رقم السلايد؛ وبجداول <bdi dir="ltr" class=nw>4</bdi> خانات تطلع <bdi dir="ltr" class=nw>2,325.30$</bdi>)، ولما نضربها في <bdi dir="ltr" class=nw>(P/F)</bdi> ترجع <bdi dir="ltr" class=nw>PW ≈ 934.28$</bdi>: نفس المشروع ونفس القرار.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>من <bdi dir="ltr" class=nw>PW</bdi> إلى <bdi dir="ltr" class=nw>AW</bdi> و <bdi dir="ltr" class=nw>FW</bdi></b> <span dir="ltr" lang="en">From PW to AW and FW</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A project has PW = 25,000 SAR at a MARR of 12% over 8 years. What are its AW and FW?</p><p class="ar ">مشروع قيمته الحالية <bdi dir="ltr" class=nw>PW = 25,000</bdi> ريال عند <bdi dir="ltr" class=nw>MARR = 12%</bdi> لمدة <bdi dir="ltr" class=nw>8</bdi> سنين. كم <bdi dir="ltr" class=nw>AW</bdi> و <bdi dir="ltr" class=nw>FW</bdi>؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Annual worth:</p><p class="ar ">القيمة السنوية:</p><div class="eq ">\[\Y{AW} = 25{,}000\,(A/P, 12\%, 8) = 25{,}000\,(0.2013) = 5{,}032.50\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Future worth:</p><p class="ar ">القيمة المستقبلية:</p><div class="eq ">\[\Z{FW} = 25{,}000\,(F/P, 12\%, 8) = 25{,}000\,(2.476) = 61{,}900.00\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: AW ≈ 5,032.50 SAR a year, FW ≈ 61,900.00 SAR. All three are positive: accept.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>AW ≈ 5,032.50</bdi> ريال بالسنة، و <bdi dir="ltr" class=nw>FW ≈ 61,900.00</bdi> ريال. الثلاثة موجبة: نقبل.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="cr">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٤</span>
+  <div class="law-t"><h2>استرداد رأس المال</h2><p class="law-en" dir="ltr" lang="en">Law 4 · Capital recovery (CR)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq wide big">\[CR(i\%) = I\,(A/P,\ i\%,\ N) - S\,(A/F,\ i\%,\ N)\]</div><div class="eq narrow big">\[\begin{aligned}CR(i\%) &= I\,(A/P,\ i\%,\ N) \\ &\quad - S\,(A/F,\ i\%,\ N)\end{aligned}\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(CR\)</td><td class="en" dir="ltr" lang="en">Capital recovery: yearly cost of owning the asset</td><td class="ar">استرداد رأس المال: التكلفة السنوية لامتلاك الأصل</td></tr><tr><td class="s">\(I\)</td><td class="en" dir="ltr" lang="en">Initial investment (purchase + installation)</td><td class="ar">الاستثمار الأولي (الشراء + التركيب)</td></tr><tr><td class="s">\(S\)</td><td class="en" dir="ltr" lang="en">Salvage (market) value at the end of year N</td><td class="ar">قيمة البيع (الخردة) في نهاية السنة <bdi dir="ltr" class=nw>N</bdi></td></tr><tr><td class="s">\((A/P, i\%, N)\)</td><td class="en" dir="ltr" lang="en">Spreads the investment over N years with interest</td><td class="ar">يوزع الاستثمار على <bdi dir="ltr" class=nw>N</bdi> سنة مع الفائدة</td></tr><tr><td class="s">\((A/F, i\%, N)\)</td><td class="en" dir="ltr" lang="en">Spreads the end value back over the N years</td><td class="ar">يوزع قيمة البيع على الـ <bdi dir="ltr" class=nw>N</bdi> سنة</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">The question asks for the yearly cost of the capital tied up in an asset: the loss in value plus the interest on the money at the MARR. It only uses I, S, N and the MARR, never the yearly revenues or expenses.</p><p class="ar ">السؤال يبي التكلفة السنوية لرأس المال المحبوس في الأصل: النقص في قيمته + فائدة الفلوس عند <bdi dir="ltr" class=nw>MARR</bdi>. يستخدم <bdi dir="ltr" class=nw>I</bdi> و <bdi dir="ltr" class=nw>S</bdi> و <bdi dir="ltr" class=nw>N</bdi> و <bdi dir="ltr" class=nw>MARR</bdi> بس، وما يدخل فيه الإيراد أو المصاريف السنوية.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Watch out</span></div>
+  <p class="en " dir="ltr" lang="en">Same value, another form: CR = (I − S)(A/P, i, N) + S·i. Handy when S is large.</p><p class="ar ">نفس القيمة بشكل ثاني: <bdi dir="ltr">CR = (I − S)(A/P, i, N) + S·i</bdi>. مفيد لما <bdi dir="ltr" class=nw>S</bdi> كبيرة.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b><bdi dir="ltr" class=nw>CR</bdi> لمشروع بـ <bdi dir="ltr" class=nw>45,000$</bdi></b> <span dir="ltr" lang="en">CR of a $45,000 project</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A project costs $45,000 and has a salvage value of $12,000 after 6 years. MARR = 10%. Find its capital recovery amount.</p><p class="ar ">مشروع تكلفته <bdi dir="ltr" class=nw>45,000$</bdi> وقيمة بيعه <bdi dir="ltr" class=nw>12,000$</bdi> بعد <bdi dir="ltr" class=nw>6</bdi> سنين. <bdi dir="ltr" class=nw>MARR = 10%</bdi>. أوجد مبلغ استرداد رأس المال.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 10%, N = 6:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>10%</bdi> و <bdi dir="ltr" class=nw>N = 6</bdi>:</p><div class="eq ">\[(A/P, 10\%, 6) = 0.2296,\qquad (A/F, 10\%, 6) = 0.1296\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">CR:</p><p class="ar "><bdi dir="ltr" class=nw>CR</bdi>:</p><div class="eq ">\[CR = 45{,}000\,(0.2296) - 12{,}000\,(0.1296) = \$8{,}776.80\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: CR ≈ $8,777 a year.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>CR ≈ 8,777$</bdi> بالسنة.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b><bdi dir="ltr" class=nw>CR</bdi> لطيارة الشركة (مثال <bdi dir="ltr" class=nw>5.7</bdi> أ)</b> <span dir="ltr" lang="en">CR of a corporate jet (Example 5.7a)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A corporate jet costs $1,350,000 and is sold for $650,000 after 5 years. MARR = 15%. Find the capital recovery cost.</p><p class="ar ">طيارة شركة سعرها <bdi dir="ltr" class=nw>1,350,000$</bdi> وتنباع بـ <bdi dir="ltr" class=nw>650,000$</bdi> بعد <bdi dir="ltr" class=nw>5</bdi> سنين. <bdi dir="ltr" class=nw>MARR = 15%</bdi>. أوجد تكلفة استرداد رأس المال.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 15%, N = 5:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>15%</bdi> و <bdi dir="ltr" class=nw>N = 5</bdi>:</p><div class="eq ">\[(A/P, 15\%, 5) = 0.2983,\qquad (A/F, 15\%, 5) = 0.1483\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">CR:</p><p class="ar "><bdi dir="ltr" class=nw>CR</bdi>:</p><div class="eq wide ">\[CR = 1{,}350{,}000\,(0.2983) - 650{,}000\,(0.1483) = \$306{,}310\]</div><div class="eq narrow ">\[\begin{aligned}CR &= 1{,}350{,}000\,(0.2983) \\ &\quad - 650{,}000\,(0.1483) = \$306{,}310\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: CR ≈ $306,310 a year.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>CR ≈ 306,310$</bdi> بالسنة.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٣ · <span dir="ltr" lang="en">Example 3</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b><bdi dir="ltr" class=nw>CR</bdi> لمكينة <bdi dir="ltr" class=nw>CNC</bdi> بطريقتين</b> <span dir="ltr" lang="en">CR of a CNC machine, two ways</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A CNC machine costs 120,000 SAR and will be sold for 40,000 SAR after 4 years. MARR = 9%. Find CR with both forms of the formula.</p><p class="ar ">مكينة <bdi dir="ltr" class=nw>CNC</bdi> سعرها <bdi dir="ltr" class=nw>120,000</bdi> ريال وبتنباع بـ <bdi dir="ltr" class=nw>40,000</bdi> ريال بعد <bdi dir="ltr" class=nw>4</bdi> سنين. <bdi dir="ltr" class=nw>MARR = 9%</bdi>. أوجد <bdi dir="ltr" class=nw>CR</bdi> بشكلين القانون.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Main form:</p><p class="ar ">الشكل الأساسي:</p><div class="eq ">\[CR = 120{,}000\,(0.3087) - 40{,}000\,(0.2187) = 28{,}296.00\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Second form:</p><p class="ar ">الشكل الثاني:</p><div class="eq ">\[CR = 80{,}000\,(0.3087) + 40{,}000\,(0.09) = 28{,}296.00\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: About 28,296 SAR a year either way (the tiny gap is table rounding).</p><p class="ar ">الجواب: تقريباً <bdi dir="ltr" class=nw>28,296</bdi> ريال بالسنة بالطريقتين (الفرق البسيط من تقريب الجدول).</p></div></div>
+</article>
+</section>
+
+<section class="law" id="aw">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٥</span>
+  <div class="law-t"><h2>طريقة القيمة السنوية</h2><p class="law-en" dir="ltr" lang="en">Law 5 · Annual worth method (AW)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq big">\[\Y{AW}(i\%) = \underline{R} - \underline{E} - CR(i\%)\]</div><div class="eq ">\[\Y{AW}(\text{MARR}) \ge 0 \ \Rightarrow\ \text{accept}\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\Y{AW}\)</td><td class="en" dir="ltr" lang="en">Annual worth: equal yearly amount equivalent to all cash flows</td><td class="ar">القيمة السنوية: مبلغ سنوي متساوي يكافئ كل التدفقات</td></tr><tr><td class="s">\(\underline{R}\)</td><td class="en" dir="ltr" lang="en">Annual equivalent revenues or savings</td><td class="ar">الإيرادات أو التوفير السنوي المكافئ</td></tr><tr><td class="s">\(\underline{E}\)</td><td class="en" dir="ltr" lang="en">Annual equivalent expenses</td><td class="ar">المصاريف السنوية المكافئة</td></tr><tr><td class="s">\(CR(i\%)\)</td><td class="en" dir="ltr" lang="en">Capital recovery amount (law 4)</td><td class="ar">مبلغ استرداد رأس المال (القانون <bdi dir="ltr" class=nw>4</bdi>)</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">One project, accept or not, but the data comes as yearly amounts or the question asks for a yearly figure ('equivalent annual profit'). AW ≥ 0 means accept, same decision as PW and FW.</p><p class="ar ">مشروع واحد، نقبل أو لا، بس المعطيات سنوية أو السؤال يبي رقم سنوي («الربح السنوي المكافئ»). <bdi dir="ltr" class=nw>AW ≥ 0</bdi> يعني نقبل، ونفس قرار <bdi dir="ltr" class=nw>PW</bdi> و <bdi dir="ltr" class=nw>FW</bdi>.</p>
+</div>
+<aside class="note typo">
+  <div class="note-h">⚠️ غلطة في السلايد · <span dir="ltr" lang="en">Slide typo</span></div>
+  <p class="en " dir="ltr" lang="en">The Example 5.6 solution says 'applied to Example 5-1', but the numbers ($25,000, $8,000, $5,000, 20%) are Example 5.2.</p><p class="ar ">حل مثال <bdi dir="ltr" class=nw>5.6</bdi> مكتوب فيه «<bdi dir="ltr" class=nw>applied to Example 5-1</bdi>»، بس الأرقام (<bdi dir="ltr" class=nw>25,000$</bdi> و <bdi dir="ltr" class=nw>8,000$</bdi> و <bdi dir="ltr" class=nw>5,000$</bdi> و <bdi dir="ltr" class=nw>20%</bdi>) حقت مثال <bdi dir="ltr" class=nw>5.2</bdi>.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b><bdi dir="ltr" class=nw>AW</bdi> لمشروع الـ <bdi dir="ltr" class=nw>45,000$</bdi></b> <span dir="ltr" lang="en">AW of the $45,000 project</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">The $45,000 project above (salvage $12,000 after 6 years) has annual revenue of $18,000 and annual expenses of $6,000. MARR = 10%. Find AW.</p><p class="ar ">نفس مشروع الـ <bdi dir="ltr" class=nw>45,000$</bdi> (قيمة البيع <bdi dir="ltr" class=nw>12,000$</bdi> بعد <bdi dir="ltr" class=nw>6</bdi> سنين) إيراده السنوي <bdi dir="ltr" class=nw>18,000$</bdi> ومصاريفه <bdi dir="ltr" class=nw>6,000$. MARR = 10%</bdi>. أوجد <bdi dir="ltr" class=nw>AW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">CR from law 4:</p><p class="ar "><bdi dir="ltr" class=nw>CR</bdi> من القانون <bdi dir="ltr" class=nw>4</bdi>:</p><div class="eq ">\[CR = 8{,}777\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">AW:</p><p class="ar "><bdi dir="ltr" class=nw>AW</bdi>:</p><div class="eq ">\[\Y{AW} = 18{,}000 - 6{,}000 - 8{,}777 = \$3{,}223\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: AW ≈ $3,223 &gt; 0: a good investment.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>AW ≈ 3,223$ &gt; 0</bdi>: استثمار زين.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>معدات اللحام بـ <bdi dir="ltr" class=nw>AW</bdi> (مثال <bdi dir="ltr" class=nw>5.6</bdi>)</b> <span dir="ltr" lang="en">Welding equipment by AW (Example 5.6)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Use AW to decide on the Example 5.2 equipment: $25,000 investment, $8,000 a year, $5,000 market value after 5 years, MARR 20%.</p><p class="ar ">استخدم <bdi dir="ltr" class=nw>AW</bdi> عشان تقرر في معدات مثال <bdi dir="ltr" class=nw>5.2</bdi>: استثمار <bdi dir="ltr" class=nw>25,000$</bdi>، و <bdi dir="ltr" class=nw>8,000$</bdi> بالسنة، وقيمة بيع <bdi dir="ltr" class=nw>5,000$</bdi> بعد <bdi dir="ltr" class=nw>5</bdi> سنين، و <bdi dir="ltr" class=nw>MARR = 20%</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Factors at 20%, N = 5:</p><p class="ar ">العوامل عند <bdi dir="ltr" class=nw>20%</bdi> و <bdi dir="ltr" class=nw>N = 5</bdi>:</p><div class="eq ">\[(A/P, 20\%, 5) = 0.3344,\qquad (A/F, 20\%, 5) = 0.1344\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">AW = (R − E) − CR:</p><p class="ar "><bdi dir="ltr" class=nw>AW = (R − E) − CR</bdi>:</p><div class="eq wide ">\[\Y{AW} = 8{,}000 - [25{,}000\,(0.3344) - 5{,}000\,(0.1344)] = \$312.00\]</div><div class="eq narrow ">\[\begin{aligned}\Y{AW} &= 8{,}000 - [25{,}000\,(0.3344) \\ &\quad - 5{,}000\,(0.1344)] = \$312.00\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: AW ≈ $312.41 ≥ 0 (the slide's 312.40 uses more exact factors): recommend it. Check: PW × (A/P) = 934.29 × 0.3344 ≈ 312.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>AW ≈ 312.41$ ≥ 0</bdi> (رقم السلايد <bdi dir="ltr" class=nw>312.40</bdi> بعوامل أدق): نوصي فيها. وتأكد: <bdi dir="ltr">PW × (A/P) = 934.29 × 0.3344 ≈ 312</bdi>.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٣ · <span dir="ltr" lang="en">Example 3</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>خط تعبئة مويه</b> <span dir="ltr" lang="en">A water bottling line</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A bottling line costs 200,000 SAR, earns 52,000 SAR a year, costs 14,000 SAR a year to run, and is worth 20,000 SAR after 10 years. MARR = 12%. Find AW.</p><p class="ar ">خط تعبئة سعره <bdi dir="ltr" class=nw>200,000</bdi> ريال، يدخل <bdi dir="ltr" class=nw>52,000</bdi> ريال بالسنة، وتشغيله <bdi dir="ltr" class=nw>14,000</bdi> ريال بالسنة، وقيمته <bdi dir="ltr" class=nw>20,000</bdi> ريال بعد <bdi dir="ltr" class=nw>10</bdi> سنين. <bdi dir="ltr" class=nw>MARR = 12%</bdi>. أوجد <bdi dir="ltr" class=nw>AW</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">CR at 12%, N = 10:</p><p class="ar "><bdi dir="ltr" class=nw>CR</bdi> عند <bdi dir="ltr" class=nw>12%</bdi> و <bdi dir="ltr" class=nw>N = 10</bdi>:</p><div class="eq ">\[CR = 200{,}000\,(0.177) - 20{,}000\,(0.057) = 34{,}260.00\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">AW:</p><p class="ar "><bdi dir="ltr" class=nw>AW</bdi>:</p><div class="eq ">\[\Y{AW} = 52{,}000 - 14{,}000 - 34{,}260.00 = 3{,}740.00\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: AW ≈ 3,740.00 SAR a year &gt; 0: accept.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>AW ≈ 3,740.00</bdi> ريال بالسنة &<bdi dir="ltr" class=nw>gt; 0</bdi>: نقبل.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="euac">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٦</span>
+  <div class="law-t"><h2>التكلفة السنوية المكافئة</h2><p class="law-en" dir="ltr" lang="en">Law 6 · Equivalent uniform annual cost (EUAC)</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-math"><div class="eq big">\[\text{EUAC}(i\%) = \underline{E} + CR(i\%)\]</div></div></div>
+<div class="block sym">
+  <h3><span>الرموز</span> <span class="h-en" dir="ltr" lang="en">Symbols</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Symbol</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s">\(\text{EUAC}\)</td><td class="en" dir="ltr" lang="en">Equivalent uniform annual cost: the yearly cost of owning AND running</td><td class="ar">التكلفة السنوية المكافئة: تكلفة الامتلاك والتشغيل بالسنة</td></tr><tr><td class="s">\(\underline{E}\)</td><td class="en" dir="ltr" lang="en">Annual expenses (fixed + variable)</td><td class="ar">المصاريف السنوية (ثابتة + متغيرة)</td></tr><tr><td class="s">\(CR(i\%)\)</td><td class="en" dir="ltr" lang="en">Capital recovery amount (law 4)</td><td class="ar">مبلغ استرداد رأس المال (القانون <bdi dir="ltr" class=nw>4</bdi>)</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">The asset brings no revenue (only costs), and the question asks what it really costs per year. It is AW with the sign flipped and no R: smaller is better.</p><p class="ar ">الأصل ما يجيب إيراد (تكاليف بس)، والسؤال يبي كم يكلف فعلياً بالسنة. هو <bdi dir="ltr" class=nw>AW</bdi> بإشارة معكوسة وبدون <bdi dir="ltr" class=nw>R</bdi>: الأقل أحسن.</p>
+</div>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b><bdi dir="ltr" class=nw>EUAC</bdi> للطيارة (مثال <bdi dir="ltr" class=nw>5.7</bdi> ب)</b> <span dir="ltr" lang="en">EUAC of the jet (Example 5.7b)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">The jet ($1,350,000, sold for $650,000 after 5 years, MARR 15%) has $200,000 a year of fixed costs and $277 per hour of variable cost for 1,200 hours a year. Find the EUAC.</p><p class="ar ">الطيارة (<bdi dir="ltr" class=nw>1,350,000$</bdi>، وتنباع بـ <bdi dir="ltr" class=nw>650,000$</bdi> بعد <bdi dir="ltr" class=nw>5</bdi> سنين، و <bdi dir="ltr" class=nw>MARR = 15%</bdi>) عليها <bdi dir="ltr" class=nw>200,000$</bdi> تكاليف ثابتة بالسنة، و <bdi dir="ltr" class=nw>277$</bdi> بالساعة تكاليف متغيرة لـ <bdi dir="ltr" class=nw>1,200</bdi> ساعة بالسنة. أوجد <bdi dir="ltr" class=nw>EUAC</bdi>.</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Yearly expenses:</p><p class="ar ">المصاريف السنوية:</p><div class="eq ">\[\underline{E} = 200{,}000 + 1{,}200 \times 277 = \$532{,}400\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Add CR:</p><p class="ar ">زد <bdi dir="ltr" class=nw>CR</bdi>:</p><div class="eq ">\[\text{EUAC} = 532{,}400 + 306{,}310 = \$838{,}710\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: EUAC ≈ $838,710 a year.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>EUAC ≈ 838,710$</bdi> بالسنة.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>مولد كهرباء للشركة</b> <span dir="ltr" lang="en">A company generator</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A generator costs 90,000 SAR and is sold for 15,000 SAR after 5 years. Maintenance is 8,000 SAR a year, and it runs 4,000 hours a year at 2.5 SAR of fuel per hour. MARR = 10%. What does it cost per year?</p><p class="ar ">مولد سعره <bdi dir="ltr" class=nw>90,000</bdi> ريال وينباع بـ <bdi dir="ltr" class=nw>15,000</bdi> ريال بعد <bdi dir="ltr" class=nw>5</bdi> سنين. صيانته <bdi dir="ltr" class=nw>8,000</bdi> ريال بالسنة، ويشتغل <bdi dir="ltr" class=nw>4,000</bdi> ساعة بالسنة بـ <bdi dir="ltr" class=nw>2.5</bdi> ريال ديزل للساعة. <bdi dir="ltr" class=nw>MARR = 10%</bdi>. كم يكلف بالسنة؟</p></div>
+  <div class="sol-h"><span>الحل</span> · <span dir="ltr" lang="en">Solution</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">CR at 10%, N = 5:</p><p class="ar "><bdi dir="ltr" class=nw>CR</bdi> عند <bdi dir="ltr" class=nw>10%</bdi> و <bdi dir="ltr" class=nw>N = 5</bdi>:</p><div class="eq ">\[CR = 90{,}000\,(0.2638) - 15{,}000\,(0.1638) = 21{,}285.00\]</div></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Expenses and EUAC:</p><p class="ar ">المصاريف و <bdi dir="ltr" class=nw>EUAC</bdi>:</p><div class="eq wide ">\[\underline{E} = 8{,}000 + 4{,}000 \times 2.5 = 18{,}000, \qquad \text{EUAC} = 18{,}000 + 21{,}285.00 = 39{,}285.00\]</div><div class="eq narrow ">\[\begin{aligned}\underline{E} &= 8{,}000 + 4{,}000 \times 2.5 = 18{,}000 \\ \text{EUAC} &= 18{,}000 + 21{,}285.00 = 39{,}285.00\end{aligned}\]</div></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: About 39,285 SAR a year.</p><p class="ar ">الجواب: تقريباً <bdi dir="ltr" class=nw>39,285</bdi> ريال بالسنة.</p></div></div>
+</article>
+</section>
+
+<nav class="pager"><a class="pg prev" href="laws4-2.html">→ قوانين الفصل ٤ (٢)</a><a class="pg quiz" href="keys5.html">🔑 الكلمات المفتاحية</a><a class="pg quiz" href="quiz5.html">🧠 اختبر نفسك: أي قانون؟</a><a class="pg lec" href="lecture5.html">📖 ارجع لشرح الفصل ٥</a><a class="pg next" href="laws6.html">قوانين الفصل ٦ ←</a></nav>
+</main>
+<script src="econ.js?v=4"></script>
+</body>
+</html>
