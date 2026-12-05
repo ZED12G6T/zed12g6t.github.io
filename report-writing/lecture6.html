@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="كتابة التقارير الهندسية" data-title-en="Lecture 6 - Basic Structure of a Report" data-ar-only>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص المحاضرة 6 - الهيكل الأساسي للتقرير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css?v=9">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+/* نموذج صفحة التقرير (خاص بهذي الصفحة بس) */
+.pg-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 14px 0; }
+.pg { direction: ltr; position: relative; background: #fff; color: #111; border: 2px solid #222; border-radius: 4px; aspect-ratio: 21 / 29.7; padding: 9.5% 9.5% 9.5% 11.9%; font-family: "Times New Roman", Times, serif; box-shadow: var(--shadow); }
+.pg .area { height: 100%; border: 2px dashed #b23b3b; background: #fbecec; padding: 8px 10px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.pg .mg { position: absolute; font: 700 11px var(--f-mono); color: #1d4e89; background: #fff; padding: 0 3px; }
+.pg .mg.t { top: 2.5%; left: 50%; transform: translateX(-50%); }
+.pg .mg.b { bottom: 2.5%; left: 22%; }
+.pg .mg.l { left: 1%; top: 30%; writing-mode: vertical-rl; transform: rotate(180deg); }
+.pg .mg.r { right: 1%; top: 30%; writing-mode: vertical-rl; }
+.pg .pn { position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; }
+.pg .pn small { color: #b23b3b; font-weight: 400; }
+.pg .ph1 { text-align: center; font-weight: 700; font-size: 15px; }
+.pg .ph2 { font-weight: 700; font-size: 13px; }
+.pg .ph3 { font-weight: 700; font-size: 11.5px; }
+.pg .pnote { color: #c0392b; font-size: 10.5px; }
+.pg .pnote.c { text-align: center; }
+.pg .pp { font-size: 9px; line-height: 1.5; color: #333; }
+.pg .pcap { text-align: center; font-size: 10px; }
+.pg table { border-collapse: collapse; width: 100%; font-size: 9.5px; text-align: center; }
+.pg td, .pg th { border: 1px solid #333; padding: 1px 2px; font-weight: 400; }
+.pg .pfig { align-self: center; width: 45%; aspect-ratio: 4 / 3; border: 1px solid #999; background: #fff; display: grid; place-items: center; font-size: 10px; color: #666; }
+.spec-big { font: 700 1.05rem var(--f-mono); direction: ltr; unicode-bidi: isolate; }
+.cover { direction: ltr; background: #fff; color: #111; border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-align: center; font-family: "Times New Roman", Times, serif; max-width: 420px; margin: 12px auto; box-shadow: var(--shadow); }
+.cover .chd { display: flex; justify-content: space-between; align-items: center; font-size: 9px; gap: 6px; }
+.cover .clogo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #2b3f8c; display: grid; place-items: center; font-size: 8px; color: #2b3f8c; flex: none; }
+.cover .cttl { font-weight: 700; font-size: 17px; margin: 28px 0 18px; line-height: 1.3; }
+.cover .csm { font-size: 12px; line-height: 1.6; }
+.cover .ctg { color: #c0392b; font-family: var(--f-body); font-size: 11px; direction: rtl; display: block; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">المحاضرة 6 · كتابة التقارير الهندسية · <span class="ltr">EENG 1278</span></p>
+  <h1><span>الهيكل الأساسي للتقرير</span> <span class="ltr" style="font-size:.55em;opacity:.7">Basic Structure of a Report</span></h1>
+  <p class="lead">أهم محاضرة لمشروعك: فيها أجزاء التقرير بالترتيب، و<b>قالب الصفحة الرسمي</b> (الخط، أحجام الخطوط، المسافة بين الأسطر، الهوامش بالسنتيمتر، رقم الصفحة، وطريقة كتابة عناوين الجداول والأشكال)، وشكل صفحة الغلاف. وبعدها كل جزء من البحث وش لازم يكون فيه.</p>
+  <div class="tldr">
+    <div class="tldr-title">⚡ الزبدة في 30 ثانية</div>
+    <ol>
+      <li>الخط كله <b>Times New Roman</b>. العنوان الرئيسي <b>16 عريض</b>، الفرعي <b>14 عريض</b>، الفرعي الثاني <b>12 عريض</b>، والفقرات <b>12 عادي</b> بتباعد أسطر <b>1.5</b>.</li>
+      <li>الهوامش: فوق <b>2 سم</b>، تحت <b>2 سم</b>، يمين <b>2 سم</b>، يسار <b>2.5 سم</b>. ورقم الصفحة تحت في النص.</li>
+      <li>عنوان الجدول <b>فوقه</b> (Table 1.1 …)، وعنوان الشكل <b>تحته</b> (Fig. 1.1 …).</li>
+      <li>الملخص <b>200 كلمة</b>، والكلمات المفتاحية <b>ما تتجاوز 5 – 6</b> وما تكون من العنوان.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- mindmap:mm6 -->
+<section class="card" id="mm6" data-num="🗺️" data-nav="🗺️ خريطة 6|🗺️ Map 6">
+  <h2>🗺️ الخريطة الذهنية: المحاضرة 6</h2>
+  <p class="sub">Mind map · Lecture 6: Basic Structure of a Report · كل فرع بالإنجليزي وتحته العربي</p>
+  <div class="mm" role="group" aria-label="الخريطة الذهنية للمحاضرة 6"><p class="mm-hint">↔️ اسحب الخريطة يمين ويسار عشان تشوف كل الفروع</p><div class="mm-scroll"><div class="mm-tree" style="--n:6"><div class="mm-root"><b class="mm-e" dir="ltr">Lecture 6 · Basic Structure of a Report</b><span class="mm-a">المحاضرة 6 · الهيكل الأساسي للتقرير</span></div><ul class="mm-brs"><li class="mm-br" style="--b:var(--cx)"><div class="mm-bh"><b class="mm-e" dir="ltr">Components</b><span class="mm-a">أجزاء التقرير</span></div><ul class="mm-lv"><li><span class="mm-e" dir="ltr">Title page, Abstract, Contents</span><span class="mm-a">الغلاف، الملخص، الفهرس</span></li><li><span class="mm-e" dir="ltr">Introduction, Body</span><span class="mm-a">المقدمة، المتن</span></li><li><span class="mm-e" dir="ltr">Conclusions, References, Appendices</span><span class="mm-a">الاستنتاجات، المراجع، الملاحق</span></li></ul></li><li class="mm-br" style="--b:var(--cy)"><div class="mm-bh"><b class="mm-e" dir="ltr">Page template</b><span class="mm-a">قالب الصفحة</span></div><ul class="mm-lv"><li><span class="mm-e" dir="ltr">Times New Roman 16B / 14B / 12B / 12</span><span class="mm-a">أحجام الخطوط</span></li><li><span class="mm-e" dir="ltr">1.5 line spacing</span><span class="mm-a">تباعد 1.5</span></li><li><span class="mm-e" dir="ltr">Margins 2 / 2 / 2 / 2.5 cm</span><span class="mm-a">الهوامش</span></li><li><span class="mm-e" dir="ltr">Table caption above, Fig. below</span><span class="mm-a">الجدول فوق، الشكل تحت</span></li></ul></li><li class="mm-br" style="--b:var(--cz)"><div class="mm-bh"><b class="mm-e" dir="ltr">Title</b><span class="mm-a">العنوان</span></div><ul class="mm-lv"><li><span class="mm-e" dir="ltr">Half of the research</span><span class="mm-a">نص البحث</span></li><li><span class="mm-e" dir="ltr">Clear, concise, no results</span><span class="mm-a">واضح، موجز، بدون نتائج</span></li><li><span class="mm-e" dir="ltr">No abbreviations</span><span class="mm-a">بدون اختصارات</span></li></ul></li><li class="mm-br" style="--b:var(--accent)"><div class="mm-bh"><b class="mm-e" dir="ltr">Abstract &amp; Key words</b><span class="mm-a">الملخص والكلمات</span></div><ul class="mm-lv"><li><span class="mm-e" dir="ltr">200 words</span><span class="mm-a">200 كلمة</span></li><li><span class="mm-e" dir="ltr">5–6 key words, not from title</span><span class="mm-a">5–6 كلمات، مو من العنوان</span></li></ul></li><li class="mm-br" style="--b:var(--warn)"><div class="mm-bh"><b class="mm-e" dir="ltr">Introduction → Discussion</b><span class="mm-a">من المقدمة للمناقشة</span></div><ul class="mm-lv"><li><span class="mm-e" dir="ltr">Literature, problem statement</span><span class="mm-a">الدراسات السابقة، المشكلة</span></li><li><span class="mm-e" dir="ltr">Methodology, results</span><span class="mm-a">المنهجية، النتائج</span></li><li><span class="mm-e" dir="ltr">Discussion: strengths, deviations</span><span class="mm-a">المناقشة: القوة، الانحرافات</span></li></ul></li><li class="mm-br" style="--b:var(--bad)"><div class="mm-bh"><b class="mm-e" dir="ltr">References</b><span class="mm-a">المراجع</span></div><ul class="mm-lv"><li><span class="mm-e" dir="ltr">Scientific honesty</span><span class="mm-a">الأمانة العلمية</span></li><li><span class="mm-e" dir="ltr">What citing shows</span><span class="mm-a">وش يدل عليه التوثيق</span></li><li><span class="mm-e" dir="ltr">Good-reference traits</span><span class="mm-a">مميزات المراجع</span></li></ul></li></ul></div></div></div>
+</section>
+<!-- /mindmap:mm6 -->
+
+<!-- ================= 01 أجزاء التقرير ================= -->
+<section class="card" id="components" data-num="01" data-nav="أجزاء التقرير|Components">
+  <h2>أجزاء التقرير بالترتيب</h2>
+  <p class="sub" dir="ltr">A report usually has these components</p>
+  <ol class="recipe">
+    <li><b>صفحة العنوان (الغلاف)</b><span class="why"><span class="ltr">Title page</span></span></li>
+    <li><b>الملخص</b><span class="why"><span class="ltr">Summary (Abstract)</span></span></li>
+    <li><b>الفهرس</b><span class="why"><span class="ltr">Table of Contents</span></span></li>
+    <li><b>المقدمة</b><span class="why"><span class="ltr">Introduction</span></span></li>
+    <li><b>الأقسام الوسطى: متن التقرير، النتائج والمناقشة</b><span class="why"><span class="ltr">Middle sections (Report Body – Results &amp; Discussion)</span></span></li>
+    <li><b>الاستنتاجات</b><span class="why"><span class="ltr">Conclusions</span></span></li>
+    <li><b>المراجع</b><span class="why"><span class="ltr">References</span></span></li>
+    <li><b>الملاحق</b><span class="why"><span class="ltr">Appendices</span></span></li>
+  </ol>
+  <h3>مخطط مقترح البحث <span class="ltr">(Research Proposal Flow Chart)</span></h3>
+  <p class="why">ست مربعات تنزل بالترتيب، وكل مربع حوله الأشياء اللي يغطيها:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th class="n">#</th><th>المربع</th><th>يسأل</th><th>اللي حوله</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><b>Introduction</b> المقدمة</td><td dir="ltr">What? Why? How?</td><td dir="ltr">Research Question · Summary of Proposal</td></tr>
+      <tr><td class="n">2</td><td><b dir="ltr">Literature Review</b> الدراسات السابقة</td><td dir="ltr">Why? How?</td><td dir="ltr">Literature on Topic · Literature on Method · Theoretical Approach · Find a Hole · Look for Debates</td></tr>
+      <tr><td class="n">3</td><td><b>Methodology</b> المنهجية</td><td dir="ltr">How?</td><td dir="ltr">Research Design · Research Procedures · Kind of Data · Collection Procedures · Selection and Access · Human Subjects Review · Ethics Statement · Costs and Funding</td></tr>
+      <tr><td class="n">4</td><td><b dir="ltr">Preliminary Data</b> البيانات الأولية</td><td dir="ltr">What?</td><td dir="ltr">Evidence of Importance · Informs Methodology · Preliminary Findings · Important categories &amp; Relationships</td></tr>
+      <tr><td class="n">5</td><td><b dir="ltr">Statement of Limitations</b> حدود البحث</td><td>–</td><td dir="ltr">Alternatives · Weaknesses · What your research will do</td></tr>
+      <tr><td class="n">6</td><td><b>Conclusion</b> الخاتمة</td><td dir="ltr">What? How? Why?</td><td dir="ltr">Contributions · Importance</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><strong>💡 لاحظ:</strong> في المخطط فيه سهم رايح وسهم راجع بين <b>المنهجية</b> و<b>البيانات الأولية</b>: يعني البيانات الأولية «تعلّم» المنهجية (Informs Methodology) وممكن ترجع تعدّل المنهجية بسببها.</div>
+</section>
+
+<!-- ================= 02 قالب الصفحة ================= -->
+<section class="card" id="template" data-num="02" data-nav="قالب الصفحة والخطوط|Page template">
+  <h2>قالب الصفحة: الخط والأحجام والهوامش</h2>
+  <p class="sub" dir="ltr">Page Template · writing of the research</p>
+  <div class="callout key"><strong>🔑 هذا أهم جزء لمشروعك:</strong> الدكتور عطى قالب صفحة بالمقاسات بالضبط. أي تقرير تسلمه لازم يمشي عليه.</div>
+
+  <h3>1) الخطوط وأحجامها</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>العنصر</th><th>مثال من القالب</th><th>الخط</th><th>الحجم</th><th>عريض؟</th></tr></thead>
+    <tbody>
+      <tr><td><b>العنوان الرئيسي</b><br><span class="ltr">Main Title</span></td><td dir="ltr">CHAPTER 1</td><td dir="ltr">Times New Roman</td><td><span class="spec-big">16</span></td><td>✅ عريض (16B)</td></tr>
+      <tr><td><b>العنوان الفرعي</b><br><span class="ltr">Subtitle</span></td><td dir="ltr">1.1 Introduction</td><td dir="ltr">Times New Roman</td><td><span class="spec-big">14</span></td><td>✅ عريض (14B)</td></tr>
+      <tr><td><b>العنوان الفرعي الثاني</b><br><span class="ltr">Sub-subtitle</span></td><td dir="ltr">1.1.1 Scope</td><td dir="ltr">Times New Roman</td><td><span class="spec-big">12</span></td><td>✅ عريض (12B)</td></tr>
+      <tr><td><b>الفقرة (النص)</b><br><span class="ltr">Paragraph</span></td><td dir="ltr">paragraph paragraph…</td><td dir="ltr">Times New Roman</td><td><span class="spec-big">12</span></td><td>❌ عادي</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid-2">
+    <div class="tile hl"><div class="t-name">تباعد الأسطر <span class="ltr">(Line spacing)</span></div><div class="t-desc"><span class="spec-big">1.5</span> للفقرات <span class="ltr">(1.5 line spacing)</span>.</div></div>
+    <div class="tile hl"><div class="t-name">حرف B بعد الرقم</div><div class="t-desc">يعني <b>Bold</b> (عريض). فـ <span class="ltr">16B</span> = حجم 16 عريض.</div></div>
+  </div>
+  <div class="callout"><strong>💡 ترقيم العناوين:</strong> رقم الفصل، بعده رقم القسم، بعده رقم القسم الفرعي: <span class="ltr">CHAPTER 1</span> ← <span class="ltr">1.1 Introduction</span> ← <span class="ltr">1.1.1 Scope</span>. و<span class="ltr">CHAPTER 1</span> في النص (وسط السطر)، والعناوين الفرعية على أول السطر.</div>
+
+  <h3>2) الهوامش <span class="ltr">(Margins)</span></h3>
+  <div class="grid-2">
+    <div class="tile"><div class="t-name">فوق <span class="ltr">(Top)</span></div><div class="t-desc"><span class="spec-big">2 cm</span></div></div>
+    <div class="tile"><div class="t-name">تحت <span class="ltr">(Bottom)</span></div><div class="t-desc"><span class="spec-big">2 cm</span></div></div>
+    <div class="tile"><div class="t-name">يمين <span class="ltr">(Right)</span></div><div class="t-desc"><span class="spec-big">2 cm</span></div></div>
+    <div class="tile hl"><div class="t-name">يسار <span class="ltr">(Left)</span></div><div class="t-desc"><span class="spec-big">2.5 cm</span> ← الوحيد المختلف</div></div>
+  </div>
+  <div class="callout"><strong>💡 ليش اليسار أكبر؟ (من عندي):</strong> المتعارف عليه إن الهامش الأعرض يكون جهة التدبيس أو التجليد، وفي التقرير الإنجليزي هذي جهة اليسار. القالب ما شرح السبب، بس المقاس مكتوب فيه 2.5 cm يسار.</div>
+
+  <h3>3) رقم الصفحة</h3>
+  <p>تحت الصفحة <b>في النص</b>، في منطقة الهامش السفلي (تحت حدود النص): <span class="ltr"><b>1</b> (page No.)</span></p>
+
+  <h3>4) الجداول والأشكال</h3>
+  <div class="grid-2">
+    <div class="tile"><div class="t-name">📊 الجدول <span class="ltr">(Table)</span></div><div class="t-desc">العنوان <b>فوق</b> الجدول، في النص: <span class="ltr">Table 1.1 The results</span>. الرقم = رقم الفصل.رقم الجدول.</div></div>
+    <div class="tile"><div class="t-name">🖼️ الشكل <span class="ltr">(Figure)</span></div><div class="t-desc">العنوان <b>تحت</b> الشكل، في النص: <span class="ltr">Fig. 1.1 The electrical circuit</span>. نفس طريقة الترقيم.</div></div>
+  </div>
+
+  <h3>شكل الصفحتين في القالب</h3>
+  <p class="why">نسخة مرسومة من سلايدات القالب. الأرقام الزرقا هي الهوامش، والمربع المتقطع هو حدود النص.</p>
+  <div class="pg-demo">
+    <div class="pg" aria-label="صفحة القالب الأولى: العناوين والفقرة">
+      <span class="mg t">2 cm</span><span class="mg b">2 cm</span><span class="mg l">2.5 cm</span><span class="mg r">2 cm</span>
+      <div class="area">
+        <div class="ph1">CHAPTER 1</div>
+        <div class="pnote c">(Main Title, size 16B, Times New Roman)</div>
+        <div class="ph2">1.1 Introduction</div>
+        <div class="pnote">(Subtitle, size 14B, Times New Roman)</div>
+        <div class="ph3">1.1.1 Scope</div>
+        <div class="pnote">(Sub-subtitle, size 12B, Times New Roman)</div>
+        <div class="pp">paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph</div>
+        <div class="pnote">(Paragraph, size 12, Times New Roman)<br>(1.5 line spacing)</div>
+      </div>
+      <span class="pn">1 <small>(page No.)</small></span>
+    </div>
+    <div class="pg" aria-label="صفحة القالب الثانية: جدول وشكل">
+      <span class="mg t">2 cm</span><span class="mg b">2 cm</span><span class="mg l">2.5 cm</span><span class="mg r">2 cm</span>
+      <div class="area">
+        <div class="pcap">Table 1.1 The results</div>
+        <table><tr><td>I (amp.)</td><td>V (volt)</td><td>P (Watt)</td></tr><tr><td>1</td><td>2</td><td>2</td></tr><tr><td>3</td><td>4</td><td>12</td></tr><tr><td>4</td><td>5</td><td>20</td></tr></table>
+        <div class="pp">paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph paragraph</div>
+        <div class="pfig">R₁ = 100 Ω · R₂ = 56 Ω</div>
+        <div class="pcap">Fig. 1.1 The electrical circuit</div>
+      </div>
+      <span class="pn">1 <small>(page No.)</small></span>
+    </div>
+  </div>
+
+  <h3>كيف تطبقها في Word (من عندي)</h3>
+  <ol class="recipe">
+    <li><b>الهوامش</b><span class="why"><span class="ltr">Layout ← Margins ← Custom Margins</span> وحط: <span class="ltr">Top 2 cm · Bottom 2 cm · Left 2.5 cm · Right 2 cm</span>. تأكد إن الوحدة سنتيمتر من <span class="ltr">File ← Options ← Advanced ← Show measurements in units of: Centimeters</span>.</span></li>
+    <li><b>الخط والتباعد للنص</b><span class="why">حدد النص كله: <span class="ltr">Times New Roman، 12</span>. وبعدين <span class="ltr">Home ← Line and Paragraph Spacing ← 1.5</span>.</span></li>
+    <li><b>العناوين</b><span class="why">عدّل الأنماط عشان الفهرس يطلع تلقائي: <span class="ltr">Heading 1</span> = 16 عريض، <span class="ltr">Heading 2</span> = 14 عريض، <span class="ltr">Heading 3</span> = 12 عريض، وكلها Times New Roman (كليك يمين على النمط ← <span class="ltr">Modify</span>).</span></li>
+    <li><b>رقم الصفحة</b><span class="why"><span class="ltr">Insert ← Page Number ← Bottom of Page ← Plain Number 2</span> (اللي في النص).</span></li>
+    <li><b>عناوين الجداول والأشكال</b><span class="why"><span class="ltr">References ← Insert Caption</span>: اختر <span class="ltr">Table</span> ومكانه <span class="ltr">Above selected item</span>، والشكل <span class="ltr">Figure</span> ومكانه <span class="ltr">Below selected item</span>. ومن <span class="ltr">Numbering ← Include chapter number</span> يطلع لك 1.1 و 1.2.</span></li>
+  </ol>
+</section>
+
+<!-- ================= مثال الغلاف ================= -->
+<section class="card" id="ex1" data-nav="مثال: صفحة الغلاف|Ex: Title page">
+  <div class="ex-head"><span class="ex-badge">مثال المحاضرة</span><h2>شكل صفحة الغلاف</h2></div>
+  <p>المحاضرة عرضت غلاف مشروع حقيقي من كلية الهندسة بجامعة الباحة. هذا ترتيبه من فوق لتحت:</p>
+  <div class="cover">
+    <div class="chd"><span>KINGDOM OF SAUDI ARABIA<br>MINISTRY OF HIGHER EDUCATION<br>AL BAHA UNIVERSITY<br>COLLEGE OF ENGINEERING</span><span class="clogo">شعار<br>الجامعة</span><span dir="rtl">المملكة العربية السعودية<br>وزارة التعليم العالي<br>جامعة الباحة<br>كلية الهندسة</span></div>
+    <div class="cttl">Comparison of the power produced by a stationary solar panel and a moving one<span class="ctg">↑ عنوان المشروع: عريض وفي النص</span></div>
+    <div class="csm">By<br><br>Students' Name: …<br>Student ID<br>April, 2019<span class="ctg">↑ اسم الطالب، الرقم الجامعي، الشهر والسنة</span><br>Project Supervisor :<br>Dr. Saeed Ahmed AlGhamdi<span class="ctg">↑ المشرف على المشروع</span></div>
+  </div>
+  <div class="callout good"><strong>✅ لاحظ:</strong> الترويسة فيها الجهة بالإنجليزي يسار والعربي يمين والشعار بالنص. والعنوان أكبر وأعرض شي في الصفحة، وتحته <span class="ltr">By</span> وبيانات الطلاب والتاريخ، وآخر شي المشرف.</div>
+</section>
+
+<!-- ================= 03 العنوان ================= -->
+<section class="card" id="title" data-num="03" data-nav="العنوان|Title">
+  <h2>العنوان</h2>
+  <p class="sub" dir="ltr">Title</p>
+  <ol class="recipe">
+    <li><b>اختره بعناية</b><span class="why">يعكس المحتوى الموضوعي للبحث ومجاله والمنهج المتبع لدراسة المشكلة.</span></li>
+    <li><b>اختيار العنوان المناسب = نص البحث</b><span class="why">الباحث لازم يدرك إن العنوان الملائم يعتبر بمثابة نصف البحث.</span></li>
+    <li><b>مختصر قدر الإمكان وخالي من الغموض</b></li>
+    <li><b>يعبر بدقة عن موضوع البحث</b></li>
+    <li><b>كلمات واضحة سهلة منقحة</b><span class="why">ما فيها أخطاء لغوية ولا إملائية.</span></li>
+    <li><b>هو المفتاح لتصنيف البحث</b><span class="why">المكتبات ومراكز المعلومات وقواعد البيانات ومحركات البحث تعتمد عليه، فيسهل على القراء يرجعون له.</span></li>
+  </ol>
+  <h3>خصائص العنوان المتميز</h3>
+  <div class="grid-3">
+    <div class="tile hl"><div class="t-name">✅ الوضوح</div></div>
+    <div class="tile hl"><div class="t-name">✅ الشمول</div></div>
+    <div class="tile hl"><div class="t-name">✅ التجديد</div></div>
+    <div class="tile hl"><div class="t-name">✅ الإيجاز</div></div>
+    <div class="tile"><div class="t-name">❌ لا يحوي نتائج</div></div>
+    <div class="tile"><div class="t-name">❌ لا يحوي اختصارات</div></div>
+  </div>
+  <div class="callout"><strong>💡 مثال من عندي:</strong> ❌ «استخدام AI يقلل خطأ التنبؤ بالأحمال 20%» (فيه اختصار وفيه نتيجة). ✅ «استخدام الذكاء الاصطناعي في التنبؤ بالأحمال الكهربائية».</div>
+</section>
+
+<!-- ================= 04 الملخص والكلمات ================= -->
+<section class="card" id="abstract" data-num="04" data-nav="الملخص والكلمات المفتاحية|Abstract">
+  <h2>الملخص والكلمات الدالة</h2>
+  <p class="sub" dir="ltr">Abstract · Key words</p>
+  <div class="grid-2">
+    <div class="tile hl"><div class="t-name">الملخص أو الخلاصة <span class="ltr">(Abstract)</span></div><div class="t-desc">• <b><span class="spec-big">200</span> كلمة</b><br>• يحوي تعريف بالمشكلة وأهم النتايج<br>• جاذب للقارئ + مختصر + يوضح ليش بحثك جديد ومميز</div></div>
+    <div class="tile hl"><div class="t-name">الكلمات الدالة على البحث <span class="ltr">(Key words)</span></div><div class="t-desc">• تتعلق بموضوع البحث بشكل كبير<br>• <b>ليست من عنوان البحث</b><br>• منتقاة بشكل جيد<br>• <b>ما تتجاوز <span class="spec-big">5 – 6</span> كلمات</b></div></div>
+  </div>
+  <div class="callout warn"><strong>⚠️ انتبه:</strong> لاحظ إن العنوان «ما يحوي نتايج»، بس الملخص <b>لازم</b> يحوي أهم النتايج.</div>
+</section>
+
+<!-- ================= 05 المقدمة ================= -->
+<section class="card" id="intro" data-num="05" data-nav="المقدمة والمشكلة|Introduction">
+  <h2>المقدمة</h2>
+  <p class="sub" dir="ltr">Introduction</p>
+  <ol class="recipe">
+    <li><b>تشمل كل المواد اللي فيها معلومات عن موضوع البحث</b><span class="why">يرجع لها الباحث عشان يكوّن الخلفية العلمية الموضوعية.</span></li>
+    <li><b>أشكالها كثيرة</b><span class="why">كتب، أدلة، وإصدارات مؤسسات مسؤولة فيها معلومات يمكن ما تلقاها في مصادر ثانية.</span></li>
+    <li><b>كيف تحصّلها</b><span class="why">بالاتصال الشخصي، أو الأقسام المختصة في المكتبات أو مراكز المعلومات، أو محركات البحث.</span></li>
+    <li><b>تحقق من مصداقيتها</b><span class="why">قبل ما تقرر تستفيد منها في بحثك.</span></li>
+    <li><b>استعراض الدراسات السابقة</b><span class="why">الدراسات العلمية ذات الصلة اللي تنشرها الدوريات المحكمة وأعمال المؤتمرات المتخصصة وغيرها.</span></li>
+    <li><b>الهدف من الدراسات السابقة</b><span class="why">توسيع مدارك الباحث وزيادة معرفته بالموضوع، والتعرف على تجارب الآخرين وجهودهم والاستفادة من نتايجهم.</span></li>
+    <li><b>بياناتها كاملة</b><span class="why">عشان اللي يبي يستزيد يقدر يرجع لها.</span></li>
+    <li><b>ملخص النتايج + فقرة ربط</b><span class="why">ملخص بأهم نتايج الدراسات السابقة، وفقرة توضح علاقتها ببحثك وأوجه التشابه والاختلاف.</span></li>
+  </ol>
+  <h3>أهم النقاط اللي لازم تكون في المقدمة</h3>
+  <div class="grid-3">
+    <div class="tile hl"><div class="t-name">1) استفتاح مناسب</div><div class="t-desc">وتوضيح التفاصيل المتعلقة بالموضوع <b>باختصار (briefly)</b>.</div></div>
+    <div class="tile hl"><div class="t-name">2) أهمية الموضوع</div><div class="t-desc">ليش نبحثه، والفايدة المتوقعة، أو وش المشكلة اللي تبي تعالجها.</div></div>
+    <div class="tile hl"><div class="t-name">3) الدراسات السابقة</div><div class="t-desc">وهي <b>مهمة جداً</b>.</div></div>
+  </div>
+
+  <h3>مشكلة البحث <span class="ltr">(Problem statement)</span></h3>
+  <p>هي <b>سؤال جامع</b> إجابته هي موضوع البحث كامل، وممكن يتفرع منه أسئلة تفصيلية. <b>مكانها المناسب: نهاية المقدمة.</b> أو هي الأسئلة العامة اللي تبرز مشكلة البحث والنتايج اللي يبي يوصل لها.</p>
+  <div class="callout key" dir="ltr"><strong>🔑</strong> State the questions you're answering and explain any findings of others that you're challenging or furthering.<br><span dir="rtl" style="display:block;text-align:right">اذكر الأسئلة اللي تجاوبها، ووضح أي نتايج لغيرك أنت تعارضها أو تكمّل عليها.</span></div>
+</section>
+
+<!-- ================= 06 المنهجية والنتائج والمناقشة ================= -->
+<section class="card" id="body" data-num="06" data-nav="المنهجية والنتائج والمناقشة|Methods · Results">
+  <h2>المنهجية، النتائج، المناقشة</h2>
+  <div class="grid-3">
+    <div class="tile"><div class="t-name">منهجية البحث <span class="ltr">(Research Methodology)</span></div><div class="t-desc">• طرق تجميع العينات<br>• طرق التحاليل المختلفة<br>• كيف اشتغل الباحث</div></div>
+    <div class="tile"><div class="t-name">النتائج <span class="ltr">(Results)</span></div><div class="t-desc">• تبرز نقاط القوة<br>• تخلي القارئ يفهم بوضوح وش سوى الباحث<br>• ما تخلي شي مبهم<br>• تنسيق وتسلسل يساعد القارئ يتابع<br>• الصور والجداول</div></div>
+    <div class="tile"><div class="t-name">المناقشة <span class="ltr">(Discussion)</span></div><div class="t-desc">• توضح نقاط قوة البحث ومساهماته<br>• بوش تميز عن البحوث المشابهة<br>• تناقش كل النتايج ومعناها سلباً أو إيجاباً، ويفضل تقارنها بالبحوث الثانية<br>• لو فيه <b>انحرافات</b> في النتايج توضح أسبابها<br>• مختصرة ومركزة</div></div>
+  </div>
+  <div class="callout key"><strong>🔑 الفرق:</strong> النتائج = <b>وش طلع</b> (أرقام، جداول، صور). المناقشة = <b>وش معناه</b> ومقارنته بغيرك وتفسير الانحرافات.</div>
+</section>
+
+<!-- ================= 07 المراجع ================= -->
+<section class="card" id="references" data-num="07" data-nav="المراجع والتوثيق|References">
+  <h2>المراجع</h2>
+  <p class="sub" dir="ltr">References</p>
+  <p>أهمية التوثيق جاية من إن البحث العلمي يحتاج تطّلع على البحوث السابقة وأعمال غيرك وتستفيد منها، لأن البحث العلمي <b>جهود إنسانية متراكمة ومتصلة</b>: الباحث غالباً يبدأ من النقطة اللي وقف عندها غيره، «فيكمل الخلف ما أنجزه السلف».</p>
+  <p>ومن <b>الأمانة العلمية</b> وأخلاقيات البحث إنك تنسب كل عمل لصاحبه، وبكذا تعترف بحقوق غيرك.</p>
+  <h3>التوثيق يدل على:</h3>
+  <ol class="recipe">
+    <li><b>التعريف بالمصادر</b><span class="why">اللي استفاد منها الباحث واقتبس منها ونسبتها لأصحابها.</span></li>
+    <li><b>إرشاد القارئ للمصدر الأساسي</b><span class="why">عشان يرجع للنص الكامل متى ما بغى.</span></li>
+    <li><b>تأكيد أمانة الباحث</b></li>
+    <li><b>تأكيد دقة المعلومات وصحتها</b></li>
+    <li><b>دلالة على فهم الباحث ومعرفته</b></li>
+    <li><b>دعم آراء الباحث وحججه</b><span class="why">أو إثبات وجهة نظر مخالفة، أو نقض نتيجة وصلت لها بحوث سابقة.</span></li>
+    <li><b>مدى الجهد اللي بذله الباحث</b><span class="why">في البحث عن مصادر المعلومات وقراءتها وتصفحها.</span></li>
+    <li><b>مدى حداثة المصادر</b><span class="why">وبالتالي مدى حداثة المعلومات اللي اقتبسها.</span></li>
+    <li><b>سعة اطلاع الباحث</b><span class="why">من عدد المصادر اللي رجع لها.</span></li>
+    <li><b>إمكانية التحقق من أمانة الباحث</b><span class="why">بالرجوع للمصادر.</span></li>
+    <li><b>إثبات حق المؤلف</b></li>
+    <li><b>إخلاء المسؤولية</b><span class="why">المؤلف الأصلي يتحمل مسؤولية صحة معلومات مصدره، ولو ما ذكرت المصدر أنت تتحمل مسؤولية أي خطأ فيها.</span></li>
+  </ol>
+  <h3>أهم مميزات المراجع في البحوث المتميزة</h3>
+  <div class="grid-3">
+    <div class="tile hl"><div class="t-name">التأكد من أصالتها</div></div>
+    <div class="tile hl"><div class="t-name">جهة النشر وسنة النشر</div></div>
+    <div class="tile hl"><div class="t-name">الحداثة والشمولية</div></div>
+    <div class="tile hl"><div class="t-name">الالتزام بنسق المجلة</div></div>
+    <div class="tile hl"><div class="t-name">المطابقة بين المتن والقائمة</div><div class="t-desc">كل مرجع في النص موجود في القائمة والعكس.</div></div>
+    <div class="tile hl"><div class="t-name">نوعية المرجع</div></div>
+  </div>
+</section>
+
+<!-- ================= أسئلة متوقعة ================= -->
+<section class="card" id="remember" data-num="⭐" data-nav="⭐ أسئلة متوقعة|⭐ Expected">
+  <h2>أسئلة متوقعة وأجوبتها</h2>
+  <p class="sub">هالمحاضرة ما فيها صندوق Remember، فهذي أسئلة جهزتها أنا من السلايدات</p>
+  <ol class="recipe">
+    <li><b dir="ltr">List the components of a report.</b><span class="why"><span class="ltr">Title page, Summary (Abstract), Table of Contents, Introduction, Middle sections (Body – Results &amp; Discussion), Conclusions, References, Appendices.</span></span></li>
+    <li><b>وش مواصفات الخط في قالب الصفحة؟</b><span class="why">كله Times New Roman: العنوان الرئيسي 16 عريض، الفرعي 14 عريض، الفرعي الثاني 12 عريض، الفقرة 12 عادي بتباعد 1.5.</span></li>
+    <li><b>كم الهوامش؟</b><span class="why">فوق 2 سم، تحت 2 سم، يمين 2 سم، يسار 2.5 سم.</span></li>
+    <li><b>وين يكون عنوان الجدول وعنوان الشكل؟</b><span class="why">الجدول فوقه (Table 1.1 …)، والشكل تحته (Fig. 1.1 …).</span></li>
+    <li><b>عدّد خصائص العنوان المتميز.</b><span class="why">الوضوح، الشمول، التجديد، لا يحوي نتائج، الإيجاز، لا يحوي اختصارات.</span></li>
+    <li><b>كم كلمة الملخص وكم الكلمات المفتاحية؟</b><span class="why">الملخص 200 كلمة، والكلمات المفتاحية ما تتجاوز 5 – 6 وما تكون من العنوان.</span></li>
+    <li><b>وين مكان مشكلة البحث؟</b><span class="why">نهاية المقدمة.</span></li>
+    <li><b>عدّد مميزات المراجع في البحوث المتميزة.</b><span class="why">الأصالة، جهة وسنة النشر، الحداثة والشمولية، الالتزام بنسق المجلة، المطابقة بين المتن والقائمة، نوعية المرجع.</span></li>
+  </ol>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2>أخطاء شائعة</h2>
+  <div class="mk"><div class="mk-title">كل الهوامش 2.5 أو كلها 2</div>
+    <div class="pair"><div class="no">هوامش متساوية</div><div class="yes">2 سم فوق وتحت ويمين، و2.5 سم يسار</div></div></div>
+  <div class="mk"><div class="mk-title">العنوان الفرعي بنفس حجم الرئيسي</div>
+    <div class="pair"><div class="no">كل العناوين 16</div><div class="yes">16B ← 14B ← 12B حسب المستوى</div></div></div>
+  <div class="mk"><div class="mk-title">الفقرة عريضة أو تباعد 1</div>
+    <div class="pair"><div class="no">12 عريض، أو تباعد مفرد</div><div class="yes">12 عادي، وتباعد 1.5</div></div></div>
+  <div class="mk"><div class="mk-title">عنوان الجدول تحته</div>
+    <div class="pair"><div class="no" dir="ltr">Table 1.1 تحت الجدول</div><div class="yes">الجدول: العنوان فوق. الشكل: العنوان تحت</div></div></div>
+  <div class="mk"><div class="mk-title">كلمات مفتاحية منسوخة من العنوان</div>
+    <div class="pair"><div class="no">تكرر كلمات العنوان، أو 10 كلمات</div><div class="yes">كلمات من موضوع البحث مو من العنوان، وما تتجاوز 5 – 6</div></div></div>
+  <div class="mk"><div class="mk-title">اختصار في العنوان</div>
+    <div class="pair"><div class="no" dir="ltr">«AI in PS»</div><div class="yes">تكتبها كاملة: الذكاء الاصطناعي في أنظمة القوى</div></div></div>
+</section>
+
+</main>
+<script src="course.js?v=2"></script>
+<script src="nav.js"></script>
+</body>
+</html>
