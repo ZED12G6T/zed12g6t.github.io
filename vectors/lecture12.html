@@ -503,6 +503,42 @@
   </div>
 </section>
 
+<!-- ================= شجرة القوانين (مخفية حتى يضغط الزر) ================= -->
+<div class="ftree" id="tree">
+  <button class="ft-btn" type="button"><span class="ft-closed">🌳 <span lang="ar">اعرض شجرة القوانين</span><span lang="en">Show the formula tree</span></span><span class="ft-opened"><span lang="ar">إخفاء الشجرة</span><span lang="en">Hide the tree</span></span></button>
+  <section class="card ft-body" hidden>
+  <h2><span lang="ar">شجرة القوانين: الطريقة كاملة</span><span lang="en">The formula tree: the whole method</span></h2>
+  <p class="sub"><span lang="ar">اقرأها من فوق لتحت. كل خط معناه: تحتاج هذي البطاقة عشان توصل للي تحتها.</span><span lang="en">Read it from top to bottom. Each line means: you need this card to reach the one below it.</span></p>
+  <div class="ft-legend"><span><i class="l-ask"></i><span lang="ar">نوع السؤال</span><span lang="en">Question type</span></span><span><i class="l-trick"></i><span lang="ar">حيلة / حالة خاصة</span><span lang="en">Trick / special case</span></span><span><i class="l-prev"></i><span lang="ar">من محاضرة سابقة</span><span lang="en">From an earlier lecture</span></span><span><i class="l-out"></i><span lang="ar">الناتج</span><span lang="en">The result</span></span></div>
+  <div class="ft">
+    <div class="ft-row">
+      <div class="ft-n ask wide" data-id="r"><div class="ft-k"><span lang="ar">إذا طُلب منك</span><span lang="en">If you are asked for</span></div><div class="ft-f">$\text{Fourier series of } f(x)$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n wide" data-id="sym" data-from="r"><div class="ft-k"><span lang="ar">الخطوة 1: افحص التماثل</span><span lang="en">Step 1: check the symmetry</span></div><div class="ft-f">$f(-x) = \pm f(x)\ ?$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n trick" data-id="ev" data-from="sym"><div class="ft-k"><span lang="ar">إذا كانت زوجية</span><span lang="en">If it is even</span></div><div class="ft-f">$\Z{b_n} = 0$</div></div>
+      <div class="ft-n trick" data-id="od" data-from="sym"><div class="ft-k"><span lang="ar">إذا كانت فردية</span><span lang="en">If it is odd</span></div><div class="ft-f">$\X{a_0} = \Y{a_n} = 0$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n" data-id="a0" data-from="ev"><div class="ft-k"><span lang="ar">الثابت</span><span lang="en">The constant</span></div><div class="ft-f">$\begin{gathered}\X{a_0} =\\\tfrac{1}{2\pi}\!\int_{-\pi}^{\pi}\! f\,dx\end{gathered}$</div></div>
+      <div class="ft-n" data-id="an" data-from="ev"><div class="ft-k"><span lang="ar">معاملات $\cos$</span><span lang="en">The $\cos$ coefficients</span></div><div class="ft-f">$\begin{gathered}\Y{a_n} =\\\tfrac{1}{\pi}\!\int_{-\pi}^{\pi}\! f\cos nx\,dx\end{gathered}$</div></div>
+      <div class="ft-n" data-id="bn" data-from="od"><div class="ft-k"><span lang="ar">معاملات $\sin$</span><span lang="en">The $\sin$ coefficients</span></div><div class="ft-f">$\begin{gathered}\Z{b_n} =\\\tfrac{1}{\pi}\!\int_{-\pi}^{\pi}\! f\sin nx\,dx\end{gathered}$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n trick" data-id="half" data-from="a0 an bn"><div class="ft-k"><span lang="ar">نصف الفترة (زوجية)</span><span lang="en">Half the interval (even)</span></div><div class="ft-f">$\int_{-\pi}^{\pi} = 2\int_0^{\pi}$</div></div>
+      <div class="ft-n trick" data-id="cut" data-from="a0 an bn"><div class="ft-k"><span lang="ar">دالة على قطع</span><span lang="en">A piecewise function</span></div><div class="ft-f">$\int_{-\pi}^{0} + \int_{0}^{\pi}$</div></div>
+      <div class="ft-n trick" data-id="vals" data-from="an bn"><div class="ft-k"><span lang="ar">قيم جاهزة</span><span lang="en">Ready values</span></div><div class="ft-f">$\begin{gathered}\cos n\pi = (-1)^n\\\sin n\pi = 0\end{gathered}$</div></div>
+      <div class="ft-n prev" data-id="parts" data-from="an bn"><span class="ft-b"><span lang="ar">مادة التكامل</span><span lang="en">Calculus</span></span><div class="ft-k"><span lang="ar">تكامل بالتجزئة</span><span lang="en">Integration by parts</span></div><div class="ft-f">$uv - \int v\,du$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n out wide" data-id="out" data-from="half cut vals parts"><div class="ft-k"><span lang="ar">الناتج</span><span lang="en">The result</span></div><div class="ft-f">$\begin{gathered}f(x) = \X{a_0}\ +\\\sum_{n=1}^{\infty} \big(\Y{a_n}\cos nx + \Z{b_n}\sin nx\big)\end{gathered}$</div></div>
+    </div>
+  </div>
+  </section>
+</div>
+
 </main>
 <script src="nav.js"></script>
 </body>

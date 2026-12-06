@@ -417,6 +417,43 @@
   </div>
 </section>
 
+<!-- ================= شجرة القوانين (مخفية حتى يضغط الزر) ================= -->
+<div class="ftree" id="tree">
+  <button class="ft-btn" type="button"><span class="ft-closed">🌳 <span lang="ar">اعرض شجرة القوانين</span><span lang="en">Show the formula tree</span></span><span class="ft-opened"><span lang="ar">إخفاء الشجرة</span><span lang="en">Hide the tree</span></span></button>
+  <section class="card ft-body" hidden>
+  <h2><span lang="ar">شجرة القوانين: الطريقة كاملة</span><span lang="en">The formula tree: the whole method</span></h2>
+  <p class="sub"><span lang="ar">اقرأها من فوق لتحت. كل خط معناه: تحتاج هذي البطاقة عشان توصل للي تحتها.</span><span lang="en">Read it from top to bottom. Each line means: you need this card to reach the one below it.</span></p>
+  <div class="ft-legend"><span><i class="l-ask"></i><span lang="ar">نوع السؤال</span><span lang="en">Question type</span></span><span><i class="l-trick"></i><span lang="ar">حيلة / حالة خاصة</span><span lang="en">Trick / special case</span></span><span><i class="l-prev"></i><span lang="ar">من محاضرة سابقة</span><span lang="en">From an earlier lecture</span></span><span><i class="l-out"></i><span lang="ar">الناتج</span><span lang="en">The result</span></span></div>
+  <div class="ft">
+    <div class="ft-row">
+      <div class="ft-n ask wide" data-id="ask"><div class="ft-k"><span lang="ar">إذا جاءك: تكامل على منحنى مقفول</span><span lang="en">If you get: an integral around a closed curve</span></div><div class="ft-f">$\oint_C P\,dx + Q\,dy$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n chk wide" data-id="cnd" data-from="ask"><div class="ft-k"><span lang="ar">هل $P$ و $Q$ معرّفتان في كل نقطة من $R$؟</span><span lang="en">Are $P$ and $Q$ defined at every point of $R$?</span></div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n" data-id="gr" data-from="cnd"><div class="ft-k"><span lang="ar">نعم: نظرية قرين</span><span lang="en">Yes: Green's theorem</span></div><div class="ft-f">$\iint_R (Q_x - P_y)\,dA$</div></div>
+      <div class="ft-n bad" data-id="hole" data-from="cnd"><div class="ft-k"><span lang="ar">لا: يوجد ثقب</span><span lang="en">No: there is a hole</span></div><div class="ft-f">$x^2 + y^2 = 0$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n" data-id="d" data-from="gr"><div class="ft-k"><span lang="ar">اشتق اشتقاقًا متقاطعًا</span><span lang="en">Cross-differentiate</span></div><div class="ft-f">$P_y,\ \ Q_x$</div></div>
+      <div class="ft-n prev" data-id="pol" data-from="hole"><span class="ft-b"><span lang="ar">المحاضرة 10</span><span lang="en">Lecture 10</span></span><div class="ft-k"><span lang="ar">احسبه مباشرة</span><span lang="en">Compute it directly</span></div><div class="ft-f">$x = r\cos\theta$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n" data-id="s" data-from="d"><div class="ft-k"><span lang="ar">اطرح: $Q$ أولًا</span><span lang="en">Subtract: $Q$ first</span></div><div class="ft-f">$Q_x - P_y$</div></div>
+      <div class="ft-n trick" data-id="ann" data-from="pol"><div class="ft-k"><span lang="ar">أو أخرج الثقب: حلقة</span><span lang="en">Or cut the hole out: an annulus</span></div><div class="ft-f">$C_1 \circlearrowleft\ \ C_2 \circlearrowright$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n prev" data-id="b" data-from="s"><span class="ft-b"><span lang="ar">المحاضرة 6</span><span lang="en">Lecture 6</span></span><div class="ft-k"><span lang="ar">ضع حدود $R$ وكامل</span><span lang="en">Set the limits of $R$ and integrate</span></div><div class="ft-f">$\text{Type I / II}$</div></div>
+      <div class="ft-n trick" data-id="z" data-from="s"><div class="ft-k"><span lang="ar">الفرق صفر؟</span><span lang="en">Is the difference zero?</span></div><div class="ft-f">$\oint_C = 0$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n out wide" data-id="out" data-from="b z"><div class="ft-k"><span lang="ar">الناتج</span><span lang="en">The answer</span></div></div>
+    </div>
+  </div>
+  </section>
+</div>
+
 </main>
 <script src="nav.js"></script>
 </body>

@@ -526,10 +526,39 @@
     use(Object.keys(P)[0]);
   }
 
+  /* ---------- شجرة القوانين: زر يفتحها + خطوط بين البطاقات ---------- */
+  function ftree() {
+    $$('.ftree').forEach(box => {
+      const btn = box.querySelector('.ft-btn'), body = box.querySelector('.ft-body'), ft = box.querySelector('.ft');
+      if (!btn || !body || !ft) return;
+      const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'ft-lines'); ft.prepend(svg);
+      const draw = () => {
+        if (body.hidden) return;
+        const r = ft.getBoundingClientRect(); svg.innerHTML = '';
+        $$('.ft-n[data-from]', ft).forEach(n => n.dataset.from.split(' ').filter(Boolean).forEach(id => {
+          const p = ft.querySelector(`.ft-n[data-id="${id}"]`); if (!p) return;
+          const a = p.getBoundingClientRect(), b = n.getBoundingClientRect();
+          const x1 = (a.left + a.right) / 2 - r.left, y1 = a.bottom - r.top, x2 = (b.left + b.right) / 2 - r.left, y2 = b.top - r.top;
+          if (y2 <= y1 + 4) return;   // نفس السطر بعد الالتفاف: بدون خط
+          const m = (y1 + y2) / 2, path = document.createElementNS(NS, 'path');
+          path.setAttribute('d', `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`); svg.append(path);
+        }));
+      };
+      if (window.ResizeObserver) new ResizeObserver(draw).observe(ft); else addEventListener('resize', draw);
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const open = body.hidden; body.hidden = !open; box.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) { draw(); body.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  }
+
   /* ---------- التشغيل ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     titleAr = document.title;
-    const steps = [chrome, sectionHeads, steppers, checks, quiz, cards, lab, maplab];
+    const steps = [chrome, sectionHeads, steppers, checks, quiz, cards, lab, maplab, ftree];
     steps.forEach(f => { try { f(); } catch (e) { console.error('lecture.js:', f.name, e); } });
     paintTheme();
     applyLang(isEn() ? 'en' : 'ar');

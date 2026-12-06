@@ -315,6 +315,38 @@
   </div>
 </section>
 
+<!-- ================= شجرة القوانين (مخفية حتى يضغط الزر) ================= -->
+<div class="ftree" id="tree">
+  <button class="ft-btn" type="button"><span class="ft-closed">🌳 <span lang="ar">اعرض شجرة القوانين</span><span lang="en">Show the formula tree</span></span><span class="ft-opened"><span lang="ar">إخفاء الشجرة</span><span lang="en">Hide the tree</span></span></button>
+  <section class="card ft-body" hidden>
+  <h2><span lang="ar">شجرة القوانين: الطريقة كاملة</span><span lang="en">The formula tree: the whole method</span></h2>
+  <p class="sub"><span lang="ar">اقرأها من فوق لتحت. كل خط معناه: تحتاج هذي البطاقة عشان توصل للي تحتها.</span><span lang="en">Read it from top to bottom. Each line means: you need this card to reach the one below it.</span></p>
+  <div class="ft-legend"><span><i class="l-ask"></i><span lang="ar">نوع السؤال</span><span lang="en">Question type</span></span><span><i class="l-trick"></i><span lang="ar">حيلة / حالة خاصة</span><span lang="en">Trick / special case</span></span><span><i class="l-prev"></i><span lang="ar">من محاضرة سابقة</span><span lang="en">From an earlier lecture</span></span><span><i class="l-out"></i><span lang="ar">الناتج</span><span lang="en">The result</span></span></div>
+  <div class="ft">
+    <div class="ft-row">
+      <div class="ft-n ask wide" data-id="q"><div class="ft-k"><span lang="ar">إذا جاءك تكامل على منحنى</span><span lang="en">If you get an integral along a curve</span></div><div class="ft-f">$\int_C f\,ds,\ \ \int_C f\,dx,\ \ \int_C f\,dy$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n" data-id="cg" data-from="q"><div class="ft-k"><span lang="ar">المنحنى معطى بدلالة $t$</span><span lang="en">The curve is given in terms of $t$</span></div><div class="ft-f">$\begin{gathered}x = x(t)\\y = y(t)\end{gathered}$</div></div>
+      <div class="ft-n trick" data-id="cc" data-from="q"><div class="ft-k"><span lang="ar">إذا كان المنحنى دائرة</span><span lang="en">If the curve is a circle</span></div><div class="ft-f">$\begin{gathered}x = r\cos t\\y = r\sin t\end{gathered}$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n wide" data-id="dv" data-from="cg cc"><div class="ft-k"><span lang="ar">اشتق</span><span lang="en">Differentiate</span></div><div class="ft-f">$x'(t),\quad y'(t)$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n prev" data-id="ds" data-from="dv"><span class="ft-b"><span lang="ar">المحاضرة 2</span><span lang="en">Lecture 2</span></span><div class="ft-k"><span lang="ar">إذا طُلب $ds$</span><span lang="en">If $ds$ is asked</span></div><div class="ft-f">$\begin{gathered}ds =\\\sqrt{x'^2 + y'^2}\,dt\end{gathered}$</div></div>
+      <div class="ft-n" data-id="dxy" data-from="dv"><div class="ft-k"><span lang="ar">إذا طُلب $dx$ أو $dy$</span><span lang="en">If $dx$ or $dy$ is asked</span></div><div class="ft-f">$\begin{gathered}dx = x'\,dt\\dy = y'\,dt\end{gathered}$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n wide" data-id="sb" data-from="ds dxy"><div class="ft-k"><span lang="ar">عوّض في الدالة</span><span lang="en">Substitute into the function</span></div><div class="ft-f">$f\big(x(t),\ y(t)\big)$</div></div>
+    </div>
+    <div class="ft-row">
+      <div class="ft-n out wide" data-id="out" data-from="sb"><div class="ft-k"><span lang="ar">كامل في $t$ من $a$ إلى $b$: الناتج رقم</span><span lang="en">Integrate in $t$ from $a$ to $b$: the answer is a number</span></div><div class="ft-f">$\int_a^b (\dots)\,dt$</div></div>
+    </div>
+  </div>
+  </section>
+</div>
+
 </main>
 <script src="nav.js"></script>
 </body>
