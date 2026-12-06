@@ -8,7 +8,8 @@ const lectures = [
   { name: "المحاضرة 4 الجزء الثاني", url: "lecture4-2.html" },
   { name: "المحاضرة 5", url: "lecture5.html" },
   { name: "المحاضرة 6 الجزء الأول", url: "lecture6-1.html" },
-  { name: "المحاضرة 7", url: "lecture7.html" }
+  { name: "المحاضرة 7", url: "lecture7.html" },
+  { name: "المحاضرة 8", url: "lecture8.html" }
 ];
 
 function renderNavigation() {

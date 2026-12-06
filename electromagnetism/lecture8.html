@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="Transmission Lines: Parameters, Equations and Characteristic Impedance" data-title-en="Lecture 8 Summary - Transmission Lines (Ch 11.1–11.3)">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص المحاضرة 8 - خطوط النقل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<script src="../lecture.js"></script>
+<script src="em-kit.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="em.css">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  .tl-svg { direction: ltr; display: block; width: 100%; margin: 6px auto 4px; }
+  .tl-svg.circ { max-width: 460px; } .tl-svg.coax { max-width: 250px; } .tl-svg.dist { max-width: 520px; }
+  .tl-svg text { font: 600 12px var(--f-mono, monospace); fill: var(--ink-2); }
+  .tl-svg .w { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; }
+  .tl-svg .e { stroke: var(--w-e); fill: none; stroke-width: 2; }
+  .tl-svg .h { stroke: var(--w-h); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .tl-svg .cond { fill: var(--surface); stroke: var(--ink-2); stroke-width: 7; }
+  .tl-svg .core { fill: var(--ink-2); }
+  .tl-svg .dot { fill: var(--ink-2); }
+  .tl-svg .ser { stroke: var(--w-a); } .tl-svg .sh { stroke: var(--w-h); }
+  .tl-svg text.ta { fill: var(--w-a); } .tl-svg text.th { fill: var(--w-h); } .tl-svg text.te { fill: var(--w-e); }
+  .vrd { margin: 6px 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">المحاضرة 8 · كهرومغناطيسية (2) · الفصل 11 (11.1–11.3)</span><span lang="en">LECTURE 8 · ELECTROMAGNETICS (2) · CH 11.1–11.3</span></p>
+  <h1><span lang="ar">خطوط النقل: البارامترات، والمعادلات، والممانعة المميزة</span><span lang="en">Transmission Lines: Parameters, Equations and Characteristic Impedance</span></h1>
+  <p class="lead">
+    <span lang="ar">في <a href="lecture7.html">المحاضرة 7</a> كانت الموجة طايرة في الفضاء وتنتشر في كل مكان. هنا نحبسها بين <b>موصلين</b> ونخليها تمشي في طريق واحد من المصدر للحمل. والحلو إننا بنرجع لأدوات الدوائر اللي تعرفها ($\X{V}$ و $\Y{I}$ وكيرشوف)، وبيطلع لنا نفس أفكار الفصل 10: $\gamma$ و $\Z{\alpha}$ و $\beta$، و $Z_o$ اللي هي "أخت" $\eta$.</span>
+    <span lang="en">In <a href="lecture7.html">Lecture 7</a> the wave flew through open space and spread everywhere. Here we trap it between <b>two conductors</b> and make it follow one path from source to load. The nice part: we go back to the circuit tools you know ($\X{V}$, $\Y{I}$, Kirchhoff), and out come the same ideas as chapter 10: $\gamma$, $\Z{\alpha}$, $\beta$, and $Z_o$, the "sister" of $\eta$.</span>
+  </p>
+  <div class="xyz-bar">
+    <span class="x">V · <span lang="ar">الجهد (زي E)</span><span lang="en">voltage (like E)</span></span><span class="y">I · <span lang="ar">التيار (زي H)</span><span lang="en">current (like H)</span></span><span class="z">α · <span lang="ar">التوهين</span><span lang="en">attenuation</span></span>
+    <small><span lang="ar">← نفس ألوان المحاضرات اللي قبل: الجهد بلون $\X{\mathbf E}$ والتيار بلون $\Y{\mathbf H}$ لأنهم مربوطين فيهم</span><span lang="en">← same colors as before: voltage in the $\X{\mathbf E}$ color and current in the $\Y{\mathbf H}$ color, because they are tied to them</span></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الزبدة في 30 ثانية</span><span lang="en">⚡ The whole lecture in 30 seconds</span></div>
+    <ol>
+      <li><span lang="ar">الخط يتوصف بأربع كميات <b>لكل متر</b>: $R$ (Ω/m) و $L$ (H/m) على التوالي، و $G$ (S/m) و $C$ (F/m) على التوازي. وهي <b>موزّعة</b> على طول الخط، مو قطع وحدة.</span><span lang="en">A line is described by four <b>per-metre</b> quantities: series $R$ (Ω/m) and $L$ (H/m), shunt $G$ (S/m) and $C$ (F/m). They are <b>distributed</b> along the line, not lumped.</span></li>
+      <li><span lang="ar">كيرشوف على قطعة $\Delta z$ يعطي معادلة موجة: $\dfrac{d^2\X{V_s}}{dz^2}=\gamma^2\X{V_s}$ مع $\gamma=\Z{\alpha}+j\beta=\sqrt{(R+j\omega L)(G+j\omega C)}$، والحل $\X{V_s}=V_o^+e^{-\gamma z}+V_o^-e^{\gamma z}$.</span><span lang="en">Kirchhoff on a $\Delta z$ piece gives a wave equation: $\dfrac{d^2\X{V_s}}{dz^2}=\gamma^2\X{V_s}$ with $\gamma=\Z{\alpha}+j\beta=\sqrt{(R+j\omega L)(G+j\omega C)}$, solved by $\X{V_s}=V_o^+e^{-\gamma z}+V_o^-e^{\gamma z}$.</span></li>
+      <li><span lang="ar">الممانعة المميزة $Z_o=\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}$ = جهد الموجة ÷ تيارها.</span><span lang="en">Characteristic impedance $Z_o=\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}$ = the wave's voltage ÷ its current.</span></li>
+      <li><span lang="ar"><b>بدون فقد</b> ($R=G=0$): $\Z{\alpha}=0$، $\beta=\omega\sqrt{LC}$، $Z_o=\sqrt{L/C}$. <b>بدون تشويه</b> ($R/L=G/C$): $\Z{\alpha}=\sqrt{RG}$ و $\beta=\omega\sqrt{LC}$ و $Z_o=\sqrt{L/C}$.</span><span lang="en"><b>Lossless</b> ($R=G=0$): $\Z{\alpha}=0$, $\beta=\omega\sqrt{LC}$, $Z_o=\sqrt{L/C}$. <b>Distortionless</b> ($R/L=G/C$): $\Z{\alpha}=\sqrt{RG}$, $\beta=\omega\sqrt{LC}$, $Z_o=\sqrt{L/C}$.</span></li>
+    </ol>
+  </div>
+  <div class="callout good"><strong><span lang="ar">👋 أول مرة تقرأ المحاضرة؟</span><span lang="en">👋 First time through?</span></strong>
+    <p><span lang="ar">ابدأ من <a href="#tools">"قبل ما نبدأ"</a>: يشرح فكرة "لكل متر" والفيزر و $j\omega L$ و $j\omega C$، لأن كل المحاضرة مبنية عليهم. وكل مثال قبله صندوق 🧭 يقولك وش المعطى ووش المطلوب وليش نمشي بهالطريقة. وفيه <a href="#lab">مختبر</a> تشوف فيه بعينك ليش "التشويه" يصير وكيف ينحل.</span><span lang="en">Start with <a href="#tools">"before we start"</a>: it explains "per metre", phasors, $j\omega L$ and $j\omega C$, which the whole lecture rests on. Every example opens with a 🧭 box saying what is given, what is asked and why we solve it that way. There is also a <a href="#lab">lab</a> where you see why "distortion" happens and how it is cured.</span></p>
+  </div>
+  <div class="callout warn" id="slide-notes"><strong><span lang="ar">🔎 راجعت السلايدات رقم رقم</span><span lang="en">🔎 I checked the slides number by number</span></strong>
+    <ul class="checks">
+      <li><span lang="ar">كل الأرقام في مثال 11.1 و 11.2 <b>صحيحة</b> (68.2 pF/m، 334.2 nH/m، 1.2 Ω/m، 333 nH/m، 333 µS/m، 92.59 pF/m، 1.8 m).</span><span lang="en">Every number in Examples 11.1 and 11.2 is <b>correct</b> (68.2 pF/m, 334.2 nH/m, 1.2 Ω/m, 333 nH/m, 333 µS/m, 92.59 pF/m, 1.8 m).</span></li>
+      <li><span lang="ar">السلايد 17 ثم 18 <b>يقفز خطوات</b>: من معادلتي كيرشوف على طول لمعادلة الموجة. كتبت الخطوات الناقصة كاملة في <a href="#derive">الاشتقاق</a>.</span><span lang="en">Slide 17 → 18 <b>skips steps</b>: straight from the two Kirchhoff equations to the wave equation. The missing steps are written out in <a href="#derive">the derivation</a>.</span></li>
+      <li><span lang="ar">ملاحظة على مثال 11.1: يقول "خط هوائي"، والخط الهوائي سرعته $c$ يعني $\beta=\omega/c=2.09$ rad/m، بس المعطى $\beta=3$. يعني المعطيات مو متطابقة 100% مع الهواء (هذا من الكتاب نفسه). في الاختبار امشِ بطريقة السلايد بالأرقام المعطاة، والجواب نفسه. <a href="#ex1-note">التفاصيل</a></span><span lang="en">A note on Example 11.1: it says "air line", and an air line travels at $c$, so $\beta=\omega/c=2.09$ rad/m, yet the given $\beta$ is 3. The data are not fully consistent with air (this comes from the textbook itself). In the exam, follow the slide's method with the given numbers; the answer is the same. <a href="#ex1-note">Details</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 00 الأدوات ================= -->
+<section class="card" id="tools" data-num="00" data-nav="قبل ما نبدأ|Before we start">
+  <h2><span lang="ar">قبل ما نبدأ: الأدوات اللي بنحتاجها</span><span lang="en">Before we start: the tools we need</span></h2>
+  <p class="sub"><span lang="ar">أربع أفكار صغيرة، لو فهمتها كل المحاضرة تصير سهلة</span><span lang="en">Four small ideas; get them and the whole lecture becomes easy</span></p>
+
+  <h3><span lang="ar">1) وش يعني "لكل متر" (per unit length)؟</span><span lang="en">1) What does "per unit length" mean?</span></h3>
+  <p><span lang="ar">لما تشتري سلك من محل كهرباء، البياع يقولك "<b>السعر للمتر</b>"، مو سعر السلك كامل، لأن السعر يعتمد على الطول اللي بتاخذه. نفس الشي هنا: مقاومة السلك تعتمد على طوله، فبدل ما نقول "مقاومة الخط 5 أوم" نقول "<b>0.5 أوم لكل متر</b>". لو أخذت قطعة طولها $\Delta z$ متر، مقاومتها $R\,\Delta z$ أوم.</span><span lang="en">When you buy cable, the seller quotes "<b>price per metre</b>", not the price of the whole cable, because it depends on how much you take. Same here: a wire's resistance depends on its length, so instead of "the line is 5 ohms" we say "<b>0.5 ohm per metre</b>". A piece $\Delta z$ metres long has resistance $R\,\Delta z$ ohms.</span></p>
+  <div class="m">\[\underbrace{R}_{\Omega/\text{m}}\times\underbrace{\Delta z}_{\text{m}}=\underbrace{R\,\Delta z}_{\Omega}\]</div>
+  <p><span lang="ar">وعشان كذا وحدات المحاضرة كلها فيها "/m": Ω/m و H/m و S/m و F/m. <b>انتبه:</b> $R$ (Ω/m) غير $R_o$ (Ω) اللي بنشوفه بعدين.</span><span lang="en">That is why every unit here has "/m": Ω/m, H/m, S/m, F/m. <b>Careful:</b> $R$ (Ω/m) is not $R_o$ (Ω), which comes later.</span></p>
+
+  <h3><span lang="ar">2) الفيزر: نشيل الزمن</span><span lang="en">2) Phasors: removing time</span></h3>
+  <p><span lang="ar">نفس فكرة المحاضرات اللي قبل: المصدر يهز بتردد واحد $\omega$، فكل جهد وتيار في الخط يهز بنفس $\omega$. فنكتب $\X{V}(z,t)=\mathrm{Re}[\X{V_s}(z)e^{j\omega t}]$ ونشتغل على $\X{V_s}(z)$ بس (السعة والطور عند كل مكان). الفائدة الكبيرة: <b>المشتقة بالزمن تصير ضرب في $j\omega$</b>:</span><span lang="en">Same idea as before: the source shakes at one frequency $\omega$, so every voltage and current on the line shakes at that $\omega$. We write $\X{V}(z,t)=\mathrm{Re}[\X{V_s}(z)e^{j\omega t}]$ and work only with $\X{V_s}(z)$ (amplitude and phase at each place). The big payoff: <b>a time derivative becomes multiplication by $j\omega$</b>:</span></p>
+  <div class="m">\[\frac{\partial}{\partial t}\ \longrightarrow\ j\omega\]</div>
+  <p><span lang="ar">ليش؟ لأن مشتقة $e^{j\omega t}$ بالنسبة للزمن = $j\omega\,e^{j\omega t}$. فالمعادلة التفاضلية في الزمن تصير معادلة جبرية أسهل بكثير.</span><span lang="en">Why? The time derivative of $e^{j\omega t}$ is $j\omega\,e^{j\omega t}$. So a differential equation in time becomes a much easier algebraic one.</span></p>
+
+  <h3><span lang="ar">3) $j\omega L$ و $j\omega C$: من دوائر 2</span><span lang="en">3) $j\omega L$ and $j\omega C$: from Circuits 2</span></h3>
+  <ul class="checks">
+    <li><span lang="ar"><b>الملف:</b> جهده $v=L\,di/dt$، وبالفيزر $V=j\omega L\,I$. يعني ممانعته $j\omega L$: كل ما زاد التردد صار "يعاند" التيار أكثر.</span><span lang="en"><b>Inductor:</b> $v=L\,di/dt$, as phasors $V=j\omega L\,I$. Its impedance is $j\omega L$: the higher the frequency, the more it resists current.</span></li>
+    <li><span lang="ar"><b>المكثف:</b> تياره $i=C\,dv/dt$، وبالفيزر $I=j\omega C\,V$. يعني <b>سماحيته</b> (admittance، عكس الممانعة) $j\omega C$: كل ما زاد التردد صار "يسرّب" تيار أكثر.</span><span lang="en"><b>Capacitor:</b> $i=C\,dv/dt$, as phasors $I=j\omega C\,V$. Its <b>admittance</b> (inverse of impedance) is $j\omega C$: the higher the frequency, the more current leaks through.</span></li>
+    <li><span lang="ar">فـ $R+j\omega L$ = ممانعة التوالي لكل متر (الطريق اللي يمشي فيه التيار)، و $G+j\omega C$ = سماحية التوازي لكل متر (التسريب بين السلكين). هالاثنين بيتكررون في كل قانون.</span><span lang="en">So $R+j\omega L$ = series impedance per metre (the path the current travels), and $G+j\omega C$ = shunt admittance per metre (leakage between the conductors). These two appear in every formula.</span></li>
+  </ul>
+
+  <h3><span lang="ar">4) تذكير: $\gamma$ و $\Z{\alpha}$ و $\beta$ من الفصل 10</span><span lang="en">4) Reminder: $\gamma$, $\Z{\alpha}$, $\beta$ from chapter 10</span></h3>
+  <p><span lang="ar">$e^{-\gamma z}=e^{-\Z{\alpha}z}e^{-j\beta z}$: الجزء الأول يصغّر السعة مع المسافة (الضعف)، والثاني يلف الطور (التكرار في المكان). $\Z{\alpha}$ بـ Np/m و $\beta$ بـ rad/m. نفس الكلام بالضبط بيرجع هنا، بس بدل $\X{E}$ عندنا $\X{V}$.</span><span lang="en">$e^{-\gamma z}=e^{-\Z{\alpha}z}e^{-j\beta z}$: the first factor shrinks the amplitude with distance (weakening), the second turns the phase (repeating in space). $\Z{\alpha}$ in Np/m, $\beta$ in rad/m. Exactly the same comes back here, with $\X{V}$ instead of $\X{E}$.</span></p>
+</section>
+
+<!-- ================= 01 المقدمة ================= -->
+<section class="card" id="intro" data-num="01" data-nav="ليش خطوط النقل|Why lines">
+  <h2><span lang="ar">11.1 مقدمة: من موجة طايرة إلى موجة موجّهة</span><span lang="en">11.1 Introduction: from free waves to guided waves</span></h2>
+
+  <h3><span lang="ar">الفرق بين "غير موجّه" و "موجّه"</span><span lang="en">Unguided versus guided</span></h3>
+  <p><span lang="ar">في الفصل 10 درسنا موجات في <b>وسط غير محدود</b> (ممتد لا نهاية): الموجة المستوية تملأ الفضاء كله، والطاقة تنتشر على مساحة واسعة. هذا اسمه انتشار <b>غير موجّه</b> (unguided).</span><span lang="en">Chapter 10 was about waves in <b>unbounded media</b> (infinite extent): the plane wave fills all space and its energy spreads over a wide area. That is <b>unguided</b> propagation.</span></p>
+  <div class="callout key"><strong><span lang="ar">🧠 تشبيه: الرشاش والخرطوم</span><span lang="en">🧠 Analogy: sprinkler vs hose</span></strong>
+    <p><span lang="ar">الموجة غير الموجّهة زي <b>رشاش الحديقة</b>: الماي يطلع لكل اتجاه، يوصل لأي أحد قريب، بس أغلبه يروح في مكان ما تبيه. ينفع لما تبي الكل يستقبل: <b>إذاعة الراديو والتلفزيون</b>. والموجة الموجّهة زي <b>الخرطوم</b>: تحبس الماي وتوصله من الحنفية لمكان واحد بالضبط. هذا خط النقل: يوجّه الطاقة من <b>المصدر</b> إلى <b>الحمل</b>.</span><span lang="en">An unguided wave is like a <b>garden sprinkler</b>: water goes everywhere, reaching anyone nearby, but most of it lands where you don't need it. Good when everyone should receive: <b>radio and TV broadcasting</b>. A guided wave is like a <b>hose</b>: it traps the water and delivers it from the tap to exactly one place. That is a transmission line: it guides energy from the <b>source</b> to the <b>load</b>.</span></p>
+  </div>
+  <p><span lang="ar">الهياكل الموجّهة (guided structures) أشهرها <b>خطوط النقل</b> و<b>الموجّهات</b> (waveguides). وخطوط النقل تستخدم في:</span><span lang="en">The best-known guided structures are <b>transmission lines</b> and <b>waveguides</b>. Transmission lines are used in:</span></p>
+  <ul class="checks">
+    <li><span lang="ar"><b>توزيع الكهرباء</b> (ترددات منخفضة، 50/60 Hz): أسلاك الضغط العالي اللي تشوفها في الطريق.</span><span lang="en"><b>Power distribution</b> (low frequencies, 50/60 Hz): the high-voltage lines you see by the road.</span></li>
+    <li><span lang="ar"><b>الاتصالات</b> (ترددات عالية): الكيبل المحوري (thinnet و thicknet) والأزواج المجدولة (twisted pair) في شبكات الإيثرنت والإنترنت.</span><span lang="en"><b>Communications</b> (high frequencies): coaxial cable (thinnet and thicknet) and twisted pair in Ethernet and Internet networks.</span></li>
+  </ul>
+
+  <h3><span lang="ar">وش هو خط النقل بالضبط؟</span><span lang="en">What exactly is a transmission line?</span></h3>
+  <p><span lang="ar"><b>موصلين أو أكثر متوازيين</b> يوصلون مصدر بحمل. المصدر ممكن يكون مولد كهرومائي أو جهاز إرسال أو مذبذب (oscillator)، والحمل ممكن يكون مصنع أو هوائي أو راسم إشارة (oscilloscope).</span><span lang="en"><b>Two or more parallel conductors</b> connecting a source to a load. The source may be a hydroelectric generator, a transmitter or an oscillator; the load may be a factory, an antenna or an oscilloscope.</span></p>
+  <p><span lang="ar">ليش لازم <b>موصلين</b>؟ لأن التيار لازم يروح ويرجع (دائرة مقفلة)، والجهد دايماً <b>بين</b> نقطتين. موصل يودّي التيار، والثاني يرجّعه.</span><span lang="en">Why <b>two</b> conductors? Current must go and come back (a closed circuit), and voltage is always <b>between</b> two points. One conductor carries the current out, the other brings it back.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span lang="ar">الخط (شكل 11.1)</span><span lang="en">Line (Fig 11.1)</span></th><th><span lang="ar">شكله</span><span lang="en">What it looks like</span></th><th><span lang="ar">وين تلقاه</span><span lang="en">Where you find it</span></th></tr>
+    <tr><td><span lang="ar">محوري (coaxial)</span><span lang="en">Coaxial</span></td><td><span lang="ar">سلك داخلي نصف قطره $a$ داخل أنبوب موصل نصف قطره $b$، وبينهم عازل</span><span lang="en">inner wire of radius $a$ inside a conducting tube of radius $b$, dielectric between</span></td><td><span lang="ar">المعامل، وتوصيل التلفزيون بالهوائي</span><span lang="en">labs, TV-to-antenna cables</span></td></tr>
+    <tr><td><span lang="ar">سلكين (two-wire)</span><span lang="en">Two-wire</span></td><td><span lang="ar">سلكين نصف قطر كل واحد $a$ والمسافة بين مراكزهم $d$</span><span lang="en">two wires of radius $a$, centres $d$ apart</span></td><td><span lang="ar">خطوط الهاتف القديمة، هوائيات التلفزيون القديمة</span><span lang="en">old phone lines, old TV antennas</span></td></tr>
+    <tr><td><span lang="ar">مستوي (planar)</span><span lang="en">Planar</span></td><td><span lang="ar">لوحين عرضهم $w$ والمسافة بينهم $d$</span><span lang="en">two plates of width $w$, distance $d$ apart</span></td><td><span lang="ar">نموذج مبسّط لخطوط الدوائر المطبوعة</span><span lang="en">simple model of circuit-board lines</span></td></tr>
+    <tr><td><span lang="ar">سلك فوق مستوى موصل</span><span lang="en">Wire above a plane</span></td><td><span lang="ar">سلك واحد، والأرض الموصلة هي "الموصل الثاني"</span><span lang="en">one wire; the conducting ground is the "second conductor"</span></td><td><span lang="ar">خطوط فوق الأرض</span><span lang="en">lines above ground</span></td></tr>
+    <tr><td><span lang="ar">ميكروستريب (microstrip)</span><span lang="en">Microstrip</span></td><td><span lang="ar">شريط معدني على طبقة عازلة تحتها أرضية</span><span lang="en">metal strip on a dielectric substrate over a ground plane</span></td><td><span lang="ar">الدوائر المتكاملة واللوحات الإلكترونية</span><span lang="en">integrated circuits and electronic boards</span></td></tr>
+  </table></div>
+  <p class="sub"><span lang="ar">لاحظ: <b>كلها موصلين متوازيين</b>. عشان كذا نقدر نحلها كلها بنفس النموذج.</span><span lang="en">Notice: <b>all are two parallel conductors</b>. That is why one model solves them all.</span></p>
+
+  <h3><span lang="ar">نحلها بالمجالات ولا بالدوائر؟</span><span lang="en">Fields or circuits?</span></h3>
+  <p><span lang="ar">مسائل خطوط النقل تنحل بطريقتين: <b>نظرية المجال الكهرومغناطيسي</b> (ماكسويل وشروط الحدود) أو <b>نظرية الدوائر</b> (كيرشوف). هذا الفصل يستخدم <b>الدوائر</b> لأنها أسهل رياضياً بكثير. والحلو إن نفس مفاهيم الفصل 10 (ثابت الانتشار $\gamma$، ومعامل الانعكاس $\Gamma$، ونسبة الموجة الواقفة $s$) ترجع هنا بنفس المعنى.</span><span lang="en">Line problems can be solved with <b>EM field theory</b> (Maxwell and boundary conditions) or <b>circuit theory</b> (Kirchhoff). This chapter uses <b>circuits</b> because the maths is much easier. And the chapter 10 concepts (propagation constant $\gamma$, reflection coefficient $\Gamma$, standing wave ratio $s$) come back with the same meaning.</span></p>
+</section>
+
+<!-- ================= 02 البارامترات ================= -->
+<section class="card" id="params" data-num="02" data-nav="R L G C|R L G C">
+  <h2><span lang="ar">11.2 بارامترات الخط: $R$ و $L$ و $G$ و $C$</span><span lang="en">11.2 Line parameters: $R$, $L$, $G$, $C$</span></h2>
+  <p class="sub"><span lang="ar">أي خط في الدنيا، مهما كان شكله، يتوصف بهالأربعة. فاهم معناهم = فاهم نص الفصل</span><span lang="en">Any line, whatever its shape, is described by these four. Understand them and you understand half the chapter</span></p>
+
+  <h3><span lang="ar">كل واحد: وش هو؟ ومن وين جا؟</span><span lang="en">Each one: what is it, and where does it come from?</span></h3>
+  <ol class="recipe">
+    <li><b><span lang="ar">$R$ (Ω/m): مقاومة الموصلات</span><span lang="en">$R$ (Ω/m): conductor resistance</span></b><span class="why"><span lang="ar">الموصلات مو مثالية ($\sigma_c\ne\infty$)، فالتيار وهو ماشي فيها يخسر شوي طاقة حرارة. وهي مقاومة <b>متردد (ac)</b>: في الترددات العالية التيار يمشي بس في قشرة رقيقة سمكها $\delta$ (عمق القشرة، skin depth من المحاضرة 6)، فالمساحة اللي يمشي فيها صغيرة والمقاومة أكبر من مقاومة DC. <b>على التوالي</b> لأن التيار يمر فيها وهو ماشي على طول الخط.</span><span lang="en">The conductors are not perfect ($\sigma_c\ne\infty$), so the current loses a little energy as heat. It is an <b>ac</b> resistance: at high frequency current flows only in a thin skin of thickness $\delta$ (skin depth, Lecture 6), so the area is small and the resistance is above its DC value. <b>Series</b> because the current passes through it as it moves along the line.</span></span></li>
+    <li><b><span lang="ar">$L$ (H/m): المحاثة</span><span lang="en">$L$ (H/m): inductance</span></b><span class="why"><span lang="ar">التيار في السلكين يصنع مجال مغناطيسي $\Y{\mathbf H}$ بينهم (أمبير). هالمجال يخزّن طاقة ويعاند أي تغيير في التيار. <b>على التوالي</b> لأنه مربوط بالتيار الماشي.</span><span lang="en">The current in the conductors creates a magnetic field $\Y{\mathbf H}$ between them (Ampère). That field stores energy and opposes any change of current. <b>Series</b> because it is tied to the travelling current.</span></span></li>
+    <li><b><span lang="ar">$G$ (S/m): موصلية التسريب</span><span lang="en">$G$ (S/m): leakage conductance</span></b><span class="why"><span lang="ar">العازل بين الموصلين مو مثالي ($\sigma\ne0$)، فيسرّب شوي تيار <b>من سلك للثاني</b> عبر العازل. <b>على التوازي</b> لأن التسريب يصير بين السلكين، مو على طولهم.</span><span lang="en">The dielectric between the conductors is not perfect ($\sigma\ne0$), so a little current <b>leaks from one conductor to the other</b> through it. <b>Shunt</b> because the leakage is between the conductors, not along them.</span></span></li>
+    <li><b><span lang="ar">$C$ (F/m): السعة</span><span lang="en">$C$ (F/m): capacitance</span></b><span class="why"><span lang="ar">موصلين بينهم جهد وبينهم عازل = مكثف! الشحنات الموجبة على واحد والسالبة على الثاني، والمجال الكهربائي $\X{\mathbf E}$ بينهم يخزّن طاقة. <b>على التوازي</b> لأن الجهد بين السلكين.</span><span lang="en">Two conductors with a voltage and a dielectric between them = a capacitor! Positive charge on one, negative on the other, and the field $\X{\mathbf E}$ between them stores energy. <b>Shunt</b> because the voltage is between the conductors.</span></span></li>
+  </ol>
+  <div class="callout key"><strong><span lang="ar">🧠 تشبيه: أنبوب ماي يخر</span><span lang="en">🧠 Analogy: a leaky water pipe</span></strong>
+    <p><span lang="ar">تخيّل أنبوب ماي طويل: $R$ = <b>الاحتكاك</b> داخل الأنبوب (يضيع ضغط وأنت ماشي). $L$ = <b>ثقل الماي</b> (القصور الذاتي: صعب توقفه أو تحركه فجأة). $C$ = <b>مرونة جدار الأنبوب</b> (يتمدد ويخزن ماي لما يزيد الضغط). $G$ = <b>ثقوب صغيرة</b> في الجدار (ماي يخر للخارج). أنبوب مثالي: ما فيه احتكاك ولا ثقوب ($R=G=0$).</span><span lang="en">Picture a long water pipe: $R$ = <b>friction</b> inside (pressure lost as you go). $L$ = <b>the water's mass</b> (inertia: hard to start or stop suddenly). $C$ = <b>the pipe wall's stretch</b> (it bulges and stores water when pressure rises). $G$ = <b>tiny holes</b> in the wall (water leaking out). An ideal pipe: no friction, no holes ($R=G=0$).</span></p>
+  </div>
+
+  <h3><span lang="ar">ليش $G\ne1/R$؟ (سؤال فخ)</span><span lang="en">Why $G\ne1/R$? (trap question)</span></h3>
+  <p><span lang="ar">في الدوائر العادية الموصلية = مقلوب المقاومة. بس هنا <b>كل واحد يوصف شي مختلف</b>:</span><span lang="en">In ordinary circuits conductance = 1/resistance. But here <b>each describes a different thing</b>:</span></p>
+  <ul class="checks">
+    <li><span lang="ar">$R$ يجي من <b>الموصلات</b> ($\sigma_c$, $\mu_c$, $\varepsilon_c=\varepsilon_0$): الطريق اللي يمشي فيه التيار.</span><span lang="en">$R$ comes from the <b>conductors</b> ($\sigma_c$, $\mu_c$, $\varepsilon_c=\varepsilon_0$): the current's path.</span></li>
+    <li><span lang="ar">$G$ يجي من <b>العازل</b> اللي بينهم ($\sigma$, $\mu$, $\varepsilon$): طريق التسريب.</span><span lang="en">$G$ comes from the <b>dielectric</b> between them ($\sigma$, $\mu$, $\varepsilon$): the leakage path.</span></li>
+  </ul>
+  <p><span lang="ar">مادتين مختلفتين وطريقين مختلفين، فما فيه علاقة بينهم. ممكن $R$ كبير و $G$ صفر، أو العكس.</span><span lang="en">Two different materials and two different paths, so no relation between them. $R$ can be large with $G$ zero, or the other way round.</span></p>
+
+  <h3><span lang="ar">موزّعة مو مجمّعة (شكل 11.3)</span><span lang="en">Distributed, not lumped (Fig 11.3)</span></h3>
+  <p><span lang="ar">في الدوائر العادية المقاومة قطعة وحدة في مكان واحد (<b>مجمّعة</b>، lumped). في الخط، $R$ و $L$ و $G$ و $C$ <b>موزّعة بالتساوي على كل الطول</b>: كل سنتيمتر فيه شوية مقاومة وشوية محاثة وشوية تسريب وشوية سعة. زي الملح المذوّب في الماي، مو حبة ملح وحدة في قاع الكاس.</span><span lang="en">In ordinary circuits a resistor is one part in one place (<b>lumped</b>). On a line, $R$, $L$, $G$ and $C$ are <b>spread evenly along the whole length</b>: every centimetre has a bit of resistance, inductance, leakage and capacitance. Like salt dissolved in water, not one grain at the bottom of the glass.</span></p>
+  <svg class="tl-svg dist" viewBox="0 0 520 150" role="img" aria-label="A two-conductor line drawn as a chain of repeated small sections: series R and L on each wire, shunt G and C between the wires, repeated all along the length">
+    <line class="w" x1="10" y1="30" x2="510" y2="30"/><line class="w" x1="10" y1="120" x2="510" y2="120"/>
+    <g transform="translate(0 0)">
+      <path class="w ser" d="M30 30 l4 -6 l8 12 l8 -12 l8 12 l4 -6" />
+      <path class="w ser" d="M70 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" />
+      <path class="w sh" d="M120 30 V55 l-6 4 l12 8 l-12 8 l12 8 l-6 4 V120" />
+      <path class="w sh" d="M150 30 V71 M140 71 H160 M140 79 H160 M150 79 V120" />
+    </g>
+    <g transform="translate(160 0)">
+      <path class="w ser" d="M30 30 l4 -6 l8 12 l8 -12 l8 12 l4 -6" />
+      <path class="w ser" d="M70 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" />
+      <path class="w sh" d="M120 30 V55 l-6 4 l12 8 l-12 8 l12 8 l-6 4 V120" />
+      <path class="w sh" d="M150 30 V71 M140 71 H160 M140 79 H160 M150 79 V120" />
+    </g>
+    <g transform="translate(320 0)">
+      <path class="w ser" d="M30 30 l4 -6 l8 12 l8 -12 l8 12 l4 -6" />
+      <path class="w ser" d="M70 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" />
+      <path class="w sh" d="M120 30 V55 l-6 4 l12 8 l-12 8 l12 8 l-6 4 V120" />
+      <path class="w sh" d="M150 30 V71 M140 71 H160 M140 79 H160 M150 79 V120" />
+    </g>
+    <text class="ta" x="40" y="16">R, L</text><text class="th" x="84" y="140">G, C</text>
+    <text x="400" y="140">… <tspan>Δz</tspan></text>
+  </svg>
+  <p class="sub"><span lang="ar">نفس الخلية تتكرر على طول الخط. (في الكتاب الـ R و L مرسومة على السلكين؛ هنا جمعناها على السلك الفوق، وهذا نفس الشي كهربائياً)</span><span lang="en">The same cell repeats along the line. (The book draws R and L on both wires; here they are lumped onto the top wire, which is electrically the same)</span></p>
+
+  <h3 id="table"><span lang="ar">جدول 11.1: قوانين $R$ و $L$ و $G$ و $C$ لكل خط</span><span lang="en">Table 11.1: $R$, $L$, $G$, $C$ for each line</span></h3>
+  <p><span lang="ar">لكل شكل قوانين جاهزة (للترددات العالية). الأبعاد من شكل 11.2: المحوري $a$ نصف قطر الداخلي و $b$ نصف قطر الخارجي، السلكين $a$ نصف القطر و $d$ المسافة، المستوي $w$ العرض و $d$ المسافة و $t$ سمك اللوح.</span><span lang="en">Each shape has ready formulas (for high frequencies). Dimensions from Fig 11.2: coax $a$ inner radius, $b$ outer radius; two-wire $a$ radius, $d$ separation; planar $w$ width, $d$ separation, $t$ plate thickness.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span lang="ar">محوري</span><span lang="en">Coaxial</span></th><th><span lang="ar">سلكين</span><span lang="en">Two-wire</span></th><th><span lang="ar">مستوي</span><span lang="en">Planar</span></th></tr>
+    <tr><td>$R$</td><td>$\dfrac{1}{2\pi\delta\sigma_c}\Big[\dfrac1a+\dfrac1b\Big]$</td><td>$\dfrac{1}{\pi a\delta\sigma_c}$</td><td>$\dfrac{2}{w\delta\sigma_c}$</td></tr>
+    <tr><td>$L$</td><td>$\dfrac{\mu}{2\pi}\ln\dfrac ba$</td><td>$\dfrac{\mu}{\pi}\cosh^{-1}\dfrac{d}{2a}$</td><td>$\dfrac{\mu d}{w}$</td></tr>
+    <tr><td>$G$</td><td>$\dfrac{2\pi\sigma}{\ln(b/a)}$</td><td>$\dfrac{\pi\sigma}{\cosh^{-1}(d/2a)}$</td><td>$\dfrac{\sigma w}{d}$</td></tr>
+    <tr><td>$C$</td><td>$\dfrac{2\pi\varepsilon}{\ln(b/a)}$</td><td>$\dfrac{\pi\varepsilon}{\cosh^{-1}(d/2a)}$</td><td>$\dfrac{\varepsilon w}{d}$</td></tr>
+  </table></div>
+  <p class="sub"><span lang="ar">شروط $R$: $\delta\ll a,\ c-b$ (محوري)، $\delta\ll a$ (سلكين)، $\delta\ll t$ (مستوي). وللمستوي $w\gg d$. و $\delta=\dfrac{1}{\sqrt{\pi f\mu_c\sigma_c}}$ عمق القشرة. و $\cosh^{-1}\dfrac{d}{2a}\simeq\ln\dfrac da$ إذا $\left[\dfrac{d}{2a}\right]^2\gg1$.</span><span lang="en">Conditions for $R$: $\delta\ll a,\ c-b$ (coax), $\delta\ll a$ (two-wire), $\delta\ll t$ (planar). Planar also needs $w\gg d$. $\delta=\dfrac{1}{\sqrt{\pi f\mu_c\sigma_c}}$ is the skin depth. $\cosh^{-1}\dfrac{d}{2a}\simeq\ln\dfrac da$ if $\left[\dfrac{d}{2a}\right]^2\gg1$.</span></p>
+  <p><span lang="ar"><b>لا تحفظ الجدول حفظ أعمى</b>، اقرأه:</span><span lang="en"><b>Don't memorize the table blindly</b>; read it:</span></p>
+  <ul class="checks">
+    <li><span lang="ar"><b>$R$ فيه $\delta\sigma_c$ تحت:</b> موصل أحسن ($\sigma_c$ أكبر) أو قشرة أسمك ($\delta$ أكبر) ← مقاومة أقل. وفيه $a$ تحت: سلك أتخن ← مقاومة أقل. منطقي.</span><span lang="en"><b>$R$ has $\delta\sigma_c$ below:</b> better conductor (larger $\sigma_c$) or thicker skin (larger $\delta$) → less resistance. And $a$ below: thicker wire → less resistance. Makes sense.</span></li>
+    <li><span lang="ar"><b>المستوي أوضح واحد:</b> $C=\varepsilon w/d$ هو نفس قانون مكثف الألواح المتوازية ($\varepsilon A/d$) بس لكل متر ($A=w\times1$). لوح أعرض ← سعة أكبر. مسافة أكبر ← سعة أقل.</span><span lang="en"><b>Planar is the clearest:</b> $C=\varepsilon w/d$ is the parallel-plate capacitor law ($\varepsilon A/d$) per metre ($A=w\times1$). Wider plate → more capacitance. Larger gap → less.</span></li>
+    <li><span lang="ar"><b>$G$ و $C$ نفس الشكل بالضبط</b> بس $\sigma$ مكان $\varepsilon$. ليش؟ لأن الاثنين يوصفون <b>نفس الطريق</b> (العازل بين الموصلين): $C$ كم شحنة يخزن، و $G$ كم تيار يسرّب.</span><span lang="en"><b>$G$ and $C$ have exactly the same form</b> with $\sigma$ in place of $\varepsilon$. Why? Both describe <b>the same path</b> (the dielectric between the conductors): $C$ how much charge it stores, $G$ how much current it leaks.</span></li>
+    <li><span lang="ar"><b>$L$ و $C$ فيهم نفس العامل الهندسي بس مقلوب:</b> في المحوري $L\propto\ln(b/a)$ و $C\propto1/\ln(b/a)$. هذا اللي يعطي العلاقة الذهبية تحت.</span><span lang="en"><b>$L$ and $C$ share the same geometric factor, inverted:</b> in coax $L\propto\ln(b/a)$ and $C\propto1/\ln(b/a)$. That gives the golden relation below.</span></li>
+  </ul>
+
+  <h3><span lang="ar">$L$ في الجدول = المحاثة الخارجية بس</span><span lang="en">$L$ in the table = external inductance only</span></h3>
+  <p><span lang="ar">فيه نوعين محاثة: <b>خارجية</b> $L_{ext}$ (من المجال المغناطيسي <b>بين</b> الموصلين) و<b>داخلية</b> $L_{in}$ (من المجال <b>داخل</b> الموصل نفسه). الجدول يعطي $L=L_{ext}$. ليش نهمل الداخلية؟ لأن في الترددات العالية التيار محبوس في قشرة رقيقة على سطح الموصل، فما فيه مجال يذكر داخله: $L_{in}=R/\omega$، وكل ما زاد $\omega$ صغرت. وأغلب أنظمة الاتصالات تشتغل بترددات عالية.</span><span lang="en">There are two kinds of inductance: <b>external</b> $L_{ext}$ (from the magnetic field <b>between</b> the conductors) and <b>internal</b> $L_{in}$ (from the field <b>inside</b> the conductor). The table gives $L=L_{ext}$. Why drop the internal part? At high frequency the current is confined to a thin skin, so there is hardly any field inside: $L_{in}=R/\omega$, which shrinks as $\omega$ grows. Most communication systems operate at high frequencies.</span></p>
+
+  <h3 id="golden"><span lang="ar">العلاقة الذهبية: $LC=\mu\varepsilon$ و $G/C=\sigma/\varepsilon$</span><span lang="en">The golden relations: $LC=\mu\varepsilon$ and $G/C=\sigma/\varepsilon$</span></h3>
+  <div class="m big">\[LC=\mu\varepsilon\qquad\text{and}\qquad\frac GC=\frac\sigma\varepsilon\]</div>
+  <p><span lang="ar">تنطبق على <b>كل</b> الخطوط. ليش؟ جرّب على المحوري:</span><span lang="en">They hold for <b>every</b> line. Why? Try the coax:</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اضرب $L$ في $C$</span><span lang="en">Multiply $L$ by $C$</span></h4>
+      <p class="why"><span lang="ar">العامل الهندسي $\ln(b/a)$ فوق في $L$ وتحت في $C$، فيروح. و $2\pi$ نفس الشي.</span><span lang="en">The geometric factor $\ln(b/a)$ is on top in $L$ and below in $C$, so it cancels. Same for $2\pi$.</span></p>
+      <div class="m">\[LC=\frac{\mu}{2\pi}\ln\frac ba\cdot\frac{2\pi\varepsilon}{\ln(b/a)}=\mu\varepsilon\]</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">اقسم $G$ على $C$</span><span lang="en">Divide $G$ by $C$</span></h4>
+      <p class="why"><span lang="ar">نفس الشكل، كل شي يروح إلا $\sigma$ و $\varepsilon$.</span><span lang="en">Same form; everything cancels except $\sigma$ and $\varepsilon$.</span></p>
+      <div class="m">\[\frac GC=\frac{2\pi\sigma/\ln(b/a)}{2\pi\varepsilon/\ln(b/a)}=\frac\sigma\varepsilon\]</div>
+      <p class="sanity"><span lang="ar"><b>وش الفايدة؟</b> (1) لو تعرف $L$ تطلع $C$ على طول بدون أبعاد. (2) بنشوف إن سرعة الموجة في خط بدون فقد $u=1/\sqrt{LC}=1/\sqrt{\mu\varepsilon}$: <b>نفس سرعة الموجة المستوية في العازل</b>! الشكل الهندسي ما يأثر على السرعة، بس العازل. خط هوائي ← $u=c$.</span><span lang="en"><b>What is it good for?</b> (1) Know $L$ and you get $C$ immediately, no dimensions needed. (2) We will see that on a lossless line $u=1/\sqrt{LC}=1/\sqrt{\mu\varepsilon}$: <b>the same speed as a plane wave in the dielectric</b>! The geometry doesn't affect speed, only the dielectric. Air line → $u=c$.</span></p>
+    </li>
+  </ol>
+
+  <h3 id="tem"><span lang="ar">وش يصير لما تشغّل المفتاح؟ موجة TEM (شكل 11.4)</span><span lang="en">What happens when you close the switch? A TEM wave (Fig 11.4)</span></h3>
+  <p><span lang="ar">خذ كيبل محوري يوصل مولد ($V_g$ مع مقاومة $R_g$ ومفتاح $S$) بحمل $R_L$. لحظة ما تقفل المفتاح:</span><span lang="en">Take a coax linking a generator ($V_g$ with resistance $R_g$ and switch $S$) to a load $R_L$. The moment you close the switch:</span></p>
+  <ol class="recipe">
+    <li><b><span lang="ar">المجال الكهربائي</span><span lang="en">The electric field</span></b><span class="why"><span lang="ar">الموصل الداخلي يصير موجب بالنسبة للخارجي، فـ $\X{\mathbf E}$ يطلع <b>شعاعياً للخارج</b> (من الموجب للسالب)، زي أشعة الشمس من المركز.</span><span lang="en">The inner conductor becomes positive relative to the outer, so $\X{\mathbf E}$ points <b>radially outward</b> (from + to −), like sun rays from the centre.</span></span></li>
+    <li><b><span lang="ar">المجال المغناطيسي</span><span lang="en">The magnetic field</span></b><span class="why"><span lang="ar">التيار يمشي في الموصل الداخلي، وقانون أمبير يقول $\Y{\mathbf H}$ <b>يلف حوله دواير</b>.</span><span lang="en">Current flows in the inner conductor, and Ampère's law says $\Y{\mathbf H}$ <b>circles around it</b>.</span></span></li>
+    <li><b><span lang="ar">الطاقة</span><span lang="en">The energy</span></b><span class="why"><span lang="ar">$\X{\mathbf E}$ شعاعي و $\Y{\mathbf H}$ دائري، يعني متعامدين، و<b>الاثنين في مستوى المقطع</b>. فمتجه بوينتنج $\X{\mathbf E}\times\Y{\mathbf H}$ (من المحاضرة 7) يطلع <b>على طول الخط</b> ($z$): الطاقة تمشي من المولد للحمل.</span><span lang="en">$\X{\mathbf E}$ radial, $\Y{\mathbf H}$ circular: perpendicular, and <b>both in the cross-section plane</b>. So the Poynting vector $\X{\mathbf E}\times\Y{\mathbf H}$ (Lecture 7) points <b>along the line</b> ($z$): energy flows from generator to load.</span></span></li>
+  </ol>
+  <svg class="tl-svg coax" viewBox="0 0 240 240" role="img" aria-label="Coax cross-section: E field lines point radially outward from the inner conductor to the outer one, H field lines are dashed circles around the inner conductor, and power flows along z into the page">
+    <defs><marker id="arE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--w-e)"/></marker></defs>
+    <circle class="cond" cx="120" cy="120" r="100"/>
+    <circle class="h" cx="120" cy="120" r="42"/><circle class="h" cx="120" cy="120" r="64"/><circle class="h" cx="120" cy="120" r="86"/>
+    <g marker-end="url(#arE)">
+      <line class="e" x1="140" y1="120" x2="208" y2="120"/><line class="e" x1="100" y1="120" x2="32" y2="120"/>
+      <line class="e" x1="120" y1="100" x2="120" y2="32"/><line class="e" x1="120" y1="140" x2="120" y2="208"/>
+      <line class="e" x1="134" y1="106" x2="182" y2="58"/><line class="e" x1="106" y1="106" x2="58" y2="58"/>
+      <line class="e" x1="134" y1="134" x2="182" y2="182"/><line class="e" x1="106" y1="134" x2="58" y2="182"/>
+    </g>
+    <circle class="core" cx="120" cy="120" r="17"/>
+    <text x="120" y="125" text-anchor="middle" style="fill:var(--surface)">+</text>
+    <circle cx="214" cy="226" r="7" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/><path d="M209 221l10 10M219 221l-10 10" stroke="var(--ink-2)" stroke-width="1.5"/>
+    <text x="200" y="230" text-anchor="end">z</text>
+    <text class="te" x="6" y="16">E</text><text class="th" x="24" y="16">H</text>
+  </svg>
+  <p class="sub"><span lang="ar">مقطع الكيبل: $\X{\mathbf E}$ أسهم شعاعية، $\Y{\mathbf H}$ دواير متقطعة، والطاقة داخلة في الصفحة ($\otimes$ = اتجاه $z$)</span><span lang="en">Cable cross-section: $\X{\mathbf E}$ radial arrows, $\Y{\mathbf H}$ dashed circles, energy going into the page ($\otimes$ = the $z$ direction)</span></p>
+  <p><span lang="ar">يعني قفل المفتاح بس يبدأ <b>اضطراب</b> يمشي على الخط، وهو موجة اسمها <b>TEM</b> (Transverse ElectroMagnetic): "عرضية" لأن $\X{\mathbf E}$ و $\Y{\mathbf H}$ الاثنين <b>عموديين على اتجاه المشي</b>. وهي موجة مستوية <b>غير منتظمة</b> (nonuniform): لأن $\X{\mathbf E}$ مو ثابت على المقطع، أقوى قرب السلك الداخلي وأضعف بعيد. وبهالموجة تنتقل القدرة من المصدر للحمل.</span><span lang="en">So closing the switch just starts a <b>disturbance</b> travelling down the line: a <b>TEM</b> (Transverse ElectroMagnetic) wave. "Transverse" because $\X{\mathbf E}$ and $\Y{\mathbf H}$ are both <b>perpendicular to the direction of travel</b>. It is a <b>nonuniform</b> plane wave: $\X{\mathbf E}$ is not constant over the cross-section, stronger near the inner wire and weaker far away. This wave carries the power from source to load.</span></p>
+  <div class="callout key"><strong><span lang="ar">💡 الفكرة اللي تقلب تفكيرك</span><span lang="en">💡 The idea that flips your thinking</span></strong>
+    <p><span lang="ar">الطاقة <b>ما تمشي داخل النحاس</b>! تمشي في <b>العازل بين الموصلين</b> على شكل موجة كهرومغناطيسية، والموصلات بس "سكة" توجهها. عشان كذا نوع العازل ($\mu$, $\varepsilon$) هو اللي يحدد السرعة.</span><span lang="en">The energy <b>does not travel inside the copper</b>! It travels in <b>the dielectric between the conductors</b> as an EM wave; the conductors are only "rails" guiding it. That is why the dielectric ($\mu$, $\varepsilon$) sets the speed.</span></p>
+  </div>
+</section>
+
+<!-- ================= 03 المعادلات ================= -->
+<section class="card" id="equations" data-num="03" data-nav="المعادلات|Equations">
+  <h2><span lang="ar">11.3 معادلات خط النقل</span><span lang="en">11.3 Transmission line equations</span></h2>
+
+  <h3><span lang="ar">ليش نقدر نستخدم $\X{V}$ و $\Y{I}$ بدل $\X{\mathbf E}$ و $\Y{\mathbf H}$؟</span><span lang="en">Why can we use $\X{V}$ and $\Y{I}$ instead of $\X{\mathbf E}$ and $\Y{\mathbf H}$?</span></h3>
+  <p><span lang="ar">لأن الخط يحمل موجة TEM (المجالات عمودية على بعض وعلى اتجاه المشي)، وفي موجة TEM كل مجال مربوط <b>بشكل وحيد</b> بكمية دوائر:</span><span lang="en">Because the line carries a TEM wave (fields perpendicular to each other and to the travel direction), and in a TEM wave each field is <b>uniquely</b> tied to a circuit quantity:</span></p>
+  <div class="m big">\[\X{V}=-\int_L\X{\mathbf E}\cdot d\mathbf l,\qquad \Y{I}=\oint_L\Y{\mathbf H}\cdot d\mathbf l\]</div>
+  <ul class="checks">
+    <li><span lang="ar"><b>الأولى:</b> الجهد = تكامل $\X{\mathbf E}$ من موصل للثاني (تعريف فرق الجهد من كهرومغناطيسية 1). فلو تعرف $\X{V}$ تعرف قد إيش $\X{\mathbf E}$ قوي.</span><span lang="en"><b>First:</b> voltage = the integral of $\X{\mathbf E}$ from one conductor to the other (the definition of potential difference from EM 1). Know $\X{V}$ and you know how strong $\X{\mathbf E}$ is.</span></li>
+    <li><span lang="ar"><b>الثانية:</b> قانون أمبير: لفة كاملة لـ $\Y{\mathbf H}$ حول الموصل = التيار اللي فيه. فلو تعرف $\Y{I}$ تعرف $\Y{\mathbf H}$.</span><span lang="en"><b>Second:</b> Ampère's law: one full loop of $\Y{\mathbf H}$ around the conductor = the current in it. Know $\Y{I}$ and you know $\Y{\mathbf H}$.</span></li>
+  </ul>
+  <p><span lang="ar">النتيجة: بدل ما نحل معادلات ماكسويل وشروط الحدود (متعب)، نحل بالجهد والتيار وكيرشوف (أسهل وأريح). نفس المعلومة بطريق أقصر.</span><span lang="en">Result: instead of solving Maxwell's equations and boundary conditions (hard), we use voltage, current and Kirchhoff (easier and more convenient). Same information, shorter road.</span></p>
+
+  <h3><span lang="ar">النموذج: قطعة صغيرة طولها $\Delta z$ (شكل 11.5)</span><span lang="en">The model: a small piece of length $\Delta z$ (Fig 11.5)</span></h3>
+  <p><span lang="ar">ناخذ قطعة صغيرة جداً من الخط. بما إن البارامترات موزّعة، القطعة فيها: مقاومة $R\Delta z$ ومحاثة $L\Delta z$ على التوالي، وموصلية $G\Delta z$ وسعة $C\Delta z$ على التوازي. هذا اسمه <b>الدائرة المكافئة من نوع L</b> (L-type، لأن شكلها زي حرف L مقلوب). والموجة تمشي في $+z$ من المولد للحمل.</span><span lang="en">Take a very small piece of the line. Since the parameters are distributed, it contains: series resistance $R\Delta z$ and inductance $L\Delta z$, shunt conductance $G\Delta z$ and capacitance $C\Delta z$. This is the <b>L-type equivalent circuit</b> (shaped like an upside-down L). The wave travels in $+z$, generator to load.</span></p>
+  <svg class="tl-svg circ" viewBox="0 0 440 190" role="img" aria-label="L-type equivalent circuit of a line piece of length delta z: series R delta z and L delta z on the top wire carrying I of z, then a node where Delta I leaks down through shunt G delta z and C delta z; V of z on the left, V of z plus delta z on the right">
+    <path class="w" d="M30 45 H80"/><path class="w ser" d="M80 45 l5 -8 l10 16 l10 -16 l10 16 l10 -16 l5 8"/><path class="w" d="M130 45 H150"/>
+    <path class="w ser" d="M150 45 a7.5 7.5 0 0 1 15 0 a7.5 7.5 0 0 1 15 0 a7.5 7.5 0 0 1 15 0 a7.5 7.5 0 0 1 15 0"/><path class="w" d="M210 45 H410"/>
+    <path class="w sh" d="M250 45 V70 l-8 5 l16 10 l-16 10 l16 10 l-16 10 l8 5 V150"/>
+    <path class="w sh" d="M320 45 V93 M306 93 H334 M306 101 H334 M320 101 V150"/>
+    <path class="w" d="M30 150 H410"/>
+    <circle class="dot" cx="250" cy="45" r="3"/><circle class="dot" cx="320" cy="45" r="3"/><circle class="dot" cx="250" cy="150" r="3"/><circle class="dot" cx="320" cy="150" r="3"/>
+    <circle cx="30" cy="45" r="4" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.5"/><circle cx="30" cy="150" r="4" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.5"/>
+    <circle cx="410" cy="45" r="4" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.5"/><circle cx="410" cy="150" r="4" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.5"/>
+    <text class="ta" x="83" y="25">RΔz</text><text class="ta" x="160" y="25">LΔz</text>
+    <text class="th" x="198" y="102">GΔz</text><text class="th" x="340" y="102">CΔz</text>
+    <text class="th" x="40" y="35">I(z)</text><text class="th" x="345" y="35">I(z+Δz)</text><text class="th" x="258" y="64">ΔI ↓</text>
+    <text class="te" x="20" y="102">V(z)</text><text class="te" x="360" y="128">V(z+Δz)</text>
+    <text x="22" y="60">+</text><text x="22" y="142">−</text><text x="415" y="60">+</text><text x="415" y="142">−</text>
+    <text x="30" y="178" text-anchor="middle">z</text><text x="410" y="178" text-anchor="middle">z+Δz</text>
+  </svg>
+
+  <h3 id="derive"><span lang="ar">الاشتقاق كامل (السلايدات تقفز نصه)</span><span lang="en">The full derivation (the slides skip half of it)</span></h3>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">كيرشوف للجهد (KVL) على الحلقة الخارجية</span><span lang="en">Kirchhoff's voltage law on the outer loop</span></h4>
+      <p class="why"><span lang="ar">امشِ من اليسار لليمين: الجهد اللي تبدأ فيه $\X{V}(z,t)$ = اللي يضيع على المقاومة ($R\Delta z\cdot\Y{I}$، أوم) + اللي يضيع على الملف ($L\Delta z\cdot\partial\Y{I}/\partial t$) + الجهد اللي يبقى في الآخر $\X{V}(z+\Delta z,t)$. زي فلوسك: اللي معك = اللي صرفته + اللي بقى.</span><span lang="en">Walk left to right: the voltage you start with $\X{V}(z,t)$ = the drop on the resistor ($R\Delta z\cdot\Y{I}$, Ohm) + the drop on the inductor ($L\Delta z\cdot\partial\Y{I}/\partial t$) + what is left at the end $\X{V}(z+\Delta z,t)$. Like money: what you had = what you spent + what remains.</span></p>
+      <div class="m">\[\begin{aligned}\X{V}(z,t)&=R\Delta z\,\Y{I}(z,t)\\&\quad+L\Delta z\frac{\partial\Y{I}(z,t)}{\partial t}\\&\quad+\X{V}(z+\Delta z,t)\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">كيرشوف للتيار (KCL) على العقدة</span><span lang="en">Kirchhoff's current law at the node</span></h4>
+      <p class="why"><span lang="ar">التيار الداخل للعقدة $\Y{I}(z,t)$ = اللي يكمل $\Y{I}(z+\Delta z,t)$ + اللي يتسرّب لتحت $\Delta\Y{I}$. والمتسرّب يمر في $G\Delta z$ (تيار = موصلية × جهد) وفي $C\Delta z$ (تيار = سعة × مشتقة الجهد)، والجهد عليهم $\X{V}(z+\Delta z,t)$ لأنهم بعد الـ R و L.</span><span lang="en">Current into the node $\Y{I}(z,t)$ = what continues $\Y{I}(z+\Delta z,t)$ + what leaks down $\Delta\Y{I}$. The leak goes through $G\Delta z$ (current = conductance × voltage) and $C\Delta z$ (current = capacitance × voltage derivative), and the voltage across them is $\X{V}(z+\Delta z,t)$ because they sit after R and L.</span></p>
+      <div class="m">\[\begin{aligned}\Y{I}(z,t)&=\Y{I}(z+\Delta z,t)\\&\quad+G\Delta z\,\X{V}(z+\Delta z,t)\\&\quad+C\Delta z\frac{\partial\X{V}(z+\Delta z,t)}{\partial t}\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">رتّب واقسم على $\Delta z$ (ناقصة من السلايدات)</span><span lang="en">Rearrange and divide by $\Delta z$ (missing from the slides)</span></h4>
+      <p class="why"><span lang="ar">في KVL انقل $\X{V}(z+\Delta z)$ لليسار واقسم على $\Delta z$. ليش؟ عشان يطلع لنا "تغيّر الجهد لكل متر"، وهذا بالضبط شكل المشتقة.</span><span lang="en">In KVL move $\X{V}(z+\Delta z)$ to the left and divide by $\Delta z$. Why? To get "change of voltage per metre", which is exactly the shape of a derivative.</span></p>
+      <div class="m">\[\begin{aligned}&-\frac{\X{V}(z+\Delta z,t)-\X{V}(z,t)}{\Delta z}\\&\qquad=R\,\Y{I}+L\frac{\partial\Y{I}}{\partial t}\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">خلّ $\Delta z\to0$</span><span lang="en">Let $\Delta z\to0$</span></h4>
+      <p class="why"><span lang="ar">الكسر اللي يسار هو تعريف المشتقة بالضبط. وفي KCL نفس الشي، و $\X{V}(z+\Delta z)\to\X{V}(z)$. فيطلع لنا زوج معادلات اسمها <b>معادلات التلغراف</b>:</span><span lang="en">The fraction on the left is exactly the definition of a derivative. Same in KCL, and $\X{V}(z+\Delta z)\to\X{V}(z)$. We get a pair called the <b>telegrapher's equations</b>:</span></p>
+      <div class="m">\[\begin{aligned}-\frac{\partial\X{V}}{\partial z}&=R\,\Y{I}+L\frac{\partial\Y{I}}{\partial t}\\-\frac{\partial\Y{I}}{\partial z}&=G\,\X{V}+C\frac{\partial\X{V}}{\partial t}\end{aligned}\]</div>
+      <p class="sanity"><span lang="ar">اقرأها: "الجهد ينقص على طول الخط بسبب $R$ و $L$"، و"التيار ينقص على طول الخط بسبب التسريب $G$ و $C$". منطقي تماماً.</span><span lang="en">Read them: "voltage drops along the line because of $R$ and $L$", and "current drops along the line because of the leakage $G$ and $C$". Perfectly sensible.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">حوّل لفيزر: $\partial/\partial t\to j\omega$</span><span lang="en">Go to phasors: $\partial/\partial t\to j\omega$</span></h4>
+      <p class="why"><span lang="ar">الأداة 2 من فوق. الآن ما فيه إلا متغير واحد $z$، فالمشتقة الجزئية تصير عادية.</span><span lang="en">Tool 2 above. Now there is only one variable $z$, so partial derivatives become ordinary ones.</span></p>
+      <div class="m">\[\begin{aligned}-\frac{d\X{V_s}}{dz}&=(R+j\omega L)\,\Y{I_s}\\-\frac{d\Y{I_s}}{dz}&=(G+j\omega C)\,\X{V_s}\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اشتق الأولى مرة ثانية وعوّض الثانية</span><span lang="en">Differentiate the first again and substitute the second</span></h4>
+      <p class="why"><span lang="ar">عندنا معادلتين في مجهولين ($\X{V_s}$ و $\Y{I_s}$) مربوطين. نبي معادلة فيها $\X{V_s}$ بس. نشتق الأولى بالنسبة لـ $z$، فيطلع $d\Y{I_s}/dz$، وهذا نعرفه من الثانية ($=-(G+j\omega C)\X{V_s}$). السالبين يضربون في بعض ويصيرون موجب.</span><span lang="en">Two coupled equations in two unknowns ($\X{V_s}$, $\Y{I_s}$). We want one with $\X{V_s}$ only. Differentiate the first with respect to $z$: out comes $d\Y{I_s}/dz$, which the second gives ($=-(G+j\omega C)\X{V_s}$). The two minus signs multiply into a plus.</span></p>
+      <div class="m">\[\begin{aligned}-\frac{d^2\X{V_s}}{dz^2}&=(R+j\omega L)\frac{d\Y{I_s}}{dz}\\&=-(R+j\omega L)(G+j\omega C)\X{V_s}\end{aligned}\]</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">معادلة الموجة</span><span lang="en">The wave equation</span></h4>
+      <p class="why"><span lang="ar">نسمّي الحاصل $(R+j\omega L)(G+j\omega C)=\gamma^2$. ونفس الطريقة للتيار (اشتق الثانية وعوّض الأولى) تعطي نفس الشكل.</span><span lang="en">Call the product $(R+j\omega L)(G+j\omega C)=\gamma^2$. The same steps for current (differentiate the second, substitute the first) give the same form.</span></p>
+      <div class="result">$\dfrac{d^2\X{V_s}}{dz^2}-\gamma^2\X{V_s}=0,\quad \dfrac{d^2\Y{I_s}}{dz^2}-\gamma^2\Y{I_s}=0$</div>
+      <p class="sanity"><span lang="ar">نفس شكل معادلة هلمهولتز للموجة المستوية في الفصل 10 ($\nabla^2\mathbf E_s-\gamma^2\mathbf E_s=0$)! عشان كذا الحل بيكون موجة بنفس الشكل.</span><span lang="en">The same shape as the Helmholtz equation for plane waves in chapter 10 ($\nabla^2\mathbf E_s-\gamma^2\mathbf E_s=0$)! That is why the solution is a wave of the same form.</span></p>
+    </li>
+  </ol>
+
+  <h3><span lang="ar">ثابت الانتشار $\gamma$</span><span lang="en">The propagation constant $\gamma$</span></h3>
+  <div class="m big">\[\gamma=\Z{\alpha}+j\beta=\sqrt{(R+j\omega L)(G+j\omega C)}\]</div>
+  <ul class="checks">
+    <li><span lang="ar"><b>$\gamma$</b> ثابت الانتشار (لكل متر، m⁻¹). عدد مركّب: جزءه الحقيقي والتخيلي كل واحد له معنى.</span><span lang="en"><b>$\gamma$</b> propagation constant (per metre, m⁻¹). A complex number: its real and imaginary parts each mean something.</span></li>
+    <li><span lang="ar"><b>$\Z{\alpha}$</b> ثابت التوهين (Np/m أو dB/m): كم تضعف الموجة لكل متر. والتحويل: <b>1 Np = 8.686 dB</b>. ليش هالرقم؟ لأن النيبر يقيس بـ $\ln$ والديسبل بـ $20\log_{10}$، و $20\log_{10}e=8.686$. يعني لو عندك $\Z{\alpha}$ بـ Np/m اضربه في 8.686 يصير dB/m.</span><span lang="en"><b>$\Z{\alpha}$</b> attenuation constant (Np/m or dB/m): how much the wave weakens per metre. Conversion: <b>1 Np = 8.686 dB</b>. Why that number? Nepers use $\ln$, decibels use $20\log_{10}$, and $20\log_{10}e=8.686$. So multiply $\Z{\alpha}$ in Np/m by 8.686 to get dB/m.</span></li>
+    <li><span lang="ar"><b>$\beta$</b> ثابت الطور (rad/m): كم يلف الطور لكل متر.</span><span lang="en"><b>$\beta$</b> phase constant (rad/m): how much the phase turns per metre.</span></li>
+  </ul>
+  <p><span lang="ar">ومن $\beta$ نطلع طول الموجة والسرعة (نفس الفصل 10):</span><span lang="en">From $\beta$ we get wavelength and speed (same as chapter 10):</span></p>
+  <div class="m big">\[\lambda=\frac{2\pi}{\beta},\qquad u=\frac{\omega}{\beta}=f\lambda\]</div>
+  <p class="sub"><span lang="ar">$\lambda$: المسافة اللي يلف فيها الطور $2\pi$ (دورة كاملة). $u$: سرعة القمة (نقطة الطور الثابت)</span><span lang="en">$\lambda$: the distance over which the phase turns $2\pi$ (one full cycle). $u$: the speed of a crest (a point of constant phase)</span></p>
+
+  <h3><span lang="ar">الحل: موجتين، رايحة وراجعة</span><span lang="en">The solution: two waves, forward and backward</span></h3>
+  <div class="m big">\[\begin{aligned}\X{V_s}(z)&=V_o^+e^{-\gamma z}+V_o^-e^{\gamma z}\\\Y{I_s}(z)&=I_o^+e^{-\gamma z}+I_o^-e^{\gamma z}\end{aligned}\]</div>
+  <ol class="recipe">
+    <li><b><span lang="ar">ليش هذا هو الحل؟</span><span lang="en">Why is this the solution?</span></b><span class="why"><span lang="ar">نبي دالة لو اشتقيتها مرتين ترجع نفسها مضروبة في $\gamma^2$. الأسية تسوي كذا: مشتقة $e^{-\gamma z}$ مرتين = $(-\gamma)^2e^{-\gamma z}=\gamma^2e^{-\gamma z}$ ✓، ونفس الشي لـ $e^{+\gamma z}$ ✓. ومعادلة من الدرجة الثانية لها حلين، فنجمعهم.</span><span lang="en">We need a function whose second derivative returns itself times $\gamma^2$. Exponentials do that: differentiate $e^{-\gamma z}$ twice = $(-\gamma)^2e^{-\gamma z}=\gamma^2e^{-\gamma z}$ ✓, same for $e^{+\gamma z}$ ✓. A second-order equation has two solutions, so we add them.</span></span></li>
+    <li><b><span lang="ar">$V_o^+e^{-\gamma z}$: الموجة الرايحة ($+z$)</span><span lang="en">$V_o^+e^{-\gamma z}$: the forward wave ($+z$)</span></b><span class="why"><span lang="ar">من المولد للحمل. سعتها $V_o^+$، وتضعف كل ما زاد $z$ (لأن $e^{-\alpha z}$ ينقص).</span><span lang="en">From generator to load. Amplitude $V_o^+$, weakening as $z$ grows (since $e^{-\alpha z}$ decreases).</span></span></li>
+    <li><b><span lang="ar">$V_o^-e^{\gamma z}$: الموجة الراجعة ($-z$)</span><span lang="en">$V_o^-e^{\gamma z}$: the backward wave ($-z$)</span></b><span class="why"><span lang="ar">من الحمل للمولد: هذي <b>المنعكسة</b> لو الحمل ما "استقبل" كل الموجة (نفس $\Gamma$ في المحاضرة 7، وبنفصّلها في المحاضرة الجاية). تضعف كل ما نقص $z$، يعني كل ما رجعت للخلف.</span><span lang="en">From load to generator: this is the <b>reflected</b> wave if the load doesn't absorb all of it (same $\Gamma$ idea as Lecture 7, detailed next lecture). It weakens as $z$ decreases, i.e. as it travels back.</span></span></li>
+    <li><b><span lang="ar">الإشارات $+$ و $-$ فوق</span><span lang="en">The $+$ and $-$ superscripts</span></b><span class="why"><span lang="ar">مجرد أسماء: $+$ للرايحة على $+z$ و $-$ للراجعة على $-z$. $V_o^+$ و $V_o^-$ و $I_o^+$ و $I_o^-$ سعات الموجات.</span><span lang="en">Just labels: $+$ for the wave toward $+z$, $-$ for the one toward $-z$. $V_o^+$, $V_o^-$, $I_o^+$, $I_o^-$ are the wave amplitudes.</span></span></li>
+  </ol>
+  <p><span lang="ar">ونرجع للزمن بالطريقة المعتادة (اضرب في $e^{j\omega t}$ وخذ الحقيقي):</span><span lang="en">Back to time the usual way (multiply by $e^{j\omega t}$ and take the real part):</span></p>
+  <div class="m">\[\begin{aligned}\X{V}(z,t)&=\mathrm{Re}\big[\X{V_s}(z)e^{j\omega t}\big]\\&=V_o^+e^{-\Z{\alpha}z}\cos(\omega t-\beta z)\\&\quad+V_o^-e^{\Z{\alpha}z}\cos(\omega t+\beta z)\end{aligned}\]</div>
+  <p class="sub"><span lang="ar">نفس قاعدة الفصل 10: $\omega t-\beta z$ (إشارتين مختلفتين) ← رايحة لـ $+z$، و $\omega t+\beta z$ (نفس الإشارة) ← راجعة لـ $-z$. ($V_o^\pm$ هنا أخذناها حقيقية للتبسيط زي السلايد)</span><span lang="en">Same chapter 10 rule: $\omega t-\beta z$ (opposite signs) → toward $+z$; $\omega t+\beta z$ (same sign) → toward $-z$. ($V_o^\pm$ taken real for simplicity, as on the slide)</span></p>
+</section>
+
+<!-- ================= 04 Zo ================= -->
+<section class="card" id="zo" data-num="04" data-nav="Zo|Zo">
+  <h2><span lang="ar">الممانعة المميزة $Z_o$ (characteristic impedance)</span><span lang="en">The characteristic impedance $Z_o$</span></h2>
+
+  <h3><span lang="ar">وش هي؟</span><span lang="en">What is it?</span></h3>
+  <p><span lang="ar">$Z_o$ = <b>جهد الموجة الرايحة ÷ تيارها</b>، عند أي نقطة على الخط. وهي <b>أخت $\eta$</b> بالضبط: $\eta=E/H$ للموجة في وسط، و $Z_o=V/I$ للموجة على خط. وزي ما $\eta$ تعتمد على الوسط بس، $Z_o$ تعتمد على <b>الخط بس</b> ($R,L,G,C$ والتردد)، مو على المولد ولا على الحمل ولا على طول الخط.</span><span lang="en">$Z_o$ = <b>the forward wave's voltage ÷ its current</b>, at any point on the line. It is exactly the <b>sister of $\eta$</b>: $\eta=E/H$ for a wave in a medium, $Z_o=V/I$ for a wave on a line. And as $\eta$ depends only on the medium, $Z_o$ depends <b>only on the line</b> ($R,L,G,C$ and frequency), not on the generator, the load or the length.</span></p>
+  <div class="callout key"><strong><span lang="ar">🧠 ليش اسمها "مميزة"؟</span><span lang="en">🧠 Why "characteristic"?</span></strong>
+    <p><span lang="ar">لأنها "بصمة" الخط. تخيّل خط طويل لا نهاية: المولد يشوف موجة رايحة بس (ما فيه شي يرجع)، فيحس كأنه موصول بمقاومة قيمتها $Z_o$. كيبل التلفزيون مكتوب عليه "75 Ω"، وكيبل المعامل "50 Ω": هذي $Z_o$، مو مقاومة النحاس!</span><span lang="en">Because it is the line's "fingerprint". Imagine an infinitely long line: the generator sees only a forward wave (nothing comes back), so it feels connected to a resistance of value $Z_o$. TV cable says "75 Ω", lab cable "50 Ω": that is $Z_o$, not the copper's resistance!</span></p>
+  </div>
+
+  <h3><span lang="ar">من وين جات؟</span><span lang="en">Where does it come from?</span></h3>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">خذ الموجة الرايحة بس</span><span lang="en">Take the forward wave only</span></h4>
+      <div class="m">\[\X{V_s}=V_o^+e^{-\gamma z},\qquad \Y{I_s}=I_o^+e^{-\gamma z}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">عوّض في أول معادلة فيزر</span><span lang="en">Substitute into the first phasor equation</span></h4>
+      <p class="why"><span lang="ar">$-d\X{V_s}/dz=(R+j\omega L)\Y{I_s}$. مشتقة $V_o^+e^{-\gamma z}$ = $-\gamma V_o^+e^{-\gamma z}$، والسالب اللي قدام يقلبها موجب.</span><span lang="en">$-d\X{V_s}/dz=(R+j\omega L)\Y{I_s}$. The derivative of $V_o^+e^{-\gamma z}$ is $-\gamma V_o^+e^{-\gamma z}$; the leading minus flips it positive.</span></p>
+      <div class="m">\[\gamma V_o^+e^{-\gamma z}=(R+j\omega L)I_o^+e^{-\gamma z}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$e^{-\gamma z}$ يروح من الطرفين</span><span lang="en">$e^{-\gamma z}$ cancels on both sides</span></h4>
+      <p class="why"><span lang="ar">وهذا ليش النسبة <b>ثابتة عند كل نقطة</b>: ما بقى فيها $z$.</span><span lang="en">That is why the ratio is <b>the same at every point</b>: no $z$ left.</span></p>
+      <div class="m">\[\frac{V_o^+}{I_o^+}=\frac{R+j\omega L}{\gamma}\]</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">عوّض $\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}$</span><span lang="en">Substitute $\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}$</span></h4>
+      <p class="why"><span lang="ar">$(R+j\omega L)$ فوق = $\sqrt{(R+j\omega L)}\cdot\sqrt{(R+j\omega L)}$، وحدة منهم تروح مع اللي تحت الجذر.</span><span lang="en">$(R+j\omega L)$ on top = $\sqrt{(R+j\omega L)}\cdot\sqrt{(R+j\omega L)}$; one of them cancels with the one under the root.</span></p>
+      <div class="m">\[\begin{aligned}Z_o&=\frac{V_o^+}{I_o^+}=-\frac{V_o^-}{I_o^-}\\&=\frac{R+j\omega L}{\gamma}=\frac{\gamma}{G+j\omega C}\end{aligned}\]</div>
+      <div class="result">$Z_o=\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}=R_o+jX_o$</div>
+    </li>
+  </ol>
+  <ul class="checks">
+    <li><span lang="ar"><b>ليش فيه سالب في $-V_o^-/I_o^-$؟</b> عوّض الموجة الراجعة $V_o^-e^{+\gamma z}$: المشتقة تعطي $+\gamma$ بدل $-\gamma$، فتطلع $V_o^-/I_o^-=-Z_o$. فيزيائياً: تيار الموجة الراجعة يمشي على $-z$، فإشارته مقلوبة بالنسبة لاتجاه التيار الموجب اللي اخترناه. (نفس اللي شفناه في $\Y{\mathbf H_r}$ المنعكس في المحاضرة 7)</span><span lang="en"><b>Why the minus in $-V_o^-/I_o^-$?</b> Substitute the backward wave $V_o^-e^{+\gamma z}$: the derivative gives $+\gamma$ instead of $-\gamma$, so $V_o^-/I_o^-=-Z_o$. Physically: the backward wave's current flows toward $-z$, so its sign is flipped relative to the positive current direction we chose. (Same as the reflected $\Y{\mathbf H_r}$ in Lecture 7)</span></li>
+    <li><span lang="ar"><b>$R_o$ و $X_o$:</b> الجزء الحقيقي والتخيلي من $Z_o$. <b>لا تخلط $R_o$ مع $R$!</b> $R$ بـ Ω/m (مقاومة النحاس لكل متر)، و $R_o$ بـ Ω (جزء من نسبة V/I).</span><span lang="en"><b>$R_o$ and $X_o$:</b> the real and imaginary parts of $Z_o$. <b>Don't confuse $R_o$ with $R$!</b> $R$ is in Ω/m (copper resistance per metre), $R_o$ in Ω (part of the V/I ratio).</span></li>
+    <li><span lang="ar"><b>السماحية المميزة:</b> $Y_o=1/Z_o$ (بالسيمنز).</span><span lang="en"><b>Characteristic admittance:</b> $Y_o=1/Z_o$ (in siemens).</span></li>
+    <li><span lang="ar">$\gamma$ و $Z_o$ <b>أهم خاصيتين للخط</b>، لأن الاثنين يعتمدون على $R,L,G,C$ وعلى التردد. لو عرفتهم تعرف كل شي عن الموجة.</span><span lang="en">$\gamma$ and $Z_o$ are <b>the line's two key properties</b>: both depend on $R,L,G,C$ and the frequency. Know them and you know everything about the wave.</span></li>
+  </ul>
+  <div class="callout warn"><strong><span lang="ar">⚠️ الخط "الفقّاد" (lossy) = الحالة العامة</span><span lang="en">⚠️ The "lossy" line = the general case</span></strong>
+    <p><span lang="ar">كل اللي فوق للخط العام: الموصلات مو مثالية ($\sigma_c\ne\infty$، يعني $R\ne0$) والعازل فيه تسريب ($\sigma\ne0$، يعني $G\ne0$). الحين بنشوف حالتين خاصتين تبسّط القوانين كثير.</span><span lang="en">Everything above is the general line: imperfect conductors ($\sigma_c\ne\infty$, so $R\ne0$) and a leaky dielectric ($\sigma\ne0$, so $G\ne0$). Now two special cases that simplify the formulas a lot.</span></p>
+  </div>
+</section>
+
+<!-- ================= 05 بدون فقد ================= -->
+<section class="card" id="lossless" data-num="05" data-nav="بدون فقد|Lossless">
+  <h2><span lang="ar">A. الخط بدون فقد ($R=0=G$)</span><span lang="en">A. The lossless line ($R=0=G$)</span></h2>
+  <p><span lang="ar"><b>متى؟</b> لما الموصلات مثالية ($\sigma_c=\infty$ ← ما فيه مقاومة ← $R=0$) والعازل مثالي ($\sigma=0$ ← ما فيه تسريب ← $G=0$). عملياً: أي خط في الترددات العالية فيه $R\ll\omega L$ و $G\ll\omega C$ يتعامل كأنه بدون فقد، و<b>"خط هوائي" (air line) = بدون فقد</b> لأن الهواء $\sigma\simeq0$ والموصلات $\sigma_c\to\infty$.</span><span lang="en"><b>When?</b> Perfect conductors ($\sigma_c=\infty$ → no resistance → $R=0$) and a perfect dielectric ($\sigma=0$ → no leakage → $G=0$). In practice: any high-frequency line with $R\ll\omega L$ and $G\ll\omega C$ is treated as lossless, and <b>"air line" = lossless</b> because air has $\sigma\simeq0$ and $\sigma_c\to\infty$.</span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">عوّض $R=G=0$ في $\gamma$</span><span lang="en">Put $R=G=0$ into $\gamma$</span></h4>
+      <p class="why"><span lang="ar">يبقى $\sqrt{j\omega L\cdot j\omega C}$. و $j\cdot j=j^2=-1$.</span><span lang="en">What remains is $\sqrt{j\omega L\cdot j\omega C}$, and $j\cdot j=j^2=-1$.</span></p>
+      <div class="m">\[\gamma=\sqrt{(j\omega L)(j\omega C)}=\sqrt{-\omega^2LC}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">جذر السالب</span><span lang="en">Root of a negative</span></h4>
+      <p class="why"><span lang="ar">$\sqrt{-1}=j$، و $\sqrt{\omega^2}=\omega$. فـ $\gamma$ صار تخيلي بحت، يعني ما له جزء حقيقي.</span><span lang="en">$\sqrt{-1}=j$, $\sqrt{\omega^2}=\omega$. So $\gamma$ is purely imaginary: no real part.</span></p>
+      <div class="m">\[\gamma=j\omega\sqrt{LC}=\Z{\alpha}+j\beta\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">قارن الحقيقي بالحقيقي والتخيلي بالتخيلي</span><span lang="en">Match real with real, imaginary with imaginary</span></h4>
+      <p class="why"><span lang="ar">$\Z{\alpha}=0$ يعني الموجة <b>ما تضعف أبداً</b>. منطقي: ما فيه شي ياكل طاقتها.</span><span lang="en">$\Z{\alpha}=0$ means the wave <b>never weakens</b>. Makes sense: nothing eats its energy.</span></p>
+      <div class="m">\[\Z{\alpha}=0,\qquad\beta=\omega\sqrt{LC}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">السرعة</span><span lang="en">The speed</span></h4>
+      <p class="why"><span lang="ar">$u=\omega/\beta$، و $\omega$ تروح فوق وتحت. <b>السرعة ما تعتمد على التردد</b>.</span><span lang="en">$u=\omega/\beta$, and $\omega$ cancels top and bottom. <b>The speed doesn't depend on frequency</b>.</span></p>
+      <div class="m">\[u=\frac{\omega}{\beta}=\frac{1}{\sqrt{LC}}=f\lambda\]</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">الممانعة المميزة</span><span lang="en">The characteristic impedance</span></h4>
+      <p class="why"><span lang="ar">$\sqrt{j\omega L/j\omega C}$: الـ $j\omega$ تروح، ويبقى رقم حقيقي. يعني $\X{V}$ و $\Y{I}$ <b>بنفس الطور</b> (زي $\theta_\eta=0$ في العازل المثالي).</span><span lang="en">$\sqrt{j\omega L/j\omega C}$: the $j\omega$ cancels, leaving a real number. So $\X{V}$ and $\Y{I}$ are <b>in phase</b> (like $\theta_\eta=0$ in a perfect dielectric).</span></p>
+      <div class="result">$X_o=0,\quad Z_o=R_o=\sqrt{\dfrac LC}$</div>
+    </li>
+  </ol>
+  <div class="callout good"><strong><span lang="ar">✅ قوانين بدون فقد في سطر</span><span lang="en">✅ Lossless in one line</span></strong>
+    <p><span lang="ar">$\Z{\alpha}=0$ · $\beta=\omega\sqrt{LC}$ · $u=1/\sqrt{LC}$ · $Z_o=\sqrt{L/C}$. ولاحظ حيلة مثال 11.1: $\dfrac{Z_o}{\beta}=\dfrac{\sqrt{L/C}}{\omega\sqrt{LC}}=\dfrac{1}{\omega C}$ و $Z_o\cdot u=\dfrac{\sqrt{L/C}}{\sqrt{LC}}=\dfrac1C$.</span><span lang="en">$\Z{\alpha}=0$ · $\beta=\omega\sqrt{LC}$ · $u=1/\sqrt{LC}$ · $Z_o=\sqrt{L/C}$. And note the trick in Example 11.1: $\dfrac{Z_o}{\beta}=\dfrac{\sqrt{L/C}}{\omega\sqrt{LC}}=\dfrac{1}{\omega C}$ and $Z_o\cdot u=\dfrac{\sqrt{L/C}}{\sqrt{LC}}=\dfrac1C$.</span></p>
+  </div>
+</section>
+
+<!-- ================= 06 بدون تشويه ================= -->
+<section class="card" id="distortionless" data-num="06" data-nav="بدون تشويه|Distortionless">
+  <h2><span lang="ar">B. الخط بدون تشويه ($R/L=G/C$)</span><span lang="en">B. The distortionless line ($R/L=G/C$)</span></h2>
+
+  <h3><span lang="ar">وش يعني "تشويه" أصلاً؟</span><span lang="en">What is "distortion" in the first place?</span></h3>
+  <p><span lang="ar">الإشارة الحقيقية (صوتك في التلفون، بيانات الإنترنت) مو تردد واحد. هي <b>مجموعة ترددات</b> مع بعض (نطاق، band). مثلاً النبضة المربعة = مجموع موجات جيبية بترددات $f_0$ و $3f_0$ و $5f_0$ ... (فورييه). الشكل المربع يطلع بس لو كل هالمكونات وصلت <b>بنفس النسب ونفس التوقيت</b>.</span><span lang="en">A real signal (your voice on the phone, internet data) is not one frequency. It is a <b>band of frequencies</b> together. A square pulse, for example, = a sum of sinusoids at $f_0$, $3f_0$, $5f_0$, … (Fourier). The square shape appears only if all these components arrive <b>in the same proportions and at the same time</b>.</span></p>
+  <p><span lang="ar">في الخط الفقّاد العام، $\Z{\alpha}$ و $u$ <b>يعتمدون على التردد</b>. فيصير شيئين:</span><span lang="en">On a general lossy line, $\Z{\alpha}$ and $u$ <b>depend on frequency</b>. Two things happen:</span></p>
+  <ol class="recipe">
+    <li><b><span lang="ar">كل تردد يضعف بنسبة مختلفة</span><span lang="en">Each frequency weakens by a different amount</span></b><span class="why"><span lang="ar">لأن $\Z{\alpha}$ يختلف من تردد لتردد. فالنسب بين المكونات تتغير.</span><span lang="en">Because $\Z{\alpha}$ differs from one frequency to another. The proportions between components change.</span></span></li>
+    <li><b><span lang="ar">كل تردد يوصل في وقت مختلف</span><span lang="en">Each frequency arrives at a different time</span></b><span class="why"><span lang="ar">لأن سرعة الطور $u$ تختلف. فالمكونات تتأخر عن بعض.</span><span lang="en">Because the phase velocity $u$ differs. The components slip relative to each other.</span></span></li>
+  </ol>
+  <p><span lang="ar">النتيجة: الشكل اللي يوصل للحمل <b>غير</b> الشكل اللي طلع من المصدر. هذا هو التشويه (distortion).</span><span lang="en">Result: the shape that reaches the load is <b>different</b> from the shape that left the source. That is distortion.</span></p>
+  <div class="callout key"><strong><span lang="ar">🧠 تشبيه: فرقة مشي عسكرية</span><span lang="en">🧠 Analogy: a marching band</span></strong>
+    <p><span lang="ar">تخيّل صف جنود ماشين جنب بعض بشكل مرتب. لو كل واحد يمشي بسرعة مختلفة، وكل واحد يتعب بشكل مختلف، بعد كيلو الصف يتخربط ويضيع الشكل. لو كلهم بنفس السرعة ويتعبون بنفس النسبة، الصف يوصل بنفس الشكل بالضبط، بس أتعب شوي (أصغر). هذا الخط بدون تشويه: <b>ممكن يضعّف الإشارة، بس ما يغيّر شكلها</b>.</span><span lang="en">Picture a row of soldiers marching side by side. If each walks at a different speed and tires differently, after a kilometre the row is scrambled. If all walk at the same speed and tire by the same fraction, the row arrives in exactly the same shape, just more tired (smaller). That is the distortionless line: <b>it may weaken the signal, but it doesn't change its shape</b>.</span></p>
+  </div>
+  <p><span lang="ar"><b>التعريف:</b> خط بدون تشويه = خط فيه $\Z{\alpha}$ <b>ما يعتمد على التردد</b>، و $\beta$ <b>خطي مع التردد</b> ($\beta\propto\omega$، يعني $u=\omega/\beta$ ثابتة).</span><span lang="en"><b>Definition:</b> a distortionless line has $\Z{\alpha}$ <b>independent of frequency</b> and $\beta$ <b>linear in frequency</b> ($\beta\propto\omega$, so $u=\omega/\beta$ is constant).</span></p>
+
+  <h3><span lang="ar">الشرط والاشتقاق</span><span lang="en">The condition and the derivation</span></h3>
+  <div class="m big">\[\frac RL=\frac GC\]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">طلّع $R$ و $G$ عامل مشترك</span><span lang="en">Factor out $R$ and $G$</span></h4>
+      <p class="why"><span lang="ar">$R+j\omega L=R(1+j\omega L/R)$ و $G+j\omega C=G(1+j\omega C/G)$. مجرد ترتيب جبري، ما تغيّر شي.</span><span lang="en">$R+j\omega L=R(1+j\omega L/R)$ and $G+j\omega C=G(1+j\omega C/G)$. Pure algebra; nothing changes.</span></p>
+      <div class="m">\[\gamma=\sqrt{RG\Big(1+\frac{j\omega L}{R}\Big)\Big(1+\frac{j\omega C}{G}\Big)}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">استخدم الشرط</span><span lang="en">Use the condition</span></h4>
+      <p class="why"><span lang="ar">$R/L=G/C$ يعني بالمقلوب $L/R=C/G$. فالقوسين <b>نفس الشي بالضبط</b>: $\Big(1+\dfrac{j\omega C}{G}\Big)^2$. وجذر المربع = القوس نفسه. هذا كل السر!</span><span lang="en">$R/L=G/C$ means, inverted, $L/R=C/G$. So the two brackets are <b>exactly the same</b>: $\Big(1+\dfrac{j\omega C}{G}\Big)^2$. The root of a square = the bracket itself. That is the whole secret!</span></p>
+      <div class="m">\[\gamma=\sqrt{RG}\Big(1+\frac{j\omega C}{G}\Big)=\Z{\alpha}+j\beta\]</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">فك القوس وقارن</span><span lang="en">Expand and match</span></h4>
+      <p class="why"><span lang="ar">الحقيقي: $\sqrt{RG}$. التخيلي: $\sqrt{RG}\cdot\omega C/G=\omega C\sqrt{R/G}$، ومن الشرط $R/G=L/C$، فـ $\omega C\sqrt{L/C}=\omega\sqrt{LC}$.</span><span lang="en">Real part: $\sqrt{RG}$. Imaginary: $\sqrt{RG}\cdot\omega C/G=\omega C\sqrt{R/G}$, and from the condition $R/G=L/C$, so $\omega C\sqrt{L/C}=\omega\sqrt{LC}$.</span></p>
+      <div class="result">$\Z{\alpha}=\sqrt{RG},\qquad \beta=\omega\sqrt{LC}$</div>
+      <p class="sanity"><span lang="ar">$\Z{\alpha}$ ما فيه $\omega$ ← <b>ما يعتمد على التردد</b> ✓. و $\beta$ = ثابت × $\omega$ ← <b>خطي مع التردد</b> ✓. بالضبط التعريف.</span><span lang="en">$\Z{\alpha}$ has no $\omega$ → <b>frequency independent</b> ✓. $\beta$ = constant × $\omega$ → <b>linear in frequency</b> ✓. Exactly the definition.</span></p>
+    </li>
+  </ol>
+  <p><span lang="ar">و $Z_o$؟ نفس الحيلة: $\dfrac{R+j\omega L}{G+j\omega C}=\dfrac{R(1+j\omega L/R)}{G(1+j\omega C/G)}=\dfrac RG=\dfrac LC$ (القوسين متساويين فيروحون). فـ:</span><span lang="en">And $Z_o$? Same trick: $\dfrac{R+j\omega L}{G+j\omega C}=\dfrac{R(1+j\omega L/R)}{G(1+j\omega C/G)}=\dfrac RG=\dfrac LC$ (the equal brackets cancel). So:</span></p>
+  <div class="m">\[\begin{aligned}Z_o&=\sqrt{\frac RG}=\sqrt{\frac LC}\\ \Z{\alpha}&=\sqrt{RG}=\frac{R}{Z_o}=G\,Z_o\end{aligned}\]</div>
+  <p class="sub"><span lang="ar">آخر سطر هو مفتاح مثال 11.2: $\sqrt{RG}=R\sqrt{G/R}=R\sqrt{C/L}=R/Z_o$</span><span lang="en">The last line is the key to Example 11.2: $\sqrt{RG}=R\sqrt{G/R}=R\sqrt{C/L}=R/Z_o$</span></p>
+
+  <h3><span lang="ar">الخصائص المهمة (السلايد 25)</span><span lang="en">Key properties (slide 25)</span></h3>
+  <ol class="recipe">
+    <li><b><span lang="ar">السرعة ما تعتمد على التردد</span><span lang="en">The speed is frequency independent</span></b><span class="why"><span lang="ar">لأن $\beta$ خطي مع $\omega$، فـ $u=\omega/\beta=1/\sqrt{LC}$ ثابتة. وبشكل عام: <b>ما يصير تشويه في الشكل إلا إذا $\Z{\alpha}$ و $u$ الاثنين ثابتين مع التردد</b>.</span><span lang="en">Because $\beta$ is linear in $\omega$, $u=\omega/\beta=1/\sqrt{LC}$ is constant. In general: <b>there is no shape distortion only if both $\Z{\alpha}$ and $u$ are frequency independent</b>.</span></span></li>
+    <li><b><span lang="ar">$u$ و $Z_o$ نفس الخط بدون فقد</span><span lang="en">$u$ and $Z_o$ are the same as for a lossless line</span></b><span class="why"><span lang="ar">$u=1/\sqrt{LC}$ و $Z_o=\sqrt{L/C}$ بالضبط. الفرق الوحيد إن هنا $\Z{\alpha}=\sqrt{RG}\ne0$.</span><span lang="en">Exactly $u=1/\sqrt{LC}$ and $Z_o=\sqrt{L/C}$. The only difference: here $\Z{\alpha}=\sqrt{RG}\ne0$.</span></span></li>
+    <li><b><span lang="ar">بدون فقد ⇐ بدون تشويه، بس العكس مو شرط</span><span lang="en">Lossless ⇒ distortionless, but not the reverse</span></b><span class="why"><span lang="ar">لو $R=G=0$ فـ $R/L=0=G/C$، الشرط متحقق تلقائي. بس خط بدون تشويه ممكن فيه فقد ($\Z{\alpha}=\sqrt{RG}\gt0$).</span><span lang="en">If $R=G=0$ then $R/L=0=G/C$: the condition holds automatically. But a distortionless line may well have loss ($\Z{\alpha}=\sqrt{RG}\gt0$).</span></span></li>
+  </ol>
+  <p><span lang="ar"><b>وين نبي وش؟</b> في نقل الكهرباء نبي <b>بدون فقد</b> (أهم شي ما تضيع طاقة، والتردد واحد 60 Hz فما فيه تشويه أصلاً). في خطوط الهاتف لازم <b>بدون تشويه</b> (الصوت فيه ترددات كثيرة، ولو تشوّه ما تفهم الكلام).</span><span lang="en"><b>Who wants what?</b> Power transmission wants <b>lossless</b> (wasting no energy matters most, and there is one frequency, 60 Hz, so distortion can't happen). Telephone lines must be <b>distortionless</b> (speech has many frequencies; distorted, it is unintelligible).</span></p>
+
+  <h3><span lang="ar">الجدول اللي يجمع الثلاث حالات</span><span lang="en">The table of all three cases</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span lang="ar">فقّاد (عام)</span><span lang="en">Lossy (general)</span></th><th><span lang="ar">بدون فقد</span><span lang="en">Lossless</span></th><th><span lang="ar">بدون تشويه</span><span lang="en">Distortionless</span></th></tr>
+    <tr><td><span lang="ar">الشرط</span><span lang="en">Condition</span></td><td>—</td><td>$R=0=G$</td><td>$R/L=G/C$</td></tr>
+    <tr><td>$\Z{\alpha}$</td><td>$\mathrm{Re}\,\gamma$</td><td>$0$</td><td>$\sqrt{RG}$</td></tr>
+    <tr><td>$\beta$</td><td>$\mathrm{Im}\,\gamma$</td><td>$\omega\sqrt{LC}$</td><td>$\omega\sqrt{LC}$</td></tr>
+    <tr><td>$u$</td><td>$\omega/\beta$</td><td>$1/\sqrt{LC}$</td><td>$1/\sqrt{LC}$</td></tr>
+    <tr><td>$Z_o$</td><td>$\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}$</td><td>$\sqrt{L/C}$</td><td>$\sqrt{L/C}$</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= 07 المختبر ================= -->
+<section class="card" id="lab" data-num="🧪" data-nav="🧪 مختبر التشويه|🧪 Distortion lab">
+  <h2><span lang="ar">مختبر: شوف التشويه بعينك</span><span lang="en">Lab: see distortion with your own eyes</span></h2>
+  <p class="sub"><span lang="ar">خط بـ $L=250$ nH/m و $C=100$ pF/m (يعني $Z_o=50\ \Omega$ و $u=2\times10^8$ m/s لو بدون فقد). غيّر $R$ و $G$ وشوف وش يصير</span><span lang="en">A line with $L=250$ nH/m and $C=100$ pF/m (so $Z_o=50\ \Omega$ and $u=2\times10^8$ m/s when lossless). Change $R$ and $G$ and watch</span></p>
+  <p><span lang="ar">نرسل <b>نبضة شبه مربعة</b> (مجموع 5 ترددات: 100 و 300 و 500 و 700 و 900 kHz) على الخط، ونقارن شكلها عند المصدر بشكلها بعد مسافة $d$. عشان نقارن <b>الشكل بس</b>، كبّرنا النبضة الواصلة لنفس الارتفاع وشلنا التأخير الزمني.</span><span lang="en">We send a <b>near-square pulse</b> (sum of 5 frequencies: 100, 300, 500, 700, 900 kHz) down the line and compare its shape at the source with its shape after a distance $d$. To compare <b>shape only</b>, the arriving pulse is scaled to the same height and the time delay removed.</span></p>
+  <div class="wlab" id="tl-lab">
+    <div class="lab-controls">
+      <div class="seg" role="group" aria-label="Presets"><button type="button" data-p="0,0"><span lang="ar">بدون فقد</span><span lang="en">Lossless</span></button><button type="button" data-p="1,400"><span lang="ar">بدون تشويه</span><span lang="en">Distortionless</span></button><button type="button" class="on" data-p="1,0"><span lang="ar">فقّاد (R بس)</span><span lang="en">Lossy (R only)</span></button><button type="button" data-p="0,400"><span lang="ar">فقّاد (G بس)</span><span lang="en">Lossy (G only)</span></button></div>
+    </div>
+    <div class="lab-controls">
+      <div class="field"><label>R · <span class="rv ltr" data-o="R">1</span> Ω/m</label><input type="range" data-k="R" min="0" max="2" step="0.05" value="1" aria-label="R in ohm per metre"></div>
+      <div class="field"><label>G · <span class="rv ltr" data-o="G">0</span> µS/m</label><input type="range" data-k="G" min="0" max="800" step="10" value="0" aria-label="G in microsiemens per metre"></div>
+      <div class="field"><label>d · <span class="rv ltr" data-o="d">300</span> m</label><input type="range" data-k="d" min="0" max="1000" step="25" value="300" aria-label="distance d in metres"></div>
+    </div>
+    <div class="vrd" data-o="vrd"></div>
+    <figure class="wv">
+      <div class="wv-head"><div class="wv-title"><span lang="ar">شكل النبضة: عند المصدر وبعد $d$</span><span lang="en">Pulse shape: at the source and after $d$</span></div>
+        <div class="legend"><span><i class="c-k dash"></i><span lang="ar">عند المصدر</span><span lang="en">at source</span></span><span><i class="c-e"></i><span lang="ar">بعد d (مكبّرة)</span><span lang="en">after d (rescaled)</span></span></div></div>
+      <div class="wv-plot" id="tl-pulse"></div>
+      <figcaption><span lang="ar">المحور الأفقي: الزمن بالميكروثانية (دورتين من 100 kHz). لو الخطين فوق بعض = ما فيه تشويه.</span><span lang="en">Horizontal axis: time in µs (two cycles of 100 kHz). If the two curves overlap = no distortion.</span></figcaption>
+    </figure>
+    <figure class="wv">
+      <div class="wv-head"><div class="wv-title"><span lang="ar">$\Z{\alpha}$ (mNp/m) مقابل التردد</span><span lang="en">$\Z{\alpha}$ (mNp/m) versus frequency</span></div></div>
+      <div class="wv-plot" id="tl-alpha"></div>
+    </figure>
+    <figure class="wv">
+      <div class="wv-head"><div class="wv-title"><span lang="ar">$u$ (×10⁸ m/s) مقابل التردد</span><span lang="en">$u$ (×10⁸ m/s) versus frequency</span></div></div>
+      <div class="wv-plot" id="tl-u"></div>
+      <figcaption><span lang="ar">المنطقة المظللة = ترددات النبضة (100–900 kHz). لو المنحنى مستوي فيها، كل المكونات تتعامل نفس المعاملة. مرّر على الرسمة تشوف القيم.</span><span lang="en">The shaded band = the pulse's frequencies (100–900 kHz). If the curve is flat there, every component is treated alike. Hover the chart to read values.</span></figcaption>
+    </figure>
+    <div class="ml-read">
+      <div><span class="k"><bdi dir="ltr">R/L (10⁶ s⁻¹)</bdi></span><span class="v" data-o="rl">4</span></div>
+      <div><span class="k"><bdi dir="ltr">G/C (10⁶ s⁻¹)</bdi></span><span class="v" data-o="gc">0</span></div>
+      <div class="hl"><span class="k"><bdi dir="ltr">α @100 kHz</bdi></span><span class="v" data-o="a1">—</span></div>
+      <div class="hl"><span class="k"><bdi dir="ltr">α @900 kHz</bdi></span><span class="v" data-o="a9">—</span></div>
+      <div><span class="k"><bdi dir="ltr">u @100 kHz</bdi></span><span class="v" data-o="u1">—</span></div>
+      <div><span class="k"><bdi dir="ltr">u @900 kHz</bdi></span><span class="v" data-o="u9">—</span></div>
+      <div><span class="k"><bdi dir="ltr">|Zo| @100 kHz</bdi></span><span class="v" data-o="z1">—</span></div>
+      <div><span class="k"><span lang="ar">يوصل من النبضة</span><span lang="en">arrives</span> <bdi dir="ltr">e^(−αd)</bdi></span><span class="v" data-o="att">—</span></div>
+    </div>
+  </div>
+  <div class="callout good"><strong><span lang="ar">👀 جرّب وشوف</span><span lang="en">👀 Try and see</span></strong>
+    <ul class="checks">
+      <li><span lang="ar"><b>فقّاد (R بس):</b> النبضة توصل <b>مدوّرة ومايلة</b>. شوف الرسمتين تحت: $\Z{\alpha}$ و $u$ يتغيرون داخل المنطقة المظللة، فالترددات العالية (اللي تصنع الزوايا الحادة) تتعامل غير المنخفضة.</span><span lang="en"><b>Lossy (R only):</b> the pulse arrives <b>rounded and skewed</b>. Look at the two charts: $\Z{\alpha}$ and $u$ change inside the shaded band, so the high frequencies (which make the sharp corners) are treated differently from the low ones.</span></li>
+      <li><span lang="ar"><b>بدون تشويه</b> ($R=1$، $G=400$ µS/m، يعني $R/L=G/C=4\times10^6$): الخطين <b>فوق بعض بالضبط</b>، مع إن النبضة ضعفت كثير ($e^{-\alpha d}$ صغير). ومنحنى $\Z{\alpha}$ و $u$ صاروا <b>خطوط مستوية</b>.</span><span lang="en"><b>Distortionless</b> ($R=1$, $G=400$ µS/m, so $R/L=G/C=4\times10^6$): the curves <b>overlap exactly</b>, even though the pulse got much weaker (small $e^{-\alpha d}$). The $\Z{\alpha}$ and $u$ curves became <b>flat lines</b>.</span></li>
+      <li><span lang="ar">جرّب تعدّل $G$ بإيدك لين $G/C$ = $R/L$ (الرقمين تحت): تشوف التشويه يختفي بالضبط عند التساوي. هذي الفكرة اللي استخدموها قديماً في خطوط الهاتف: يزيدون $L$ (ملفات "تحميل") عشان يقربون من الشرط.</span><span lang="en">Tune $G$ by hand until $G/C$ = $R/L$ (the two readouts): the distortion vanishes exactly at equality. Old telephone lines used this idea: they added inductance ("loading coils") to get closer to the condition.</span></li>
+      <li><span lang="ar"><b>بدون فقد:</b> ما فيه تشويه ولا ضعف ($e^{-\alpha d}=1$). بدون فقد هو حالة خاصة من بدون تشويه.</span><span lang="en"><b>Lossless:</b> no distortion and no weakening ($e^{-\alpha d}=1$). Lossless is a special case of distortionless.</span></li>
+      <li><span lang="ar">زوّد $d$: التشويه يزيد مع المسافة، لأن الفروقات بين الترددات تتراكم كل متر.</span><span lang="en">Increase $d$: distortion grows with distance, because the differences between frequencies pile up every metre.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= مثال 11.1 ================= -->
+<section class="card" id="ex1" data-nav="مثال 11.1|Ex 11.1">
+  <div class="ex-head"><span class="ex-badge"><span lang="ar">مثال 11.1</span><span lang="en">Example 11.1</span></span><h2><span lang="ar">خط هوائي: أوجد $L$ و $C$</span><span lang="en">An air line: find $L$ and $C$</span></h2></div>
+  <div class="tags"><span class="tag"><span lang="ar">مثال المحاضرة</span><span lang="en">Lecture example</span></span><span class="tag ltr">Sadiku 11.1</span></div>
+  <p><span lang="ar">خط هوائي ممانعته المميزة $70\ \Omega$ وثابت طوره $3$ rad/m عند $100$ MHz. احسب المحاثة لكل متر والسعة لكل متر.</span><span lang="en">An air line has a characteristic impedance of $70\ \Omega$ and a phase constant of $3$ rad/m at $100$ MHz. Calculate the inductance per metre and the capacitance per metre.</span></p>
+
+  <div class="callout key plan"><strong><span lang="ar">🧭 قبل ما نحل: نفكّر أول</span><span lang="en">🧭 Before solving: think first</span></strong>
+    <ol class="recipe">
+      <li><b><span lang="ar">وش المعطى؟</span><span lang="en">What is given?</span></b><span class="why"><span lang="ar">$Z_o=70\ \Omega$، $\beta=3$ rad/m، $f=100$ MHz (يعني $\omega=2\pi\times10^8$ rad/s). وكلمة "هوائي".</span><span lang="en">$Z_o=70\ \Omega$, $\beta=3$ rad/m, $f=100$ MHz (so $\omega=2\pi\times10^8$ rad/s). And the word "air".</span></span></li>
+      <li><b><span lang="ar">وش المطلوب؟</span><span lang="en">What is asked?</span></b><span class="why"><span lang="ar">$L$ (H/m) و $C$ (F/m): مجهولين.</span><span lang="en">$L$ (H/m) and $C$ (F/m): two unknowns.</span></span></li>
+      <li><b><span lang="ar">وش الفكرة؟</span><span lang="en">What is the idea?</span></b><span class="why"><span lang="ar">كلمة "هوائي" هي المفتاح: الهواء $\sigma\simeq0$ والموصلات $\sigma_c\to\infty$ ← $R=0=G$ ← <b>بدون فقد</b>. فعندنا قانونين بسيطين: $Z_o=\sqrt{L/C}$ و $\beta=\omega\sqrt{LC}$. مجهولين ومعادلتين ← ينحلون.</span><span lang="en">The word "air" is the key: air has $\sigma\simeq0$ and conductors $\sigma_c\to\infty$ → $R=0=G$ → <b>lossless</b>. So two simple laws: $Z_o=\sqrt{L/C}$ and $\beta=\omega\sqrt{LC}$. Two unknowns, two equations → solvable.</span></span></li>
+      <li><b><span lang="ar">ليش نقسم المعادلتين؟</span><span lang="en">Why divide the two equations?</span></b><span class="why"><span lang="ar">لأن القسمة تحذف $L$: $\dfrac{Z_o}{\beta}=\dfrac{\sqrt{L/C}}{\omega\sqrt{LC}}=\dfrac{1}{\omega C}$. يبقى مجهول واحد ($C$) نطلعه على طول. بعدين $L$ من $Z_o^2=L/C$.</span><span lang="en">Because dividing eliminates $L$: $\dfrac{Z_o}{\beta}=\dfrac{\sqrt{L/C}}{\omega\sqrt{LC}}=\dfrac{1}{\omega C}$. One unknown ($C$) left, found directly. Then $L$ from $Z_o^2=L/C$.</span></span></li>
+      <li><b><span lang="ar">الخطة</span><span lang="en">The plan</span></b><span class="why"><span lang="ar">هوائي ← بدون فقد ← $C=\beta/(\omega R_o)$ ← $L=R_o^2C$.</span><span lang="en">Air → lossless → $C=\beta/(\omega R_o)$ → $L=R_o^2C$.</span></span></li>
+    </ol>
+  </div>
+
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">هوائي = بدون فقد</span><span lang="en">Air = lossless</span></h4>
+      <p class="why"><span lang="ar">$\sigma\simeq0$ و $\sigma_c\to\infty$. فـ $Z_o$ حقيقية، ونسميها $R_o$.</span><span lang="en">$\sigma\simeq0$ and $\sigma_c\to\infty$. So $Z_o$ is real; call it $R_o$.</span></p>
+      <div class="m">\[\begin{aligned}&R=0=G,\quad\Z{\alpha}=0\\&Z_o=R_o=\sqrt{\frac LC},\quad\beta=\omega\sqrt{LC}\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اقسم $R_o$ على $\beta$</span><span lang="en">Divide $R_o$ by $\beta$</span></h4>
+      <p class="why"><span lang="ar">$\sqrt{L/C}\div\sqrt{LC}$ $=\sqrt{\dfrac{L}{C}\cdot\dfrac{1}{LC}}$ $=\sqrt{1/C^2}=1/C$. والـ $\omega$ يبقى تحت.</span><span lang="en">$\sqrt{L/C}\div\sqrt{LC}$ $=\sqrt{\dfrac{L}{C}\cdot\dfrac{1}{LC}}$ $=\sqrt{1/C^2}=1/C$, with $\omega$ remaining below.</span></p>
+      <div class="m">\[\frac{R_o}{\beta}=\frac{1}{\omega C}\ \Rightarrow\ C=\frac{\beta}{\omega R_o}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">عوّض</span><span lang="en">Substitute</span></h4>
+      <p class="why"><span lang="ar">$\omega=2\pi f=2\pi\times100\times10^6$. المقام: $2\pi\times10^8\times70=4.398\times10^{10}$.</span><span lang="en">$\omega=2\pi f=2\pi\times100\times10^6$. Denominator: $2\pi\times10^8\times70=4.398\times10^{10}$.</span></p>
+      <div class="m">\[\begin{aligned}C&=\frac{3}{2\pi\times100\times10^6\,(70)}\\&=6.82\times10^{-11}\end{aligned}\]</div>
+      <div class="result">$C=68.2\ \text{pF/m}$</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$L$ من $R_o^2=L/C$</span><span lang="en">$L$ from $R_o^2=L/C$</span></h4>
+      <p class="why"><span lang="ar">ربّع $R_o=\sqrt{L/C}$ يصير $R_o^2=L/C$، واضرب في $C$.</span><span lang="en">Square $R_o=\sqrt{L/C}$ to get $R_o^2=L/C$, then multiply by $C$.</span></p>
+      <div class="m">\[L=R_o^2C=(70)^2(68.2\times10^{-12})\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$L=334.2\ \text{nH/m}$</div>
+      <p class="sanity"><span lang="ar">تحقق: $\sqrt{L/C}=\sqrt{334.2\text{n}/68.2\text{p}}$ $=\sqrt{4900}=70$ ✓. و $\omega\sqrt{LC}$ $=2\pi\times10^8\sqrt{2.28\times10^{-17}}$ $=3.0$ ✓.</span><span lang="en">Check: $\sqrt{L/C}=\sqrt{334.2\text{n}/68.2\text{p}}$ $=\sqrt{4900}=70$ ✓. And $\omega\sqrt{LC}$ $=2\pi\times10^8\sqrt{2.28\times10^{-17}}$ $=3.0$ ✓.</span></p>
+    </li>
+  </ol>
+  <div class="callout warn" id="ex1-note"><strong><span lang="ar">🔎 ملاحظة ذكية (مو مطلوبة في الحل)</span><span lang="en">🔎 A sharp observation (not needed for the solution)</span></strong>
+    <p><span lang="ar">من <a href="#golden">العلاقة الذهبية</a>: خط هوائي فعلاً لازم $LC=\mu_0\varepsilon_0$، يعني $u=c$ و $\beta=\omega/c=2\pi\times10^8/3\times10^8=2.09$ rad/m. بس المثال يعطي $\beta=3$، يعني $u=\omega/\beta=2.09\times10^8$ m/s (أبطأ من الضوء). فالمعطيات من الكتاب مو متطابقة 100% مع "هوائي"، وكأن العازل $\varepsilon_r\approx2$. <b>هذا ما يغيّر شي في الحل</b>: الطريقة المطلوبة هي اللي فوق بالأرقام المعطاة. بس لو جاك سؤال "خط هوائي، أوجد $\beta$" بدون ما يعطيك إياه، استخدم $\beta=\omega/c$.</span><span lang="en">From <a href="#golden">the golden relation</a>: a true air line must have $LC=\mu_0\varepsilon_0$, i.e. $u=c$ and $\beta=\omega/c=2\pi\times10^8/3\times10^8=2.09$ rad/m. The example gives $\beta=3$, so $u=\omega/\beta=2.09\times10^8$ m/s (slower than light). The textbook data aren't fully consistent with "air", as if the dielectric had $\varepsilon_r\approx2$. <b>This changes nothing in the solution</b>: the expected method is the one above with the given numbers. But if a question says "air line, find $\beta$" without giving it, use $\beta=\omega/c$.</span></p>
+  </div>
+</section>
+
+<!-- ================= مثال 11.2 ================= -->
+<section class="card" id="ex2" data-nav="مثال 11.2|Ex 11.2">
+  <div class="ex-head"><span class="ex-badge"><span lang="ar">مثال 11.2</span><span lang="en">Example 11.2</span></span><h2><span lang="ar">خط بدون تشويه: أوجد $R$ و $L$ و $G$ و $C$ و $\lambda$</span><span lang="en">A distortionless line: find $R$, $L$, $G$, $C$ and $\lambda$</span></h2></div>
+  <div class="tags"><span class="tag"><span lang="ar">مثال المحاضرة</span><span lang="en">Lecture example</span></span><span class="tag ltr">Sadiku 11.2</span></div>
+  <p><span lang="ar">خط بدون تشويه فيه $Z_o=60\ \Omega$، و $\Z{\alpha}=20$ mNp/m، و $u=0.6c$ ($c$ سرعة الضوء في الفراغ). أوجد $R$ و $L$ و $G$ و $C$ و $\lambda$ عند $100$ MHz.</span><span lang="en">A distortionless line has $Z_o=60\ \Omega$, $\Z{\alpha}=20$ mNp/m, $u=0.6c$ ($c$ is the speed of light in vacuum). Find $R$, $L$, $G$, $C$ and $\lambda$ at $100$ MHz.</span></p>
+
+  <div class="callout key plan"><strong><span lang="ar">🧭 قبل ما نحل: نفكّر أول</span><span lang="en">🧭 Before solving: think first</span></strong>
+    <ol class="recipe">
+      <li><b><span lang="ar">وش المعطى؟</span><span lang="en">What is given?</span></b><span class="why"><span lang="ar">ثلاث معلومات: $Z_o=60$، $\Z{\alpha}=0.02$ Np/m، $u=0.6\times3\times10^8=1.8\times10^8$ m/s. والتردد $100$ MHz.</span><span lang="en">Three facts: $Z_o=60$, $\Z{\alpha}=0.02$ Np/m, $u=0.6\times3\times10^8=1.8\times10^8$ m/s. And $f=100$ MHz.</span></span></li>
+      <li><b><span lang="ar">وش المطلوب؟</span><span lang="en">What is asked?</span></b><span class="why"><span lang="ar">خمس مجاهيل: $R,L,G,C,\lambda$. أربعة منهم بارامترات الخط.</span><span lang="en">Five unknowns: $R,L,G,C,\lambda$. Four are line parameters.</span></span></li>
+      <li><b><span lang="ar">عندي معادلات كافية؟</span><span lang="en">Do I have enough equations?</span></b><span class="why"><span lang="ar">"بدون تشويه" تعطيني معادلة رابعة مجاناً: $R/L=G/C$. فعندي 4 معادلات ($Z_o=\sqrt{L/C}$، $\Z{\alpha}=\sqrt{RG}$، $u=1/\sqrt{LC}$، والشرط) لـ 4 مجاهيل ✓. و $\lambda=u/f$ لحالها.</span><span lang="en">"Distortionless" gives a fourth equation for free: $R/L=G/C$. So 4 equations ($Z_o=\sqrt{L/C}$, $\Z{\alpha}=\sqrt{RG}$, $u=1/\sqrt{LC}$, the condition) for 4 unknowns ✓. And $\lambda=u/f$ on its own.</span></span></li>
+      <li><b><span lang="ar">بأي ترتيب؟</span><span lang="en">In what order?</span></b><span class="why"><span lang="ar">ندوّر على قانون فيه مجهول واحد بس. $\Z{\alpha}=R/Z_o$ (أثبتناه فوق) ← $R$ على طول. وضرب/قسمة $Z_o$ و $u$ يعطي $L$ و $C$ كل واحد لحاله. و $G$ من $\Z{\alpha}^2=RG$.</span><span lang="en">Look for laws with only one unknown. $\Z{\alpha}=R/Z_o$ (proved above) → $R$ directly. Multiplying/dividing $Z_o$ and $u$ gives $L$ and $C$ separately. And $G$ from $\Z{\alpha}^2=RG$.</span></span></li>
+      <li><b><span lang="ar">الخطة</span><span lang="en">The plan</span></b><span class="why"><span lang="ar">$R=\Z{\alpha}Z_o$ ← $L=Z_o/u$ ← $G=\Z{\alpha}^2/R$ ← $C=1/(uZ_o)$ ← $\lambda=u/f$.</span><span lang="en">$R=\Z{\alpha}Z_o$ → $L=Z_o/u$ → $G=\Z{\alpha}^2/R$ → $C=1/(uZ_o)$ → $\lambda=u/f$.</span></span></li>
+    </ol>
+  </div>
+
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">الشرط والقوانين</span><span lang="en">The condition and the laws</span></h4>
+      <p class="why"><span lang="ar">بدون تشويه: $RC=GL$ (ضرب تبادلي لـ $R/L=G/C$) يعني $G=RC/L$. و $Z_o=\sqrt{L/C}$.</span><span lang="en">Distortionless: $RC=GL$ (cross-multiplying $R/L=G/C$), i.e. $G=RC/L$. And $Z_o=\sqrt{L/C}$.</span></p>
+      <div class="m">\[\begin{aligned}\Z{\alpha}&=\sqrt{RG}=\sqrt{R\cdot\frac{RC}{L}}\\&=R\sqrt{\frac CL}=\frac{R}{Z_o}\end{aligned}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$R$</span><span lang="en">$R$</span></h4>
+      <p class="why"><span lang="ar">اضرب الطرفين في $Z_o$. وانتبه: mNp = $10^{-3}$ Np.</span><span lang="en">Multiply both sides by $Z_o$. Note: mNp = $10^{-3}$ Np.</span></p>
+      <div class="m">\[R=\Z{\alpha}Z_o=(20\times10^{-3})(60)\]</div>
+      <div class="result">$R=1.2\ \Omega/\text{m}$</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$L$</span><span lang="en">$L$</span></h4>
+      <p class="why"><span lang="ar">$u=1/\sqrt{LC}$ و $Z_o=\sqrt{L/C}$. القسمة: $\dfrac{Z_o}{u}=\sqrt{\dfrac LC}\cdot\sqrt{LC}=L$. الـ $C$ راحت!</span><span lang="en">$u=1/\sqrt{LC}$ and $Z_o=\sqrt{L/C}$. Dividing: $\dfrac{Z_o}{u}=\sqrt{\dfrac LC}\cdot\sqrt{LC}=L$. $C$ is gone!</span></p>
+      <div class="m">\[\begin{aligned}L&=\frac{Z_o}{u}=\frac{60}{0.6\,(3\times10^8)}\\&=\frac{60}{1.8\times10^8}\end{aligned}\]</div>
+      <div class="result">$L=333\ \text{nH/m}$</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$G$</span><span lang="en">$G$</span></h4>
+      <p class="why"><span lang="ar">ربّع $\Z{\alpha}=\sqrt{RG}$: $\Z{\alpha}^2=RG$، واقسم على $R$. و $(20\times10^{-3})^2=400\times10^{-6}$.</span><span lang="en">Square $\Z{\alpha}=\sqrt{RG}$: $\Z{\alpha}^2=RG$, then divide by $R$. And $(20\times10^{-3})^2=400\times10^{-6}$.</span></p>
+      <div class="m">\[G=\frac{\Z{\alpha}^2}{R}=\frac{400\times10^{-6}}{1.2}\]</div>
+      <div class="result">$G=333\ \mu\text{S/m}$</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">$C$</span><span lang="en">$C$</span></h4>
+      <p class="why"><span lang="ar">هالمرة نضرب: $uZ_o=\dfrac{1}{\sqrt{LC}}\cdot\sqrt{\dfrac LC}=\dfrac1C$. الـ $L$ راحت.</span><span lang="en">This time multiply: $uZ_o=\dfrac{1}{\sqrt{LC}}\cdot\sqrt{\dfrac LC}=\dfrac1C$. $L$ is gone.</span></p>
+      <div class="m">\[C=\frac{1}{uZ_o}=\frac{1}{0.6\,(3\times10^8)\,(60)}\]</div>
+      <div class="result">$C=92.59\ \text{pF/m}$</div>
+    </li>
+    <li class="step final">
+      <h4><span lang="ar">$\lambda$</span><span lang="en">$\lambda$</span></h4>
+      <p class="why"><span lang="ar">$u=f\lambda$ فـ $\lambda=u/f$.</span><span lang="en">$u=f\lambda$, so $\lambda=u/f$.</span></p>
+      <div class="m">\[\lambda=\frac uf=\frac{0.6\,(3\times10^8)}{10^8}\]</div>
+      <div class="result">$\lambda=1.8\ \text{m}$</div>
+      <p class="sanity"><span lang="ar">تحقق من الشرط: $R/L=1.2/333\text{n}=3.6\times10^6$ و $G/C=333\mu/92.59\text{p}=3.6\times10^6$ ✓ متساويين، يعني فعلاً بدون تشويه.</span><span lang="en">Check the condition: $R/L=1.2/333\text{n}=3.6\times10^6$ and $G/C=333\mu/92.59\text{p}=3.6\times10^6$ ✓ equal, so it really is distortionless.</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= الطريقة ================= -->
+<section class="card" id="method" data-num="✔" data-nav="الطريقة|Method">
+  <h2><span lang="ar">طريقة حل أي مسألة في هالمحاضرة</span><span lang="en">How to solve any problem in this lecture</span></h2>
+  <ol class="recipe">
+    <li><b><span lang="ar">حدد نوع الخط من الكلمات</span><span lang="en">Identify the line type from the wording</span></b><span class="why"><span lang="ar">"air line" أو "lossless" أو "perfect conductors" ← $R=G=0$. "distortionless" ← $R/L=G/C$. ما قال شي ومعطيك $R,L,G,C$ ← عام، استخدم الجذور المركّبة.</span><span lang="en">"Air line", "lossless" or "perfect conductors" → $R=G=0$. "Distortionless" → $R/L=G/C$. Nothing said and $R,L,G,C$ given → general; use the complex roots.</span></span></li>
+    <li><b><span lang="ar">اكتب القوانين الخاصة بهالنوع</span><span lang="en">Write the laws for that type</span></b><span class="why"><span lang="ar">بدون فقد: $\beta=\omega\sqrt{LC}$، $u=1/\sqrt{LC}$، $Z_o=\sqrt{L/C}$. بدون تشويه: نفسها + $\Z{\alpha}=\sqrt{RG}=R/Z_o=GZ_o$.</span><span lang="en">Lossless: $\beta=\omega\sqrt{LC}$, $u=1/\sqrt{LC}$, $Z_o=\sqrt{L/C}$. Distortionless: the same + $\Z{\alpha}=\sqrt{RG}=R/Z_o=GZ_o$.</span></span></li>
+    <li><b><span lang="ar">احذف مجهول بالضرب أو القسمة</span><span lang="en">Eliminate an unknown by multiplying or dividing</span></b><span class="why"><span lang="ar">$Z_o/u=L$، $Z_o\cdot u=1/C$، $Z_o/\beta=1/(\omega C)$، $Z_o\cdot\beta=\omega L$. هذي الأربع تحل لك أغلب الأسئلة.</span><span lang="en">$Z_o/u=L$, $Z_o\cdot u=1/C$, $Z_o/\beta=1/(\omega C)$, $Z_o\cdot\beta=\omega L$. These four solve most questions.</span></span></li>
+    <li><b><span lang="ar">عام (فقّاد)؟</span><span lang="en">General (lossy)?</span></b><span class="why"><span lang="ar">احسب $R+j\omega L$ و $G+j\omega C$ كأعداد مركّبة (قطبي: طول وزاوية)، اضربهم وخذ الجذر (جذر الطول ونص الزاوية) ← $\gamma$. واقسمهم وخذ الجذر ← $Z_o$.</span><span lang="en">Compute $R+j\omega L$ and $G+j\omega C$ as complex numbers (polar: magnitude and angle), multiply and take the root (root of magnitude, half the angle) → $\gamma$. Divide and take the root → $Z_o$.</span></span></li>
+  </ol>
+  <div class="callout good"><strong><span lang="ar">✅ افحص جوابك</span><span lang="en">✅ Check your answer</span></strong>
+    <ul class="checks">
+      <li><span lang="ar">الوحدات: $R$ بـ Ω/m و $Z_o$ بـ Ω. $L$ عادة nH/m أو µH/m، و $C$ عادة pF/m.</span><span lang="en">Units: $R$ in Ω/m, $Z_o$ in Ω. $L$ usually nH/m or µH/m, $C$ usually pF/m.</span></li>
+      <li><span lang="ar">$u\le c$ دايماً (ولو $u\gt c$ فيه غلط). ولخط هوائي $u=c$.</span><span lang="en">$u\le c$ always (if $u\gt c$ something is wrong). An air line has $u=c$.</span></li>
+      <li><span lang="ar">بدون تشويه: تأكد $R/L=G/C$ بأرقامك.</span><span lang="en">Distortionless: confirm $R/L=G/C$ with your numbers.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= تمارين ================= -->
+<section class="card" id="practice" data-num="✏️" data-nav="✏️ تمارين|✏️ Practice">
+  <h2><span lang="ar">تمارين: كل وحدة تدرّب فكرة</span><span lang="en">Practice: each one trains one idea</span></h2>
+  <p class="sub"><span lang="ar">حلّ بنفسك، اكتب الرقم واضغط تحقق، وبعدين افتح الحل</span><span lang="en">Solve it yourself, type the number and check, then open the solution</span></p>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين أ · الممانعة المميزة</span><span lang="en">Exercise A · characteristic impedance</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">easy</span></span></div>
+    <p><span lang="ar">خط بدون فقد فيه $L=0.25\ \mu$H/m و $C=100$ pF/m. أوجد $Z_o$ بالأوم.</span><span lang="en">A lossless line has $L=0.25\ \mu$H/m and $C=100$ pF/m. Find $Z_o$ in ohms.</span></p>
+    <div class="check" data-answer="50"></div>
+    <details class="hint"><p><span lang="ar">$Z_o=\sqrt{L/C}$، وحوّل للوحدات الأساسية أول.</span><span lang="en">$Z_o=\sqrt{L/C}$; convert to base units first.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4><span lang="ar">القسمة</span><span lang="en">Divide</span></h4><div class="m">\[\frac LC=\frac{0.25\times10^{-6}}{100\times10^{-12}}=2500\]</div></li>
+      <li class="step final"><div class="result">$Z_o=\sqrt{2500}=50\ \Omega$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ب · السرعة وطول الموجة</span><span lang="en">Exercise B · speed and wavelength</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">easy</span></span></div>
+    <p><span lang="ar">نفس خط التمرين أ عند $100$ MHz. أوجد $\lambda$ بالمتر.</span><span lang="en">The line of Exercise A at $100$ MHz. Find $\lambda$ in metres.</span></p>
+    <div class="check" data-answer="2"></div>
+    <details class="hint"><p><span lang="ar">أول $u=1/\sqrt{LC}$، بعدين $\lambda=u/f$.</span><span lang="en">First $u=1/\sqrt{LC}$, then $\lambda=u/f$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4><span lang="ar">السرعة</span><span lang="en">Speed</span></h4><div class="m">\[\begin{aligned}u&=\frac{1}{\sqrt{25\times10^{-18}}}\\&=\frac{1}{5\times10^{-9}}=2\times10^8\end{aligned}\]</div></li>
+      <li class="step final"><div class="result">$\lambda=\dfrac{2\times10^8}{10^8}=2\ \text{m}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ج · مثل 11.1 بأرقام ثانية</span><span lang="en">Exercise C · like 11.1 with other numbers</span></b><span class="lvl"><span lang="ar">متوسط</span><span lang="en">medium</span></span></div>
+    <p><span lang="ar">خط بدون فقد $Z_o=50\ \Omega$ و $\beta=2$ rad/m عند $100$ MHz. أوجد $L$ بالـ nH/m (تقدر تكتب pi).</span><span lang="en">A lossless line with $Z_o=50\ \Omega$ and $\beta=2$ rad/m at $100$ MHz. Find $L$ in nH/m (you may type pi).</span></p>
+    <div class="check" data-answer="500/pi"></div>
+    <details class="hint"><p><span lang="ar">$Z_o\cdot\beta=\sqrt{L/C}\cdot\omega\sqrt{LC}=\omega L$.</span><span lang="en">$Z_o\cdot\beta=\sqrt{L/C}\cdot\omega\sqrt{LC}=\omega L$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4><span lang="ar">الضرب يحذف $C$</span><span lang="en">Multiplying removes $C$</span></h4><div class="m">\[L=\frac{Z_o\beta}{\omega}=\frac{50\times2}{2\pi\times10^8}\]</div></li>
+      <li class="step final"><div class="result">$L=\dfrac{500}{\pi}\ \text{nH/m}\approx159.2\ \text{nH/m}$</div><p class="sanity"><span lang="ar">وبطريقة الكتاب: $C=\beta/(\omega Z_o)=63.66$ pF/m، و $L=Z_o^2C=2500\times63.66\text{p}=159.2$ nH/m ✓ نفس الجواب.</span><span lang="en">The book's way: $C=\beta/(\omega Z_o)=63.66$ pF/m, and $L=Z_o^2C=2500\times63.66\text{p}=159.2$ nH/m ✓ same answer.</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين د · بدون تشويه</span><span lang="en">Exercise D · distortionless</span></b><span class="lvl"><span lang="ar">متوسط</span><span lang="en">medium</span></span></div>
+    <p><span lang="ar">خط بدون تشويه $Z_o=50\ \Omega$ و $R=2\ \Omega$/m. أوجد $G$ بالـ µS/m.</span><span lang="en">A distortionless line with $Z_o=50\ \Omega$ and $R=2\ \Omega$/m. Find $G$ in µS/m.</span></p>
+    <div class="check" data-answer="800"></div>
+    <details class="hint"><p><span lang="ar">بدون تشويه: $Z_o=\sqrt{R/G}$ (لأن $R/G=L/C$).</span><span lang="en">Distortionless: $Z_o=\sqrt{R/G}$ (since $R/G=L/C$).</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4><span lang="ar">ربّع</span><span lang="en">Square</span></h4><div class="m">\[Z_o^2=\frac RG\ \Rightarrow\ G=\frac{R}{Z_o^2}=\frac{2}{2500}\]</div></li>
+      <li class="step final"><div class="result">$G=8\times10^{-4}\ \text{S/m}=800\ \mu\text{S/m}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين هـ · التوهين بالديسبل</span><span lang="en">Exercise E · attenuation in decibels</span></b><span class="lvl"><span lang="ar">متوسط</span><span lang="en">medium</span></span></div>
+    <p><span lang="ar">نفس خط التمرين د. أوجد $\Z{\alpha}$ بالـ dB/m.</span><span lang="en">The line of Exercise D. Find $\Z{\alpha}$ in dB/m.</span></p>
+    <div class="check" data-answer="0.34744"></div>
+    <details class="hint"><p><span lang="ar">$\Z{\alpha}=R/Z_o$ بالنيبر، واضرب في 8.686.</span><span lang="en">$\Z{\alpha}=R/Z_o$ in nepers, then multiply by 8.686.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4><span lang="ar">بالنيبر</span><span lang="en">In nepers</span></h4><div class="m">\[\Z{\alpha}=\frac{R}{Z_o}=\frac{2}{50}=0.04\ \text{Np/m}\]</div></li>
+      <li class="step final"><div class="result">$\Z{\alpha}=0.04\times8.686=0.347\ \text{dB/m}$</div><p class="sanity"><span lang="ar">يعني كل 100 متر تضعف الإشارة 34.7 dB. تقدر تتأكد: $\sqrt{RG}=\sqrt{2\times800\times10^{-6}}=0.04$ ✓.</span><span lang="en">So the signal loses 34.7 dB every 100 m. Check: $\sqrt{RG}=\sqrt{2\times800\times10^{-6}}=0.04$ ✓.</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين و · كيبل محوري هوائي</span><span lang="en">Exercise F · air-filled coax</span></b><span class="lvl"><span lang="ar">صعب</span><span lang="en">hard</span></span></div>
+    <p><span lang="ar">كيبل محوري هوائي بدون فقد، $b/a=e$ (يعني $\ln(b/a)=1$). استخدم الجدول وأوجد $Z_o$ بالأوم (خذ $\mu_0=4\pi\times10^{-7}$ و $\varepsilon_0=10^{-9}/36\pi$).</span><span lang="en">A lossless air-filled coax with $b/a=e$ (so $\ln(b/a)=1$). Use the table to find $Z_o$ in ohms (take $\mu_0=4\pi\times10^{-7}$, $\varepsilon_0=10^{-9}/36\pi$).</span></p>
+    <div class="check" data-answer="60"></div>
+    <details class="hint"><p><span lang="ar">$Z_o=\sqrt{L/C}$ و $L/C=\dfrac{\mu}{2\pi}\ln\dfrac ba\Big/\dfrac{2\pi\varepsilon}{\ln(b/a)}$.</span><span lang="en">$Z_o=\sqrt{L/C}$ with $L/C=\dfrac{\mu}{2\pi}\ln\dfrac ba\Big/\dfrac{2\pi\varepsilon}{\ln(b/a)}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4><span lang="ar">القسمة</span><span lang="en">Divide</span></h4><p class="why"><span lang="ar">$\ln(b/a)$ يطلع مربع، و $2\pi$ كذلك.</span><span lang="en">$\ln(b/a)$ comes out squared, and so does $2\pi$.</span></p><div class="m">\[\frac LC=\frac{\mu_0}{\varepsilon_0}\cdot\frac{[\ln(b/a)]^2}{(2\pi)^2}\]</div></li>
+      <li class="step"><h4><span lang="ar">الجذر</span><span lang="en">Root</span></h4><p class="why"><span lang="ar">$\sqrt{\mu_0/\varepsilon_0}=\eta_0=120\pi$.</span><span lang="en">$\sqrt{\mu_0/\varepsilon_0}=\eta_0=120\pi$.</span></p><div class="m">\[Z_o=\frac{\eta_0}{2\pi}\ln\frac ba=\frac{120\pi}{2\pi}(1)\]</div></li>
+      <li class="step final"><div class="result">$Z_o=60\ \Omega$</div><p class="sanity"><span lang="ar">قانون حلو تطلعه بنفسك: كيبل محوري هوائي $Z_o=60\ln(b/a)$. عشان كيبل 50 Ω لازم $b/a=e^{50/60}\approx2.3$.</span><span lang="en">A neat law you derived yourself: air coax $Z_o=60\ln(b/a)$. For a 50 Ω cable you need $b/a=e^{50/60}\approx2.3$.</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= الاختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h2>
+  <p class="sub"><span lang="ar">9 أسئلة، اضغط الجواب وتشوف التصحيح فوراً</span><span lang="en">9 questions; click an answer for instant feedback</span></p>
+  <div class="quiz">
+    <div class="q" data-answer="3">
+      <p><span lang="ar">وحدة $C$ في خط النقل:</span><span lang="en">The unit of $C$ on a transmission line:</span></p>
+      <button>F</button><button>Ω/m</button><button>F/m</button><button>S/m</button>
+      <p class="q-why"><span lang="ar">كل البارامترات لكل متر: السعة F/m.</span><span lang="en">All parameters are per metre: capacitance in F/m.</span></p>
+    </div>
+    <div class="q" data-answer="2">
+      <p><span lang="ar">ليش $G\ne1/R$؟</span><span lang="en">Why is $G\ne1/R$?</span></p>
+      <button><span lang="ar">لأن $G$ تتغير مع التردد</span><span lang="en">Because $G$ varies with frequency</span></button><button><span lang="ar">$R$ من الموصلات و $G$ من العازل</span><span lang="en">$R$ is from the conductors, $G$ from the dielectric</span></button><button><span lang="ar">لأن الخط بدون فقد</span><span lang="en">Because the line is lossless</span></button><button><span lang="ar">لأن $G$ على التوالي</span><span lang="en">Because $G$ is in series</span></button>
+      <p class="q-why"><span lang="ar">مادتين مختلفتين وطريقين مختلفين.</span><span lang="en">Two different materials, two different paths.</span></p>
+    </div>
+    <div class="q" data-answer="4">
+      <p><span lang="ar">الموجة اللي يحملها خط بموصلين:</span><span lang="en">The wave carried by a two-conductor line is:</span></p>
+      <button>TE</button><button>TM</button><button><span lang="ar">مستوية منتظمة</span><span lang="en">uniform plane</span></button><button>TEM</button>
+      <p class="q-why"><span lang="ar">$\X{\mathbf E}$ و $\Y{\mathbf H}$ الاثنين عموديين على اتجاه المشي: TEM (وهي مستوية غير منتظمة).</span><span lang="en">$\X{\mathbf E}$ and $\Y{\mathbf H}$ both perpendicular to travel: TEM (a nonuniform plane wave).</span></p>
+    </div>
+    <div class="q" data-answer="1">
+      <p><span lang="ar">لكل الخطوط في الجدول، $LC$ تساوي:</span><span lang="en">For every line in the table, $LC$ equals:</span></p>
+      <button>$\mu\varepsilon$</button><button>$\sigma/\varepsilon$</button><button>$\mu/\varepsilon$</button><button>$1/\mu\varepsilon$</button>
+      <p class="q-why"><span lang="ar">العامل الهندسي يروح بالضرب.</span><span lang="en">The geometric factor cancels in the product.</span></p>
+    </div>
+    <div class="q" data-answer="3">
+      <p><span lang="ar">في خط بدون فقد، $Z_o$:</span><span lang="en">On a lossless line, $Z_o$ is:</span></p>
+      <button>$\sqrt{RG}$</button><button>$\sqrt{LC}$</button><button>$\sqrt{L/C}$</button><button>$1/\sqrt{LC}$</button>
+      <p class="q-why"><span lang="ar">$\sqrt{j\omega L/j\omega C}=\sqrt{L/C}$، وهي حقيقية.</span><span lang="en">$\sqrt{j\omega L/j\omega C}=\sqrt{L/C}$, and it is real.</span></p>
+    </div>
+    <div class="q" data-answer="2">
+      <p><span lang="ar">شرط الخط بدون تشويه:</span><span lang="en">The distortionless condition:</span></p>
+      <button>$R=G=0$</button><button>$R/L=G/C$</button><button>$RL=GC$</button><button>$R=1/G$</button>
+      <p class="q-why"><span lang="ar">عشان القوسين $(1+j\omega L/R)$ و $(1+j\omega C/G)$ يتساوون.</span><span lang="en">So that $(1+j\omega L/R)$ and $(1+j\omega C/G)$ become equal.</span></p>
+    </div>
+    <div class="q" data-answer="4">
+      <p><span lang="ar">في خط بدون تشويه، $\Z{\alpha}$:</span><span lang="en">On a distortionless line, $\Z{\alpha}$ is:</span></p>
+      <button>$0$</button><button>$\omega\sqrt{LC}$</button><button><span lang="ar">يزيد مع التردد</span><span lang="en">rising with frequency</span></button><button>$\sqrt{RG}$</button>
+      <p class="q-why"><span lang="ar">$\sqrt{RG}$: ثابت ما يعتمد على التردد.</span><span lang="en">$\sqrt{RG}$: constant, frequency independent.</span></p>
+    </div>
+    <div class="q" data-answer="1">
+      <p><span lang="ar">أي عبارة صحيحة؟</span><span lang="en">Which statement is true?</span></p>
+      <button><span lang="ar">كل خط بدون فقد هو بدون تشويه</span><span lang="en">Every lossless line is distortionless</span></button><button><span lang="ar">كل خط بدون تشويه هو بدون فقد</span><span lang="en">Every distortionless line is lossless</span></button><button><span lang="ar">خطوط الكهرباء لازم بدون تشويه</span><span lang="en">Power lines must be distortionless</span></button><button><span lang="ar">$R_o$ بـ Ω/m</span><span lang="en">$R_o$ is in Ω/m</span></button>
+      <p class="q-why"><span lang="ar">$R=G=0$ يحقق $R/L=G/C$ تلقائي، والعكس مو شرط.</span><span lang="en">$R=G=0$ satisfies $R/L=G/C$ automatically; the reverse need not hold.</span></p>
+    </div>
+    <div class="q" data-answer="3">
+      <p><span lang="ar">$\Z{\alpha}=1$ Np/m بالديسبل:</span><span lang="en">$\Z{\alpha}=1$ Np/m in decibels:</span></p>
+      <button>1 dB/m</button><button>20 dB/m</button><button>8.686 dB/m</button><button>0.115 dB/m</button>
+      <p class="q-why">$20\log_{10}e=8.686$</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= البطاقات ================= -->
+<section class="card" id="cards" data-num="🃏" data-nav="🃏 بطاقات|🃏 Cards">
+  <h2><span lang="ar">بطاقات المراجعة</span><span lang="en">Review flashcards</span></h2>
+  <p class="sub"><span lang="ar">اضغط البطاقة وتنقلب</span><span lang="en">Click a card to flip it</span></p>
+  <div class="cards">
+    <div class="flash"><div><span lang="ar">خط النقل</span><span lang="en">Transmission line</span></div><div><span lang="ar">موصلين أو أكثر متوازيين يوصلون مصدر بحمل</span><span lang="en">Two or more parallel conductors linking a source to a load</span></div></div>
+    <div class="flash"><div><span lang="ar">البارامترات الأربعة</span><span lang="en">The four parameters</span></div><div><span lang="ar">$R$ و $L$ توالي، $G$ و $C$ توازي، كلها لكل متر وموزّعة</span><span lang="en">$R$, $L$ series; $G$, $C$ shunt; all per metre and distributed</span></div></div>
+    <div class="flash"><div><span lang="ar">العلاقتين لكل خط</span><span lang="en">Two relations for any line</span></div><div>$LC=\mu\varepsilon,\ \ G/C=\sigma/\varepsilon$</div></div>
+    <div class="flash"><div><span lang="ar">معادلة الموجة</span><span lang="en">Wave equation</span></div><div>$\dfrac{d^2V_s}{dz^2}-\gamma^2V_s=0$</div></div>
+    <div class="flash"><div>$\gamma$</div><div>$\alpha+j\beta=\sqrt{(R+j\omega L)(G+j\omega C)}$</div></div>
+    <div class="flash"><div><span lang="ar">الحل</span><span lang="en">Solution</span></div><div>$V_s=V_o^+e^{-\gamma z}+V_o^-e^{\gamma z}$</div></div>
+    <div class="flash"><div>$Z_o$</div><div>$\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}=\dfrac{V_o^+}{I_o^+}=-\dfrac{V_o^-}{I_o^-}$</div></div>
+    <div class="flash"><div><span lang="ar">بدون فقد</span><span lang="en">Lossless</span></div><div>$\alpha=0,\ \beta=\omega\sqrt{LC},\ Z_o=\sqrt{L/C}$</div></div>
+    <div class="flash"><div><span lang="ar">بدون تشويه</span><span lang="en">Distortionless</span></div><div>$R/L=G/C,\ \alpha=\sqrt{RG}=R/Z_o$</div></div>
+    <div class="flash"><div><span lang="ar">السرعة وطول الموجة</span><span lang="en">Speed and wavelength</span></div><div>$u=\omega/\beta=f\lambda,\ \ \lambda=2\pi/\beta$</div></div>
+    <div class="flash"><div><span lang="ar">النيبر والديسبل</span><span lang="en">Neper and decibel</span></div><div>$1\ \text{Np}=8.686\ \text{dB}$</div></div>
+    <div class="flash"><div><span lang="ar">حيل الحذف</span><span lang="en">Elimination tricks</span></div><div>$Z_o/u=L,\ \ Z_ou=1/C$</div></div>
+  </div>
+  <div class="callout key"><strong><span lang="ar">⬅️ قبلها</span><span lang="en">⬅️ Before this</span></strong>
+    <p><span lang="ar">الانعكاس و $\Gamma$ والموجة الواقفة في <a href="lecture7.html">المحاضرة 7</a>: بنحتاجها في المحاضرة الجاية لما يوصل الخط لحمل.</span><span lang="en">Reflection, $\Gamma$ and standing waves are in <a href="lecture7.html">Lecture 7</a>: we need them next lecture when the line meets a load.</span></p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- مختبر التشويه ---------- */
+(function () {
+  'use strict';
+  const { $, $$, L, N, TAU, chart, grid, path, P, axName } = EM;
+  const lab = $('#tl-lab');
+  if (!lab) return;
+  const Lh = 250e-9, Cf = 100e-12, UINF = 1 / Math.sqrt(Lh * Cf), F0 = 1e5, NS = [1, 3, 5, 7, 9];
+  const S = { R: 1, G: 0, d: 300 };
+  const o = k => $(`[data-o="${k}"]`, lab), rin = k => $(`input[data-k="${k}"]`, lab);
+  // γ و Zo لتردد f
+  function line(f) {
+    const w = TAU * f, a = S.R, b = w * Lh, c = S.G * 1e-6, d = w * Cf;
+    const x = a * c - b * d, y = a * d + b * c, r = Math.hypot(x, y);
+    const al = Math.sqrt(Math.max(0, (r + x) / 2)), be = Math.sqrt(Math.max(0, (r - x) / 2));
+    const zm = Math.sqrt(Math.hypot(a, b) / Math.hypot(c, d));
+    return { al, be, u: w / be, zm };
+  }
+  const sq = t => NS.reduce((s, n) => s + Math.sin(TAU * n * F0 * t) / n, 0);
+  let ks = [], inMax = 1, outMax = 1;
+  function prep() {
+    ks = NS.map(n => { const g = line(n * F0); return { n, A: Math.exp(-g.al * S.d) / n, ph: (g.be - TAU * n * F0 / UINF) * S.d }; });
+    const out = t => ks.reduce((s, k) => s + k.A * Math.sin(TAU * k.n * F0 * t - k.ph), 0);
+    let m1 = 0, m2 = 0;
+    for (let i = 0; i <= 400; i++) { const t = i / 400 * 2e-5; m1 = Math.max(m1, Math.abs(sq(t))); m2 = Math.max(m2, Math.abs(out(t))); }
+    inMax = m1 || 1; outMax = m2 || 1;
+    return out;
+  }
+  let outF = prep();
+  const pulse = chart($('#tl-pulse'), {
+    label: 'Near-square pulse at the source (dashed) and after distance d (solid, rescaled to the same height and with the delay removed). On a lossless or distortionless line the two coincide; on a general lossy line the received pulse is rounded and skewed',
+    h: W => W < 500 ? 190 : 220, pad: () => ({ l: 30, r: 26, t: 10, b: 28 }), x: [0, 20], y: [-1.3, 1.3],
+    st: s => grid(s, { yt: [[1, '1'], [0, '0'], [-1, '−1']], xt: [[0, '0'], [5, '5'], [10, '10'], [15, '15'], [20, '20']], xgrid: true }) + axName(s, 'µs'),
+    dy: s => P('ln dash c-k', path(t => sq(t * 1e-6) / inMax, 0, 20, 400, s.X, s.Y)) + P('ln c-e', path(t => outF(t * 1e-6) / outMax, 0, 20, 400, s.X, s.Y))
+  });
+  const band = s => `<rect class="band" x="${s.X(1e5).toFixed(1)}" y="${s.pt}" width="${(s.X(9e5) - s.X(1e5)).toFixed(1)}" height="${s.ih}"/>`;
+  const fx = [[1e4, '10k'], [1e5, '100k'], [1e6, '1M'], [1e7, '10M'], [1e8, '100M']];
+  const fHover = v => { const g = line(v); return g; };
+  const fLab = v => v >= 1e6 ? N(v / 1e6, v >= 1e7 ? 0 : 1) + ' MHz' : N(v / 1e3, 0) + ' kHz';
+  const ach = chart($('#tl-alpha'), {
+    label: 'Attenuation constant alpha in milli-nepers per metre versus frequency on a log axis from 10 kHz to 100 MHz; the band 100 to 900 kHz is shaded',
+    h: W => W < 500 ? 160 : 180, pad: () => ({ l: 34, r: 30, t: 10, b: 28 }), x: [1e4, 1e8], xlog: true, y: [0, 45],
+    st: s => band(s) + grid(s, { yt: [[40, '40'], [30, ''], [20, '20'], [10, ''], [0, '0']], xt: fx, xgrid: true }) + axName(s, 'Hz'),
+    dy: s => P('ln c-a', path(f => line(f).al * 1e3, 1e4, 1e8, 220, s.X, s.Y, true)),
+    hover: (v, s) => { const g = fHover(v); return { hd: fLab(v), pts: [{ y: s.Y(Math.min(45, g.al * 1e3)), c: 'c-a' }], rows: [{ c: 'c-a', k: 'α', v: N(g.al * 1e3, 2) + ' mNp/m' }] }; }
+  });
+  const uch = chart($('#tl-u'), {
+    label: 'Phase velocity u in units of 10 to the 8 metres per second versus frequency on a log axis; flat at 2 for lossless and distortionless lines, rising with frequency for a general lossy line',
+    h: W => W < 500 ? 160 : 180, pad: () => ({ l: 34, r: 30, t: 10, b: 28 }), x: [1e4, 1e8], xlog: true, y: [0, 2.3],
+    st: s => band(s) + grid(s, { yt: [[2, '2'], [1, '1'], [0, '0']], xt: fx, xgrid: true }) + axName(s, 'Hz'),
+    dy: s => P('ln c-e', path(f => line(f).u / 1e8, 1e4, 1e8, 220, s.X, s.Y, true)),
+    hover: (v, s) => { const g = fHover(v); return { hd: fLab(v), pts: [{ y: s.Y(g.u / 1e8), c: 'c-e' }], rows: [{ c: 'c-e', k: 'u', v: N(g.u / 1e8, 3) + '×10⁸ m/s' }, { k: '|Zo|', v: N(g.zm, 1) + ' Ω' }] }; }
+  });
+  function out() {
+    outF = prep();
+    const g1 = line(F0), g9 = line(9 * F0), rl = S.R / Lh / 1e6, gc = S.G * 1e-6 / Cf / 1e6;
+    o('R').textContent = N(S.R, 2); o('G').textContent = String(S.G); o('d').textContent = String(S.d);
+    o('rl').textContent = N(rl, 2); o('gc').textContent = N(gc, 2);
+    o('a1').textContent = N(g1.al * 1e3, 2) + ' mNp/m'; o('a9').textContent = N(g9.al * 1e3, 2) + ' mNp/m';
+    o('u1').textContent = N(g1.u / 1e8, 2) + '×10⁸'; o('u9').textContent = N(g9.u / 1e8, 2) + '×10⁸';
+    o('z1').textContent = N(g1.zm, 1) + ' Ω'; o('att').textContent = (Math.exp(-g1.al * S.d) * 100).toFixed(Math.exp(-g1.al * S.d) < 0.1 ? 1 : 0) + '%';
+    const loss = S.R === 0 && S.G === 0, dl = Math.abs(rl - gc) <= 0.02 * Math.max(rl, gc);
+    o('vrd').innerHTML = loss ? L('✅ بدون فقد: R = G = 0 ← لا تشويه ولا ضعف', '✅ Lossless: R = G = 0 → no distortion, no weakening')
+      : dl ? L('✅ بدون تشويه: R/L = G/C ← الشكل محفوظ، بس الإشارة تضعف', '✅ Distortionless: R/L = G/C → shape kept, signal only weakens')
+      : L('⚠️ فقّاد عام: R/L ≠ G/C ← الشكل يتشوّه', '⚠️ General lossy line: R/L ≠ G/C → the shape distorts');
+    [pulse, ach, uch].forEach(c => c && c.drawDyn());
+    $$('.seg button', lab).forEach(b => b.classList.toggle('on', b.dataset.p === S.R + ',' + S.G));
+  }
+  ['R', 'G', 'd'].forEach(k => rin(k).addEventListener('input', () => { S[k] = +rin(k).value; out(); }));
+  $$('.seg button', lab).forEach(b => b.addEventListener('click', () => {
+    const [r, g] = b.dataset.p.split(',').map(Number); S.R = r; S.G = g; rin('R').value = r; rin('G').value = g; out();
+  }));
+  out();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
