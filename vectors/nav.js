@@ -15,7 +15,8 @@ const lectures = [
   { name: "ملخص المحاضرة 12", url: "lecture12.html" },
   { name: "Exercise 2", url: "exercise2.html" },
   { name: "حل الميد 1", url: "midterm1.html" },
-  { name: "Tutorial 3", url: "tutorial3.html" }
+  { name: "Tutorial 3", url: "tutorial3.html" },
+  { name: "Tutorial 4", url: "tutorial4.html" }
 ];
 
 function renderNavigation() {

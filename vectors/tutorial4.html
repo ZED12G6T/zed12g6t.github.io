@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-ar-only data-topic="Tutorial 4" data-title-en="Tutorial 4 - Fourier Series, Line Integrals, Green's Theorem">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل Tutorial 4 - Applied Vector Calculus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">تمارين · المحاضرات 10 و 11 و 12</p>
+  <h1><span>حل Tutorial 4 <span class="ltr">Fourier · Green</span></span> <span class="h1-math ltr">$\oint_C P\,dx + Q\,dy$</span></h1>
+  <p class="lead">حل أسئلة السبورة بنفس طريقة الدكتور وخطواته: س1 متسلسلة فورير لدالة فردية، س3 تكامل خطي على مسار، وسؤال قرين على المنطقة بين $y = x^2$ و $y = x$. جرّب تحل أول، وبعدين قارن.</p>
+  <div class="xyz-bar">
+    <span class="x">س1 فورير</span><span class="y">س3 تكامل خطي</span><span class="z">سؤال قرين</span>
+    <small>← س2 مو موجود في الصور</small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title">⚡ الأجوبة النهائية</div>
+    <ol>
+      <li>س1: الدالة فردية، فـ $a_0 = a_n = 0$ و $b_n = \tfrac{28}{n\pi}$ للفردي، والمتسلسلة $\tfrac{28}{\pi}\big[\sin x + \tfrac13\sin 3x + \cdots\big]$</li>
+      <li>س3: نعوّض $x = 3t,\ y = 3t^2$ فيصير $\int_0^1 (108t^3 + 270t^5)\,dt$ والجواب $27 + 45 = 72$</li>
+      <li>قرين: $Q_x - P_y = 5y^2$، نكامل على المنطقة بين $y = x^2$ و $y = x$ والجواب $\tfrac{5}{28}$</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= س1 ================= -->
+<section class="card" id="q1" data-num="1" data-nav="س1|Q1">
+  <div class="ex-head"><span class="ex-badge">س1</span><h2>متسلسلة فورير لدالة الدرجة</h2></div>
+  <div class="tags"><span class="tag">Fourier series</span><span class="tag">Odd function</span><span class="tag"><a href="lecture12.html">المحاضرة 12</a></span></div>
+  <p class="ltr" style="text-align:left">Find the Fourier series of the function</p>
+  <div class="m big">\[ f(x) = \begin{cases} 7, & 0 < x < \pi \\ -7, & -\pi < x < 0 \end{cases} \]</div>
+  <p>والدورة $p = 2\pi$.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 340 200" role="img" aria-label="رسم الدالة: تساوي 7 من 0 إلى باي، وتساوي سالب 7 من سالب باي إلى 0، ومعها مجموع أول أربع حدود من المتسلسلة" style="max-width:360px">
+    <path class="ax" style="stroke-width:2" d="M20 100 H325 M170 190 V12"/><text class="lbl" x="328" y="105">x</text><text class="lbl" x="166" y="9">y</text>
+    <path class="ax" d="M50 96 V104 M290 96 V104"/><text class="tick" x="50" y="118" text-anchor="middle">−π</text><text class="tick" x="290" y="92" text-anchor="middle">π</text>
+    <path class="ax" d="M166 40 H174 M166 160 H174"/><text class="tick" x="162" y="44" text-anchor="end">7</text><text class="tick" x="178" y="164">−7</text>
+    <path class="sk dash" style="--c:var(--ink-3);stroke-width:2" d="M20 40 H50 M290 160 H325"/>
+    <path class="sk" style="--c:var(--cz);stroke-width:2;opacity:.75" d="M50.0 100.0 L51.6 112.7 L53.2 125.0 L54.8 136.3 L56.4 146.4 L58.0 154.9 L59.6 161.7 L61.2 166.6 L62.8 169.6 L64.4 171.0 L66.0 170.8 L67.6 169.4 L69.2 167.2 L70.8 164.4 L72.4 161.5 L74.0 158.7 L75.6 156.4 L77.2 154.7 L78.8 153.7 L80.4 153.5 L82.0 154.1 L83.6 155.2 L85.2 156.8 L86.8 158.7 L88.4 160.6 L90.0 162.4 L91.6 163.8 L93.2 164.7 L94.8 165.1 L96.4 164.9 L98.0 164.1 L99.6 162.9 L101.2 161.4 L102.8 159.8 L104.4 158.2 L106.0 156.9 L107.6 155.9 L109.2 155.4 L110.8 155.4 L112.4 155.9 L114.0 156.9 L115.6 158.2 L117.2 159.8 L118.8 161.4 L120.4 162.9 L122.0 164.1 L123.6 164.9 L125.2 165.1 L126.8 164.7 L128.4 163.8 L130.0 162.4 L131.6 160.6 L133.2 158.7 L134.8 156.8 L136.4 155.2 L138.0 154.1 L139.6 153.5 L141.2 153.7 L142.8 154.7 L144.4 156.4 L146.0 158.7 L147.6 161.5 L149.2 164.4 L150.8 167.2 L152.4 169.4 L154.0 170.8 L155.6 171.0 L157.2 169.6 L158.8 166.6 L160.4 161.7 L162.0 154.9 L163.6 146.4 L165.2 136.3 L166.8 125.0 L168.4 112.7 L170.0 100.0 L171.6 87.3 L173.2 75.0 L174.8 63.7 L176.4 53.6 L178.0 45.1 L179.6 38.3 L181.2 33.4 L182.8 30.4 L184.4 29.0 L186.0 29.2 L187.6 30.6 L189.2 32.8 L190.8 35.6 L192.4 38.5 L194.0 41.3 L195.6 43.6 L197.2 45.3 L198.8 46.3 L200.4 46.5 L202.0 45.9 L203.6 44.8 L205.2 43.2 L206.8 41.3 L208.4 39.4 L210.0 37.6 L211.6 36.2 L213.2 35.3 L214.8 34.9 L216.4 35.1 L218.0 35.9 L219.6 37.1 L221.2 38.6 L222.8 40.2 L224.4 41.8 L226.0 43.1 L227.6 44.1 L229.2 44.6 L230.8 44.6 L232.4 44.1 L234.0 43.1 L235.6 41.8 L237.2 40.2 L238.8 38.6 L240.4 37.1 L242.0 35.9 L243.6 35.1 L245.2 34.9 L246.8 35.3 L248.4 36.2 L250.0 37.6 L251.6 39.4 L253.2 41.3 L254.8 43.2 L256.4 44.8 L258.0 45.9 L259.6 46.5 L261.2 46.3 L262.8 45.3 L264.4 43.6 L266.0 41.3 L267.6 38.5 L269.2 35.6 L270.8 32.8 L272.4 30.6 L274.0 29.2 L275.6 29.0 L277.2 30.4 L278.8 33.4 L280.4 38.3 L282.0 45.1 L283.6 53.6 L285.2 63.7 L286.8 75.0 L288.4 87.3 L290.0 100.0"/>
+    <path class="sk" style="--c:var(--cx);stroke-width:4.5" d="M50 160 H170 M170 40 H290"/>
+    <circle cx="170" cy="160" r="4.5" style="fill:var(--bg,#fff);stroke:var(--cx);stroke-width:2"/><circle cx="170" cy="40" r="4.5" style="fill:var(--bg,#fff);stroke:var(--cx);stroke-width:2"/>
+    </svg>
+    <figcaption>الأزرق هو $f(x)$: فوق $7$ يمين الصفر، وتحت $-7$ يساره. البرتقالي مجموع أول أربع حدود من الجواب، يقرب من الدرجة كل ما زدنا حدود.</figcaption>
+  </figure>
+  <div class="callout key"><strong>🔑 طريقة الدكتور:</strong> اكتب القوانين ← ارسم الدالة ← شوف فردية أو زوجية ← احذف اللي يطلع صفر ← احسب الباقي ← عوّض $\cos n\pi$ ← اكتب المتسلسلة.</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اكتب القوانين (الدورة $2\pi$)</h4>
+      <div class="m">\[ \begin{aligned} f(x) = a_0 + \sum_{n=1}^{\infty}\big(&a_n\cos nx \\ &+ b_n\sin nx\big) \end{aligned} \]</div>
+      <div class="m">\[ \begin{aligned} a_0 &= \tfrac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \\ a_n &= \tfrac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx \\ b_n &= \tfrac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>هل الدالة فردية؟</h4>
+      <p class="why">من الرسم: الجزء اللي يسار الصفر نسخة مقلوبة من اللي يمينه. الدكتور كتبها هكذا:</p>
+      <div class="m">\[ f(-x) = -f(x) \ \Rightarrow\ \text{odd function} \]</div>
+      <p class="why">مثلاً $f(-1) = -7$ و $f(1) = 7$. الدالة الفردية مساحتها فوق تلغي مساحتها تحت.</p>
+    </li>
+    <li class="step">
+      <h4>احذف $a_0$ و $a_n$</h4>
+      <div class="m">\[ \therefore\ a_0 = 0,\ \ a_n = 0 \]</div>
+      <p class="why">فردية × $\cos$ (زوجية) = فردية، وتكاملها من $-\pi$ إلى $\pi$ صفر. يبقى لنا $b_n$ بس.</p>
+    </li>
+    <li class="step">
+      <h4>قسّم تكامل $b_n$ على الجزئين</h4>
+      <div class="m">\[ \begin{aligned} b_n &= \tfrac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx \\ &= \tfrac{1}{\pi}\Big[\int_{-\pi}^{0} -7\sin nx\,dx \\ &\qquad + \int_{0}^{\pi} 7\sin nx\,dx\Big] \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>كامل: $\int \sin nx\,dx = -\tfrac1n\cos nx$</h4>
+      <div class="m">\[ b_n = \tfrac{1}{\pi}\Big[\tfrac{7}{n}\cos nx\Big|_{-\pi}^{0} - \tfrac{7}{n}\cos nx\Big|_{0}^{\pi}\Big] \]</div>
+      <p class="why">في الجزء الأول: $-7 \times \big(-\tfrac1n\big) = +\tfrac7n$.</p>
+    </li>
+    <li class="step">
+      <h4>عوّض الحدود</h4>
+      <div class="m">\[ \begin{aligned} b_n = \tfrac{7}{n\pi}\big[&\cos 0 - \cos n\pi \\ &- \cos n\pi + \cos 0\big] \end{aligned} \]</div>
+      <p class="why">$\cos(-n\pi) = \cos n\pi$ لأن $\cos$ زوجية. و $\cos 0 = 1$.</p>
+      <div class="m">\[ \begin{aligned} b_n &= \tfrac{7}{n\pi}\big[2 - 2\cos n\pi\big] \\ &= \tfrac{14}{n\pi}\big[1 - \cos n\pi\big] \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>قيمة $\cos n\pi$</h4>
+      <div class="m">\[ \cos n\pi = \begin{cases} 1, & n\ \text{even} \\ -1, & n\ \text{odd} \end{cases} \]</div>
+      <div class="m">\[ 1 - \cos n\pi = \begin{cases} 0, & n\ \text{even} \\ 2, & n\ \text{odd} \end{cases} \]</div>
+      <p class="why">يعني $\cos n\pi = (-1)^n$. الزوجي يطلع صفر، والفردي يطلع $2$.</p>
+    </li>
+    <li class="step">
+      <h4>$b_n$ النهائي</h4>
+      <div class="m">\[ \begin{gathered} \therefore\ b_n = \tfrac{14}{n\pi}\cdot 2 = \tfrac{28}{n\pi} \\ n = 1, 3, 5, 7, \dots \end{gathered} \]</div>
+      <div class="m">\[ b_1 = \tfrac{28}{\pi},\ \ b_3 = \tfrac{28}{3\pi},\ \ b_5 = \tfrac{28}{5\pi} \]</div>
+    </li>
+    <li class="step final">
+      <h4>اكتب المتسلسلة</h4>
+      <div class="m">\[ \begin{aligned} f(x) = \tfrac{28}{\pi}\Big[&\sin x \\ &+ \tfrac13\sin 3x \\ &+ \tfrac15\sin 5x + \cdots\Big] \end{aligned} \]</div>
+      <div class="result">$b_n = \tfrac{28}{n\pi}$ للفردي</div>
+      <p class="sanity">تحقق عند $x = \tfrac{\pi}{2}$: القوس يصير $1 - \tfrac13 + \tfrac15 - \cdots = \tfrac{\pi}{4}$، فالمجموع $\tfrac{28}{\pi}\cdot\tfrac{\pi}{4} = 7$ ✓</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= س2 ================= -->
+<section class="card" id="q2" data-num="2" data-nav="س2|Q2">
+  <h2>س2</h2>
+  <div class="callout warn"><strong>📸 س2 مو موجود في الصور.</strong> السبورة فيها س1 و س3 وسؤال قرين بس. إذا عندك صورة س2 أرسلها وأضيفها هنا.</div>
+</section>
+
+<!-- ================= س3 ================= -->
+<section class="card" id="q3" data-num="3" data-nav="س3|Q3">
+  <div class="ex-head"><span class="ex-badge">س3</span><h2>تكامل خطي على مسار معطى بـ $t$</h2></div>
+  <div class="tags"><span class="tag">Line integral</span><span class="tag">Parametric path</span><span class="tag"><a href="lecture10.html">المحاضرة 10</a></span></div>
+  <p class="ltr" style="text-align:left">Evaluate</p>
+  <div class="m big">\[ \int_C 4xy\,dx + 5y^2\,dy \]</div>
+  <div class="m">\[ \text{where } C:\ x = 3t,\ y = 3t^2,\ 0 \le t \le 1 \]</div>
+  <div class="callout key"><strong>🔑 الطريقة:</strong> اشتق $x$ و $y$ عشان تطلع $dx$ و $dy$، عوّض كل شي بدلالة $t$، وكامل من $0$ إلى $1$.</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="y">P = 4xy</span><span class="y">Q = 5y²</span><span class="x">x = 3t, y = 3t²</span><span class="z">t: 0 → 1</span></div>
+    </li>
+    <li class="step">
+      <h4>جهّز $dx$ و $dy$</h4>
+      <div class="m">\[ \begin{gathered} \tfrac{dx}{dt} = 3 \ \rightarrow\ dx = 3\,dt \\ \tfrac{dy}{dt} = 6t \ \rightarrow\ dy = 6t\,dt \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض كل شي بدلالة $t$</h4>
+      <div class="m">\[ \begin{aligned} \int_C &= \int_0^1 4(3t)(3t^2)\,3\,dt \\ &\quad + 5(3t^2)^2\,6t\,dt \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>بسّط كل جزء لحاله</h4>
+      <div class="m">\[ \begin{aligned} 4(3t)(3t^2)(3) &= 108\,t^3 \\ 5(9t^4)(6t) &= 270\,t^5 \end{aligned} \]</div>
+      <p class="why">⚠ $(3t^2)^2 = 9t^4$ مو $3t^4$: المربع يدخل على الـ $3$ بعد. والدكتور كتب $30 \times 9 = 270$.</p>
+    </li>
+    <li class="step">
+      <h4>كامل</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^1 \big(108\,t^3 + 270\,t^5\big)\,dt \\ &= \Big[\tfrac{108}{4}t^4 + \tfrac{270}{6}t^6\Big]_0^1 \\ &= \tfrac{108}{4} + \tfrac{270}{6} \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>اجمع الكسرين (مثل السبورة)</h4>
+      <div class="m">\[ \begin{aligned} \tfrac{108}{4} + \tfrac{270}{6} &= \tfrac{3 \times 108 + 2 \times 270}{12} \\ &= \tfrac{324 + 540}{12} = \tfrac{864}{12} \end{aligned} \]</div>
+      <p class="why">أو أسهل: $\tfrac{108}{4} = 27$ و $\tfrac{270}{6} = 45$.</p>
+    </li>
+    <li class="step final"><div class="result">$72$</div><p class="sanity">$27 + 45 = 72$ ✓</p></li>
+  </ol>
+</section>
+
+<!-- ================= قرين ================= -->
+<section class="card" id="green" data-num="G" data-nav="قرين|Green">
+  <div class="ex-head"><span class="ex-badge">قرين</span><h2>نظرية قرين على المنطقة بين منحنيين</h2></div>
+  <div class="tags"><span class="tag">Green's theorem</span><span class="tag">Type I region</span><span class="tag"><a href="lecture11.html">المحاضرة 11</a></span></div>
+  <div class="m big">\[ \oint_C (x^2 - y^3)\,dx + 2xy^2\,dy \]</div>
+  <p>حيث $C$ حدود المنطقة $R$ بين $y = x^2$ و $y = x$.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 340 300" role="img" aria-label="المنطقة بين الخط y تساوي x من فوق والقطع المكافئ y تساوي x تربيع من تحت، من x صفر إلى x واحد، ومعها شريحة عمودية" style="max-width:340px">
+    <path class="ax" style="stroke-width:2" d="M30 270 H325 M60 292 V10"/><text class="lbl" x="328" y="275">x</text><text class="lbl" x="56" y="7">y</text>
+    <path class="ax" d="M300 266 V274"/><text class="tick" x="300" y="288" text-anchor="middle">1</text>
+    <path class="ax" d="M56 30 H64"/><text class="tick" x="52" y="34" text-anchor="end">1</text>
+    <path class="fi" style="--c:var(--cz);opacity:.16" d="M60 270 L300 30 L288 53 L276 76 L264 97 L252 116 L240 135 L228 152 L216 169 L204 184 L192 197 L180 210 L168 221 L156 232 L144 241 L132 248 L120 255 L108 260 L96 265 L84 268 L72 269 Z"/>
+    <path class="sk" style="--c:var(--cx);stroke-width:4.5" d="M60 270 L300 30"/>
+    <path class="sk" style="--c:var(--cy);stroke-width:4.5" d="M60 270 L72 269 L84 268 L96 265 L108 260 L120 255 L132 248 L144 241 L156 232 L168 221 L180 210 L192 197 L204 184 L216 169 L228 152 L240 135 L252 116 L264 97 L276 76 L288 53 L300 30"/>
+    <path class="sk" style="--c:var(--cz);stroke-width:3" d="M204 182 V128"/>
+    <path class="fi" style="--c:var(--cz)" d="M204 124 l-5 9 h10z"/>
+    <circle cx="60" cy="270" r="5.5" class="fi" style="--c:var(--ink)"/><circle cx="300" cy="30" r="5.5" class="fi" style="--c:var(--ink)"/>
+    <text class="lbl" x="66" y="262">(0,0)</text><text class="lbl" x="250" y="22">(1,1)</text>
+    <text class="lbl" x="120" y="166" style="fill:var(--cx);font-size:14px">y = x</text>
+    <text class="lbl" x="228" y="206" style="fill:var(--cy);font-size:14px">y = x²</text>
+    <text class="lbl" x="214" y="160" style="fill:var(--cz);font-size:18px">R</text>
+    </svg>
+    <figcaption>المنطقة $R$ بين الخط (الأزرق، فوق) والقطع المكافئ (الأخضر، تحت). الشريحة العمودية تبدأ من $y = x^2$ وتوقف عند $y = x$.</figcaption>
+  </figure>
+  <div class="callout key"><strong>🔑 نظرية قرين:</strong>
+    <div class="m">\[ \oint_C P\,dx + Q\,dy = \iint_R \Big(\tfrac{\partial Q}{\partial x} - \tfrac{\partial P}{\partial y}\Big)\,dA \]</div>
+  </div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>حدد $P$ و $Q$</h4>
+      <div class="map"><span class="y">P = x² − y³</span><span class="y">Q = 2xy²</span></div>
+    </li>
+    <li class="step">
+      <h4>اشتق (متقاطع)</h4>
+      <div class="m">\[ \begin{gathered} P = x^2 - y^3 \ \Rightarrow\ \tfrac{\partial P}{\partial y} = -3y^2 \\ Q = 2xy^2 \ \Rightarrow\ \tfrac{\partial Q}{\partial x} = 2y^2 \end{gathered} \]</div>
+      <p class="why">$\partial P/\partial y$: الـ $x^2$ ثابت فيصير صفر. $\partial Q/\partial x$: الـ $y^2$ ثابت.</p>
+    </li>
+    <li class="step">
+      <h4>الفرق داخل التكامل</h4>
+      <div class="m">\[ \begin{aligned} \tfrac{\partial Q}{\partial x} - \tfrac{\partial P}{\partial y} &= 2y^2 - (-3y^2) \\ &= 2y^2 + 3y^2 = 5y^2 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>نقاط التقاطع</h4>
+      <div class="m">\[ \begin{gathered} y = x^2 \ \text{and}\ y = x \\ \Rightarrow x^2 = x \Rightarrow x^2 - x = 0 \\ x(x - 1) = 0 \Rightarrow x = 0,\ x = 1 \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>حدود المنطقة ($dA = dy\,dx$)</h4>
+      <p class="why">بين $0$ و $1$ الخط فوق: جرّب $x = \tfrac12$، الخط يعطي $\tfrac12$ والقطع يعطي $\tfrac14$.</p>
+      <div class="m">\[ R:\ 0 \le x \le 1,\quad x^2 \le y \le x \]</div>
+    </li>
+    <li class="step">
+      <h4>اكتب التكامل الثنائي</h4>
+      <div class="m">\[ \begin{aligned} \oint_C &= \int_0^1\!\!\int_{x^2}^{x} (2y^2 + 3y^2)\,dy\,dx \\ &= 5\int_0^1\!\!\int_{x^2}^{x} y^2\,dy\,dx \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل الداخلي (على $y$)</h4>
+      <div class="m">\[ \begin{aligned} \int_{x^2}^{x} y^2\,dy &= \Big[\tfrac{y^3}{3}\Big]_{x^2}^{x} \\ &= \tfrac13\big(x^3 - x^6\big) \end{aligned} \]</div>
+      <p class="why">$(x^2)^3 = x^6$.</p>
+    </li>
+    <li class="step">
+      <h4>التكامل الخارجي (على $x$)</h4>
+      <div class="m">\[ \begin{aligned} &\tfrac53\int_0^1 \big(x^3 - x^6\big)\,dx \\ &= \tfrac53\Big[\tfrac{x^4}{4} - \tfrac{x^7}{7}\Big]_0^1 \\ &= \tfrac53\Big[\tfrac14 - \tfrac17\Big] \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>بسّط (مثل زاوية السبورة)</h4>
+      <div class="m">\[ \begin{aligned} \tfrac14 - \tfrac17 &= \tfrac{7 - 4}{28} = \tfrac{3}{28} \\ \tfrac53 \cdot \tfrac{3}{28} &= \tfrac{5}{28} \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac{5}{28}$</div><p class="sanity">موجب ومنطقي: $5y^2 \ge 0$ والمنطقة مساحتها $\tfrac16$ صغيرة.</p></li>
+  </ol>
+  <div class="callout warn"><strong>⚠ انتبه للإشارة:</strong> القانون فيه <b>ناقص</b>: $\tfrac{\partial Q}{\partial x} - \tfrac{\partial P}{\partial y}$. والـ $\partial P/\partial y$ هنا سالبة، فالناقص في السالب صار $+3y^2$.</div>
+</section>
+
+<!-- ================= إضافي ================= -->
+<section class="card" id="extra" data-num="+" data-nav="إضافي|Extra">
+  <div class="ex-head"><span class="ex-badge">إضافي</span><h2>المسألة اللي على طرف السبورة</h2></div>
+  <div class="m big">\[ \int_C (x^2 - y)\,dx + (y^2 + x)\,dy \]</div>
+  <div class="m">\[ C:\ x = t,\ y = t + 1,\ 0 \le t \le 1 \]</div>
+  <div class="callout good"><strong>💡 هذي نفسها س1 (أ) في <a href="tutorial3.html#q1">Tutorial 3</a></strong>، والجواب $\tfrac53$. الحل مختصر:</div>
+  <ol class="solve">
+    <li class="step"><h4>$dx$ و $dy$</h4><div class="m">\[ dx = dt \qquad dy = dt \]</div></li>
+    <li class="step"><h4>عوّض</h4><div class="m">\[ \begin{aligned} P &= t^2 - t - 1 \\ Q &= (t + 1)^2 + t = t^2 + 3t + 1 \end{aligned} \]</div></li>
+    <li class="step"><h4>اجمع وكامل</h4><div class="m">\[ \begin{aligned} \int_0^1 (2t^2 + 2t)\,dt &= \tfrac23 + 1 \\ &= \tfrac53 \end{aligned} \]</div></li>
+    <li class="step final"><div class="result">$\tfrac53$</div></li>
+  </ol>
+</section>
+
+<!-- ================= جرّب ================= -->
+<section class="card" id="practice" data-num="✏" data-nav="✏ جرّب|✏ Try">
+  <h2>دورك: نفس الأفكار بأرقام ثانية</h2><p class="sub">اكتب الكسر هكذا: 2/3، و π هكذا: pi</p>
+
+  <div class="prob">
+    <div class="prob-top"><b>تمرين أ</b><span class="lvl">مثل س1</span></div>
+    <p>$f(x) = 3$ على $0 < x < \pi$ و $f(x) = -3$ على $-\pi < x < 0$. كم $b_1$؟</p>
+    <div class="check" data-answer="12/pi"></div>
+    <details class="hint"><p>نفس س1 بس بدّل $7$ بـ $3$: $b_n = \tfrac{6}{n\pi}(1 - \cos n\pi)$.</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4>فردية</h4><div class="m">\[ a_0 = a_n = 0 \]</div></li>
+      <li class="step"><h4>$b_n$</h4><div class="m">\[ \begin{aligned} b_n &= \tfrac{6}{n\pi}(1 - \cos n\pi) \\ &= \tfrac{12}{n\pi}\ \ (n\ \text{odd}) \end{aligned} \]</div></li>
+      <li class="step final"><div class="result">$b_1 = \tfrac{12}{\pi}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b>تمرين ب</b><span class="lvl">مثل س3</span></div>
+    <p>احسب على $C:\ x = t,\ y = t^2,\ 0 \le t \le 1$:</p>
+    <div class="m">\[ \int_C 2xy\,dx + y^2\,dy \]</div>
+    <div class="check" data-answer="5/6"></div>
+    <details class="hint"><p>$dx = dt$ و $dy = 2t\,dt$.</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4>عوّض</h4><div class="m">\[ \begin{aligned} &\int_0^1 2t \cdot t^2\,dt + t^4 \cdot 2t\,dt \\ &= \int_0^1 (2t^3 + 2t^5)\,dt \end{aligned} \]</div></li>
+      <li class="step"><h4>كامل</h4><div class="m">\[ \tfrac12 + \tfrac13 = \tfrac56 \]</div></li>
+      <li class="step final"><div class="result">$\tfrac56$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b>تمرين ج</b><span class="lvl">مثل قرين</span></div>
+    <p>بنظرية قرين، على نفس المنطقة بين $y = x^2$ و $y = x$:</p>
+    <div class="m">\[ \oint_C (x - y^2)\,dx + 2xy\,dy \]</div>
+    <div class="check" data-answer="4/15"></div>
+    <details class="hint"><p>$\partial Q/\partial x = 2y$ و $\partial P/\partial y = -2y$، فالفرق $4y$.</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step"><h4>الفرق</h4><div class="m">\[ 2y - (-2y) = 4y \]</div></li>
+      <li class="step"><h4>الداخلي</h4><div class="m">\[ \int_{x^2}^{x} 4y\,dy = 2(x^2 - x^4) \]</div></li>
+      <li class="step"><h4>الخارجي</h4><div class="m">\[ 2\Big(\tfrac13 - \tfrac15\Big) = \tfrac{4}{15} \]</div></li>
+      <li class="step final"><div class="result">$\tfrac{4}{15}$</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= أخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠" data-nav="⚠ أخطاء|⚠ Mistakes">
+  <h2>أخطاء شائعة في هالتمرين</h2><p class="sub">كل خطأ جنبه التصحيح</p>
+  <div class="mk"><div class="mk-title">إشارة قانون قرين</div>
+    <div class="pair"><div class="no"><div class="mm">$Q_x + P_y = -y^2$</div>جمعت بدل ما تطرح.</div><div class="yes"><div class="mm">$Q_x - P_y = 5y^2$</div>دايماً ناقص.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">مين فوق ومين تحت</div>
+    <div class="pair"><div class="no"><div class="mm">$\int_x^{x^2}$</div>حطيت $x^2$ فوق.</div><div class="yes"><div class="mm">$\int_{x^2}^{x}$</div>بين $0$ و $1$: $x > x^2$.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">تربيع $3t^2$</div>
+    <div class="pair"><div class="no"><div class="mm">$(3t^2)^2 = 3t^4$</div>نسيت تربّع الـ $3$.</div><div class="yes"><div class="mm">$(3t^2)^2 = 9t^4$</div>كل شي داخل القوس يتربّع.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">نسيان $dy = 6t\,dt$</div>
+    <div class="pair"><div class="no"><div class="mm">$dy = dt$</div>ما اشتقيت $y$.</div><div class="yes"><div class="mm">$dy = 6t\,dt$</div>اشتق $3t^2$ أول.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">قيمة $\cos n\pi$</div>
+    <div class="pair"><div class="no"><div class="mm">$\cos n\pi = 0$</div>خلطت مع $\sin n\pi$.</div><div class="yes"><div class="mm">$\cos n\pi = (-1)^n$</div>و $\sin n\pi = 0$.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">إشارة تكامل $\sin$</div>
+    <div class="pair"><div class="no"><div class="mm">$\int \sin nx = \tfrac1n\cos nx$</div>نسيت السالب.</div><div class="yes"><div class="mm">$-\tfrac1n\cos nx$</div>مشتقة $\cos$ سالبة.</div></div>
+  </div>
+</section>
+
+<!-- ================= اختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2>اختبر نفسك</h2><p class="sub">اضغط على الجواب اللي تشوفه صح</p>
+  <div class="quiz">
+    <div class="q" data-answer="2">
+      <p>إذا الدالة فردية، أي معاملات فورير تبقى؟</p>
+      <button>$a_0$ و $a_n$</button><button>$b_n$ بس</button><button>$a_n$ بس</button><button>كلهم</button>
+      <p class="q-why">فردية × $\cos$ = فردية وتكاملها صفر، فيبقى $b_n$ (جيبات).</p>
+    </div>
+    <div class="q" data-answer="4">
+      <p>كم $1 - \cos n\pi$ لما $n$ فردي؟</p>
+      <button>$0$</button><button>$1$</button><button>$-2$</button><button>$2$</button>
+      <p class="q-why">$\cos n\pi = -1$ للفردي، فـ $1 - (-1) = 2$.</p>
+    </div>
+    <div class="q" data-answer="1">
+      <p>في نظرية قرين، داخل التكامل الثنائي:</p>
+      <button>$\partial Q/\partial x - \partial P/\partial y$</button><button>$\partial P/\partial x - \partial Q/\partial y$</button><button>$\partial Q/\partial x + \partial P/\partial y$</button><button>$\partial P/\partial y - \partial Q/\partial x$</button>
+      <p class="q-why">$Q$ على $x$ ناقص $P$ على $y$.</p>
+    </div>
+    <div class="q" data-answer="3">
+      <p>إذا $y = 3t^2$، كم $dy$؟</p>
+      <button>$3t\,dt$</button><button>$3\,dt$</button><button>$6t\,dt$</button><button>$9t^4\,dt$</button>
+      <p class="q-why">مشتقة $3t^2$ هي $6t$.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= بطاقات ================= -->
+<section class="card" id="cards" data-num="🃏" data-nav="🃏 بطاقات|🃏 Cards">
+  <h2>اللي لازم تحفظه</h2><p class="sub">اضغط على البطاقة تنقلب</p>
+  <div class="cards">
+    <div class="flash"><div>دالة فردية في فورير؟</div><div>$a_0 = a_n = 0$، احسب $b_n$ بس.</div></div>
+    <div class="flash"><div>$\cos n\pi$ ؟</div><div>$(-1)^n$: زوجي $1$، فردي $-1$.</div></div>
+    <div class="flash"><div>$\int \sin nx\,dx$ ؟</div><div>$-\tfrac1n\cos nx$</div></div>
+    <div class="flash"><div>تكامل خطي على مسار بـ $t$؟</div><div>$dx = x'\,dt$ و $dy = y'\,dt$، عوّض وكامل على $t$.</div></div>
+    <div class="flash"><div>نظرية قرين؟</div><div>$\oint_C P\,dx + Q\,dy = \iint_R (Q_x - P_y)\,dA$</div></div>
+    <div class="flash"><div>منطقة بين منحنيين؟</div><div>ساوِهم تطلع نقاط التقاطع، وجرّب نقطة بالنص تعرف مين فوق.</div></div>
+  </div>
+</section>
+
+</main>
+<script src="nav.js"></script>
+</body>
+</html>
