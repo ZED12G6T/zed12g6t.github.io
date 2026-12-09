@@ -13,10 +13,12 @@ const lectures = [
   { name: "ملخص المحاضرة 10", url: "lecture10.html" },
   { name: "ملخص المحاضرة 11", url: "lecture11.html" },
   { name: "ملخص المحاضرة 12", url: "lecture12.html" },
-  { name: "Exercise 2", url: "exercise2.html" },
-  { name: "حل الميد 1", url: "midterm1.html" },
+  { name: "Tutorial 2", url: "tutorial2.html" },
   { name: "Tutorial 3", url: "tutorial3.html" },
-  { name: "Tutorial 4", url: "tutorial4.html" }
+  { name: "Tutorial 4", url: "tutorial4.html" },
+  { name: "واجب Exercise 2", url: "exercise2.html" },
+  { name: "واجب Exercise 3", url: "exercise3.html" },
+  { name: "حل الميد 1", url: "midterm1.html" }
 ];
 
 function renderNavigation() {

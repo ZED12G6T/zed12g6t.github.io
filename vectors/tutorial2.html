@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-ar-only data-topic="Tutorial 2" data-title-en="Tutorial 2 - Double and Triple Integrals">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل Tutorial 2 - Applied Vector Calculus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">تمارين · المحاضرات 5 و 6 و 7</p>
+  <h1><span>حل Tutorial 2 <span class="ltr">Double · Triple</span></span> <span class="h1-math ltr">$\iint_R f\,dA$</span></h1>
+  <p class="lead">ست مسائل في التكامل الثنائي والثلاثي، كل خطوة في سطر لحالها. القاعدة وحدة: نحل من الداخل للخارج، والمتغير اللي مو حق التكامل نعامله كرقم ثابت.</p>
+  <div class="xyz-bar">
+    <span class="x">س1 ثنائي على مستطيل</span><span class="y">س2 حد متغير وحجم</span><span class="z">س3 ثلاثي</span>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title">⚡ الأجوبة النهائية</div>
+    <ol>
+      <li>س1: (أ) $9$ &nbsp; (ب) $0$</li>
+      <li>س2: (أ) $\tfrac74$ &nbsp; (ب) $V = \tfrac{(e^2 - 1)(e^6 - 1)}{6} \approx 428.5$</li>
+      <li>س3: (أ) $66$ &nbsp; (ب) $\tfrac13$</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= س1 ================= -->
+<section class="card" id="q1" data-num="1" data-nav="س1|Q1">
+  <div class="ex-head"><span class="ex-badge">س1</span><h2>تكاملات ثنائية على مستطيل</h2></div>
+  <div class="tags"><span class="tag">Double integral</span><span class="tag">Rectangle</span><span class="tag"><a href="lecture5.html">المحاضرة 5</a></span></div>
+
+  <h3>(أ)</h3>
+  <div class="m big">\[ \int_1^2\!\!\int_0^2 (3x + xy)\,dx\,dy \]</div>
+  <p class="why">الداخلي على $x$ من $0$ إلى $2$، والخارجي على $y$ من $1$ إلى $2$.</p>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ الترتيب</h4>
+      <div class="map"><span class="x">dx أول: x من 0 إلى 2</span><span class="y">dy ثاني: y من 1 إلى 2</span></div>
+    </li>
+    <li class="step">
+      <h4>التكامل الداخلي على $x$ ($y$ ثابت)</h4>
+      <div class="m">\[ \int_0^2 (3x + xy)\,dx = \Big[\tfrac{3x^2}{2} + \tfrac{x^2 y}{2}\Big]_0^2 \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض $x = 2$ ثم $x = 0$</h4>
+      <div class="m">\[ \begin{aligned} &= \tfrac{3(4)}{2} + \tfrac{4y}{2} - 0 \\ &= 6 + 2y \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل الخارجي على $y$</h4>
+      <div class="m">\[ \int_1^2 (6 + 2y)\,dy = \Big[6y + y^2\Big]_1^2 \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض الحدود</h4>
+      <div class="m">\[ \begin{aligned} &= \big(12 + 4\big) - \big(6 + 1\big) \\ &= 16 - 7 \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$9$</div></li>
+  </ol>
+
+  <h3>(ب)</h3>
+  <div class="m big">\[ \int_0^{2\pi}\!\!\int_0^{\pi} \sin(2x + y)\,dy\,dx \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ الترتيب</h4>
+      <div class="map"><span class="y">dy أول: y من 0 إلى π</span><span class="x">dx ثاني: x من 0 إلى 2π</span></div>
+    </li>
+    <li class="step">
+      <h4>التكامل الداخلي على $y$</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^{\pi} \sin(2x + y)\,dy \\ &= \Big[-\cos(2x + y)\Big]_0^{\pi} \end{aligned} \]</div>
+      <p class="why">معامل $y$ هو $1$، فما نقسم على شي.</p>
+    </li>
+    <li class="step">
+      <h4>عوّض $y = \pi$ ثم $y = 0$</h4>
+      <div class="m">\[ = -\cos(2x + \pi) + \cos 2x \]</div>
+    </li>
+    <li class="step">
+      <h4>استخدم $\cos(\theta + \pi) = -\cos\theta$</h4>
+      <div class="m">\[ \begin{aligned} &= \cos 2x + \cos 2x \\ &= 2\cos 2x \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل الخارجي على $x$</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^{2\pi} 2\cos 2x\,dx \\ &= \Big[\sin 2x\Big]_0^{2\pi} \end{aligned} \]</div>
+      <p class="why">$\int \cos 2x\,dx = \tfrac12\sin 2x$، والـ $2$ اللي قدام تلغي النص.</p>
+    </li>
+    <li class="step">
+      <h4>عوّض</h4>
+      <div class="m">\[ \sin 4\pi - \sin 0 = 0 - 0 \]</div>
+    </li>
+    <li class="step final"><div class="result">$0$</div><p class="sanity">منطقي: $\cos 2x$ يكمل دورتين كاملتين، فالموجب يلغي السالب.</p></li>
+  </ol>
+</section>
+
+<!-- ================= س2 ================= -->
+<section class="card" id="q2" data-num="2" data-nav="س2|Q2">
+  <div class="ex-head"><span class="ex-badge">س2</span><h2>حد متغير + حجم تحت سطح</h2></div>
+  <div class="tags"><span class="tag">Variable limits</span><span class="tag">Volume</span><span class="tag"><a href="lecture6.html">المحاضرة 6</a></span></div>
+
+  <h3>(أ)</h3>
+  <div class="m big">\[ \int_0^1\!\!\int_0^{x} (2xy + 3)\,dy\,dx \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ الترتيب</h4>
+      <div class="map"><span class="y">dy أول: y من 0 إلى x</span><span class="x">dx ثاني: x من 0 إلى 1</span></div>
+      <p class="why">الحد الداخلي فيه $x$، فلازم نبدأ بـ $y$ (الترتيب مفروض).</p>
+    </li>
+    <li class="step">
+      <h4>التكامل الداخلي على $y$ ($x$ ثابت)</h4>
+      <div class="m">\[ \int_0^{x} (2xy + 3)\,dy = \Big[xy^2 + 3y\Big]_0^{x} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض $y = x$ ثم $y = 0$</h4>
+      <div class="m">\[ \begin{aligned} &= x \cdot x^2 + 3x - 0 \\ &= x^3 + 3x \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل الخارجي على $x$</h4>
+      <div class="m">\[ \int_0^1 (x^3 + 3x)\,dx = \Big[\tfrac{x^4}{4} + \tfrac{3x^2}{2}\Big]_0^1 \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض</h4>
+      <div class="m">\[ \tfrac14 + \tfrac32 = \tfrac14 + \tfrac64 \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac74$</div></li>
+  </ol>
+
+  <h3>(ب)</h3>
+  <p>Find the volume under $z = e^{2x + 3y}$ over $R = [0,1] \times [0,2]$.</p>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اكتب الحجم كتكامل ثنائي</h4>
+      <div class="m">\[ V = \iint_R e^{2x + 3y}\,dA \]</div>
+      <div class="map"><span class="x">x من 0 إلى 1</span><span class="y">y من 0 إلى 2</span></div>
+    </li>
+    <li class="step">
+      <h4>فك الأس: جمع الأسس = ضرب</h4>
+      <div class="m">\[ V = \int_0^1\!\!\int_0^2 e^{2x}\,e^{3y}\,dy\,dx \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل الداخلي على $y$ ($e^{2x}$ ثابت)</h4>
+      <div class="m">\[ \int_0^2 e^{2x} e^{3y}\,dy = e^{2x}\Big[\tfrac{e^{3y}}{3}\Big]_0^2 \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض</h4>
+      <div class="m">\[ \begin{aligned} &= e^{2x}\Big(\tfrac{e^6}{3} - \tfrac{e^0}{3}\Big) \\ &= e^{2x}\cdot\tfrac{e^6 - 1}{3} \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل الخارجي على $x$</h4>
+      <div class="m">\[ \begin{aligned} V &= \tfrac{e^6 - 1}{3}\int_0^1 e^{2x}\,dx \\ &= \tfrac{e^6 - 1}{3}\Big[\tfrac{e^{2x}}{2}\Big]_0^1 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض</h4>
+      <div class="m">\[ \begin{aligned} V &= \tfrac{e^6 - 1}{3}\cdot\tfrac{e^2 - 1}{2} \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$V = \tfrac{(e^2 - 1)(e^6 - 1)}{6} \approx 428.5$</div><p class="sanity">$e^2 - 1 \approx 6.389$ و $e^6 - 1 \approx 402.43$، والضرب على $6$ يعطي $428.5$ ✓</p></li>
+  </ol>
+</section>
+
+<!-- ================= س3 ================= -->
+<section class="card" id="q3" data-num="3" data-nav="س3|Q3">
+  <div class="ex-head"><span class="ex-badge">س3</span><h2>تكاملات ثلاثية</h2></div>
+  <div class="tags"><span class="tag">Triple integral</span><span class="tag"><a href="lecture7.html">المحاضرة 7</a></span></div>
+  <div class="callout key"><strong>🔑 القاعدة:</strong> نحل من الداخل للخارج. أقرب $d$ للدالة يمشي مع أقرب حدود للتكامل.</div>
+
+  <h3>(أ)</h3>
+  <div class="m big">\[ \int_0^3\!\!\int_0^2\!\!\int_0^1 (2x + y + 3z^2)\,dx\,dy\,dz \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ الترتيب</h4>
+      <div class="map"><span class="x">dx: 0 → 1</span><span class="y">dy: 0 → 2</span><span class="z">dz: 0 → 3</span></div>
+    </li>
+    <li class="step">
+      <h4>على $x$ ($y$ و $z$ ثوابت)</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^1 (2x + y + 3z^2)\,dx \\ &= \Big[x^2 + xy + 3z^2 x\Big]_0^1 \\ &= 1 + y + 3z^2 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>على $y$</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^2 (1 + y + 3z^2)\,dy \\ &= \Big[y + \tfrac{y^2}{2} + 3z^2 y\Big]_0^2 \\ &= 2 + 2 + 6z^2 = 4 + 6z^2 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>على $z$</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^3 (4 + 6z^2)\,dz \\ &= \Big[4z + 2z^3\Big]_0^3 \\ &= 12 + 2(27) = 12 + 54 \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$66$</div></li>
+  </ol>
+
+  <h3>(ب)</h3>
+  <div class="m big">\[ \int_0^1\!\!\int_0^2\!\!\int_0^{x - 1} (y + 1)\,dy\,dx\,dz \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ الترتيب</h4>
+      <div class="map"><span class="y">dy: 0 → x−1</span><span class="x">dx: 0 → 2</span><span class="z">dz: 0 → 1</span></div>
+    </li>
+    <li class="step">
+      <h4>على $y$</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^{x - 1} (y + 1)\,dy \\ &= \Big[\tfrac{y^2}{2} + y\Big]_0^{x - 1} \\ &= \tfrac{(x - 1)^2}{2} + (x - 1) \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>على $x$ (كامل $(x - 1)^n$ مباشرة)</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^2 \Big[\tfrac{(x - 1)^2}{2} + (x - 1)\Big]dx \\ &= \Big[\tfrac{(x - 1)^3}{6} + \tfrac{(x - 1)^2}{2}\Big]_0^2 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض $x = 2$</h4>
+      <div class="m">\[ \tfrac{1}{6} + \tfrac{1}{2} = \tfrac{2}{3} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض $x = 0$</h4>
+      <div class="m">\[ \tfrac{(-1)^3}{6} + \tfrac{(-1)^2}{2} = -\tfrac16 + \tfrac12 = \tfrac13 \]</div>
+    </li>
+    <li class="step">
+      <h4>اطرح</h4>
+      <div class="m">\[ \tfrac23 - \tfrac13 = \tfrac13 \]</div>
+    </li>
+    <li class="step">
+      <h4>على $z$ (ما فيه $z$، فهو ثابت)</h4>
+      <div class="m">\[ \int_0^1 \tfrac13\,dz = \Big[\tfrac{z}{3}\Big]_0^1 = \tfrac13 \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac13$</div></li>
+  </ol>
+</section>
+
+<!-- ================= أخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠" data-nav="⚠ أخطاء|⚠ Mistakes">
+  <h2>أخطاء شائعة</h2><p class="sub">كل خطأ جنبه التصحيح</p>
+  <div class="mk"><div class="mk-title">ترتيب التكامل</div>
+    <div class="pair"><div class="no"><div class="mm">$\int_0^1\!\int_0^x \dots\,dy\,dx$ نبدأ بـ $x$</div>الحد فيه $x$.</div><div class="yes"><div class="mm">نبدأ بـ $dy$</div>أقرب $d$ للدالة أول.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">تكامل الأسي</div>
+    <div class="pair"><div class="no"><div class="mm">$\int e^{3y}dy = e^{3y}$</div>نسيت القسمة.</div><div class="yes"><div class="mm">$\tfrac{e^{3y}}{3}$</div>اقسم على معامل $y$.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">$\cos(2x + \pi)$</div>
+    <div class="pair"><div class="no"><div class="mm">$= \cos 2x$</div></div><div class="yes"><div class="mm">$= -\cos 2x$</div>نص دورة تقلب الإشارة.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">متغير مو موجود</div>
+    <div class="pair"><div class="no"><div class="mm">$\int_0^1 \tfrac13\,dz = 0$</div></div><div class="yes"><div class="mm">$= \tfrac13 \cdot 1$</div>الثابت يضرب في طول الفترة.</div></div>
+  </div>
+</section>
+
+<!-- ================= بطاقات ================= -->
+<section class="card" id="cards" data-num="🃏" data-nav="🃏 بطاقات|🃏 Cards">
+  <h2>اللي لازم تحفظه</h2><p class="sub">اضغط على البطاقة تنقلب</p>
+  <div class="cards">
+    <div class="flash"><div>$\int e^{ax}\,dx$ ؟</div><div>$\tfrac{e^{ax}}{a}$</div></div>
+    <div class="flash"><div>$e^{2x + 3y}$ ؟</div><div>$e^{2x}\cdot e^{3y}$ (يتفكك لضرب)</div></div>
+    <div class="flash"><div>$\int \sin(ax + b)\,dx$ ؟</div><div>$-\tfrac{\cos(ax + b)}{a}$</div></div>
+    <div class="flash"><div>$\cos(\theta + \pi)$ ؟</div><div>$-\cos\theta$</div></div>
+    <div class="flash"><div>$\int (x - 1)^n\,dx$ ؟</div><div>$\tfrac{(x - 1)^{n+1}}{n + 1}$</div></div>
+    <div class="flash"><div>الحجم تحت سطح؟</div><div>$V = \iint_R f(x,y)\,dA$</div></div>
+  </div>
+</section>
+
+</main>
+<script src="nav.js"></script>
+</body>
+</html>

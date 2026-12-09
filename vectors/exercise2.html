@@ -1,229 +1,459 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-ar-only data-topic="Exercise 2" data-title-en="Exercise 2 - Change of Variables, Line Integrals">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise 2 — الحلول</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
-<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<style>
-:root{--bg:#0b1210;--panel:#111c18;--bg-inset:#0a110e;--ink-primary:#e6f5ee;--ink-secondary:#8fb0a2;--border-soft:#24382f;--trace-cos:#39ff9c;--trace-sin:#ffd23f;--accent-assess:#ff8a5c;--accent-practice:#6cb7ff;--accent-identity:#c58bff;--trace-alert:#ff5c7a}
-body.light{--bg:#f3f7f5;--panel:#fff;--bg-inset:#e9f0ed;--ink-primary:#12201a;--ink-secondary:#4a6358;--border-soft:#c6d6cd;--trace-cos:#0a9a58;--trace-sin:#b8860b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink-primary);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.9}
-#progress{position:fixed;top:0;right:0;height:3px;width:0;background:var(--trace-cos);z-index:50}
-header{display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border-soft);position:sticky;top:0;background:var(--bg);z-index:40}
-.channel-select{background:var(--bg-inset);color:var(--ink-primary);border:1px solid var(--border-soft);padding:6px 10px;border-radius:8px;font-family:inherit}
-.btn{background:var(--bg-inset);color:var(--ink-primary);border:1px solid var(--border-soft);padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit}
-.btn:hover{border-color:var(--trace-cos)}
-.btn.primary{background:var(--trace-cos);color:#04120b;border-color:var(--trace-cos);font-weight:600}
-main{max-width:900px;margin:auto;padding:0 16px 80px}
-.panel{background:var(--panel);border:1px solid var(--border-soft);border-radius:14px;padding:18px;margin:20px 0}
-.reveal{opacity:0;transform:translateY(14px);transition:.6s}.reveal.in{opacity:1;transform:none}
-.panel-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.panel-head h2{margin:0;font-size:20px}
-.num{font-family:'IBM Plex Mono',monospace;color:var(--accent-practice);font-size:22px}
-.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--bg-inset);border:1px solid var(--border-soft);padding:0 8px;border-radius:6px;color:var(--trace-sin)}
-.question-box{background:var(--bg-inset);border-right:3px solid var(--accent-assess);padding:10px 14px;border-radius:8px;margin:14px 0 8px}
-.tr{font-size:14px;color:var(--ink-secondary);margin-top:4px}
-.tr b{color:var(--accent-identity)}
-.trigger{width:100%;text-align:right;background:none;border:1px dashed var(--border-soft);color:var(--trace-cos);padding:8px 12px;border-radius:8px;cursor:pointer;font-family:inherit}
-.trigger-body{display:none;padding:10px 4px}.trigger-body.open{display:block}
-.step{font-weight:600;color:var(--trace-sin);margin:14px 0 2px}
-.math-block{direction:ltr;overflow-x:auto;position:relative;padding:4px 0}
-.copy-btn{position:absolute;top:0;left:0;font-size:11px;background:var(--bg-inset);color:var(--ink-secondary);border:1px solid var(--border-soft);border-radius:5px;cursor:pointer;z-index:2}
-.result-box{border:1px solid var(--trace-cos);background:rgba(57,255,156,.08);padding:8px 14px;border-radius:8px;margin:10px 0;direction:ltr;text-align:center}
-.note{font-size:13px;color:var(--ink-secondary)}
-#flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
-.card{min-height:120px;background:var(--bg-inset);border:1px solid var(--border-soft);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:ltr}
-.card small{color:var(--accent-identity);font-size:11px;margin-bottom:4px}
-.card.flip{border-color:var(--trace-sin)}
-.card .ar{direction:rtl;color:var(--accent-identity);font-size:13px;margin-top:4px}
-#fab{position:fixed;bottom:18px;left:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--trace-cos);color:#04120b;font-size:20px;cursor:pointer;z-index:60}
-#toc{position:fixed;top:0;left:-260px;width:250px;height:100%;background:var(--panel);border-right:1px solid var(--border-soft);padding:60px 14px;transition:.3s;z-index:55;overflow:auto}
-#toc.open{left:0}#toc a{display:block;color:var(--ink-secondary);text-decoration:none;padding:4px 0;font-size:14px}#toc a.active{color:var(--trace-cos)}
-html[lang=en] .tr{display:none}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل Exercise 2 (واجب) - Applied Vector Calculus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
-<div id="progress"></div>
-<header>
-<button class="btn" onclick="document.body.classList.toggle('light');this.textContent=document.body.classList.contains('light')?'☀️':'🌙'">🌙</button>
-<button class="btn" id="lang-btn" onclick="toggleLang()" title="Translate page">EN</button>
-<select id="lecture-select" class="channel-select" onchange="if (this.value) window.location.href = this.value;">
-    <!-- يتم توليد القائمة تلقائياً عبر nav.js — لا تكتب أي <option> هنا يدوياً -->
-</select>
-</header>
-<button id="fab" onclick="document.getElementById('toc').classList.toggle('open')">☰</button>
-<nav id="toc"></nav>
-<main>
+<main class="wrap">
 
-<section class="panel reveal" id="q1" data-t="Q1 — تكامل ثنائي" data-t-en="Q1 — Double integral">
-<div class="panel-head"><span class="num">Q1</span><span class="tag">DOUBLE</span><h2 data-en="Double integrals over a rectangle">تكاملات ثنائية على مستطيل</h2></div>
-
-<div class="question-box"><b>①</b> Evaluate $\displaystyle\int_1^2\!\!\int_0^2 (3x+xy)\,dx\,dy$
-<div class="tr"><b>الترجمة:</b> احسب التكامل؛ $x$ من 0 إلى 2 (داخلي)، و$y$ من 1 إلى 2 (خارجي).</div></div>
-<button class="trigger" onclick="tg(this)">▼ عرض الحل</button><div class="trigger-body">
-<div class="step" data-en="Step 1: Inner integral with respect to x ($y$ is constant)">الخطوة 1: التكامل الداخلي بالنسبة لـ x ($y$ ثابت)</div>
-<div class="math-block">\[\int_0^2(3x+xy)\,dx=\Big[\tfrac{3x^2}{2}+\tfrac{x^2y}{2}\Big]_{x=0}^{x=2}\]</div>
-<div class="step" data-en="Substituting the limits">التعويض بالحدود</div>
-<div class="math-block">\[=\Big(\tfrac{3(2)^2}{2}+\tfrac{(2)^2y}{2}\Big)-\Big(\tfrac{3(0)^2}{2}+\tfrac{(0)^2y}{2}\Big)=(6+2y)-0=6+2y\]</div>
-<div class="step" data-en="Step 2: Outer integral with respect to y">الخطوة 2: التكامل الخارجي بالنسبة لـ y</div>
-<div class="math-block">\[\int_1^2(6+2y)\,dy=\Big[6y+y^2\Big]_{y=1}^{y=2}\]</div>
-<div class="math-block">\[=\big(6(2)+(2)^2\big)-\big(6(1)+(1)^2\big)=16-7\]</div>
-<div class="result-box">$=9$</div></div>
-
-<div class="question-box"><b>②</b> Evaluate $\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\sin(2x+y)\,dy\,dx$
-<div class="tr"><b>الترجمة:</b> احسب؛ $y$ من 0 إلى $\pi$ (داخلي)، و$x$ من 0 إلى $2\pi$ (خارجي).</div></div>
-<button class="trigger" onclick="tg(this)">▼ عرض الحل</button><div class="trigger-body">
-<div class="step" data-en="Step 1: Inner integral with respect to y ($x$ is constant)">الخطوة 1: التكامل الداخلي بالنسبة لـ y ($x$ ثابت)</div>
-<div class="math-block">\[\int_0^{\pi}\sin(2x+y)\,dy=\Big[-\cos(2x+y)\Big]_{y=0}^{y=\pi}\]</div>
-<div class="step" data-en="Substituting the limits">التعويض بالحدود</div>
-<div class="math-block">\[=-\cos(2x+\pi)-\big(-\cos(2x+0)\big)=-\cos(2x+\pi)+\cos 2x\]</div>
-<p class="note" data-en="We use $\cos(\theta+\pi)=-\cos\theta$, so $-\cos(2x+\pi)=+\cos 2x$.">نستخدم $\cos(\theta+\pi)=-\cos\theta$ فيصير $-\cos(2x+\pi)=+\cos 2x$.</p>
-<div class="math-block">\[=\cos 2x+\cos 2x=2\cos 2x\]</div>
-<div class="step" data-en="Step 2: Outer integral with respect to x">الخطوة 2: التكامل الخارجي بالنسبة لـ x</div>
-<div class="math-block">\[\int_0^{2\pi}2\cos 2x\,dx=\Big[\sin 2x\Big]_{x=0}^{x=2\pi}=\sin(4\pi)-\sin(0)=0-0\]</div>
-<div class="result-box">$=0$</div></div>
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">واجب · المحاضرات 8 و 9 و 10</p>
+  <h1><span>حل Exercise 2 <span class="ltr">Change of Variables · Line Integral</span></span> <span class="h1-math ltr">$\int_C P\,dx + Q\,dy$</span></h1>
+  <p class="lead">حل الواجب الثاني خطوة خطوة بنفس طريقة الدكتور: س1 تغيير المتغيرات والإحداثيات القطبية، س2 التكامل الخطي. جرّب تحل أول، وبعدين قارن.</p>
+  <div class="xyz-bar">
+    <span class="x">س1 تغيير المتغيرات</span><span class="y">س1 قطبي</span><span class="z">س2 تكامل خطي</span>
+    <small>← تدوّر الحلول القديمة؟ صارت <a href="tutorial2.html">Tutorial 2</a></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title">⚡ الأجوبة النهائية</div>
+    <ol>
+      <li>س1: (a) $\tfrac{7}{30}$ &nbsp; (b) $\tfrac15$ &nbsp; (c) $V = \tfrac{\pi}{2}$ &nbsp; (d) $V = \tfrac{\pi}{3}$</li>
+      <li>س2: (1) $72$ &nbsp; (2) $\pi$ &nbsp; (3) $\tfrac{28}{3}$</li>
+      <li>س2 (4): $F = \tfrac{x^3}{3} + xy^2$، والتكامل $= F(2,2) - F(1,1) = \tfrac{28}{3}$ (نفس (3) ✓)</li>
+    </ol>
+  </div>
 </section>
 
-<section class="panel reveal" id="q2" data-t="Q2 — حدود متغيرة وحجم" data-t-en="Q2 — Variable limits & volume">
-<div class="panel-head"><span class="num">Q2</span><span class="tag">REGION / VOLUME</span><h2 data-en="Variable limits + volume">حدود متغيرة + حجم</h2></div>
-
-<div class="question-box"><b>①</b> Evaluate $\displaystyle\int_0^1\!\!\int_0^x (2xy+3)\,dy\,dx$
-<div class="tr"><b>الترجمة:</b> احسب؛ $y$ من 0 إلى $x$ (داخلي، حد متغير)، و$x$ من 0 إلى 1 (خارجي).</div></div>
-<button class="trigger" onclick="tg(this)">▼ عرض الحل</button><div class="trigger-body">
-<div class="step" data-en="Step 1: Inner integral with respect to y ($x$ is constant)">الخطوة 1: الداخلي بالنسبة لـ y ($x$ ثابت)</div>
-<div class="math-block">\[\int_0^x(2xy+3)\,dy=\Big[xy^2+3y\Big]_{y=0}^{y=x}\]</div>
-<div class="step" data-en="Substitute: $y=x$ then $y=0$">التعويض: $y=x$ ثم $y=0$</div>
-<div class="math-block">\[=\big(x\cdot x^2+3x\big)-\big(x\cdot 0^2+3\cdot 0\big)=x^3+3x\]</div>
-<div class="step" data-en="Step 2: Outer integral with respect to x">الخطوة 2: الخارجي بالنسبة لـ x</div>
-<div class="math-block">\[\int_0^1(x^3+3x)\,dx=\Big[\tfrac{x^4}{4}+\tfrac{3x^2}{2}\Big]_{x=0}^{x=1}=\Big(\tfrac14+\tfrac32\Big)-0\]</div>
-<div class="result-box">$=\dfrac{7}{4}$</div></div>
-
-<div class="question-box"><b>②</b> Find the volume under the plane $z=e^{2x+3y}$ over the region $R=[0,1]\times[0,2]$
-<div class="tr"><b>الترجمة:</b> أوجد الحجم تحت السطح $z=e^{2x+3y}$ فوق المنطقة المستطيلة $R=[0,1]\times[0,2]$.</div></div>
-<button class="trigger" onclick="tg(this)">▼ عرض الحل</button><div class="trigger-body">
-<div class="step" data-en="Step 0: Write the volume as a double integral">الخطوة 0: كتابة الحجم كتكامل ثنائي</div>
-<div class="math-block">\[V=\iint_R e^{2x+3y}\,dA=\int_0^1\!\!\int_0^2 e^{2x}\,e^{3y}\,dy\,dx\]</div>
-<div class="step" data-en="Step 1: Inner integral with respect to y ($e^{2x}$ is constant)">الخطوة 1: الداخلي بالنسبة لـ y ($e^{2x}$ ثابت)</div>
-<div class="math-block">\[\int_0^2 e^{2x}e^{3y}\,dy=e^{2x}\Big[\tfrac{e^{3y}}{3}\Big]_{y=0}^{y=2}=e^{2x}\Big(\tfrac{e^{3(2)}}{3}-\tfrac{e^{3(0)}}{3}\Big)=e^{2x}\,\tfrac{e^6-1}{3}\]</div>
-<div class="step" data-en="Step 2: Outer integral with respect to x">الخطوة 2: الخارجي بالنسبة لـ x</div>
-<div class="math-block">\[\int_0^1 e^{2x}\tfrac{e^6-1}{3}\,dx=\tfrac{e^6-1}{3}\Big[\tfrac{e^{2x}}{2}\Big]_{x=0}^{x=1}=\tfrac{e^6-1}{3}\Big(\tfrac{e^{2}}{2}-\tfrac{e^{0}}{2}\Big)\]</div>
-<div class="result-box">$V=\dfrac{(e^2-1)(e^6-1)}{6}\approx\dfrac{(6.389)(402.43)}{6}\approx 428.52$</div></div>
+<!-- ================= س1 a ================= -->
+<section class="card" id="q1a" data-num="1a" data-nav="س1 أ|Q1 a">
+  <div class="ex-head"><span class="ex-badge">س1 أ</span><h2>تغيير المتغيرات: $u = x - y,\ v = x + y$</h2></div>
+  <div class="tags"><span class="tag">Change of variables</span><span class="tag">Jacobian</span><span class="tag"><a href="lecture8.html">المحاضرة 8</a></span></div>
+  <p class="ltr" style="text-align:left">Use the change of variables to evaluate</p>
+  <div class="m big">\[ \iint_R \big[(x + y) + 2\big](x - y)^2\,dA \]</div>
+  <p>على $R = \{(x,y):\ x \ge 0,\ y \ge 0,\ x + y \le 1\}$ بالمتغيرات:</p>
+  <div class="m">\[ \Z{u = x - y} \qquad \Z{v = x + y} \]</div>
+  <figure class="fig">
+    <svg viewBox="0 0 300 250" role="img" aria-label="المنطقة R: مثلث رؤوسه (0,0) و (1,0) و (0,1)" style="max-width:300px">
+    <path class="ax" style="stroke-width:2" d="M30 210 H285 M60 240 V12"/><text class="lbl" x="288" y="215">x</text><text class="lbl" x="56" y="9">y</text>
+    <path class="fi" style="--c:var(--cz);opacity:.16" d="M60 210 L240 210 L60 30 Z"/>
+    <path class="sk" style="--c:var(--cx);stroke-width:4" d="M60 210 H240"/>
+    <path class="sk" style="--c:var(--cy);stroke-width:4" d="M60 210 V30"/>
+    <path class="sk" style="--c:var(--cz);stroke-width:4" d="M240 210 L60 30"/>
+    <text class="tick" x="240" y="230" text-anchor="middle">1</text><text class="tick" x="50" y="34" text-anchor="end">1</text>
+    <text class="lbl" x="150" y="105" style="fill:var(--cz)">x + y = 1</text>
+    <text class="lbl" x="105" y="180" style="fill:var(--cz);font-size:18px">R</text>
+    </svg>
+    <figcaption>المنطقة مثلث: الأضلاع $y = 0$ (أزرق) و $x = 0$ (أخضر) و $x + y = 1$ (برتقالي).</figcaption>
+  </figure>
+  <div class="callout key"><strong>🔑 خطة الحل:</strong> (1) طلّع $x$ و $y$ بدلالة $u$ و $v$. (2) الجاكوبيان ومنه $dA$. (3) حوّل الحدود. (4) عوّض وكامل.</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="x">f = (x+y+2)(x−y)²</span><span class="z">u = x − y</span><span class="z">v = x + y</span></div>
+      <p class="why">الدالة مكتوبة من $x + y$ و $x - y$، فبتصير سهلة: $f = (v + 2)\,u^2$.</p>
+    </li>
+    <li class="step">
+      <h4>(1) طلّع $x$: اجمع المعادلتين</h4>
+      <div class="m">\[ \begin{gathered} u + v = 2x \\ \Rightarrow\ \X{x = \tfrac{u + v}{2}} \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>(1) طلّع $y$: اطرح $v - u$</h4>
+      <div class="m">\[ \begin{gathered} v - u = 2y \\ \Rightarrow\ \X{y = \tfrac{v - u}{2}} \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>(2) المشتقات الجزئية</h4>
+      <div class="m">\[ \begin{gathered} \tfrac{\partial x}{\partial u} = \tfrac12,\quad \tfrac{\partial x}{\partial v} = \tfrac12 \\ \tfrac{\partial y}{\partial u} = -\tfrac12,\quad \tfrac{\partial y}{\partial v} = \tfrac12 \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>(2) الجاكوبيان</h4>
+      <div class="m">\[ \begin{aligned} J &= \begin{vmatrix} \tfrac12 & \tfrac12 \\[4pt] -\tfrac12 & \tfrac12 \end{vmatrix} \\ &= \tfrac14 - \Big(-\tfrac14\Big) \\ &= \tfrac12 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>(2) عنصر المساحة</h4>
+      <div class="m">\[ dA = |J|\,du\,dv = \Y{\tfrac12\,du\,dv} \]</div>
+    </li>
+    <li class="step">
+      <h4>(3) حوّل الأضلاع</h4>
+      <div class="m">\[ \begin{gathered} y = 0:\ u = x,\ v = x \\ \Rightarrow\ \X{u = v} \\[6pt] x = 0:\ u = -y,\ v = y \\ \Rightarrow\ \Y{u = -v} \\[6pt] x + y = 1:\ \Z{v = 1} \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>(3) حدود المنطقة الجديدة</h4>
+      <div class="m">\[ \begin{aligned} (0,0) &\mapsto (0,0) \\ (1,0) &\mapsto (1,1) \\ (0,1) &\mapsto (-1,1) \end{aligned} \]</div>
+      <div class="m">\[ 0 \le v \le 1,\qquad -v \le u \le v \]</div>
+    </li>
+    <li class="step">
+      <h4>(4) ركّب التكامل</h4>
+      <div class="m">\[ \tfrac12\int_0^1\!\!\int_{-v}^{v} (v + 2)\,u^2\,du\,dv \]</div>
+    </li>
+    <li class="step">
+      <h4>الداخلي على $u$ ($v$ ثابت)</h4>
+      <div class="m">\[ \begin{aligned} &(v + 2)\Big[\tfrac{u^3}{3}\Big]_{-v}^{v} \\ &= (v + 2)\Big(\tfrac{v^3}{3} + \tfrac{v^3}{3}\Big) \\ &= \tfrac23\,(v^4 + 2v^3) \end{aligned} \]</div>
+      <p class="why">⚠ $(-v)^3 = -v^3$، والناقص قبله يقلبه موجب.</p>
+    </li>
+    <li class="step">
+      <h4>الخارجي على $v$</h4>
+      <div class="m">\[ \begin{aligned} &\tfrac12\cdot\tfrac23\int_0^1 (v^4 + 2v^3)\,dv \\ &= \tfrac13\Big[\tfrac{v^5}{5} + \tfrac{v^4}{2}\Big]_0^1 \\ &= \tfrac13\Big(\tfrac15 + \tfrac12\Big) = \tfrac13\cdot\tfrac{7}{10} \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac{7}{30}$</div><p class="sanity">تأكد من $|J|$: مساحة مثلث $uv$ = $\tfrac12 \times 2 \times 1 = 1$، ضرب $\tfrac12$ = $\tfrac12$ = مساحة مثلث $xy$ ✓</p></li>
+  </ol>
 </section>
 
-<section class="panel reveal" id="q3" data-t="Q3 — تكامل ثلاثي" data-t-en="Q3 — Triple integral">
-<div class="panel-head"><span class="num">Q3</span><span class="tag">TRIPLE</span><h2 data-en="Triple integrals">تكاملات ثلاثية</h2></div>
-<p class="note" data-en="Rule: solve from the inside out; the $d$ symbol closest to the integrand pairs with the innermost limits (the innermost is solved first).">القاعدة: نحل من الداخل للخارج؛ آخر رمز $d$ من اليمين أقرب لحدّه (الأقرب لـ $d$ يُحل أولاً).</p>
-
-<div class="question-box"><b>①</b> Evaluate $\displaystyle\int_0^3\!\!\int_0^2\!\!\int_0^1 (2x+y+3z^2)\,dx\,dy\,dz$
-<div class="tr"><b>الترجمة:</b> احسب؛ $x$ من 0 إلى 1، ثم $y$ من 0 إلى 2، ثم $z$ من 0 إلى 3.</div></div>
-<button class="trigger" onclick="tg(this)">▼ عرض الحل</button><div class="trigger-body">
-<div class="step" data-en="Step 1: With respect to x">الخطوة 1: بالنسبة لـ x</div>
-<div class="math-block">\[\int_0^1(2x+y+3z^2)\,dx=\Big[x^2+xy+3z^2x\Big]_{x=0}^{x=1}=(1+y+3z^2)-0\]</div>
-<div class="step" data-en="Step 2: With respect to y">الخطوة 2: بالنسبة لـ y</div>
-<div class="math-block">\[\int_0^2(1+y+3z^2)\,dy=\Big[y+\tfrac{y^2}{2}+3z^2y\Big]_{y=0}^{y=2}=\big(2+2+6z^2\big)-0=4+6z^2\]</div>
-<div class="step" data-en="Step 3: With respect to z">الخطوة 3: بالنسبة لـ z</div>
-<div class="math-block">\[\int_0^3(4+6z^2)\,dz=\Big[4z+2z^3\Big]_{z=0}^{z=3}=\big(4(3)+2(3)^3\big)-0=12+54\]</div>
-<div class="result-box">$=66$</div></div>
-
-<div class="question-box"><b>②</b> Evaluate $\displaystyle\int_0^1\!\!\int_0^2\!\!\int_0^{x-1} (y+1)\,dy\,dx\,dz$
-<div class="tr"><b>الترجمة:</b> احسب؛ $y$ من 0 إلى $x-1$ (حد متغير)، ثم $x$ من 0 إلى 2، ثم $z$ من 0 إلى 1.</div></div>
-<button class="trigger" onclick="tg(this)">▼ عرض الحل</button><div class="trigger-body">
-<div class="step" data-en="Step 1: With respect to y">الخطوة 1: بالنسبة لـ y</div>
-<div class="math-block">\[\int_0^{x-1}(y+1)\,dy=\Big[\tfrac{y^2}{2}+y\Big]_{y=0}^{y=x-1}=\Big(\tfrac{(x-1)^2}{2}+(x-1)\Big)-0\]</div>
-<div class="step" data-en="Step 2: With respect to x (integrate $(x-1)^n$ directly)">الخطوة 2: بالنسبة لـ x (تكامل $(x-1)^n$ مباشرة)</div>
-<div class="math-block">\[\int_0^2\Big[\tfrac{(x-1)^2}{2}+(x-1)\Big]dx=\Big[\tfrac{(x-1)^3}{6}+\tfrac{(x-1)^2}{2}\Big]_{x=0}^{x=2}\]</div>
-<div class="math-block">\[x=2:\ \tfrac{1^3}{6}+\tfrac{1^2}{2}=\tfrac23\qquad x=0:\ \tfrac{(-1)^3}{6}+\tfrac{(-1)^2}{2}=-\tfrac16+\tfrac12=\tfrac13\]</div>
-<div class="math-block">\[\tfrac23-\tfrac13=\tfrac13\]</div>
-<div class="step" data-en="Step 3: With respect to z (no z in the integrand, so it is constant)">الخطوة 3: بالنسبة لـ z (لا يوجد z داخل التكامل، فهو ثابت)</div>
-<div class="math-block">\[\int_0^1\tfrac13\,dz=\Big[\tfrac{z}{3}\Big]_{z=0}^{z=1}=\tfrac13-0\]</div>
-<div class="result-box">$=\dfrac13$</div></div>
+<!-- ================= س1 b ================= -->
+<section class="card" id="q1b" data-num="1b" data-nav="س1 ب|Q1 b">
+  <div class="ex-head"><span class="ex-badge">س1 ب</span><h2>تغيير المتغيرات: $u = x - 2y,\ v = x + y$</h2></div>
+  <div class="tags"><span class="tag">Change of variables</span><span class="tag">Jacobian</span><span class="tag"><a href="lecture8.html">المحاضرة 8</a></span></div>
+  <div class="m big">\[ \iint_R (x + y)(x - 2y)^2\,dA \]</div>
+  <p>على نفس المثلث $R$: $x \ge 0,\ y \ge 0,\ x + y \le 1$، بالمتغيرات:</p>
+  <div class="m">\[ \Z{u = x - 2y} \qquad \Z{v = x + y} \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="x">f = (x+y)(x−2y)²</span><span class="z">u = x − 2y</span><span class="z">v = x + y</span></div>
+      <p class="why">يعني $f = v\,u^2$.</p>
+    </li>
+    <li class="step">
+      <h4>(1) طلّع $y$: اطرح $v - u$</h4>
+      <div class="m">\[ \begin{gathered} v - u = 3y \\ \Rightarrow\ \X{y = \tfrac{v - u}{3}} \end{gathered} \]</div>
+      <p class="why">$y - (-2y) = 3y$، والـ $x$ يروح مع $x$.</p>
+    </li>
+    <li class="step">
+      <h4>(1) طلّع $x$: $u + 2v$</h4>
+      <div class="m">\[ \begin{array}{r} u = x - 2y \\ 2v = 2x + 2y \\ \hline u + 2v = 3x \end{array} \]</div>
+      <div class="m">\[ \Rightarrow\ \X{x = \tfrac{u + 2v}{3}} \]</div>
+    </li>
+    <li class="step">
+      <h4>(2) المشتقات الجزئية</h4>
+      <div class="m">\[ \begin{gathered} \tfrac{\partial x}{\partial u} = \tfrac13,\quad \tfrac{\partial x}{\partial v} = \tfrac23 \\ \tfrac{\partial y}{\partial u} = -\tfrac13,\quad \tfrac{\partial y}{\partial v} = \tfrac13 \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>(2) الجاكوبيان</h4>
+      <div class="m">\[ \begin{aligned} J &= \begin{vmatrix} \tfrac13 & \tfrac23 \\[4pt] -\tfrac13 & \tfrac13 \end{vmatrix} \\ &= \tfrac19 - \Big(-\tfrac29\Big) \\ &= \tfrac39 = \tfrac13 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>(2) عنصر المساحة</h4>
+      <div class="m">\[ dA = |J|\,du\,dv = \Y{\tfrac13\,du\,dv} \]</div>
+    </li>
+    <li class="step">
+      <h4>(3) حوّل الأضلاع</h4>
+      <div class="m">\[ \begin{gathered} y = 0:\ u = x,\ v = x \\ \Rightarrow\ \X{u = v} \\[6pt] x = 0:\ u = -2y,\ v = y \\ \Rightarrow\ \Y{u = -2v} \\[6pt] x + y = 1:\ \Z{v = 1} \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>(3) حدود المنطقة الجديدة</h4>
+      <div class="m">\[ \begin{aligned} (1,0) &\mapsto (1,1) \\ (0,1) &\mapsto (-2,1) \end{aligned} \]</div>
+      <div class="m">\[ 0 \le v \le 1,\qquad -2v \le u \le v \]</div>
+    </li>
+    <li class="step">
+      <h4>(4) ركّب التكامل</h4>
+      <div class="m">\[ \tfrac13\int_0^1\!\!\int_{-2v}^{v} v\,u^2\,du\,dv \]</div>
+    </li>
+    <li class="step">
+      <h4>الداخلي على $u$</h4>
+      <div class="m">\[ \begin{aligned} &v\Big[\tfrac{u^3}{3}\Big]_{-2v}^{v} \\ &= v\Big(\tfrac{v^3}{3} + \tfrac{8v^3}{3}\Big) \\ &= v \cdot 3v^3 = 3v^4 \end{aligned} \]</div>
+      <p class="why">⚠ $(-2v)^3 = -8v^3$، والناقص قبله يخليه $+8v^3$.</p>
+    </li>
+    <li class="step">
+      <h4>الخارجي على $v$</h4>
+      <div class="m">\[ \begin{aligned} &\tfrac13\int_0^1 3v^4\,dv \\ &= \int_0^1 v^4\,dv = \Big[\tfrac{v^5}{5}\Big]_0^1 \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac15$</div><p class="sanity">مساحة مثلث $uv$ = $\tfrac12 \times 3 \times 1 = \tfrac32$، ضرب $\tfrac13$ = $\tfrac12$ ✓</p></li>
+  </ol>
 </section>
 
-<section class="panel reveal" id="flash" data-t="بطاقات المراجعة" data-t-en="Flashcards">
-<div class="panel-head"><span class="num">★</span><span class="tag">FLASH</span><h2 data-en="Flashcards: integrals & terms">بطاقات: تكاملات ومصطلحات</h2></div>
-<p class="note" data-en="Tap a card to flip it. Front: integral/term; back: result + meaning.">اضغط على البطاقة لقلبها. الوجه: تكامل/مصطلح، الظهر: الناتج + الترجمة.</p>
-<button class="btn" onclick="shuffleFlash()" data-en="🔀 Shuffle">🔀 خلط</button><div id="flash-grid"></div>
+<!-- ================= س1 c ================= -->
+<section class="card" id="q1c" data-num="1c" data-nav="س1 ج|Q1 c">
+  <div class="ex-head"><span class="ex-badge">س1 ج</span><h2>حجم داخل القطع المكافئ (قطبي)</h2></div>
+  <div class="tags"><span class="tag">Polar</span><span class="tag">Volume</span><span class="tag">r dr dθ</span></div>
+  <p class="ltr" style="text-align:left">Use the polar coordinates to find the volume inside the paraboloid</p>
+  <div class="m big">\[ z = x^2 + y^2,\qquad 0 \le z \le 1 \]</div>
+  <figure class="fig">
+    <svg viewBox="0 0 320 230" role="img" aria-label="قطع مكافئ يفتح لفوق من الأصل حتى المستوى z يساوي 1، والحجم المطلوب داخله بين السطح والسقف" style="max-width:320px">
+    <path class="ax" style="stroke-width:2" d="M30 200 H290 M160 220 V12"/><text class="lbl" x="293" y="205">r</text><text class="lbl" x="156" y="9">z</text>
+    <path class="fi" style="--c:var(--cz);opacity:.16" d="M60 50 Q160 350 260 50 Z"/>
+    <path class="sk" style="--c:var(--cx);stroke-width:4" d="M60 50 Q160 350 260 50"/>
+    <path class="sk" style="--c:var(--cy);stroke-width:4" d="M50 50 H270"/>
+    <text class="tick" x="150" y="46" text-anchor="end">1</text><text class="tick" x="260" y="218" text-anchor="middle">1</text><text class="tick" x="60" y="218" text-anchor="middle">−1</text>
+    <text class="lbl" x="232" y="110" style="fill:var(--cx)">z = r²</text>
+    <text class="lbl" x="230" y="42" style="fill:var(--cy)">z = 1</text>
+    </svg>
+    <figcaption>مقطع جانبي: الحجم المطلوب داخل الكاسة، بين السطح $z = r^2$ (تحت) والسقف $z = 1$ (فوق).</figcaption>
+  </figure>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="x">تحت: z = x² + y²</span><span class="y">فوق: z = 1</span><span class="z">R = الظل</span></div>
+    </li>
+    <li class="step">
+      <h4>وين يلتقي السطح بالسقف؟</h4>
+      <div class="m">\[ \begin{gathered} 1 = x^2 + y^2 \\ \Rightarrow\ \Z{r = 1} \end{gathered} \]</div>
+      <p class="why">الظل $R$ قرص نصف قطره $1$.</p>
+    </li>
+    <li class="step">
+      <h4>الحجم = (فوق − تحت)</h4>
+      <div class="m">\[ V = \iint_R \big(1 - (x^2 + y^2)\big)\,dA \]</div>
+    </li>
+    <li class="step">
+      <h4>بدّل للقطبي</h4>
+      <div class="m">\[ \begin{gathered} x^2 + y^2 = r^2 \\ dA = \Z{r\,dr\,d\theta} \\ r: 0 \to 1,\quad \theta: 0 \to 2\pi \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>ركّب التكامل</h4>
+      <div class="m">\[ \begin{aligned} V &= \int_0^{2\pi}\!\!\int_0^1 (1 - r^2)\,r\,dr\,d\theta \\ &= \int_0^{2\pi}\!\!\int_0^1 (r - r^3)\,dr\,d\theta \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>الداخلي على $r$</h4>
+      <div class="m">\[ \begin{aligned} &\Big[\tfrac{r^2}{2} - \tfrac{r^4}{4}\Big]_0^1 \\ &= \tfrac12 - \tfrac14 = \tfrac14 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>الخارجي على $\theta$</h4>
+      <div class="m">\[ V = \int_0^{2\pi} \tfrac14\,d\theta = \tfrac14 \cdot 2\pi \]</div>
+    </li>
+    <li class="step final"><div class="result">$V = \tfrac{\pi}{2}$</div><p class="sanity">الأسطوانة $\pi(1)^2(1) = \pi$، والكاسة تاخذ نصها بالضبط ✓</p></li>
+  </ol>
 </section>
+
+<!-- ================= س1 d ================= -->
+<section class="card" id="q1d" data-num="1d" data-nav="س1 د|Q1 d">
+  <div class="ex-head"><span class="ex-badge">س1 د</span><h2>حجم داخل المخروط (قطبي)</h2></div>
+  <div class="tags"><span class="tag">Polar</span><span class="tag">Volume</span><span class="tag"><a href="tutorial3.html#q4">مثل Tutorial 3 س4</a></span></div>
+  <div class="m big">\[ z = \sqrt{x^2 + y^2},\qquad 0 \le z \le 1 \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="x">تحت: z = √(x²+y²) = r</span><span class="y">فوق: z = 1</span></div>
+      <p class="why">$\sqrt{x^2 + y^2}$ هي $r$ نفسها، فالسؤال يقول "استخدم القطبي".</p>
+    </li>
+    <li class="step">
+      <h4>حدود الظل</h4>
+      <div class="m">\[ 1 = \sqrt{x^2 + y^2} \ \Rightarrow\ \Z{r = 1} \]</div>
+    </li>
+    <li class="step">
+      <h4>الحجم = (فوق − تحت)</h4>
+      <div class="m">\[ V = \iint_R \big(1 - \sqrt{x^2 + y^2}\big)\,dA \]</div>
+    </li>
+    <li class="step">
+      <h4>بدّل للقطبي</h4>
+      <div class="m">\[ \begin{aligned} V &= \int_0^{2\pi}\!\!\int_0^1 (1 - r)\,r\,dr\,d\theta \\ &= \int_0^{2\pi}\!\!\int_0^1 (r - r^2)\,dr\,d\theta \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>الداخلي على $r$</h4>
+      <div class="m">\[ \begin{aligned} &\Big[\tfrac{r^2}{2} - \tfrac{r^3}{3}\Big]_0^1 \\ &= \tfrac12 - \tfrac13 = \tfrac16 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>الخارجي على $\theta$</h4>
+      <div class="m">\[ V = \int_0^{2\pi} \tfrac16\,d\theta = \tfrac16 \cdot 2\pi \]</div>
+    </li>
+    <li class="step final"><div class="result">$V = \tfrac{\pi}{3}$</div><p class="sanity">قانون المخروط: $\tfrac13\pi r^2 h = \tfrac13\pi(1)^2(1) = \tfrac{\pi}{3}$ ✓</p></li>
+  </ol>
+</section>
+
+<!-- ================= س2 (1) ================= -->
+<section class="card" id="q2-1" data-num="2.1" data-nav="س2 (1)|Q2 (1)">
+  <div class="ex-head"><span class="ex-badge">س2 (1)</span><h2>تكامل خطي على مسار بـ $t$</h2></div>
+  <div class="tags"><span class="tag">Line integral</span><span class="tag"><a href="tutorial4.html#q3">نفس Tutorial 4 س3</a></span></div>
+  <div class="m big">\[ \int_C 4xy\,dx + 5y^2\,dy \]</div>
+  <div class="m">\[ C:\ x = 3t,\ y = 3t^2,\ 0 \le t \le 1 \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="y">P = 4xy</span><span class="y">Q = 5y²</span><span class="z">t: 0 → 1</span></div>
+    </li>
+    <li class="step">
+      <h4>$dx$ و $dy$</h4>
+      <div class="m">\[ \begin{gathered} dx = 3\,dt \\ dy = 6t\,dt \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض الجزء الأول</h4>
+      <div class="m">\[ 4(3t)(3t^2)(3\,dt) = 108\,t^3\,dt \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض الجزء الثاني</h4>
+      <div class="m">\[ 5(9t^4)(6t\,dt) = 270\,t^5\,dt \]</div>
+      <p class="why">⚠ $(3t^2)^2 = 9t^4$.</p>
+    </li>
+    <li class="step">
+      <h4>كامل</h4>
+      <div class="m">\[ \begin{aligned} &\int_0^1 (108t^3 + 270t^5)\,dt \\ &= \Big[27t^4 + 45t^6\Big]_0^1 \\ &= 27 + 45 \end{aligned} \]</div>
+    </li>
+    <li class="step final"><div class="result">$72$</div></li>
+  </ol>
+</section>
+
+<!-- ================= س2 (2) ================= -->
+<section class="card" id="q2-2" data-num="2.2" data-nav="س2 (2)|Q2 (2)">
+  <div class="ex-head"><span class="ex-badge">س2 (2)</span><h2>تكامل خطي على نص دائرة</h2></div>
+  <div class="tags"><span class="tag">Line integral</span><span class="tag">Circle</span><span class="tag"><a href="lecture10.html">المحاضرة 10</a></span></div>
+  <div class="m big">\[ \int_C -y\,dx + x\,dy \]</div>
+  <div class="m">\[ C:\ x = \cos t,\ y = \sin t,\ 0 \le t \le \pi \]</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="y">P = −y</span><span class="y">Q = x</span><span class="z">t: 0 → π (نص دائرة فوق)</span></div>
+    </li>
+    <li class="step">
+      <h4>$dx$ و $dy$</h4>
+      <div class="m">\[ \begin{gathered} dx = -\sin t\,dt \\ dy = \cos t\,dt \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض الجزء الأول</h4>
+      <div class="m">\[ \begin{aligned} -y\,dx &= -\sin t\,(-\sin t\,dt) \\ &= \sin^2 t\,dt \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض الجزء الثاني</h4>
+      <div class="m">\[ x\,dy = \cos t\,(\cos t\,dt) = \cos^2 t\,dt \]</div>
+    </li>
+    <li class="step">
+      <h4>اجمع: $\sin^2 t + \cos^2 t = 1$</h4>
+      <div class="m">\[ \int_0^{\pi} (\sin^2 t + \cos^2 t)\,dt = \int_0^{\pi} 1\,dt \]</div>
+    </li>
+    <li class="step">
+      <h4>كامل</h4>
+      <div class="m">\[ \Big[t\Big]_0^{\pi} = \pi - 0 \]</div>
+    </li>
+    <li class="step final"><div class="result">$\pi$</div><p class="sanity">$-y\,dx + x\,dy$ يعطي ضعف المساحة اللي يلف حولها المسار: نص القرص مساحته $\tfrac{\pi}{2}$، وضعفها $\pi$ ✓</p></li>
+  </ol>
+</section>
+
+<!-- ================= س2 (3) ================= -->
+<section class="card" id="q2-3" data-num="2.3" data-nav="س2 (3)|Q2 (3)">
+  <div class="ex-head"><span class="ex-badge">س2 (3)</span><h2>تكامل خطي على مسار مكسّر</h2></div>
+  <div class="tags"><span class="tag">Polygon path</span><span class="tag">Piecewise</span><span class="tag"><a href="lecture10.html">المحاضرة 10</a></span></div>
+  <div class="m big">\[ \int_C (x^2 + y^2)\,dx + 2xy\,dy \]</div>
+  <p>المسار: من $(1,1)$ إلى $(1,2)$ ثم إلى $(2,2)$.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 280 240" role="img" aria-label="مسار من (1,1) يطلع رأسياً إلى (1,2) ثم يمشي أفقياً إلى (2,2)" style="max-width:280px">
+    <path class="ax" style="stroke-width:2" d="M20 210 H265 M40 230 V12"/><text class="lbl" x="268" y="215">x</text><text class="lbl" x="36" y="9">y</text>
+    <path class="ax" d="M120 206 V214 M220 206 V214 M36 130 H44 M36 50 H44"/>
+    <text class="tick" x="120" y="228" text-anchor="middle">1</text><text class="tick" x="220" y="228" text-anchor="middle">2</text>
+    <text class="tick" x="32" y="134" text-anchor="end">1</text><text class="tick" x="32" y="54" text-anchor="end">2</text>
+    <path class="sk" style="--c:var(--cx);stroke-width:4.5" d="M120 130 V50"/>
+    <path class="sk" style="--c:var(--cy);stroke-width:4.5" d="M120 50 H220"/>
+    <path class="fi" style="--c:var(--cx)" d="M120 84 l-6 10 h12z"/>
+    <path class="fi" style="--c:var(--cy)" d="M176 50 l-10 -6 v12z"/>
+    <circle cx="120" cy="130" r="5" class="fi" style="--c:var(--ink)"/><circle cx="120" cy="50" r="5" class="fi" style="--c:var(--ink)"/><circle cx="220" cy="50" r="5" class="fi" style="--c:var(--ink)"/>
+    <text class="lbl" x="128" y="146">(1,1)</text><text class="lbl" x="72" y="40">(1,2)</text><text class="lbl" x="200" y="40">(2,2)</text>
+    <text class="lbl" x="128" y="98" style="fill:var(--cx)">C₁</text><text class="lbl" x="164" y="72" style="fill:var(--cy)">C₂</text>
+    </svg>
+    <figcaption>$C_1$ (أزرق) رأسي: $x = 1$ ثابت. $C_2$ (أخضر) أفقي: $y = 2$ ثابت.</figcaption>
+  </figure>
+  <div class="callout key"><strong>🔑 الطريقة:</strong> قسّم المسار لقطع. على القطعة الرأسية $dx = 0$، وعلى الأفقية $dy = 0$. بعدين اجمع.</div>
+  <ol class="solve">
+    <li class="step read">
+      <h4>قسّم المسار</h4>
+      <div class="m">\[ \int_C = \int_{C_1} + \int_{C_2} \]</div>
+    </li>
+    <li class="step">
+      <h4>$C_1$: من $(1,1)$ إلى $(1,2)$</h4>
+      <div class="m">\[ \begin{gathered} x = 1 \ \Rightarrow\ dx = 0 \\ y: 1 \to 2 \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض في $C_1$</h4>
+      <div class="m">\[ \begin{aligned} \int_{C_1} &= \int_1^2 2(1)\,y\,dy \\ &= \Big[y^2\Big]_1^2 = 4 - 1 = 3 \end{aligned} \]</div>
+      <p class="why">الجزء الأول راح لأن $dx = 0$.</p>
+    </li>
+    <li class="step">
+      <h4>$C_2$: من $(1,2)$ إلى $(2,2)$</h4>
+      <div class="m">\[ \begin{gathered} y = 2 \ \Rightarrow\ dy = 0 \\ x: 1 \to 2 \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>عوّض في $C_2$</h4>
+      <div class="m">\[ \int_{C_2} = \int_1^2 (x^2 + 4)\,dx \]</div>
+      <p class="why">الجزء الثاني راح لأن $dy = 0$، و $y^2 = 4$.</p>
+    </li>
+    <li class="step">
+      <h4>كامل $C_2$</h4>
+      <div class="m">\[ \begin{aligned} &\Big[\tfrac{x^3}{3} + 4x\Big]_1^2 \\ &= \Big(\tfrac83 + 8\Big) - \Big(\tfrac13 + 4\Big) \\ &= \tfrac73 + 4 = \tfrac{19}{3} \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>اجمع</h4>
+      <div class="m">\[ 3 + \tfrac{19}{3} = \tfrac{9}{3} + \tfrac{19}{3} \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac{28}{3}$</div></li>
+  </ol>
+</section>
+
+<!-- ================= س2 (4) ================= -->
+<section class="card" id="q2-4" data-num="2.4" data-nav="س2 (4)|Q2 (4)">
+  <div class="ex-head"><span class="ex-badge">س2 (4)</span><h2>دالة الجهد (المسار ما يفرق)</h2></div>
+  <div class="tags"><span class="tag">Potential function</span><span class="tag">Path independence</span><span class="tag"><a href="tutorial3.html">مثل Tutorial 3</a></span></div>
+  <p class="ltr" style="text-align:left">If $\vec f(x,y) = (x^2 + y^2)\,\vec i + 2xy\,\vec j$ has potential $F$ where $\nabla F = \vec f$, find $F$ and evaluate the integral from $(1,1)$ to $(2,2)$.</p>
+  <ol class="solve">
+    <li class="step read">
+      <h4>اقرأ السؤال</h4>
+      <div class="map"><span class="y">P = x² + y²</span><span class="y">Q = 2xy</span><span class="z">(1,1) → (2,2)</span></div>
+    </li>
+    <li class="step">
+      <h4>تأكد إنه محافظ</h4>
+      <div class="m">\[ \begin{gathered} \tfrac{\partial P}{\partial y} = 2y \\ \tfrac{\partial Q}{\partial x} = 2y \end{gathered} \]</div>
+      <p class="why">متساويين، يعني فيه دالة جهد والتكامل ما يعتمد على المسار.</p>
+    </li>
+    <li class="step">
+      <h4>كامل $P$ على $x$</h4>
+      <div class="m">\[ \begin{aligned} F &= \int (x^2 + y^2)\,dx \\ &= \tfrac{x^3}{3} + xy^2 + g(y) \end{aligned} \]</div>
+      <p class="why">$g(y)$ مكان الثابت، لأن أي شي فيه $y$ بس يختفي لما نشتق على $x$.</p>
+    </li>
+    <li class="step">
+      <h4>اشتق على $y$ وساوِ بـ $Q$</h4>
+      <div class="m">\[ \begin{gathered} \tfrac{\partial F}{\partial y} = 2xy + g'(y) \\ 2xy + g'(y) = 2xy \\ \Rightarrow\ g'(y) = 0 \end{gathered} \]</div>
+    </li>
+    <li class="step">
+      <h4>دالة الجهد</h4>
+      <div class="m">\[ \X{F(x,y) = \tfrac{x^3}{3} + xy^2} \]</div>
+    </li>
+    <li class="step">
+      <h4>التكامل = $F$(النهاية) − $F$(البداية)</h4>
+      <div class="m">\[ \begin{aligned} F(2,2) &= \tfrac83 + 8 = \tfrac{32}{3} \\ F(1,1) &= \tfrac13 + 1 = \tfrac43 \end{aligned} \]</div>
+    </li>
+    <li class="step">
+      <h4>اطرح</h4>
+      <div class="m">\[ \tfrac{32}{3} - \tfrac43 = \tfrac{28}{3} \]</div>
+    </li>
+    <li class="step final"><div class="result">$\tfrac{28}{3}$</div><p class="sanity">نفس جواب (3) بالضبط ✓ لأن المجال محافظ، فأي مسار بين نفس النقطتين يعطي نفس الجواب.</p></li>
+  </ol>
+</section>
+
+<!-- ================= أخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠" data-nav="⚠ أخطاء|⚠ Mistakes">
+  <h2>أخطاء شائعة في هالواجب</h2><p class="sub">كل خطأ جنبه التصحيح</p>
+  <div class="mk"><div class="mk-title">الجاكوبيان</div>
+    <div class="pair"><div class="no"><div class="mm">$dA = du\,dv$</div>نسيت $|J|$.</div><div class="yes"><div class="mm">$dA = |J|\,du\,dv$</div>وخذ القيمة المطلقة.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">$r$ في القطبي</div>
+    <div class="pair"><div class="no"><div class="mm">$dA = dr\,d\theta$</div></div><div class="yes"><div class="mm">$dA = r\,dr\,d\theta$</div>هذي جاكوبيان القطبي.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">الحجم داخل الكاسة</div>
+    <div class="pair"><div class="no"><div class="mm">$\iint r^2\,dA$</div>هذا الحجم تحت الكاسة.</div><div class="yes"><div class="mm">$\iint (1 - r^2)\,dA$</div>داخلها = السقف ناقص السطح.</div></div>
+  </div>
+  <div class="mk"><div class="mk-title">المسار المكسّر</div>
+    <div class="pair"><div class="no"><div class="mm">$dx$ و $dy$ موجودين على كل قطعة</div></div><div class="yes"><div class="mm">رأسي: $dx = 0$، أفقي: $dy = 0$</div></div></div>
+  </div>
+  <div class="mk"><div class="mk-title">$dx$ للدائرة</div>
+    <div class="pair"><div class="no"><div class="mm">$x = \cos t \Rightarrow dx = \sin t\,dt$</div></div><div class="yes"><div class="mm">$dx = -\sin t\,dt$</div>مشتقة $\cos$ سالبة.</div></div>
+  </div>
+</section>
+
+<!-- ================= بطاقات ================= -->
+<section class="card" id="cards" data-num="🃏" data-nav="🃏 بطاقات|🃏 Cards">
+  <h2>اللي لازم تحفظه</h2><p class="sub">اضغط على البطاقة تنقلب</p>
+  <div class="cards">
+    <div class="flash"><div>الجاكوبيان؟</div><div>$J = x_u y_v - x_v y_u$، و $dA = |J|\,du\,dv$</div></div>
+    <div class="flash"><div>$dA$ في القطبي؟</div><div>$r\,dr\,d\theta$</div></div>
+    <div class="flash"><div>حجم بين سطحين؟</div><div>$\iint_R (\text{فوق} - \text{تحت})\,dA$</div></div>
+    <div class="flash"><div>تكامل خطي على مسار بـ $t$؟</div><div>$dx = x'\,dt$ و $dy = y'\,dt$، عوّض وكامل.</div></div>
+    <div class="flash"><div>متى المسار ما يفرق؟</div><div>لما $P_y = Q_x$ (مجال محافظ).</div></div>
+    <div class="flash"><div>التكامل بدالة الجهد؟</div><div>$F(\text{النهاية}) - F(\text{البداية})$</div></div>
+  </div>
+</section>
+
 </main>
-
-<script>
-/* [نوع, وجه, ظهر, ترجمة] */
-const flashData=[
-["تكامل","$\\int x^n\\,dx$","$\\dfrac{x^{n+1}}{n+1}+C,\\ n\\ne-1$","قوة x"],
-["تكامل","$\\int \\frac1x\\,dx$","$\\ln|x|+C$","لوغاريتم طبيعي"],
-["تكامل أُسّي","$\\int e^{ax}\\,dx$","$\\dfrac{e^{ax}}{a}+C$","لا تنسَ القسمة على $a$"],
-["تكامل أُسّي","$\\int e^{ax+b}\\,dx$","$\\dfrac{e^{ax+b}}{a}+C$","الأُس خطي"],
-["تكامل أُسّي","$\\int a^{x}\\,dx$","$\\dfrac{a^x}{\\ln a}+C$","أساس عدد ثابت"],
-["أُسّي متعدد المتغيرات","$e^{2x+3y}$","$e^{2x}\\cdot e^{3y}$ (يتجزأ لضرب تكاملين)","خاصية الأُسّ: جمع الأسس"],
-["أُسّي بحد متغير","$\\int_0^2 e^{3y}dy$","$\\dfrac{e^6-1}{3}$","عوّض: $e^{3\\cdot2}$ و $e^{0}=1$"],
-["مثلثي","$\\int \\sin(ax+b)\\,dx$","$-\\dfrac{\\cos(ax+b)}{a}+C$","جيب"],
-["مثلثي","$\\int \\cos(ax+b)\\,dx$","$\\dfrac{\\sin(ax+b)}{a}+C$","جيب تمام"],
-["مثلثي","$\\cos(\\theta+\\pi)$","$-\\cos\\theta$","إزاحة بمقدار نصف دورة"],
-["مثلثي","$\\sin(k\\pi),\\ k\\in\\mathbb Z$","$0$","مضاعفات $\\pi$"],
-["تعويض (u-sub)","$\\int (x-1)^n dx$","$\\dfrac{(x-1)^{n+1}}{n+1}+C$","$u=x-1$، $du=dx$"],
-["تعويض (u-sub)","$\\int f(g(x))g'(x)dx$","$\\int f(u)\\,du,\\ u=g(x)$","تعويض متغير"],
-["بالتجزئة","$\\int u\\,dv$","$uv-\\int v\\,du$","تكامل بالتجزئة"],
-["بالتجزئة","$\\int x e^{x}dx$","$xe^{x}-e^{x}+C$","$u=x,\\ dv=e^xdx$"],
-["قوى مثلثية","$\\int \\sin^2x\\,dx$","$\\dfrac{x}{2}-\\dfrac{\\sin 2x}{4}+C$","$\\sin^2x=\\frac{1-\\cos2x}{2}$"],
-["مبرهنة","Fubini's Theorem","على مستطيل يمكن تبديل ترتيب التكامل","مبرهنة فوبيني"],
-["مصطلح","Iterated integral","solve inside → outside","تكامل مكرر"],
-["مصطلح","Limits of integration","upper / lower bounds","حدود التكامل"],
-["مصطلح","Evaluate","compute the value","احسب / أوجد قيمة"],
-["مصطلح","Region $R=[a,b]\\times[c,d]$","rectangle with constant limits","منطقة مستطيلة"],
-["مصطلح","Volume under surface","$V=\\iint_R f(x,y)\\,dA$","الحجم تحت السطح"],
-["مصطلح","Triple integral","$\\iiint_E f\\,dV$","تكامل ثلاثي"],
-["قاعدة","حد داخلي فيه متغير خارجي","مثل $\\int_0^x\\!dy$: الترتيب مفروض (y أولاً)","حد متغير"],
-["قاعدة","متغير غير موجود في الدالة","يُعامل كثابت: $\\int_0^1 \\tfrac13\\,dz=\\tfrac13$","ثابت بالنسبة للتكامل"]
-];
-let flashOrder=flashData.slice();
-function tg(b){const t=b.nextElementSibling;t.classList.toggle('open');b.textContent=t.classList.contains('open')?'▲ إخفاء':'▼ عرض الحل';typeset();}
-function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});}
-function renderFlashcards(){const g=document.getElementById('flash-grid');if(!g)return;
-g.innerHTML=flashOrder.map((d,i)=>`<div class="card" data-i="${i}"><small>${d[0]}</small><div>${d[1]}</div></div>`).join('');
-g.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const d=flashOrder[+c.dataset.i];const f=c.classList.toggle('flip');
-c.innerHTML=f?`<small>${d[0]}</small><div>${d[2]}</div><div class="ar">${d[3]}</div>`:`<small>${d[0]}</small><div>${d[1]}</div>`;typeset();});}
-function shuffleFlash(){flashOrder.sort(()=>Math.random()-.5);renderFlashcards();typeset();}
-function addCopyButtons(){document.querySelectorAll('.math-block').forEach(m=>{if(m.querySelector('.copy-btn'))return;
-const src=m.textContent.trim();const b=document.createElement('button');b.className='copy-btn';b.textContent='copy TeX';
-b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(src.replace(/^\\\[|\\\]$/g,'').trim());b.textContent='✔';setTimeout(()=>b.textContent='copy TeX',1200)};
-m.prepend(b);});}
-function initUI(){const toc=document.getElementById('toc'),secs=[...document.querySelectorAll('section.panel[data-t]')];
-toc.innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.dataset.t}</a>`).join('');
-toc.onclick=()=>toc.classList.remove('open');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.dataset.id===e.target.id));}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
-addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';});}
-try{renderFlashcards();}catch(e){console.error(e)}
-try{initUI();}catch(e){console.error(e)}
-try{addCopyButtons();}catch(e){console.error(e)}
-</script>
-<script>
-/* ===== Translate (AR <-> EN) ===== */
-let L='ar';
-document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ar=e.innerHTML;});
-const EXACT={"تكامل":"Integral","تكامل أُسّي":"Exponential integral","أُسّي متعدد المتغيرات":"Multivariable exponential","أُسّي بحد متغير":"Exponential with limits","مثلثي":"Trig","تعويض (u-sub)":"Substitution (u-sub)","بالتجزئة":"By parts","قوى مثلثية":"Trig powers","مبرهنة":"Theorem","مصطلح":"Term","قاعدة":"Rule","قوة x":"Power of x","لوغاريتم طبيعي":"Natural log","الأُس خطي":"Exponent is linear","أساس عدد ثابت":"Constant base","جيب":"Sine","جيب تمام":"Cosine","إزاحة بمقدار نصف دورة":"Half-turn shift","تعويض متغير":"Change of variable","تكامل بالتجزئة":"Integration by parts","مبرهنة فوبيني":"Fubini's theorem","تكامل مكرر":"Iterated integral","حدود التكامل":"Limits of integration","احسب / أوجد قيمة":"Evaluate / find the value","منطقة مستطيلة":"Rectangular region","الحجم تحت السطح":"Volume under a surface","تكامل ثلاثي":"Triple integral","حد متغير":"Variable limit","ثابت بالنسبة للتكامل":"Constant w.r.t. integration","خاصية الأُسّ: جمع الأسس":"Exponent rule: add exponents","مضاعفات $\\pi$":"Multiples of $\\pi$","$u=x-1$، $du=dx$":"$u=x-1$, $du=dx$"};
-const FRAG=[["لا تنسَ القسمة على","Don't forget to divide by"],["عوّض:","Substitute:"],[" و "," and "],["(يتجزأ لضرب تكاملين)","(splits into a product of two integrals)"],["على مستطيل يمكن تبديل ترتيب التكامل","On a rectangle the order of integration can be swapped"],["حد داخلي فيه متغير خارجي","Inner limit containing the outer variable"],["الترتيب مفروض (y أولاً)","order is forced (y first)"],["مثل","e.g."],["متغير غير موجود في الدالة","Variable absent from the integrand"],["يُعامل كثابت:","Treated as a constant:"]];
-function t(s){if(L==='ar')return s;if(EXACT[s])return EXACT[s];FRAG.forEach(([a,e])=>{s=s.split(a).join(e)});return s;}
-function tg(b){const body=b.nextElementSibling;body.classList.toggle('open');trigLabel(b);typeset();}
-function trigLabel(b){const o=b.nextElementSibling.classList.contains('open');b.textContent=L==='ar'?(o?'▲ إخفاء':'▼ عرض الحل'):(o?'▲ Hide':'▼ Show solution');}
-function renderFlashcards(){const g=document.getElementById('flash-grid');if(!g)return;
-g.innerHTML=flashOrder.map((d,i)=>`<div class="card" data-i="${i}"><small>${t(d[0])}</small><div>${t(d[1])}</div></div>`).join('');
-g.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const d=flashOrder[+c.dataset.i];const f=c.classList.toggle('flip');
-c.innerHTML=f?`<small>${t(d[0])}</small><div>${t(d[2])}</div><div class="ar">${t(d[3])}</div>`:`<small>${t(d[0])}</small><div>${t(d[1])}</div>`;typeset();});}
-function toggleLang(){L=L==='ar'?'en':'ar';
-const de=document.documentElement;de.lang=L;de.dir=L==='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=L==='en'?e.dataset.en:e.dataset.ar;});
-document.querySelectorAll('#toc a').forEach(a=>{const s=document.getElementById(a.dataset.id);a.textContent=L==='en'?s.dataset.tEn:s.dataset.t;});
-document.querySelectorAll('.trigger').forEach(trigLabel);
-document.getElementById('lang-btn').textContent=L==='ar'?'EN':'ع';
-document.title=L==='ar'?'Exercise 2 — الحلول':'Exercise 2 — Solutions';
-renderFlashcards();typeset();}
-</script>
 <script src="nav.js"></script>
 </body>
 </html>
