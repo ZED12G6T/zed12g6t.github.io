@@ -15,6 +15,13 @@
     if (localStorage.getItem('lec-lang') === 'en' && !root.hasAttribute('data-ar-only')) { root.lang = 'en'; root.dir = 'ltr'; }
   } catch (e) {}
 
+  /* ---------- حفظ مكانك في المحاضرة، عشان الصفحة الرئيسية ترجعك له (track.js) ---------- */
+  try {
+    const s = document.createElement('script');
+    s.src = new URL('track.js?v=1', document.currentScript.src).href;
+    document.head.appendChild(s);
+  } catch (e) {}
+
   /* ---------- 2) إعداد MathJax: يطبع المعادلات بعد ما نبني الصفحة ---------- */
   let markReady;
   const ready = new Promise(r => { markReady = r; });
@@ -558,6 +565,7 @@
   /* ---------- التشغيل ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     titleAr = document.title;
+    root.dataset.titleAr = titleAr;   // track.js يحفظ العنوان العربي حتى لو الصفحة بالإنجليزي
     const steps = [chrome, sectionHeads, steppers, checks, quiz, cards, lab, maplab, ftree];
     steps.forEach(f => { try { f(); } catch (e) { console.error('lecture.js:', f.name, e); } });
     paintTheme();

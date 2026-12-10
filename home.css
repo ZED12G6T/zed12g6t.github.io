@@ -25,11 +25,11 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.8; font-weight: 400; font-synthesis: none;
-  /* الخلفية لو ما اشتغل WebGL: سماء ليلية بسيطة */
+  /* الخلفية لو ما اشتغل WebGL: سماء بسيطة بلون الوقت الحالي (home.js يحدّث --sky-top و --sky-hor) */
   background:
-    radial-gradient(120% 60% at 50% 100%, #10203a 0%, transparent 60%),
+    radial-gradient(120% 60% at 50% 100%, var(--sky-hor, #10203a) 0%, transparent 60%),
     radial-gradient(60% 40% at 30% 30%, #151a2b 0%, transparent 70%),
-    var(--bg);
+    var(--sky-top, var(--bg));
   background-attachment: fixed;
   overflow-x: hidden;
 }
@@ -40,6 +40,11 @@ a { color: inherit; text-decoration: none; }
 body.gl-ready #scene { opacity: 1; }
 /* طبقة تغميق خفيفة تزيد مع النزول عشان النص يبان فوق المشهد */
 .veil { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(80% 70% at 50% 45%, rgba(5,6,10,0) 0%, rgba(5,6,10,.55) 100%); opacity: .35; }
+/* بالنهار والشروق السماء تفتح، فنغمّق تحت النص شوي عشان يبقى مقروء (--wash من 0 بالليل إلى .7 الظهر) */
+.wash {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: var(--wash, 0); transition: opacity 2s ease;
+  background: linear-gradient(to top, rgba(4,7,15,.88) 0%, rgba(4,7,15,.66) 30%, rgba(4,7,15,.46) 52%, rgba(4,7,15,.2) 70%, rgba(4,7,15,.34) 100%);
+}
 
 .top, main, .foot { position: relative; z-index: 2; }
 
@@ -61,10 +66,14 @@ body.gl-ready #scene { opacity: 1; }
 /* ================= البطل ================= */
 section { padding-inline: 16px; }
 .hero {
+  position: relative;
   min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   text-align: center; padding-bottom: 12svh; padding-top: 90px;
 }
-.pill-count { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: .86rem; margin-bottom: 14px; }
+.pill-count {
+  display: inline-flex; align-items: center; gap: 10px; color: #c3c6cf; font-size: .86rem; margin-bottom: 14px;
+  padding: 3px 14px 3px 4px; border-radius: 999px; background: rgba(8,10,16,.5); border: 1px solid rgba(255,255,255,.08);
+}
 .dots { display: inline-flex; }
 .dots i {
   width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: normal 600 .72rem var(--f-math);
@@ -88,6 +97,48 @@ h1 em { font-style: normal; padding-inline: .05em; }
 .cta:hover { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.12); }
 .cta b { background: #fff; color: #0b0c10; font-weight: 400; padding: 10px 20px; border-radius: 11px; white-space: nowrap; }
 .cta.small { width: auto; padding-inline-start: 6px; margin-top: 22px; }
+.cta[hidden] { display: none; }
+
+/* ================= كمّل من حيث وقفت (hub.js) ================= */
+.resume { width: min(560px, 100%); margin-top: 28px; text-align: start; }
+.r-main {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  padding: 12px; border-radius: 20px; background: rgba(10,12,19,.8); border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 18px 50px rgba(0,0,0,.45); transition: border-color .2s, background .2s;
+}
+.r-main:hover { border-color: rgba(255,255,255,.4); background: rgba(14,16,25,.86); }
+.r-tile {
+  width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center;
+  background: linear-gradient(160deg, #111318, #050608); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+.r-tile svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.r-tile svg circle { fill: #fff; stroke: none; }
+.r-tile svg circle[r="4"] { fill: none; stroke: #fff; }
+.r-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.55; }
+.r-k { font-size: .8rem; color: var(--accent); }
+.r-title { font-weight: 400; font-size: 1.12rem; color: #fff; }
+.r-topic { font-size: .84rem; color: #c9ccd4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-at { font-size: .82rem; color: var(--ink-2); }
+.r-go { background: #fff; color: #0b0c10; padding: 10px 18px; border-radius: 12px; white-space: nowrap; font-size: .92rem; }
+.r-go i { font-style: normal; display: inline-block; transition: transform .2s; }
+.r-main:hover .r-go i { transform: translateX(-3px); }
+.r-bar { display: flex; align-items: center; gap: 10px; margin: 10px 14px 0; font-size: .78rem; color: var(--ink-2); }
+.r-bar i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+.r-bar b { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.r-more { margin: 10px 0 0; font-size: .84rem; color: var(--ink-3); text-align: center; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+.r-more a { color: #c9ccd4; border-bottom: 1px dashed rgba(255,255,255,.28); }
+.r-more a:hover { color: #fff; border-bottom-color: #fff; }
+
+/* ================= شارة السماء: وش الوقت الحين في السماء ================= */
+.sky-chip {
+  position: absolute; bottom: 18px; inset-inline-end: max(16px, calc((100vw - 1100px) / 2)); margin: 0;
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+  font-size: .8rem; line-height: 1.6; color: #d9dbe2; background: rgba(8,10,16,.6); border: 1px solid rgba(255,255,255,.12);
+}
+.sky-chip i { width: 9px; height: 9px; border-radius: 50%; background: #dfe6ff; box-shadow: 0 0 8px 1px #9fb4ff; flex: none; }
+.sky-chip[data-phase="dawn"] i, .sky-chip[data-phase="dusk"] i { background: #e3c6ff; box-shadow: 0 0 8px 1px #b06a86; }
+.sky-chip[data-phase="sunrise"] i, .sky-chip[data-phase="sunset"] i { background: #ffc07a; box-shadow: 0 0 8px 1px #ff8a4c; }
+.sky-chip[data-phase="day"] i { background: #fff3c9; box-shadow: 0 0 8px 1px #ffd36a; }
 
 /* ================= عناوين الأقسام ================= */
 .kicker { font: 400 .78rem var(--f-mono); color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; text-align: center; }
@@ -134,6 +185,19 @@ h1 em { font-style: normal; padding-inline: .05em; }
 }
 .lects a:hover { border-color: rgba(255,255,255,.5); color: #fff; }
 .lects a.new { background: var(--accent); color: #1a1505; border-color: var(--accent); }
+/* دائرة التقدم حول المحاضرات اللي قريتها (hub.js يحط --p من 0 إلى 1) */
+.lects a { position: relative; }
+.lects a.seen::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), rgba(255,255,255,.1) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+}
+.lects a.seen:not(.new) { color: #fff; }
+.lects a.last::after {
+  content: ""; position: absolute; top: -5px; inset-inline-start: -5px; width: 9px; height: 9px; border-radius: 50%;
+  background: #8fd8ff; box-shadow: 0 0 0 2px #0c0e15, 0 0 8px #8fd8ff;
+}
 .open { margin-top: auto; font-weight: 400; font-size: .92rem; color: #fff; opacity: .85; }
 .open:hover { opacity: 1; }
 
@@ -162,4 +226,12 @@ h1 em { font-style: normal; padding-inline: .05em; }
   .hero { padding-bottom: 9svh; }
   .cta { font-size: .84rem; padding-inline-start: 14px; }
   .cta b { padding: 10px 14px; }
+  .r-main { grid-template-columns: auto 1fr; gap: 12px; }
+  .r-tile { width: 48px; height: 48px; border-radius: 14px; }
+  .r-tile svg { width: 25px; height: 25px; }
+  .r-go { grid-column: 1 / -1; text-align: center; padding: 9px 14px; }
+  .r-title { font-size: 1.02rem; }
+  .sky-chip { bottom: 10px; font-size: .74rem; }
+  .hero:has(.resume) { padding-bottom: 7svh; }
 }
+@media (prefers-reduced-motion: reduce) { .wash { transition: none; } }
