@@ -1,651 +1,395 @@
-// home.js — مشهد الصفحة الرئيسية: نجمة زجاجية فوق بحيرة، وجزيرة طايرة فيها نباتات تضوي.
-// السماء تمشي مع وقت الرياض الحقيقي (sky.js): ليل، فجر، شروق، نهار، غروب، شفق، والقمر بشكله ومكانه.
-// كل المجسمات مبنية بالكود (بدون ملفات نماذج) عشان الصفحة تبقى خفيفة على الجوال.
-// لو ما اشتغل WebGL تبقى الخلفية من home.css (بلون السماء الحالي) والصفحة كلها تشتغل عادي.
+/* =====================================================================
+   home.js — خلفية الصفحة الرئيسية: آلاف النقاط تتجمع مخ، ومع النزول تتحول لرمز كل مادة،
+   وبعدها مجرة للمرصد وكرة هادية في النهاية. ألوانها تمشي مع وقت الرياض الحقيقي (sky.js).
+   كل قسم في الصفحة عليه data-shape يقول وش الشكل: brain, vectors, em, circuits, ethics, econ, report, galaxy, sphere.
+   لو المتصفح ما يدعم WebGL، الصفحة تشتغل عادي بخلفية سودا بدون النقاط.
+   ===================================================================== */
 import * as THREE from 'three';
-import { Reflector } from './lib/three/Reflector.js';
-import { RoomEnvironment } from './lib/three/RoomEnvironment.js';
 import { skyAt } from './sky.js';
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isSmall = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer: coarse)').matches;
+const TAU = Math.PI * 2;
 
-setupReveal();
-
-// ---------------------------------------------------------------- السماء حسب الوقت
-// المعاينة تقدر تحط window.SKY_NOW (دالة ترجع Date) وترسل حدث sky-preview لما يتغير الوقت.
-const skyNow = () => (typeof window.SKY_NOW === 'function' ? window.SKY_NOW() : new Date());
-let SKY = skyAt(skyNow());
-const skyHooks = [];
-function refreshSky() { SKY = skyAt(skyNow()); paintPageSky(SKY); for (const f of skyHooks) f(SKY); }
-paintPageSky(SKY);
-setInterval(refreshSky, 30000);
-addEventListener('sky-preview', refreshSky);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSky(); });
-
-// الصفحة نفسها: الشارة، لون شريط المتصفح، الخلفية لو ما اشتغل WebGL، والتغميق خلف النص بالنهار
-function paintPageSky(s) {
-  const P = s.pal, css = c => `rgb(${c.map(v => Math.round(v * 255)).join(',')})`;
-  const st = document.documentElement.style;
-  st.setProperty('--sky-top', css(P.top)); st.setProperty('--sky-hor', css(P.hor)); st.setProperty('--wash', P.wash.toFixed(3));
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = css(P.top.map((v, i) => v * .55 + [5, 6, 10][i] / 255 * .45));
-  const chip = document.querySelector('.sky-chip');
-  if (chip) {
-    chip.querySelector('.t').textContent = s.label;
-    chip.dataset.phase = s.phase;
-    chip.title = 'السماء الحين فوق الرياض';
-  }
+// ---------- أدوات ----------
+function rng(seed) {
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-
-// ---------------------------------------------------------------- أدوات صغيرة
-function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const rand = rng(7);
-const R = (a, b) => a + (b - a) * rand();
-function hash(x, y, z) { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
-function noise3(x, y, z) {
+function hash(i, j, k) {
+  let h = Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263) + Math.imul(k | 0, 1440662683);
+  h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function vnoise(x, y, z) {
   const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
   const xf = x - xi, yf = y - yi, zf = z - zi;
   const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
-  const l = (a, b, t) => a + (b - a) * t;
-  const c = (dx, dy, dz) => hash(xi + dx, yi + dy, zi + dz);
-  return l(l(l(c(0,0,0), c(1,0,0), u), l(c(0,1,0), c(1,1,0), u), v), l(l(c(0,0,1), c(1,0,1), u), l(c(0,1,1), c(1,1,1), u), v), w);
-}
-function fbm(x, y, z, o = 4) { let a = .5, f = 1, s = 0; for (let i = 0; i < o; i++) { s += a * noise3(x * f, y * f, z * f); f *= 2.03; a *= .5; } return s; }
-const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-
-function glowTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  const L = (a, b, t) => a + (b - a) * t;
+  return L(L(L(hash(xi, yi, zi), hash(xi + 1, yi, zi), u), L(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), u), v),
+           L(L(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), u), L(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), u), v), w);
 }
 
-// ---------------------------------------------------------------- المحرك
-let renderer;
-const canvas = document.getElementById('scene');
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSmall, powerPreference: 'high-performance' });
-} catch (e) { renderer = null; }
+function makeShapes(N) {
+  const r = rng(7);
+  const g = s => (r() + r() + r() - 1.5) * s;
+  const jit = (p, s) => [p[0] + g(s), p[1] + g(s), p[2] + g(s)];
+  const seg = (a, b, s = .012) => { const t = r(); return jit([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], s); };
+  const cone = (tip, dir, len = .16, rad = .06) => {
+    const t = Math.sqrt(r()), a = r() * TAU;
+    const d = new THREE.Vector3(...dir).normalize();
+    const u = new THREE.Vector3(1, 0, 0); if (Math.abs(d.x) > .9) u.set(0, 1, 0);
+    const v1 = new THREE.Vector3().crossVectors(d, u).normalize(), v2 = new THREE.Vector3().crossVectors(d, v1);
+    const base = new THREE.Vector3(...tip).addScaledVector(d, -len * t);
+    const rr = rad * t;
+    base.addScaledVector(v1, Math.cos(a) * rr).addScaledVector(v2, Math.sin(a) * rr);
+    return [base.x, base.y, base.z];
+  };
+  const dust = R => () => { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u), rr = R * Math.cbrt(r()); return [s * Math.cos(a) * rr, u * rr, s * Math.sin(a) * rr]; };
+  const build = parts => {
+    const out = new Float32Array(N * 3); const tot = parts.reduce((s, p) => s + p[0], 0); let i = 0;
+    parts.forEach(([wt, fn], pi) => {
+      const cnt = pi === parts.length - 1 ? N - i : Math.round(N * wt / tot);
+      for (let c = 0; c < cnt && i < N; c++, i++) { const p = fn(); out[i * 3] = p[0]; out[i * 3 + 1] = p[1]; out[i * 3 + 2] = p[2]; }
+    });
+    // ترتيب عشوائي ثابت: النقاط تطير من كل مكان لما يتغير الشكل
+    for (let k = N - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); for (let c = 0; c < 3; c++) { const t = out[k * 3 + c]; out[k * 3 + c] = out[j * 3 + c]; out[j * 3 + c] = t; } }
+    return out;
+  };
 
-if (renderer) start();
+  // 0) مخ
+  const brain = build([
+    [.84, () => {
+      for (;;) {
+        const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u);
+        const dx = s * Math.cos(a), dy = u, dz = s * Math.sin(a), side = dz >= 0 ? 1 : -1;
+        let x = dx * 1.05, y = dy * .8, z = dz * .56;
+        if (y < -.28) y = -.28 + (y + .28) * .5;
+        y += x * .07;
+        const n = vnoise(x * 3.3 + side * 7, y * 3.3, z * 3.3) * .62 + vnoise(x * 6.6, y * 6.6 + 3, z * 6.6 + side * 5) * .38;
+        const ridge = 1 - Math.abs(2 * n - 1);
+        if (r() > Math.pow(ridge, 2.4) * 1.1) continue;
+        const k = 1 + .06 * (ridge - .5);
+        return [x * k, y * k + .1, (z + side * .05) * k];
+      }
+    }],
+    [.08, () => { for (;;) { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u); if (r() < Math.pow(Math.abs(Math.sin(u * 13)), 3)) return [-.62 + s * Math.cos(a) * .34, -.46 + u * .2, s * Math.sin(a) * .5]; } }],
+    [.04, () => { const t = r(), a = r() * TAU, rad = .1 * (1 - .3 * t); return [-.28 - t * .12 + Math.cos(a) * rad * .8, -.4 - t * .66, Math.sin(a) * rad]; }],
+    [.04, dust(1.9)]
+  ]);
+
+  // 1) المتجهات: محاور + حلزون + مماسات
+  const O = [-.75, -.85, -.35];
+  const hel = u => [.12 + .55 * Math.cos(u), -.85 + .105 * u, .05 + .55 * Math.sin(u)];
+  const helD = u => [-.55 * Math.sin(u), .105, .55 * Math.cos(u)];
+  const tang = [2.6, 7.3, 12.1].map(u => { const p = hel(u), d = helD(u), l = Math.hypot(...d); return [p, p.map((v, i) => v + d[i] / l * .5), d]; });
+  const vectors = build([
+    [.14, () => { const ax = Math.floor(r() * 3), p = [...O]; p[ax] += r() * 1.55; return jit(p, .01); }],
+    [.04, () => { const ax = Math.floor(r() * 3), tip = [...O], d = [0, 0, 0]; tip[ax] += 1.7; d[ax] = 1; return cone(tip, d); }],
+    [.5, () => jit(hel(r() * 16), .02)],
+    [.14, () => { const [a, b] = tang[Math.floor(r() * 3)]; return seg(a, b, .012); }],
+    [.06, () => { const [, b, d] = tang[Math.floor(r() * 3)]; return cone(b, d, .14, .055); }],
+    [.12, dust(1.8)]
+  ]);
+
+  // 2) الكهرومغناطيسية: حلقة تيار وخطوط مجال ثنائي القطب
+  const em = build([
+    [.12, () => { const a = r() * TAU, b = r() * TAU, R = .28, rr = .03; return [(R + rr * Math.cos(b)) * Math.cos(a), rr * Math.sin(b), (R + rr * Math.cos(b)) * Math.sin(a)]; }],
+    [.78, () => {
+      const L = [.5, .78, 1.08, 1.4][Math.floor(r() * 4)], ph = Math.floor(r() * 10) * TAU / 10;
+      const th = .06 + r() * (Math.PI - .12), rr = L * Math.sin(th) ** 2;
+      return jit([rr * Math.sin(th) * Math.cos(ph) * .95, rr * Math.cos(th) * 1.25, rr * Math.sin(th) * Math.sin(ph) * .95], .008);
+    }],
+    [.1, dust(1.8)]
+  ]);
+
+  // 3) الدوائر: حلزون e^{jωt} وظله موجة جيبية + فيزور
+  const om = 6.3;
+  const cyc = x => [x, .5 * Math.cos(om * (x + 1.3)), .5 * Math.sin(om * (x + 1.3))];
+  const circuits = build([
+    [.38, () => jit(cyc(-1.3 + r() * 2.45), .015)],
+    [.2, () => { const x = -1.3 + r() * 2.45; return jit([x, .5 * Math.cos(om * (x + 1.3)), -.85], .012); }],
+    [.06, () => seg([-1.45, 0, 0], [1.4, 0, 0], .008)],
+    [.12, () => { const a = r() * TAU; return jit([1.15, .5 * Math.cos(a), .5 * Math.sin(a)], .012); }],
+    [.06, () => { const a = om * 2.45; return seg([1.15, 0, 0], [1.15, .5 * Math.cos(a), .5 * Math.sin(a)], .01); }],
+    [.06, () => { const x = -1.3 + Math.floor(r() * 9) * .3; const p = cyc(x); return seg(p, [x, p[1], -.85], .006); }],
+    [.12, dust(1.8)]
+  ]);
+
+  // 4) الأخلاقيات: ميزان
+  const bowl = sx => () => { const th = Math.PI * (.62 + r() * .38), a = r() * TAU, R = .36; return jit([sx + R * Math.sin(th) * Math.cos(a), .32 + R * Math.cos(th), R * Math.sin(th) * Math.sin(a)], .008); };
+  const ethics = build([
+    [.1, () => { const a = r() * TAU; return [Math.cos(a) * .035, -1 + r() * 1.78, Math.sin(a) * .035]; }],
+    [.12, () => { const a = r() * TAU, rr = .5 * Math.sqrt(r()); return [Math.cos(a) * rr, -1 + (r() < .3 ? .04 : 0), Math.sin(a) * rr]; }],
+    [.1, () => seg([-.98, .66, 0], [.98, .78, 0], .012)],
+    [.03, () => { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u); return [s * Math.cos(a) * .07, .86 + u * .07, s * Math.sin(a) * .07]; }],
+    [.12, () => { const sx = r() < .5 ? -.98 : .98, top = [sx, sx < 0 ? .66 : .78, 0], a = Math.floor(r() * 3) * TAU / 3, R = .36 * Math.sin(Math.PI * .62); return seg(top, [sx + R * Math.cos(a), .32 + .36 * Math.cos(Math.PI * .62), R * Math.sin(a)], .006); }],
+    [.2, bowl(-.98)], [.2, bowl(.98)],
+    [.13, dust(1.8)]
+  ]);
+
+  // 5) الاقتصاد: مخطط تدفق نقدي ومنحنى F = P(1+i)^N
+  const xn = n => -1.2 + n * .3, y0 = -.55, hn = n => .12 * Math.pow(1.27, n);
+  const econ = build([
+    [.06, () => seg([-1.35, y0, 0], [1.3, y0, 0], .008)],
+    [.03, () => { const n = Math.floor(r() * 9); return seg([xn(n), y0 - .05, 0], [xn(n), y0 + .05, 0], .005); }],
+    [.06, () => r() < .7 ? seg([xn(0), y0, 0], [xn(0), y0 - .5, 0], .01) : cone([xn(0), y0 - .6, 0], [0, -1, 0], .13, .06)],
+    [.45, () => { const n = 1 + Math.floor(r() * 8), w = .05, x = xn(n), top = y0 + hn(n); const face = Math.floor(r() * 4), t = r(), y = y0 + r() * hn(n); const o = (t - .5) * 2 * w; return face === 0 ? [x + o, y, w] : face === 1 ? [x + o, y, -w] : face === 2 ? [x + w, y, o] : [x - w, y, o]; }],
+    [.07, () => { const n = 1 + Math.floor(r() * 8); return cone([xn(n), y0 + hn(n) + .16, 0], [0, 1, 0], .15, .08); }],
+    [.18, () => { for (;;) { const n = r() * 8; if ((n * 4) % 1 < .6) return jit([xn(n), y0 + hn(n) + .28, 0], .01); } }],
+    [.15, dust(1.8)]
+  ]);
+
+  // 6) التقارير: أوراق وسطور
+  const pages = [[-.28, .16, .1], [-.14, .08, .05], [0, 0, 0]];
+  const W = 1.25, H = 1.65;
+  const report = build([
+    [.22, () => {
+      for (;;) {
+        const [z, dx, dy] = pages[Math.floor(r() * 3)], e = Math.floor(r() * 4), t = r();
+        const x = e < 2 ? -W / 2 + t * W : (e === 2 ? -W / 2 : W / 2), y = e < 2 ? (e ? -H / 2 : H / 2) : -H / 2 + t * H;
+        if (z === 0 && x > W / 2 - .24 && y > H / 2 - .24) continue; // الزاوية المطوية
+        return jit([x + dx, y + dy, z], .006);
+      }
+    }],
+    [.06, () => r() < .5 ? seg([W / 2 - .24, H / 2, 0], [W / 2, H / 2 - .24, 0], .006) : (r() < .5 ? seg([W / 2 - .24, H / 2, 0], [W / 2 - .24, H / 2 - .24, 0], .006) : seg([W / 2 - .24, H / 2 - .24, 0], [W / 2, H / 2 - .24, 0], .006))],
+    [.1, () => { const y = .55; return seg([W / 2 - .18, y, .01], [W / 2 - .18 - .7, y, .01], .02); }],
+    [.47, () => { const row = Math.floor(r() * 9), y = .35 - row * .12, len = [.9, .85, .55, .88, .8, .4, .86, .7, .5][row]; return seg([W / 2 - .18, y, .01], [W / 2 - .18 - len, y, .01], .008); }],
+    [.15, dust(1.8)]
+  ]);
+
+  // 7) المرصد: مجرة حلزونية
+  const tilt = (p, a = 1.12) => [p[0], p[1] * Math.cos(a) - p[2] * Math.sin(a), p[1] * Math.sin(a) + p[2] * Math.cos(a)];
+  const galaxy = build([
+    [.14, () => tilt([g(.22), g(.12), g(.22)])],
+    [.74, () => { const arm = Math.floor(r() * 3), q = Math.pow(r(), .75), rr = .08 + q * 1.3, th = arm * TAU / 3 + 2.9 * Math.log(1 + rr * 3) + g(.35 * (1 - q * .5)); return tilt([Math.cos(th) * rr + g(.05), g(.04), Math.sin(th) * rr + g(.05)]); }],
+    [.12, dust(1.9)]
+  ]);
+
+  // 8) كرة هادية للنهاية
+  const sphere = build([
+    [.82, () => { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u); return jit([s * Math.cos(a) * 1.05, u * 1.05, s * Math.sin(a) * 1.05], .01); }],
+    [.18, dust(1.7)]
+  ]);
+
+  return { brain, vectors, em, circuits, ethics, econ, report, galaxy, sphere };
+}
+
+// ---------- ألوان حسب وقت اليوم ----------
+const PALS = {
+  night:   ['#f5c542', '#8b5cf6', '#c8b6ff', '#4f7cff'],
+  dawn:    ['#ffb38a', '#ff6fae', '#ffd9c7', '#a98bff'],
+  sunrise: ['#ffcf70', '#ff8a5c', '#ffe2b8', '#c79bff'],
+  day:     ['#ffd166', '#5cc8ff', '#e8f4ff', '#9b87f5'],
+  sunset:  ['#ffb347', '#ff4d8d', '#ffcf9e', '#8b5cf6'],
+  dusk:    ['#ff8fb1', '#7c5cff', '#f3c6ff', '#3d6bff']
+};
+
+const VERT = `
+uniform float uMix, uTime, uSize, uPR, uMouseOn;
+uniform vec3 uMouse, uC1, uC2, uC3, uC4;
+attribute vec3 aFrom; attribute vec3 aTo; attribute float aRnd; attribute float aKind;
+varying vec3 vCol; varying float vAlpha; varying float vKind; varying float vRot;
+void main(){
+  float d = aRnd * .4;
+  float m = clamp((uMix - d) / .6, 0., 1.);
+  m = m * m * (3. - 2. * m);
+  vec3 p = mix(aFrom, aTo, m);
+  float b = sin(m * 3.14159);
+  vec3 dir = normalize(p + vec3(.0001));
+  p += dir * b * (.2 + aRnd * .55);
+  p += vec3(sin(aRnd * 91. + uTime), cos(aRnd * 57. + uTime * .8), sin(aRnd * 33. + uTime * .6)) * b * .18;
+  p += vec3(sin(uTime * .9 + aRnd * 40.), cos(uTime * .7 + aRnd * 25.), sin(uTime * .8 + aRnd * 61.)) * .01;
+  vec3 dm = p - uMouse; float dd = length(dm);
+  p += normalize(dm + vec3(.0001)) * smoothstep(.6, 0., dd) * .3 * uMouseOn;
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  gl_Position = projectionMatrix * mv;
+  float sz = uSize * (aKind > .5 ? 1.75 : 1.) * (.5 + aRnd * .8);
+  gl_PointSize = sz * uPR / -mv.z;
+  float t = clamp(p.y * .3 + .5 + (aRnd - .5) * .85, 0., 1.);
+  vec3 c = t < .33 ? mix(uC1, uC2, t / .33) : (t < .66 ? mix(uC2, uC3, (t - .33) / .33) : mix(uC3, uC4, (t - .66) / .34));
+  vCol = c;
+  vAlpha = (.26 + .44 * aRnd) * (1. - .3 * b) * (aKind > .5 ? 1.25 : 1.);
+  vKind = aKind; vRot = aRnd * 6.28 + uTime * (.3 + aRnd);
+}`;
+const FRAG = `
+varying vec3 vCol; varying float vAlpha; varying float vKind; varying float vRot;
+float sdTri(vec2 p, float r){ const float k = 1.7320508; p.x = abs(p.x) - r; p.y = p.y + r / k; if (p.x + k * p.y > 0.) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.; p.x -= clamp(p.x, -2. * r, 0.); return -length(p) * sign(p.y); }
+void main(){
+  vec2 c = gl_PointCoord - .5;
+  float a;
+  if (vKind > .5) {
+    float cs = cos(vRot), sn = sin(vRot);
+    vec2 q = mat2(cs, -sn, sn, cs) * c;
+    a = smoothstep(.06, .0, abs(sdTri(q, .27)));
+  } else {
+    float d = length(c);
+    a = smoothstep(.5, .08, d) * .22 + smoothstep(.15, .0, d) * .95;
+  }
+  if (a < .01) discard;
+  gl_FragColor = vec4(vCol * a * vAlpha, 1.);
+}`;
+
+// نص الأزرار فوق لون الوقت: أبيض على الألوان الغامقة، وغامق على الفاتحة
+const ON_ACC = { night: '#fff', dusk: '#fff', sunset: '#fff', dawn: '#1a0610', sunrise: '#1f0c02', day: '#04131d' };
+
+/* ---------------- السماء: الألوان تمشي مع وقت الرياض ---------------- */
+// المعاينة تقدر تحط window.SKY_NOW (دالة ترجع Date) وترسل حدث sky-preview لما يتغير الوقت.
+const skyNow = () => (typeof window.SKY_NOW === 'function' ? window.SKY_NOW() : new Date());
+const skyHooks = [];
+let SKY = skyAt(skyNow());
+function paintPage(s) {
+  const p = PALS[s.phase] || PALS.night, st = document.documentElement.style;
+  st.setProperty('--acc', p[1]); st.setProperty('--acc2', p[0]); st.setProperty('--on-acc', ON_ACC[s.phase] || '#fff');
+  const chip = document.querySelector('.sky-chip');
+  if (chip) { chip.dataset.phase = s.phase; const t = chip.querySelector('.t'); if (t) t.textContent = s.label; }
+}
+function refreshSky() { SKY = skyAt(skyNow()); paintPage(SKY); for (const f of skyHooks) f(SKY); }
+paintPage(SKY);
+setInterval(refreshSky, 30000);
+addEventListener('sky-preview', refreshSky);
+
+/* ---------------- النقاط ---------------- */
+const canvas = document.querySelector('.cv');
+const narrow = () => innerWidth <= 760;
+const phone = narrow() || matchMedia('(pointer: coarse)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function start() {
-  let dpr = Math.min(devicePixelRatio || 1, isSmall ? 1.25 : 1.5);
-  renderer.setPixelRatio(dpr);
-  renderer.setSize(innerWidth, innerHeight, false);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  } catch (e) { canvas.remove(); document.documentElement.classList.add('no-gl'); return; }   // بدون WebGL: الصفحة تكمل بخلفية سودا
 
+  const N = phone ? 6500 : 13000;
+  const SH = makeShapes(N);
+  let PR = Math.min(window.devicePixelRatio || 1, phone ? 1.6 : 1.75);
+  renderer.setPixelRatio(PR);
+  renderer.setClearColor(0x050507, 1);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x070910, 0.011);
-  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 500);
-  const GLOW = glowTexture();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(40, 1, .1, 60);
 
-  // ---- الإضاءة: بالليل قمر بارد من قدام يسار، وبالنهار الشمس من مكانها. الألوان من sky.js
-  const hemi = new THREE.HemisphereLight(0x5c6c8e, 0x1a2234, 0.6); scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xc4d2ff, 1.7);
-  key.position.set(-25, 30, 18); scene.add(key);
-  const under = new THREE.DirectionalLight(0x6d7fae, .9); under.position.set(.3, -1, .8); scene.add(under);
-
-  // ---- السماء: تدرج من الأفق لفوق، ووهج جهة الشمس، وقرص الشمس لما تكون فوق الأفق
-  const C = () => new THREE.Color();
-  const skyU = {
-    uTop: { value: C() }, uHor: { value: C() }, uBand: { value: C() }, uGlow: { value: C() }, uGlowAmt: { value: 0 },
-    uSunDir: { value: new THREE.Vector3(0, -1, 0) }, uSunCol: { value: C() }, uSunAmt: { value: 0 }
+  const geo = new THREE.BufferGeometry();
+  const rnd = new Float32Array(N), kind = new Float32Array(N);
+  const r = rng(11);
+  for (let i = 0; i < N; i++) { rnd[i] = r(); kind[i] = r() < .22 ? 1 : 0; }
+  const aFrom = new THREE.BufferAttribute(SH.brain.slice(), 3), aTo = new THREE.BufferAttribute(SH.brain.slice(), 3);
+  geo.setAttribute('position', aFrom);
+  geo.setAttribute('aFrom', aFrom);
+  geo.setAttribute('aTo', aTo);
+  geo.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
+  geo.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
+  const pal0 = PALS[SKY.phase] || PALS.night;
+  const uniforms = {
+    uMix: { value: 0 }, uTime: { value: 0 }, uSize: { value: phone ? 50 : 54 }, uPR: { value: PR },
+    uMouse: { value: new THREE.Vector3(9, 9, 9) }, uMouseOn: { value: 0 },
+    uC1: { value: new THREE.Color(pal0[0]) }, uC2: { value: new THREE.Color(pal0[1]) }, uC3: { value: new THREE.Color(pal0[2]) }, uC4: { value: new THREE.Color(pal0[3]) }
   };
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
-    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-    fragmentShader: `uniform vec3 uTop, uHor, uBand, uGlow, uSunDir, uSunCol; uniform float uGlowAmt, uSunAmt; varying vec3 vD;
-      void main(){
-        vec3 d = normalize(vD);
-        float h = clamp(d.y, -1., 1.);
-        vec3 c = mix(uHor, uTop, smoothstep(0., .45, h));
-        vec2 az = normalize(d.xz + 1e-4);
-        c += uBand * pow(max(0., 1. - abs(h) * 3.), 3.) * (.6 + .4 * dot(az, normalize(vec2(-.6, -1.))));
-        float sd = dot(d, uSunDir);
-        float side = max(0., dot(az, normalize(uSunDir.xz + 1e-4)));
-        float low = pow(max(0., 1. - abs(h - max(uSunDir.y, -.05) * .6) * 2.2), 2.);
-        float gw = uGlowAmt * (pow(side, 5.) * low * .8 + pow(max(0., sd), 48.) * .3 + pow(max(0., sd), 260.) * .45);
-        c = mix(c, uGlow, clamp(gw, 0., 1.));
-        c += uSunCol * uSunAmt * (smoothstep(.99955, .99975, sd) + pow(max(0., sd), 900.) * .5);
-        gl_FragColor = vec4(c, 1.);
-      }`
-  }));
-  scene.add(sky);
+  const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  const group = new THREE.Group(); group.add(pts); scene.add(group);
 
-  // ---- النجوم
-  const starCount = isSmall ? 900 : 1800;
-  {
-    const pos = new Float32Array(starCount * 3), size = new Float32Array(starCount), ph = new Float32Array(starCount);
-    for (let i = 0; i < starCount; i++) {
-      const th = R(0, Math.PI * 2), y = R(0.04, 1), r = Math.sqrt(1 - y * y);
-      pos.set([Math.cos(th) * r * 240, y * 240, Math.sin(th) * r * 240], i * 3);
-      size[i] = Math.pow(R(0, 1), 3) * 3.2 + 0.8; ph[i] = R(0, 6.28);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setAttribute('size', new THREE.BufferAttribute(size, 1));
-    g.setAttribute('phase', new THREE.BufferAttribute(ph, 1));
-    var starMat = new THREE.ShaderMaterial({
-      uniforms: { time: { value: 0 }, px: { value: dpr }, uAlpha: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
-      vertexShader: `attribute float size; attribute float phase; uniform float time; uniform float px; uniform float uAlpha; varying float vA;
-        void main(){ vA = (.55 + .45 * sin(time * (.6 + phase * .25) + phase * 7.)) * uAlpha; gl_PointSize = size * px; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-      fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .0, d); gl_FragColor = vec4(vec3(.85,.9,1.) * a * vA, 1.); }`
-    });
-    scene.add(new THREE.Points(g, starMat));
-  }
-
-  // ---- الجبال البعيدة
-  {
-    const g = new THREE.PlaneGeometry(260, 110, isSmall ? 130 : 220, isSmall ? 55 : 90);
-    g.rotateX(-Math.PI / 2); g.translate(0, 0, -62);
-    const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), z = p.getZ(i);
-      const far = smooth(-24, -52, z);
-      const ridge = 1 - Math.abs(noise3(x * .05, 0, z * .05) * 2 - 1);
-      let h = far * (fbm(x * .035 + 3, 1.7, z * .035, 5) * 22 + ridge * 7 - 9) - 1.2;
-      h *= .5 + .5 * smooth(4, 34, Math.abs(x));
-      p.setY(i, h);
-      const snow = smooth(10, 16, h);
-      c.setRGB(.11, .115, .135).lerp(new THREE.Color(.42, .44, .5), snow); col.set([c.r, c.g, c.b], i * 3);
-    }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    g.computeVertexNormals();
-    scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, flatShading: true })));
-  }
-
-  // ---- البحيرة (انعكاس حقيقي بدقة منخفضة + تموج)
-  const reflScale = isSmall ? .25 : .35;
-  const water = new Reflector(new THREE.PlaneGeometry(500, 500), {
-    textureWidth: innerWidth * dpr * reflScale, textureHeight: innerHeight * dpr * reflScale, color: 0x8a96aa,
-    shader: {
-      uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, time: { value: 0 }, uBase: { value: new THREE.Color(.006, .014, .026) }, uFar: { value: new THREE.Color(.03, .04, .065) }, uSpark: { value: new THREE.Color(.5, .6, .8) } },
-      vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW;
-        void main(){ vUv = textureMatrix * vec4(position,1.); vW = (modelMatrix * vec4(position,1.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-      fragmentShader: `uniform vec3 color, uBase, uFar, uSpark; uniform sampler2D tDiffuse; uniform float time; varying vec4 vUv; varying vec3 vW;
-        void main(){
-          float r = sin(vW.x * 1.3 + time * 1.1) * .5 + sin(vW.z * 2.3 - time * 1.4 + vW.x * .4) * .5 + sin((vW.x + vW.z) * 4.1 + time * 2.) * .25;
-          float d = length(vW.xz - cameraPosition.xz);
-          vec4 uv = vUv; uv.x += r * .012 * uv.w; uv.y += r * .02 * uv.w;
-          vec3 refl = texture2DProj(tDiffuse, uv).rgb * color;
-          vec3 c = uBase + refl;
-          c += uSpark * pow(max(0., r - .9), 3.) * .12 * (1. - smoothstep(4., 30., d));
-          c = mix(c, uFar, smoothstep(25., 110., d) * .8);
-          gl_FragColor = vec4(c, 1.);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`
-    }
+  // نجوم بعيدة
+  const SN = phone ? 400 : 900, sp = new Float32Array(SN * 3), sr = new Float32Array(SN);
+  for (let i = 0; i < SN; i++) { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u), R = 14 + r() * 10; sp[i * 3] = s * Math.cos(a) * R; sp[i * 3 + 1] = u * R; sp[i * 3 + 2] = -Math.abs(s * Math.sin(a) * R); sr[i] = r(); }
+  const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sgeo.setAttribute('aRnd', new THREE.BufferAttribute(sr, 1));
+  const smat = new THREE.ShaderMaterial({
+    uniforms: { uTime: uniforms.uTime, uPR: uniforms.uPR }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform float uTime, uPR; attribute float aRnd; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_Position = projectionMatrix * mv; gl_PointSize = (1. + aRnd * 1.6) * uPR; vA = .25 + .55 * (.5 + .5 * sin(uTime * (.6 + aRnd) + aRnd * 40.)); }`,
+    fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vec3(.8,.82,1.) * smoothstep(.5,.0,d) * vA, 1.); }`
   });
-  water.rotation.x = -Math.PI / 2;
-  scene.add(water);
-  // الانعكاس يرسم المشهد مرة ثانية، فنخلي النجمة فيه بالزجاج الخفيف
-  const reflectPass = water.onBeforeRender;
-  water.onBeforeRender = function (...a) { const m = starMesh.material; starMesh.material = glassCheap; reflectPass.apply(this, a); starMesh.material = m; };
-  // بحيرة بدون انعكاس، للأجهزة البطيئة
-  const plainWater = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.ShaderMaterial({
-    uniforms: { time: { value: 0 }, uBase: water.material.uniforms.uBase, uFar: water.material.uniforms.uFar, uSpark: water.material.uniforms.uSpark },
-    vertexShader: 'varying vec3 vW; void main(){ vW = (modelMatrix * vec4(position,1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW,1.); }',
-    fragmentShader: `uniform float time; uniform vec3 uBase, uFar, uSpark; varying vec3 vW;
-      void main(){
-        float d = length(vW.xz - cameraPosition.xz);
-        vec3 c = mix(uBase * 2.2, uFar * 1.5, smoothstep(4., 70., d));
-        float r = sin(vW.x * 1.3 + time * 1.1) * .5 + sin(vW.z * 2.3 - time * 1.4 + vW.x * .4) * .5 + sin((vW.x + vW.z) * 4.1 + time * 2.) * .25;
-        c += uSpark * pow(max(0., r - .85), 2.) * .25 * (1. - smoothstep(3., 25., d));
-        gl_FragColor = vec4(c, 1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`
-  }));
-  plainWater.rotation.x = -Math.PI / 2; plainWater.visible = false; scene.add(plainWater);
-  let useReflection = true;
+  const stars = new THREE.Points(sgeo, smat); stars.frustumCulled = false; scene.add(stars);
 
-  // ---- الزجاج
-  // زجاج حقيقي (transmission) للنجمة على الكمبيوتر بس، لأنه يرسم المشهد مرة زيادة.
-  // الجوال والبلورات الصغيرة والانعكاس ياخذون زجاج خفيف بانعكاسات بس.
-  const glassCheap = new THREE.MeshPhysicalMaterial({ color: 0xdfe7ff, metalness: .1, roughness: .02, transparent: true, opacity: .38, depthWrite: false, envMap, envMapIntensity: 3.2, iridescence: 1, iridescenceIOR: 1.35, clearcoat: 1, flatShading: true });
-  const glassReal = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .03, transmission: 1, thickness: .7, ior: 1.5, dispersion: 5, envMap, envMapIntensity: 2.6, iridescence: .9, iridescenceIOR: 1.3, clearcoat: 1, attenuationColor: 0xe4ecff, attenuationDistance: 2.5, flatShading: true });
-  let glass = isSmall ? glassCheap : glassReal;
-
-  function mergeNonIndexed(geos) {
-    const arr = [];
-    for (const g of geos) { const n = g.index ? g.toNonIndexed() : g; arr.push(n.attributes.position.array); }
-    const len = arr.reduce((s, a) => s + a.length, 0), out = new Float32Array(len); let o = 0;
-    for (const a of arr) { out.set(a, o); o += a.length; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(out, 3)); g.computeVertexNormals(); return g;
-  }
-  function starGeometry() {
-    const up = new THREE.Vector3(0, 1, 0), parts = [];
-    const add = (dir, len, w) => {
-      const g = new THREE.ConeGeometry(w, len, 4, 1); g.rotateY(Math.PI / 4); g.translate(0, len / 2, 0);
-      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir.clone().normalize())); parts.push(g);
-    };
-    add(new THREE.Vector3(0, 1, 0), 2.5, .3); add(new THREE.Vector3(0, -1, 0), 1.9, .3);
-    add(new THREE.Vector3(1, 0, 0), 2.0, .28); add(new THREE.Vector3(-1, 0, 0), 2.0, .28);
-    add(new THREE.Vector3(0, 0, 1), 1.2, .26); add(new THREE.Vector3(0, 0, -1), 1.2, .26);
-    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) add(new THREE.Vector3(sx, sy, sz), .8, .13);
-    parts.push(new THREE.OctahedronGeometry(.42, 0));
-    return mergeNonIndexed(parts);
-  }
-
-  const heroStar = new THREE.Group();
-  const starMesh = new THREE.Mesh(starGeometry(), glass);
-  heroStar.add(starMesh);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: 0x9fb4ff, transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false }));
-  halo.scale.setScalar(7); heroStar.add(halo);
-  const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: 0xffffff, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false }));
-  core.scale.setScalar(1.1); heroStar.add(core);
-  scene.add(heroStar);
-
-  // بلورات صغيرة طايرة حول البحيرة
-  const shards = [];
-  for (let i = 0; i < (isSmall ? 4 : 6); i++) {
-    const m = new THREE.Mesh(new THREE.OctahedronGeometry(R(.12, .26), 0), glassCheap);
-    m.scale.y = R(1.4, 2.2);
-    m.position.set(R(-7, 7), R(.8, 4), R(-6, 2.5));
-    m.userData = { y: m.position.y, s: R(.4, 1), p: R(0, 6) };
-    scene.add(m); shards.push(m);
-  }
-
-  // ---- النباتات
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x4f8f86, roughness: .6, emissive: 0x0b2a24, emissiveIntensity: .6 });
-  const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x6aa36a, roughness: .7, emissive: 0x0d2410, emissiveIntensity: .5 });
-  const stemMat = new THREE.MeshStandardMaterial({ color: 0xd8cfc4, roughness: .6, emissive: 0x3a3030, emissiveIntensity: .4 });
-  const leafGeo = new THREE.ConeGeometry(.06, 1, 3); leafGeo.translate(0, .5, 0);
-  const capGeo = new THREE.SphereGeometry(.13, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-  const stemGeo = new THREE.CylinderGeometry(.022, .034, .24, 8); stemGeo.translate(0, .12, 0);
-  const podGeo = new THREE.LatheGeometry([[0, 0], [.05, .02], [.095, .1], [.1, .2], [.075, .3], [.035, .37], [0, .42]].map(([x, y]) => new THREE.Vector2(x, y)), 14);
-  const tallStem = new THREE.CylinderGeometry(.012, .018, 1, 6); tallStem.translate(0, .5, 0);
-  const glows = [], emissives = [];
-  function glowSprite(color, size, opacity) {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
-    s.scale.setScalar(size); s.userData = { base: opacity, p: R(0, 6) }; glows.push(s); return s;
-  }
-  function agave(s, mat = leafMat) {
-    const g = new THREE.Group(), n = 11 + Math.floor(R(0, 6));
-    for (let i = 0; i < n; i++) {
-      const pivot = new THREE.Group(); pivot.rotation.y = i / n * Math.PI * 2 + R(-.2, .2);
-      const leaf = new THREE.Mesh(leafGeo, mat); leaf.rotation.z = R(.15, .95); leaf.scale.set(1, R(.6, 1.25), 1);
-      pivot.add(leaf); g.add(pivot);
-    }
-    g.scale.setScalar(s); return g;
-  }
-  function mushroom(color, s) {
-    const g = new THREE.Group();
-    g.add(new THREE.Mesh(stemGeo, stemMat));
-    const cap = new THREE.Mesh(capGeo, new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.5, roughness: .35 }));
-    cap.material.userData.e = 1.5; emissives.push(cap.material);
-    cap.position.y = .22; cap.scale.y = .8; g.add(cap);
-    const gl = glowSprite(color, .9, .55); gl.position.y = .24; g.add(gl);
-    g.scale.setScalar(s); g.rotation.z = R(-.2, .2); return g;
-  }
-  function pod(s, h) {
-    const g = new THREE.Group();
-    const st = new THREE.Mesh(tallStem, leafMat2); st.scale.y = h; g.add(st);
-    const p = new THREE.Mesh(podGeo, new THREE.MeshStandardMaterial({ color: 0xffc2d8, emissive: 0xff4f8f, emissiveIntensity: 1.1, roughness: .3, transparent: true, opacity: .9 }));
-    p.material.userData.e = 1.1; emissives.push(p.material);
-    p.position.y = h; g.add(p);
-    const gl = glowSprite(0xff5c9a, .8, .6); gl.position.y = h + .18; g.add(gl);
-    g.scale.setScalar(s); g.rotation.z = R(-.25, .25); g.rotation.x = R(-.15, .15); return g;
-  }
-
-  // صخرة بسطح أعلى، ترجع دالة تحط النباتات على السطح
-  function rockBody({ sx, sz, top, under, bend, seed, colors }) {
-    const g = new THREE.SphereGeometry(1, isSmall ? 48 : 64, isSmall ? 28 : 40);
-    const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
-    for (let i = 0; i < p.count; i++) {
-      let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      const n = fbm(x * 2 + seed, y * 2, z * 2 + seed, 4);
-      if (y > 0) { y = y * top + (n - .5) * .16; }
-      else { const k = -y; y = -k * under - (n - .3) * .55 * k; const tp = 1 - k * .62; x *= tp; z *= tp; x += (n - .5) * .35 * k; z += (noise3(x * 3, y * 3 + seed, z * 3) - .5) * .35 * k; }
-      x *= sx; z *= sz; y += bend * x * x;
-      p.setXYZ(i, x, y, z);
-      const t = smooth(-.05, .12, p.getY(i) - bend * x * x);
-      c.copy(colors[1]).lerp(colors[0], t).multiplyScalar(.75 + n * .5); col.set([c.r, c.g, c.b], i * 3);
-    }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    g.computeVertexNormals();
-    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
-    const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
-    mesh.updateMatrixWorld();
-    const surface = (x, z) => { ray.set(new THREE.Vector3(x, 10, z), down); const h = ray.intersectObject(mesh)[0]; return h ? h.point.y : null; };
-    return { mesh, surface, geo: g };
-  }
-  const MOSS = [new THREE.Color(0x2f5226), new THREE.Color(0x3a332d)];
-
-  function mossBumps(rock, count, rx, rz) {
-    const geo = new THREE.IcosahedronGeometry(.1, 1);
-    const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 1 }), count);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(); let k = 0;
-    for (let i = 0; i < count * 3 && k < count; i++) {
-      const x = R(-rx, rx), z = R(-rz, rz); if ((x / rx) ** 2 + (z / rz) ** 2 > 1) continue;
-      const y = rock.surface(x, z); if (y === null) continue;
-      const s = R(.5, 1.6);
-      m.compose(new THREE.Vector3(x, y + .02, z), q, new THREE.Vector3(s, s * R(.5, .9), s));
-      im.setMatrixAt(k, m); im.setColorAt(k, c.setHSL(R(.22, .33), R(.35, .6), R(.12, .26))); k++;
-    }
-    im.count = k; return im;
-  }
-
-  function placeOn(rock, obj, x, z, sink = .02) { const y = rock.surface(x, z); if (y === null) return false; obj.position.set(x, y - sink, z); return true; }
-
-  // ---- الجزيرة الطايرة
-  const island = new THREE.Group(), islandLights = [];
-  {
-    const rock = rockBody({ sx: 2.5, sz: 1.5, top: .28, under: 2.1, bend: .11, seed: 3, colors: MOSS });
-    island.add(rock.mesh);
-    island.add(mossBumps(rock, isSmall ? 140 : 240, 2.3, 1.35));
-    const spots = [[-.3, .1, 'a', 1.25], [.9, -.3, 'a', .9], [-1.5, -.2, 'a', .8], [1.7, .3, 'a2', .6], [.2, .7, 'a2', .55]];
-    for (const [x, z, t, s] of spots) { const a = agave(s, t === 'a' ? leafMat : leafMat2); if (placeOn(rock, a, x, z)) island.add(a); }
-    const mush = [[-.9, .55, 0xff5fb0, 1.3], [-1.15, .3, 0xff5fb0, .9], [.35, .5, 0x4dffb5, 1.1], [.55, .65, 0x4dffb5, .8], [-.6, -.5, 0xff8ad0, .8], [1.3, -.55, 0x7dffd0, .9]];
-    for (const [x, z, c, s] of mush) { const m = mushroom(c, s); if (placeOn(rock, m, x, z)) island.add(m); }
-    const pods = [[2.05, .05, 1, 1.1], [2.2, -.25, .8, 1.4], [1.9, .35, .7, .9], [-2.0, .1, .8, 1], [-2.15, -.2, .6, 1.3]];
-    for (const [x, z, s, h] of pods) { const p = pod(s, h); if (placeOn(rock, p, x, z)) island.add(p); }
-    // ورود بيضا صغيرة على الجوانب
-    const fl = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.035, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe6f0, emissiveIntensity: .5 }), 90);
-    const pos = rock.geo.attributes.position, m4 = new THREE.Matrix4(); let k = 0;
-    for (let i = 0; i < pos.count && k < 90; i += 7) {
-      const y = pos.getY(i), x = pos.getX(i);
-      const local = y - .11 * x * x;
-      if (local < -.05 && local > -.55 && rand() < .5) { m4.makeTranslation(pos.getX(i) * 1.02, y, pos.getZ(i) * 1.02); fl.setMatrixAt(k++, m4); }
-    }
-    fl.count = k; island.add(fl);
-    // جذور معلقة
-    const rootMat = new THREE.MeshStandardMaterial({ color: 0x1b1714, roughness: 1 });
-    for (let i = 0; i < 9; i++) {
-      const x = R(-.6, .6), z = R(-.3, .3), y0 = -1.5 - R(0, .3);
-      const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(x, y0 + .3, z), new THREE.Vector3(x + R(-.15, .15), y0 - .5, z + R(-.1, .1)), new THREE.Vector3(x + R(-.3, .3), y0 - R(.5, 1), z + R(-.2, .2))]);
-      island.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, .009, 4), rootMat));
-    }
-    const pl = new THREE.PointLight(0xff5fa8, 7, 5, 1.6); pl.position.set(-.9, .7, .6); island.add(pl);
-    const gl = new THREE.PointLight(0x4dffb5, 5, 4, 1.6); gl.position.set(.5, .6, .6); island.add(gl);
-    pl.userData.i = 7; gl.userData.i = 5; islandLights.push(pl, gl);
-  }
-  island.position.set(0, 11, -4);
-  island.rotation.y = -.25;
-  scene.add(island);
-
-  // ---- ضفاف أمامية تأطّر البحيرة في البداية
-  function shore(x, z, s, flip) {
-    const g = new THREE.Group();
-    const rock = rockBody({ sx: 1.6, sz: 1.1, top: .45, under: .6, bend: 0, seed: 11 + x, colors: [new THREE.Color(0x34502a), new THREE.Color(0x2b2724)] });
-    g.add(rock.mesh); g.add(mossBumps(rock, isSmall ? 50 : 90, 1.4, .95));
-    const a = agave(1.1); placeOn(rock, a, .2 * flip, -.1); g.add(a);
-    const a2 = agave(.7, leafMat2); placeOn(rock, a2, -.8 * flip, .3); g.add(a2);
-    const p = pod(1, 1.3); placeOn(rock, p, .9 * flip, .2); g.add(p);
-    const m1 = mushroom(0xff5fb0, 1.2); placeOn(rock, m1, -.3 * flip, .55); g.add(m1);
-    const m2 = mushroom(0x4dffb5, .9); placeOn(rock, m2, .5 * flip, .6); g.add(m2);
-    g.position.set(x, .05, z); g.scale.setScalar(s); g.rotation.y = flip * .4;
-    scene.add(g); return g;
-  }
-  const shores = [shore(-6.6, 1.5, 1.15, 1), shore(7, .4, 1.25, -1)];
-
-  // ---- يراعات
-  const flyCount = isSmall ? 70 : 130;
-  let flyMat;
-  {
-    const pos = new Float32Array(flyCount * 3), ph = new Float32Array(flyCount);
-    for (let i = 0; i < flyCount; i++) {
-      const onIsland = i < flyCount * .55;
-      pos.set(onIsland ? [R(-3.2, 3.2), 11 + R(-.4, 2.4), -4 + R(-1.8, 1.8)] : [R(-9, 9), R(.3, 3.5), R(-4, 3)], i * 3);
-      ph[i] = R(0, 100);
-    }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('phase', new THREE.BufferAttribute(ph, 1));
-    flyMat = new THREE.ShaderMaterial({
-      uniforms: { time: { value: 0 }, px: { value: dpr }, map: { value: GLOW }, uAlpha: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: `attribute float phase; uniform float time; uniform float px; varying float vA; varying float vH;
-        void main(){ vec3 p = position + vec3(sin(time*.5 + phase)*.35, sin(time*.7 + phase*1.3)*.25, cos(time*.4 + phase)*.35);
-          vec4 mv = modelViewMatrix * vec4(p,1.); vA = .4 + .6 * pow(.5 + .5 * sin(time * 1.7 + phase * 3.), 2.); vH = fract(phase * .37);
-          gl_PointSize = px * 70. / -mv.z; gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `uniform sampler2D map; uniform float uAlpha; varying float vA; varying float vH;
-        void main(){ vec3 c = mix(vec3(1.,.85,.5), vec3(.6,1.,.85), step(.6, vH)); gl_FragColor = vec4(c * texture2D(map, gl_PointCoord).a * vA * uAlpha, 1.); }`
-    });
-    scene.add(new THREE.Points(g, flyMat));
-  }
-
-  // ---- شهب
-  const meteor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, uniforms: { a: { value: 0 } },
-    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-    fragmentShader: 'uniform float a; varying vec2 vU; void main(){ float t = pow(vU.x, 3.) * smoothstep(.5, 0., abs(vU.y - .5)); gl_FragColor = vec4(vec3(.9,.95,1.) * t * a, 1.); }'
-  }));
-  meteor.scale.set(9, .12, 1); meteor.visible = false; scene.add(meteor);
-  let meteorT = -1, nextMeteor = 3; const meteorFrom = new THREE.Vector3(), meteorDir = new THREE.Vector3();
-
-  // ---- القمر: شكله الحقيقي (هلال، تربيع، بدر) ومكانه، والجزء المضيء يطالع جهة الشمس
-  const moonCv = document.createElement('canvas'); moonCv.width = moonCv.height = 256;
-  const moonTex = new THREE.CanvasTexture(moonCv); moonTex.colorSpace = THREE.SRGBColorSpace;
-  const moonSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, fog: false }));
-  moonSpr.scale.setScalar(19); moonSpr.visible = false; moonSpr.renderOrder = -1; scene.add(moonSpr);
-  let moonDrawn = -1, moonShine = -1;
-  function drawMoon(k, shine) {   // shine: الجزء المظلم يبان خفيف بالليل بس
-    const g = moonCv.getContext('2d'), S = 256, c = S / 2, r = S * .2;
-    g.clearRect(0, 0, S, S);
-    const halo = g.createRadialGradient(c, c, r * .8, c, c, S / 2);
-    halo.addColorStop(0, `rgba(205,218,255,${.1 + .22 * k})`); halo.addColorStop(1, 'rgba(205,218,255,0)');
-    g.fillStyle = halo; g.fillRect(0, 0, S, S);
-    if (shine) { g.fillStyle = 'rgba(150,165,205,.13)'; g.beginPath(); g.arc(c, c, r, 0, 7); g.fill(); }   // ضوء الأرض: الجزء المظلم يبان خفيف بالليل
-    g.save(); g.beginPath();
-    g.arc(c, c, r, -Math.PI / 2, Math.PI / 2, false);
-    const kk = .07 + .93 * k;   // الهلال الرفيع نعرّضه شوي عشان يبان
-    g.ellipse(c, c, r * Math.abs(1 - 2 * kk), r, 0, Math.PI / 2, -Math.PI / 2, kk < .5);
-    g.closePath(); g.clip();
-    const lit = g.createRadialGradient(c + r * .25, c - r * .3, r * .1, c, c, r * 1.05);
-    lit.addColorStop(0, '#fffdf2'); lit.addColorStop(1, '#cfd5e6');
-    g.fillStyle = lit; g.fillRect(0, 0, S, S);
-    g.fillStyle = 'rgba(120,128,150,.22)';                                                       // بحار القمر
-    for (const [x, y, rr] of [[-.25, -.2, .3], [.2, -.32, .22], [.05, .1, .26], [-.32, .28, .18], [.3, .3, .14]]) { g.beginPath(); g.arc(c + x * r, c + y * r, rr * r, 0, 7); g.fill(); }
-    g.restore();
-    moonTex.needsUpdate = true; moonDrawn = k; moonShine = shine;
-  }
-
-  // ---- اتجاه الشمس والقمر في المشهد: الكاميرا تطالع الجنوب، والشرق يسار.
-  // نضغط السمت والارتفاع شوي عشان الشروق والغروب يطلعون داخل الكادر بدل ما يكونون ورا الكاميرا
-  const DEG = Math.PI / 180;
-  function skyDir(alt, az, out) {
-    const hHalf = Math.atan(Math.tan(22.5 * DEG) * camera.aspect) / DEG;
-    const maxOff = Math.max(7, Math.min(34, hHalf - 6));
-    const off = ((az - 180 + 540) % 360) - 180;
-    const a = (180 + maxOff * Math.tanh(off / 50)) * DEG, h = 26 * Math.tanh((alt + 6) / 34) * DEG;   // وقت الغروب الحقيقي = الشمس تختفي ورا الجبال
-    return out.set(-Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h));
-  }
-  const sunDir = new THREE.Vector3(), moonDir = new THREE.Vector3(), nightKey = new THREE.Vector3(-25, 30, 18);
-  let glowMul = 1, meteorsOn = true;
-  const lin = (c, rgb) => c.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace);   // ألوان sRGB للإضاءة والماء
-  const raw = (c, rgb) => c.setRGB(rgb[0], rgb[1], rgb[2]);                         // السماء تطلع كما هي
-  function applySky(s) {
-    const P = s.pal, alt = s.sun.alt;
-    raw(skyU.uTop.value, P.top); raw(skyU.uHor.value, P.hor); raw(skyU.uBand.value, P.band); raw(skyU.uGlow.value, P.glow);
-    skyU.uGlowAmt.value = P.ga;
-    skyDir(alt, s.sun.az, sunDir); skyU.uSunDir.value.copy(sunDir);
-    skyU.uSunAmt.value = smooth(-2.5, -.4, alt);
-    skyU.uSunCol.value.setRGB(1, .62, .32).lerp(new THREE.Color(1, .97, .9), smooth(1, 22, alt));
-    starMat.uniforms.uAlpha.value = P.stars; flyMat.uniforms.uAlpha.value = P.fly;
-    glowMul = P.gm; meteorsOn = alt < -12;
-    for (const m of emissives) m.emissiveIntensity = m.userData.e * (.35 + .65 * P.gm);
-    for (const l of islandLights) l.intensity = l.userData.i * P.gm;
-    lin(hemi.color, P.hs); lin(hemi.groundColor, P.hg);
-    lin(key.color, P.kc);
-    const moonLight = (1 - smooth(-8, -2, alt)) * s.moon.illum * smooth(0, 25, s.moon.alt);   // ليلة البدر: البحيرة تضوي أكثر
-    key.intensity = P.ki * (1 + .45 * moonLight); hemi.intensity = P.hi * (1 + .35 * moonLight);
-    const day = smooth(-7, 1, alt);
-    key.position.set(sunDir.x * 40, Math.max(sunDir.y, .2) * 40 + 4, 16).lerp(nightKey, 1 - day);
-    lin(scene.fog.color, P.fog); scene.fog.density = P.fd;
-    const wu = water.material.uniforms; lin(wu.uBase.value, P.wat); lin(wu.uFar.value, P.far);
-    wu.uSpark.value.setRGB(.5, .6, .8).lerp(new THREE.Color(1, .85, .6), day);
-    lin(halo.material.color, P.halo);
-    renderer.toneMappingExposure = P.exp;
-    // القمر: يبان لما يكون فوق الأفق، وبالنهار يصير باهت
-    const m = s.moon, behind = Math.abs(((m.az - 180 + 540) % 360) - 180);                     // القمر ورا الكاميرا (جهة الشمال) ما نرسمه
-    const lightSky = smooth(-6, 4, alt);   // بالنهار الهلال الرفيع ما يبان، والجزء المظلم من القمر بلون السماء
-    const vis = smooth(-1.5, 1.5, m.alt) * (1 - .5 * lightSky) * (1 - lightSky * (1 - smooth(.08, .3, m.illum)))
-      * (1 - smooth(105, 125, behind) * (1 - smooth(55, 70, m.alt)));
-    moonSpr.visible = vis > .01 && m.illum > .004;
-    if (moonSpr.visible) {
-      skyDir(m.alt, m.az, moonDir); moonSpr.position.copy(moonDir).multiplyScalar(240);
-      moonSpr.material.opacity = vis;
-      const shine = lightSky < .5 ? 1 : 0;
-      if (Math.abs(m.illum - moonDrawn) > .004 || shine !== moonShine) drawMoon(m.illum, shine);
-    }
-  }
-  const mp = new THREE.Vector3(), sp = new THREE.Vector3();
-  function aimMoon() {   // الجزء المضيء يطالع جهة الشمس على الشاشة
-    if (!moonSpr.visible) return;
-    mp.copy(moonSpr.position).project(camera);
-    sp.copy(moonDir).addScaledVector(sunDir, .02).normalize().multiplyScalar(240).project(camera);
-    moonSpr.material.rotation = Math.atan2(sp.y - mp.y, (sp.x - mp.x) * camera.aspect);
-  }
-
-  // ---------------------------------------------------------------- الكاميرا مع النزول
-  const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const keys = [
-    { pos: V(0, 1.3, 9.6), look: V(0, 2.7, 0), veil: .35 },
-    { pos: V(0, 4.4, 13), look: V(0, 3.2, -2), veil: .9 },
-    { pos: V(0, 11.6, 9.4), look: V(0, 9.3, -4), veil: .3 },
-    { pos: V(0, 12, 5), look: V(0, 17, -20), veil: .65 }
-  ];
-  const sections = [...document.querySelectorAll('[data-cam]')];
-  let anchors = [];
+  /* ---------- المقاس: وين كل قسم، ووين المجسم ---------- */
+  let W = 0, H = 0, secs = [];
+  const layout = { x: 0, y: 0, s: 1 }, target = { x: 0, y: 0, s: 1 };
   function measure() {
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    anchors = sections.map((el, i) => {
-      const r = el.getBoundingClientRect(), top = r.top + scrollY;
-      if (i === 0) return 0;
-      if (i === sections.length - 1) return Math.min(max, top + r.height * .35);
-      if (el.dataset.anchor === 'end') return Math.min(max, Math.max(0, top + r.height - innerHeight));
-      return Math.min(max, Math.max(0, top + r.height / 2 - innerHeight / 2));
-    });
+    W = innerWidth; H = innerHeight;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.position.set(0, 0, narrow() ? 6.4 : 5.4); camera.updateProjectionMatrix();
+    secs = [...document.querySelectorAll('main .sec')].map(s => ({
+      top: s.getBoundingClientRect().top + scrollY, h: s.offsetHeight,
+      shape: SH[s.dataset.shape] ? s.dataset.shape : 'sphere', hero: s.classList.contains('hero'), end: s.classList.contains('outro')
+    }));
   }
-  function camTarget(s) {
-    let i = 0; while (i < anchors.length - 2 && s > anchors[i + 1]) i++;
-    const a = anchors[i], b = anchors[i + 1];
-    const f = smooth(0, 1, b > a ? (s - a) / (b - a) : 1);
-    const k0 = keys[i], k1 = keys[i + 1];
-    return { pos: k0.pos.clone().lerp(k1.pos, f), look: k0.look.clone().lerp(k1.look, f), veil: k0.veil + (k1.veil - k0.veil) * f };
+  const SCALE = { circuits: .84 };   // الأشكال العريضة تصغر شوي عشان ما تطلع برا الشاشة
+  function place(sec) {   // بالكمبيوتر المجسم يسار والكلام يمين، وبالجوال المجسم فوق
+    if (!sec) return;
+    if (W > 760) { target.x = -1.55 * Math.min(1, W / 1300); target.y = 0; target.s = W < 1000 ? .85 : 1; if (sec.end) { target.x = 0; target.s = .9; } }
+    else { target.x = 0; target.y = sec.hero ? 1.15 : 1.3; target.s = .66; if (sec.end) { target.y = .2; target.s = .8; } }
+    target.s *= SCALE[sec.shape] || 1;
   }
+  measure(); place(secs[0]); Object.assign(layout, target);
 
-  // الجوال: الشاشة طويلة، نبعد الكاميرا ونرفع النجمة فوق النص
-  let distScale = 1;
-  function layout() {
-    const asp = innerWidth / innerHeight;
-    distScale = asp < 1 ? Math.min(1.9, 1 + (1 - asp) * 1.25) : 1;
-    if (asp < .9) heroStar.position.set(0, 3.9, 0); else heroStar.position.set(-2.4, 2.75, 0);
-    heroStar.userData.y = heroStar.position.y;
-    heroStar.scale.setScalar(asp < .9 ? 1.1 : 1.3);
-    shores[0].position.x = asp < .9 ? -5.4 : -6.6; shores[1].position.x = asp < .9 ? 5.6 : 7;
-  }
-
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-  addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-
-  function resize() {
-    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight, false);
-    water.getRenderTarget().setSize(innerWidth * dpr * reflScale, innerHeight * dpr * reflScale);
-    layout(); measure();
-  }
-  addEventListener('resize', resize);
-  addEventListener('load', measure);
-  if (document.fonts) document.fonts.ready.then(measure);
-  resize();
-  applySky(SKY); skyHooks.push(applySky);
-  addEventListener('resize', () => applySky(SKY));
-
-  const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tmp = new THREE.Vector3();
-  let first = true, veilNow = -1;
-  const clock = new THREE.Clock();
-  let slowFrames = 0, frames = 0, acc = 0, level = 0;
-  const speed = reduceMotion ? .15 : 1;
-  const veilEl = document.querySelector('.veil');
-  // الجوال يرسم 30 إطار بالثانية بس، المشهد هادي وما يحتاج أكثر
-  const minStep = isSmall ? 1 / 31 : 0;
-
-  // لو الجهاز ما لحق: ننزل الدقة، بعدين نطفي الزجاج الحقيقي، بعدين الانعكاس
-  function degrade() {
-    level++;
-    if (level === 1 && dpr > 1) { dpr = 1; renderer.setPixelRatio(dpr); starMat.uniforms.px.value = dpr; flyMat.uniforms.px.value = dpr; resize(); }
-    else if (glass !== glassCheap) { glass = glassCheap; starMesh.material = glassCheap; }
-    else if (useReflection) { useReflection = false; water.visible = false; plainWater.visible = true; }
-  }
-
-  function frame() {
-    acc += clock.getDelta();
-    if (acc < minStep) return;
-    const dt = Math.min(acc, .1), t = clock.elapsedTime * speed; acc = 0;
-
-    frames++; if (dt > (isSmall ? 1 / 24 : 1 / 40)) slowFrames++;
-    if (frames === 90) { if (slowFrames > 45) degrade(); frames = slowFrames = 0; }
-
-    const target = camTarget(scrollY);
-    const off = target.pos.clone().sub(target.look).multiplyScalar(distScale);
-    tmp.copy(target.look).add(off);
-    ptr.x += (ptr.tx - ptr.x) * .04; ptr.y += (ptr.ty - ptr.y) * .04;
-    tmp.x += ptr.x * .45; tmp.y -= ptr.y * .25;
-    if (first) { camPos.copy(tmp); camLook.copy(target.look); first = false; }
-    const k = 1 - Math.pow(.0015, dt);
-    camPos.lerp(tmp, k); camLook.lerp(target.look, k);
-    camera.position.copy(camPos); camera.lookAt(camLook);
-    const v = veilNow + (target.veil - veilNow) * k;
-    if (Math.abs(v - veilNow) > .002) { veilNow = v; veilEl.style.opacity = v.toFixed(3); }
-
-    // الحركة
-    starMesh.rotation.y = t * .28; starMesh.rotation.x = Math.sin(t * .35) * .18; starMesh.rotation.z = Math.sin(t * .23) * .12;
-    heroStar.position.y = heroStar.userData.y + Math.sin(t * .8) * .15;
-    halo.material.opacity = .18 + Math.sin(t * 1.3) * .05;
-    for (const s of shards) { const u = s.userData; s.position.y = u.y + Math.sin(t * u.s + u.p) * .25; s.rotation.y = t * u.s; s.rotation.x = t * u.s * .5; }
-    island.position.y = 11 + Math.sin(t * .6) * .12; island.rotation.y = -.25 + Math.sin(t * .2) * .12;
-    for (const g of glows) g.material.opacity = g.userData.base * glowMul * (.75 + .25 * Math.sin(t * 2 + g.userData.p));
-    starMat.uniforms.time.value = t; flyMat.uniforms.time.value = t; water.material.uniforms.time.value = t; plainWater.material.uniforms.time.value = t;
-
-    // شهاب كل كم ثانية
-    if (!reduceMotion) {
-      if (meteorT < 0 && clock.elapsedTime > nextMeteor && meteorsOn) {
-        meteorT = 0; meteorFrom.set(R(-60, 40), R(30, 70), R(-120, -80)); meteorDir.set(R(.6, 1), R(-.55, -.25), 0).normalize();
-        meteor.visible = true; meteor.rotation.z = Math.atan2(meteorDir.y, meteorDir.x);
-      }
-      if (meteorT >= 0) {
-        meteorT += dt; const p = meteorT / 1.1;
-        meteor.position.copy(meteorFrom).addScaledVector(meteorDir, p * 40); meteor.lookAt(camera.position); meteor.rotateZ(Math.atan2(meteorDir.y, meteorDir.x));
-        meteor.material.uniforms.a.value = Math.sin(Math.min(1, p) * Math.PI);
-        if (p >= 1) { meteor.visible = false; meteorT = -1; nextMeteor = clock.elapsedTime + R(4, 9); }
-      }
+  /* ---------- السكرول يقود التحوّل من شكل لشكل ---------- */
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let cur = -1;
+  function onScroll() {
+    if (!secs.length) return;
+    const a = scrollY + H * .5;
+    let i = 0; while (i < secs.length - 1 && a >= secs[i + 1].top) i++;
+    const s = secs[i], nxt = secs[Math.min(i + 1, secs.length - 1)];
+    const m = i === secs.length - 1 ? 0 : smooth(.58, 1, (a - s.top) / s.h);
+    if (i !== cur) {
+      cur = i;
+      aFrom.array.set(SH[s.shape]); aFrom.needsUpdate = true;
+      aTo.array.set(SH[nxt.shape]); aTo.needsUpdate = true;
     }
+    uniforms.uMix.value = m;
+    place(m > .5 ? nxt : s);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  let rz = 0;
+  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { measure(); cur = -1; onScroll(); }); };
+  addEventListener('resize', onResize);
+  addEventListener('load', onResize);              // الخط والصور تغيّر طول الأقسام
+  if (document.fonts) document.fonts.ready.then(onResize);
+  onScroll();
 
-    // النجمة والبلورات للبداية بس، ما تطلع ورا نص المرصد
-    const low = camPos.y < 7.5; heroStar.visible = low; for (const m of shards) m.visible = low;
-    island.visible = camLook.y > 4;
+  /* ---------- المؤشر يبعد النقاط ---------- */
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, last: 0 };
+  const onMove = e => { pointer.tx = e.clientX / W * 2 - 1; pointer.ty = -(e.clientY / H * 2 - 1); pointer.on = 1; pointer.last = performance.now(); };
+  if (!calm) { addEventListener('pointermove', onMove, { passive: true }); addEventListener('pointerdown', onMove, { passive: true }); }
+  const v3 = new THREE.Vector3(), dir = new THREE.Vector3();
 
-    // لا نرسم الانعكاس لما الكاميرا تطالع فوق
-    if (useReflection) water.visible = camLook.y - camPos.y < 3;
+  /* ---------- الألوان ---------- */
+  const palNow = pal0.map(c => new THREE.Color(c)), palTo = pal0.map(c => new THREE.Color(c));
+  skyHooks.push(s => (PALS[s.phase] || PALS.night).forEach((c, i) => palTo[i].set(c)));
 
-    aimMoon();
+  /* ---------- لو الجهاز تعب نخفف: أول شي الدقة، بعدها عدد النقاط ---------- */
+  let frames = 0, spent = 0, eased = 0;
+  function ease() {
+    eased++;
+    if (eased === 1 && PR > 1) { PR = 1; renderer.setPixelRatio(1); uniforms.uPR.value = 1; renderer.setSize(W, H, false); }
+    else geo.setDrawRange(0, Math.floor(N * (eased >= 3 ? .35 : .55)));
+  }
+
+  /* ---------- الرسم ---------- */
+  let last = performance.now(), visible = !document.hidden, rotY = 0, clock = 0, first = true;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!visible) return;
+    uniforms.uTime.value += calm ? dt * .3 : dt;
+    for (const k of ['x', 'y', 's']) layout[k] += (target[k] - layout[k]) * Math.min(1, dt * 3);
+    group.position.set(layout.x, layout.y, 0); group.scale.setScalar(layout.s);
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4); pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
+    if (!calm) clock += dt;
+    rotY = Math.sin(clock * .21) * .62;   // يتمايل يمين ويسار بدل ما يلف كامل، عشان الأشكال المسطحة (المجرة والأوراق) ما تختفي من الجنب
+    group.rotation.set(-pointer.y * .18, rotY + pointer.x * .35, 0);
+    if (pointer.last && now - pointer.last > 1600) pointer.on = 0;
+    uniforms.uMouseOn.value += (pointer.on - uniforms.uMouseOn.value) * Math.min(1, dt * 3);
+    if (pointer.on || uniforms.uMouseOn.value > .01) {
+      v3.set(pointer.tx, pointer.ty, .5).unproject(camera); dir.copy(v3).sub(camera.position).normalize();
+      v3.copy(camera.position).addScaledVector(dir, -camera.position.z / dir.z);
+      group.updateMatrixWorld(); uniforms.uMouse.value.copy(group.worldToLocal(v3));
+    }
+    for (let i = 0; i < 4; i++) palNow[i].lerp(palTo[i], Math.min(1, dt * 1.5));
+    uniforms.uC1.value.copy(palNow[0]); uniforms.uC2.value.copy(palNow[1]); uniforms.uC3.value.copy(palNow[2]); uniforms.uC4.value.copy(palNow[3]);
     renderer.render(scene, camera);
-    if (!document.body.classList.contains('gl-ready')) document.body.classList.add('gl-ready');
+    if (first) { first = false; document.documentElement.classList.add('gl-ready'); }
+    // نقيس السرعة بعد أول ثانية: لو أقل من 40 إطار بالثانية تقريباً نخفف (ثلاث مرات بالكثير)
+    if (eased < 3 && uniforms.uTime.value > 1) { frames++; spent += dt; if (frames === 90) { if (spent / frames > 1 / 40) ease(); frames = 0; spent = 0; } }
   }
-  renderer.setAnimationLoop(frame);
+  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); });
 }
 
-// ---------------------------------------------------------------- نص الخاتمة يضوي كلمة كلمة
-function setupReveal() {
-  const sec = document.querySelector('.outro'); if (!sec) return;
-  const words = [];
-  for (const p of sec.querySelectorAll('.reveal')) {
-    const parts = p.textContent.trim().split(/\s+/); p.textContent = '';
-    parts.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; p.append(s); if (i < parts.length - 1) p.append(' '); words.push(s); });
-  }
-  const update = () => {
-    const r = sec.getBoundingClientRect();
-    const prog = (innerHeight * .6 - r.top) / Math.max(1, r.height - innerHeight * .4);
-    const n = Math.round(Math.min(1, Math.max(0, prog)) * words.length);
-    words.forEach((w, i) => w.classList.toggle('lit', i < n));
-  };
-  const top = document.querySelector('.top');
-  const onScroll = () => { update(); top.classList.toggle('scrolled', scrollY > 40); };
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', update); onScroll();
-}
+try { start(); } catch (e) { console.error(e); if (canvas) canvas.remove(); document.documentElement.classList.add('no-gl'); }
