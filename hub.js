@@ -44,16 +44,11 @@
     rowByKey.set(keyOf(a.getAttribute('href')), { a, s, i, href: a.getAttribute('href'), n: (($('.no', a) || {}).textContent || '').trim(), t: (($('.tt', a) || {}).textContent || '').trim() });
   });
 
-  /* ---------- الترقيم، وشريط التقدّم المقسّم، وتقسيم اسم المادة لكلمات (للظهور) ---------- */
+  /* ---------- الترقيم، وتقسيم اسم المادة لكلمات (للظهور) ---------- */
   subjects.forEach((s, i) => {
     const no = $('.idx .no', s.sec), of = $('.idx .of', s.sec);
     if (no) no.textContent = String(i + 1).padStart(2, '0');
     if (of) of.textContent = '/ ' + String(subjects.length).padStart(2, '0');
-    const rows = $('.rows', s.sec);
-    if (rows && !$('.seg', s.sec)) {
-      const seg = document.createElement('div'); seg.className = 'seg'; seg.setAttribute('aria-hidden', 'true');
-      seg.innerHTML = s.rows.map(() => '<i></i>').join(''); rows.before(seg); s.seg = $$('i', seg);
-    }
     const a = $('h2 a', s.sec);
     if (a && !$('.w', a)) a.innerHTML = a.textContent.trim().split(/\s+/).map((w, k) => `<span class="w" style="--w:${k}">${esc(w)}</span>`).join(' ');
   });
@@ -84,10 +79,6 @@
     const top = list[0];
     if (top && top.hit && (top.e.max || 0) < .95) top.hit.a.classList.add('here');
     for (const s of subjects) {
-      if (s.seg) s.rows.forEach((a, i) => {
-        const g = s.seg[i]; g.className = ['done', 'part', 'here'].filter(c => a.classList.contains(c)).join(' ');
-        g.style.setProperty('--p', a.style.getPropertyValue('--p') || 0);
-      });
       const done = s.rows.filter(a => a.classList.contains('done')).length;
       const chip = $(`.subnav a[href="#${s.sec.id}"]`);
       if (chip) chip.style.setProperty('--sp', s.rows.length ? (done / s.rows.length).toFixed(3) : 0);
