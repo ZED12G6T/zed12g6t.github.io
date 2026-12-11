@@ -1,6 +1,7 @@
 /* =====================================================================
-   home.js — خلفية الصفحة الرئيسية: آلاف النقاط تتجمع مخ، ومع النزول تتحول لرمز كل مادة،
-   وبعدها مجرة للمرصد وكرة هادية في النهاية. ألوانها تمشي مع وقت الرياض الحقيقي (sky.js).
+   home.js — خلفية الصفحة الرئيسية: آلاف النقاط تتركّب مخ قطعة قطعة، كل قطعة منه مادة،
+   ومع النزول (أو لما تضغط على مادة) تتحول لرمز المادة، وبعدها مجرة للمرصد وكرة هادية في النهاية.
+   ألوانها تمشي مع وقت الرياض الحقيقي (sky.js)، بدون أصفر.
    كل قسم في الصفحة عليه data-shape يقول وش الشكل: brain, vectors, em, circuits, ethics, econ, report, galaxy, sphere.
    لو المتصفح ما يدعم WebGL، الصفحة تشتغل عادي بخلفية سودا بدون النقاط.
    ===================================================================== */
@@ -8,6 +9,12 @@ import * as THREE from 'three';
 import { skyAt } from './sky.js';
 
 const TAU = Math.PI * 2;
+
+// قطع المخ = المواد بنفس ترتيبها في الصفحة (0 المتجهات … 5 التقارير)
+const LOBE = { parietal: 0, occipital: 1, cerebellum: 2, frontal: 3, stem: 4, temporal: 5 };
+// ترتيب التركيب: من تحت لفوق، الجذع أول والجبهة آخر
+const BUILD_ORDER = { [LOBE.stem]: 0, [LOBE.cerebellum]: 1, [LOBE.temporal]: 2, [LOBE.occipital]: 3, [LOBE.parietal]: 4, [LOBE.frontal]: 5 };
+
 
 // ---------- أدوات ----------
 function rng(seed) {
@@ -53,26 +60,113 @@ function makeShapes(N) {
     return out;
   };
 
-  // 0) مخ
-  const brain = build([
-    [.84, () => {
-      for (;;) {
-        const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u);
-        const dx = s * Math.cos(a), dy = u, dz = s * Math.sin(a), side = dz >= 0 ? 1 : -1;
-        let x = dx * 1.05, y = dy * .8, z = dz * .56;
-        if (y < -.28) y = -.28 + (y + .28) * .5;
-        y += x * .07;
-        const n = vnoise(x * 3.3 + side * 7, y * 3.3, z * 3.3) * .62 + vnoise(x * 6.6, y * 6.6 + 3, z * 6.6 + side * 5) * .38;
-        const ridge = 1 - Math.abs(2 * n - 1);
-        if (r() > Math.pow(ridge, 2.4) * 1.1) continue;
-        const k = 1 + .06 * (ridge - .5);
-        return [x * k, y * k + .1, (z + side * .05) * k];
+
+  // 0) المخ: شكل مخ حقيقي من جنب (القدّام = +x)، مقسوم لست قطع: الجبهي، الجداري، الصدغي، القفوي، المخيخ، والجذع.
+  //    كل قطعة مزحزحة شوي لبرا وبينها شق فاضي حافته تضوي، فيبان المخ مركّب قطعة قطعة.
+  //    وعلى كل قطعة تجاعيد: خطوط ملتوية ممدودة مع اتجاه التلافيف الحقيقي تقريباً.
+  //    كل نقطة تعرف قطعتها (LOBE) واتجاهها لبرا (dir)، فلما تأشر على مادة تطلع قطعتها وتضوي.
+  const brain = new Float32Array(N * 3), lobe = new Float32Array(N), seam = new Float32Array(N), ldir = new Float32Array(N * 3);
+  {
+    const segD = (x, y, A, B) => { const vx = B[0] - A[0], vy = B[1] - A[1], t = Math.max(0, Math.min(1, ((x - A[0]) * vx + (y - A[1]) * vy) / (vx * vx + vy * vy))); return Math.hypot(x - A[0] - vx * t, y - A[1] - vy * t); };
+    const side = (x, y, A, B) => (B[0] - A[0]) * (y - A[1]) - (B[1] - A[1]) * (x - A[0]);   // موجب = يسار الخط وأنت ماشي من A لـ B
+    // الشقوق الثلاثة بين القطع، كخطوط متعرجة شوي مثل المخ الحقيقي (نقاط من جنب: x لقدّام، y لفوق)
+    const SYL = [[.74, -.24], [.42, -.14], [.1, -.04], [-.2, .05], [-.42, .14], [-.58, .26]];   // الجانبي: يفصل الصدغي تحت
+    const CEN = [[-.07, .88], [-.01, .62], [.06, .4], [.12, .18], [.2, -.06]];                 // المركزي: بين الجبهي والجداري
+    const POC = [[-.55, .68], [-.62, .42], [-.63, .14], [-.57, -.14], [-.5, -.44]];            // حد القفوي من ورا
+    const polyD = (x, y, L) => { let m = 9; for (let i = 0; i < L.length - 1; i++) m = Math.min(m, segD(x, y, L[i], L[i + 1])); return m; };
+    // قيمة الخط عند نقطة: k=0 نعطيه x ويرجع y، و k=1 نعطيه y ويرجع x (وبرا أطرافه يكمل بنفس قيمة الطرف)
+    const at = (L, k, v) => {
+      const o = 1 - k;
+      for (let i = 0; i < L.length - 1; i++) {
+        const A = L[i], B = L[i + 1];
+        if ((v - A[k]) * (v - B[k]) <= 0) return A[o] + (B[o] - A[o]) * (v - A[k]) / ((B[k] - A[k]) || 1e-6);
       }
-    }],
-    [.08, () => { for (;;) { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u); if (r() < Math.pow(Math.abs(Math.sin(u * 13)), 3)) return [-.62 + s * Math.cos(a) * .34, -.46 + u * .2, s * Math.sin(a) * .5]; } }],
-    [.04, () => { const t = r(), a = r() * TAU, rad = .1 * (1 - .3 * t); return [-.28 - t * .12 + Math.cos(a) * rad * .8, -.4 - t * .66, Math.sin(a) * rad]; }],
-    [.04, dust(1.9)]
-  ]);
+      const first = L[0], lastP = L[L.length - 1];
+      return Math.abs(v - first[k]) < Math.abs(v - lastP[k]) ? first[o] : lastP[o];
+    };
+    const lobeOf = (x, y) => {
+      if (x < at(POC, 1, y)) return LOBE.occipital;
+      if (x < .74 && y < at(SYL, 0, x)) return LOBE.temporal;
+      return x > at(CEN, 1, y) ? LOBE.frontal : LOBE.parietal;
+    };
+    const OUT = {
+      [LOBE.frontal]: [.84, .54], [LOBE.parietal]: [-.41, .91], [LOBE.occipital]: [-.99, .12],
+      [LOBE.temporal]: [.43, -.9], [LOBE.cerebellum]: [-.75, -.66], [LOBE.stem]: [0, -1]
+    };
+    const GAP = .02;
+    // التلافيف: خطوط متعرجة شبه متوازية، اتجاهها حسب القطعة (الجبهي والصدغي بالطول، الجداري موازي للشق المركزي)
+    // النقاط تتجمع على الخط بين كل تلفيفة والثانية، فتنرسم التجاعيد كخطوط متعرجة مثل المخ الحقيقي
+    const GY = { [LOBE.frontal]: .08, [LOBE.temporal]: -.27, [LOBE.parietal]: -1.32, [LOBE.occipital]: .9 };
+    const fold = (x, y, z, id, sd) => {
+      // نلوي المكان نفسه قبل الخطوط، عشان تتعرج وتتفرع بدل ما تكون متوازية
+      const qx = x + (vnoise(x * 2.6 + 1, y * 2.6, z * 2.6 + sd * 4) - .5) * .34, qy = y + (vnoise(x * 2.6 + 9, y * 2.6 + 4, z * 2.6) - .5) * .34;
+      const a = GY[id], v = -qx * Math.sin(a) + qy * Math.cos(a);                    // المسافة بعرض التلافيف
+      const w = vnoise(x * 3.2 + 5, y * 3.2 + sd * 3, z * 3.2) * 2.4 + vnoise(x * 7, y * 7 + 7, z * 7 + sd * 2) * .9;
+      const f = (((v * 7.5 + w) % 1) + 1) % 1;
+      return Math.min(f, 1 - f);                                                   // 0 = وسط الشق
+    };
+    const insideCortex = (x, y, z) => (x / 1.08) ** 2 + ((y - .02) / .8) ** 2 + (z / .6) ** 2 < 1;
+    const cortex = () => {
+      for (;;) {
+        const u = r() * 2 - 1, a = r() * TAU, q = Math.sqrt(1 - u * u), dx = q * Math.cos(a), dz = q * Math.sin(a), sd = dz >= 0 ? 1 : -1;
+        let x = dx * 1.08, y = u * .8, z = dz * .58;
+        const bell = Math.exp(-(((x - .1) / .52) ** 2)), yb = -.26 - .24 * bell;   // الصدغي ينزل أكثر من الباقي
+        if (y < yb) y = yb + (y - yb) * .45;
+        y += x * .06;
+        if (x < -.72) { const t = (-.72 - x) / .36; y *= 1 - .22 * t; z *= 1 - .18 * t; }   // القفا مدبب شوي
+        z += sd * .035;                                                                    // فراغ بين النصفين
+        // الشقوق بين القطع متموجة شوي مو مسطرة
+        const wx = x + (vnoise(x * 3 + 2, y * 3, 1.5) - .5) * .07, wy = y + (vnoise(x * 3, y * 3 + 6, 4.5) - .5) * .07;
+        const id = lobeOf(wx, wy);
+        let d = polyD(wx, wy, POC);
+        if (id !== LOBE.occipital) d = Math.min(d, polyD(wx, wy, SYL));
+        if (id === LOBE.frontal || id === LOBE.parietal) d = Math.min(d, polyD(wx, wy, CEN));
+        if (d < .022) continue;                                                            // الشق بين القطع فاضي
+        const edge = d < .055;                                                             // حافة القطعة تضوي
+        const f = fold(x, y, z, id, sd), line = f < .07;
+        if (!edge && !line && r() > .12) continue;                                         // بين الخطوط نقاط خفيفة بس
+        // قدّام تحت: الشق الجانبي يدخل لجوا شوي، فيبان طرف الصدغي منفصل عن الجبهي
+        const ds = polyD(wx, wy, SYL), notch = x > .3 ? .1 * Math.exp(-((ds / .08) ** 2)) * Math.min(1, (x - .3) / .4) : 0;
+        const k = (line ? .992 : 1) * (1 - notch), o = OUT[id];
+        return { p: [x * k + o[0] * GAP, y * k + .06 + o[1] * GAP, z * k], id, s: edge ? 1 : line ? .5 : 0 };
+      }
+    };
+    const cerebellum = () => {
+      for (;;) {
+        const sgn = r() < .5 ? -1 : 1, u = r() * 2 - 1, a = r() * TAU, q = Math.sqrt(1 - u * u);
+        const d = [q * Math.cos(a), u, q * Math.sin(a)];
+        if (d[2] * sgn < -.5 && r() < .8) continue;
+        const p = [-.56 + d[0] * .36, -.5 + d[1] * .2, sgn * .21 + d[2] * .24];
+        if (insideCortex(p[0], p[1] - .06, p[2])) continue;
+        const f = Math.abs(Math.sin((p[1] - p[0] * .3) * 52));                              // طيّات رفيعة شبه أفقية
+        if (f < .5 && r() < .9) continue;
+        const o = OUT[LOBE.cerebellum];
+        return { p: [p[0] + o[0] * GAP, p[1] + o[1] * GAP, p[2]], id: LOBE.cerebellum, s: f > .97 ? 1 : .3 };
+      }
+    };
+    const stem = () => {
+      const t = r(), a = r() * TAU, R = .12 - .04 * t;
+      return { p: [-.2 - t * .15 + Math.cos(a) * R * .8, -.4 - t * .64 - GAP, Math.sin(a) * R], id: LOBE.stem, s: 0 };
+    };
+    const parts = [[.81, cortex], [.13, cerebellum], [.045, stem], [.015, () => ({ p: dust(2)(), id: -1, s: 0 })]];
+    let i = 0;
+    parts.forEach(([wt, fn], pi) => {
+      const cnt = pi === parts.length - 1 ? N - i : Math.round(N * wt);
+      for (let c = 0; c < cnt && i < N; c++, i++) {
+        const o = fn(), dv = o.id >= 0 ? OUT[o.id] : [0, 0];
+        brain[i * 3] = o.p[0]; brain[i * 3 + 1] = o.p[1]; brain[i * 3 + 2] = o.p[2]; lobe[i] = o.id; seam[i] = o.s;
+        ldir[i * 3] = dv[0]; ldir[i * 3 + 1] = dv[1];
+      }
+    });
+    for (let k = N - 1; k > 0; k--) {
+      const j = Math.floor(r() * (k + 1));
+      for (let c = 0; c < 3; c++) {
+        let t = brain[k * 3 + c]; brain[k * 3 + c] = brain[j * 3 + c]; brain[j * 3 + c] = t;
+        t = ldir[k * 3 + c]; ldir[k * 3 + c] = ldir[j * 3 + c]; ldir[j * 3 + c] = t;
+      }
+      let t = lobe[k]; lobe[k] = lobe[j]; lobe[j] = t; t = seam[k]; seam[k] = seam[j]; seam[j] = t;
+    }
+  }
 
   // 1) المتجهات: محاور + حلزون + مماسات
   const O = [-.75, -.85, -.35];
@@ -168,23 +262,26 @@ function makeShapes(N) {
     [.18, dust(1.7)]
   ]);
 
-  return { brain, vectors, em, circuits, ethics, econ, report, galaxy, sphere };
+  return { SH: { brain, vectors, em, circuits, ethics, econ, report, galaxy, sphere }, lobe, seam, ldir };
 }
 
-// ---------- ألوان حسب وقت اليوم ----------
+/* ---------------- ألوان حسب وقت اليوم (بدون أصفر) ----------------
+   pts = ألوان النقاط من تحت لفوق، acc = لون الأزرار والتقدّم، soft = لون فاتح للعناوين الصغيرة */
 const PALS = {
-  night:   ['#f5c542', '#8b5cf6', '#c8b6ff', '#4f7cff'],
-  dawn:    ['#ffb38a', '#ff6fae', '#ffd9c7', '#a98bff'],
-  sunrise: ['#ffcf70', '#ff8a5c', '#ffe2b8', '#c79bff'],
-  day:     ['#ffd166', '#5cc8ff', '#e8f4ff', '#9b87f5'],
-  sunset:  ['#ffb347', '#ff4d8d', '#ffcf9e', '#8b5cf6'],
-  dusk:    ['#ff8fb1', '#7c5cff', '#f3c6ff', '#3d6bff']
+  night:   { pts: ['#6d8bff', '#8b5cf6', '#d9ccff', '#4f6dff'], acc: '#7c5cff', soft: '#c4b5fd' },
+  dawn:    { pts: ['#ff8fc7', '#a77bff', '#ffd6ec', '#7c8cff'], acc: '#9b5cf6', soft: '#f5b8e0' },
+  sunrise: { pts: ['#ff86b0', '#c06bff', '#ffd9e6', '#8b8dff'], acc: '#a54ff0', soft: '#f9b4d0' },
+  day:     { pts: ['#45c4ff', '#5b6cff', '#e6f3ff', '#9a7bff'], acc: '#4f5bff', soft: '#a5c8ff' },
+  sunset:  { pts: ['#ff6fae', '#a855f7', '#ffc9e3', '#6366f1'], acc: '#9333ea', soft: '#f0a8d8' },
+  dusk:    { pts: ['#c084fc', '#7c5cff', '#f0c4ff', '#3f63ff'], acc: '#6d4aff', soft: '#d8b4fe' }
 };
 
 const VERT = `
-uniform float uMix, uTime, uSize, uPR, uMouseOn;
+uniform float uMix, uTime, uSize, uPR, uMouseOn, uIntro, uHi, uHiAmt, uDim, uBrain, uCamZ;
 uniform vec3 uMouse, uC1, uC2, uC3, uC4;
-attribute vec3 aFrom; attribute vec3 aTo; attribute float aRnd; attribute float aKind;
+attribute vec3 aFrom; attribute vec3 aTo; attribute vec3 aScat;
+attribute vec3 aDir;
+attribute float aRnd; attribute float aKind; attribute float aLobe; attribute float aDel; attribute float aSeam;
 varying vec3 vCol; varying float vAlpha; varying float vKind; varying float vRot;
 void main(){
   float d = aRnd * .4;
@@ -195,17 +292,31 @@ void main(){
   vec3 dir = normalize(p + vec3(.0001));
   p += dir * b * (.2 + aRnd * .55);
   p += vec3(sin(aRnd * 91. + uTime), cos(aRnd * 57. + uTime * .8), sin(aRnd * 33. + uTime * .6)) * b * .18;
-  p += vec3(sin(uTime * .9 + aRnd * 40.), cos(uTime * .7 + aRnd * 25.), sin(uTime * .8 + aRnd * 61.)) * .01;
+  p += vec3(sin(uTime * .9 + aRnd * 40.), cos(uTime * .7 + aRnd * 25.), sin(uTime * .8 + aRnd * 61.)) * .005;
+  float part = step(-.5, aLobe) * uBrain;                       // نقطة من قطع المخ وهو ظاهر
+  float sel = 1. - step(.5, abs(aLobe - uHi));
+  float hi = part * uHiAmt * sel;                                // القطعة المختارة
+  float other = part * (1. - sel);
+  p += aDir * hi * .16;                                          // وتطلع لبرا شوي
+  // التركيب: كل نقطة تطير من بعيد لمكانها، قطعة بعد قطعة
+  float ip = clamp((uIntro - aDel) / .5, 0., 1.);
+  ip = 1. - pow(1. - ip, 3.);
+  p = mix(aScat, p, ip);
   vec3 dm = p - uMouse; float dd = length(dm);
   p += normalize(dm + vec3(.0001)) * smoothstep(.6, 0., dd) * .3 * uMouseOn;
   vec4 mv = modelViewMatrix * vec4(p, 1.);
   gl_Position = projectionMatrix * mv;
-  float sz = uSize * (aKind > .5 ? 1.75 : 1.) * (.5 + aRnd * .8);
+  float sz = uSize * (aKind > .5 ? 1.4 : 1.) * (.5 + aRnd * .8) * (1. + .4 * hi);
   gl_PointSize = sz * uPR / -mv.z;
-  float t = clamp(p.y * .3 + .5 + (aRnd - .5) * .85, 0., 1.);
+  // كل قطعة من المخ لها درجة لون، عشان تبان القطع؛ وباقي الأشكال تتدرج من تحت لفوق
+  float lt = aLobe < .5 ? .02 : aLobe < 1.5 ? .5 : aLobe < 2.5 ? .92 : aLobe < 3.5 ? .33 : aLobe < 4.5 ? .78 : .64;
+  float t = clamp(mix(p.y * .3 + .5, lt, .85 * part) + (aRnd - .5) * mix(.7, .14, part), 0., 1.);
   vec3 c = t < .33 ? mix(uC1, uC2, t / .33) : (t < .66 ? mix(uC2, uC3, (t - .33) / .33) : mix(uC3, uC4, (t - .66) / .34));
-  vCol = c;
-  vAlpha = (.26 + .44 * aRnd) * (1. - .3 * b) * (aKind > .5 ? 1.25 : 1.);
+  vCol = mix(c, vec3(1.), .45 * hi);
+  float depth = smoothstep(-uCamZ - .8, -uCamZ + .8, mv.z);   // الجهة البعيدة أخف، عشان الشكل يبان مجسّم
+  vAlpha = (.26 + .44 * aRnd) * (1. - .3 * b) * (aKind > .5 ? mix(1.2, .45, part) : 1.);
+  float df = mix(.28, .1, part);                                 // نص المخ البعيد أخف بكثير، عشان ما تتلخبط الشقوق
+  vAlpha *= (df + (1. - df) * depth) * (1. + aSeam * uBrain * 1.5 + 1.9 * hi) * (1. - uDim * other) * (.15 + .85 * ip);
   vKind = aKind; vRot = aRnd * 6.28 + uTime * (.3 + aRnd);
 }`;
 const FRAG = `
@@ -225,20 +336,27 @@ void main(){
   if (a < .01) discard;
   gl_FragColor = vec4(vCol * a * vAlpha, 1.);
 }`;
-
-// نص الأزرار فوق لون الوقت: أبيض على الألوان الغامقة، وغامق على الفاتحة
-const ON_ACC = { night: '#fff', dusk: '#fff', sunset: '#fff', dawn: '#1a0610', sunrise: '#1f0c02', day: '#04131d' };
+// خطوط رفيعة بين نقاط كل قطعة: تخلي المخ يبان كأنه شبكة مركّبة
+const LINE_VERT = `
+uniform float uA, uHi, uHiAmt, uCamZ; attribute float aLobe; attribute vec3 aDir; varying float vA;
+void main(){
+  float hi = uHiAmt * (1. - step(.5, abs(aLobe - uHi)));
+  vec4 mv = modelViewMatrix * vec4(position + aDir * hi * .16, 1.);
+  gl_Position = projectionMatrix * mv;
+  vA = uA * (.2 + .8 * smoothstep(-uCamZ - .8, -uCamZ + .8, mv.z)) * (1. + 2.6 * hi);
+}`;
+const LINE_FRAG = `uniform vec3 uCol; varying float vA; void main(){ gl_FragColor = vec4(uCol * vA, 1.); }`;
 
 /* ---------------- السماء: الألوان تمشي مع وقت الرياض ---------------- */
 // المعاينة تقدر تحط window.SKY_NOW (دالة ترجع Date) وترسل حدث sky-preview لما يتغير الوقت.
 const skyNow = () => (typeof window.SKY_NOW === 'function' ? window.SKY_NOW() : new Date());
 const skyHooks = [];
 let SKY = skyAt(skyNow());
+const palOf = s => PALS[s.phase] || PALS.night;
 function paintPage(s) {
-  const p = PALS[s.phase] || PALS.night, st = document.documentElement.style;
-  st.setProperty('--acc', p[1]); st.setProperty('--acc2', p[0]); st.setProperty('--on-acc', ON_ACC[s.phase] || '#fff');
-  const chip = document.querySelector('.sky-chip');
-  if (chip) { chip.dataset.phase = s.phase; const t = chip.querySelector('.t'); if (t) t.textContent = s.label; }
+  const p = palOf(s), st = document.documentElement.style;
+  st.setProperty('--acc', p.acc); st.setProperty('--soft', p.soft);
+  st.setProperty('--g1', p.pts[3]); st.setProperty('--g2', p.pts[1]); st.setProperty('--g3', p.pts[2]);
 }
 function refreshSky() { SKY = skyAt(skyNow()); paintPage(SKY); for (const f of skyHooks) f(SKY); }
 paintPage(SKY);
@@ -250,6 +368,7 @@ const canvas = document.querySelector('.cv');
 const narrow = () => innerWidth <= 760;
 const phone = narrow() || matchMedia('(pointer: coarse)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
 function start() {
   let renderer;
@@ -257,34 +376,77 @@ function start() {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   } catch (e) { canvas.remove(); document.documentElement.classList.add('no-gl'); return; }   // بدون WebGL: الصفحة تكمل بخلفية سودا
 
-  const N = phone ? 6500 : 13000;
-  const SH = makeShapes(N);
+  const N = phone ? 9000 : 18000;
+  const { SH, lobe, seam, ldir } = makeShapes(N);
   let PR = Math.min(window.devicePixelRatio || 1, phone ? 1.6 : 1.75);
   renderer.setPixelRatio(PR);
   renderer.setClearColor(0x050507, 1);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, .1, 60);
 
-  const geo = new THREE.BufferGeometry();
-  const rnd = new Float32Array(N), kind = new Float32Array(N);
   const r = rng(11);
-  for (let i = 0; i < N; i++) { rnd[i] = r(); kind[i] = r() < .22 ? 1 : 0; }
+  const rnd = new Float32Array(N), kind = new Float32Array(N), del = new Float32Array(N), scat = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    rnd[i] = r(); kind[i] = r() < .05 ? 1 : 0;
+    del[i] = lobe[i] >= 0 ? BUILD_ORDER[lobe[i]] * .085 + r() * .14 : r() * .5;
+    const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u), R = 2.4 + r() * 1.8;
+    scat[i * 3] = s * Math.cos(a) * R; scat[i * 3 + 1] = u * R * .8; scat[i * 3 + 2] = s * Math.sin(a) * R * .6;
+  }
+  const geo = new THREE.BufferGeometry();
   const aFrom = new THREE.BufferAttribute(SH.brain.slice(), 3), aTo = new THREE.BufferAttribute(SH.brain.slice(), 3);
   geo.setAttribute('position', aFrom);
   geo.setAttribute('aFrom', aFrom);
   geo.setAttribute('aTo', aTo);
+  geo.setAttribute('aScat', new THREE.BufferAttribute(scat, 3));
   geo.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
   geo.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
-  const pal0 = PALS[SKY.phase] || PALS.night;
+  geo.setAttribute('aLobe', new THREE.BufferAttribute(lobe, 1));
+  geo.setAttribute('aDel', new THREE.BufferAttribute(del, 1));
+  geo.setAttribute('aSeam', new THREE.BufferAttribute(seam, 1));
+  geo.setAttribute('aDir', new THREE.BufferAttribute(ldir, 3));
+  const pal0 = palOf(SKY).pts;
   const uniforms = {
-    uMix: { value: 0 }, uTime: { value: 0 }, uSize: { value: phone ? 50 : 54 }, uPR: { value: PR },
+    uMix: { value: 0 }, uTime: { value: 0 }, uSize: { value: phone ? 44 : 46 }, uPR: { value: PR },
     uMouse: { value: new THREE.Vector3(9, 9, 9) }, uMouseOn: { value: 0 },
+    uIntro: { value: 1.1 }, uHi: { value: -9 }, uHiAmt: { value: 0 }, uDim: { value: 0 }, uBrain: { value: 1 }, uCamZ: { value: 5.4 },
     uC1: { value: new THREE.Color(pal0[0]) }, uC2: { value: new THREE.Color(pal0[1]) }, uC3: { value: new THREE.Color(pal0[2]) }, uC4: { value: new THREE.Color(pal0[3]) }
   };
   const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
   const group = new THREE.Group(); group.add(pts); scene.add(group);
+
+  // الشبكة: نختار نقاط من سطح المخ ونوصل كل وحدة بأقرب ثنتين من نفس القطعة ونفس النص
+  const lineU = { uA: { value: 0 }, uHi: uniforms.uHi, uHiAmt: uniforms.uHiAmt, uCamZ: uniforms.uCamZ, uCol: { value: new THREE.Color(pal0[2]) } };
+  {
+    const M = phone ? 300 : 560, nodes = [];
+    for (let tries = 0; nodes.length < M && tries < N * 4; tries++) {
+      const i = Math.floor(r() * N);
+      if (lobe[i] < 0 || lobe[i] === LOBE.stem || seam[i] > .9) continue;
+      nodes.push(i);
+    }
+    const P = SH.brain, seg = [], lob = [], dirs = [], seen = new Set();
+    for (const a of nodes) {
+      const best = [];
+      for (const b of nodes) {
+        if (a === b || lobe[a] !== lobe[b] || (P[a * 3 + 2] > 0) !== (P[b * 3 + 2] > 0)) continue;
+        const dd = (P[a * 3] - P[b * 3]) ** 2 + (P[a * 3 + 1] - P[b * 3 + 1]) ** 2 + (P[a * 3 + 2] - P[b * 3 + 2]) ** 2;
+        if (dd < .09) best.push([dd, b]);
+      }
+      best.sort((x, y) => x[0] - y[0]);
+      for (const [, b] of best.slice(0, 2)) {
+        const key = a < b ? a + ':' + b : b + ':' + a; if (seen.has(key)) continue; seen.add(key);
+        seg.push(P[a * 3], P[a * 3 + 1], P[a * 3 + 2], P[b * 3], P[b * 3 + 1], P[b * 3 + 2]); lob.push(lobe[a], lobe[a]);
+        dirs.push(ldir[a * 3], ldir[a * 3 + 1], 0, ldir[a * 3], ldir[a * 3 + 1], 0);
+      }
+    }
+    const lgeo = new THREE.BufferGeometry();
+    lgeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(seg), 3));
+    lgeo.setAttribute('aLobe', new THREE.BufferAttribute(new Float32Array(lob), 1));
+    lgeo.setAttribute('aDir', new THREE.BufferAttribute(new Float32Array(dirs), 3));
+    const lines = new THREE.LineSegments(lgeo, new THREE.ShaderMaterial({ uniforms: lineU, vertexShader: LINE_VERT, fragmentShader: LINE_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    lines.frustumCulled = false; group.add(lines);
+  }
 
   // نجوم بعيدة
   const SN = phone ? 400 : 900, sp = new Float32Array(SN * 3), sr = new Float32Array(SN);
@@ -298,31 +460,44 @@ function start() {
   const stars = new THREE.Points(sgeo, smat); stars.frustumCulled = false; scene.add(stars);
 
   /* ---------- المقاس: وين كل قسم، ووين المجسم ---------- */
-  let W = 0, H = 0, secs = [];
+  let W = 0, H = 0, secs = [], heroBox = null;
   const layout = { x: 0, y: 0, s: 1 }, target = { x: 0, y: 0, s: 1 };
+  const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };   // بدون تأثير الحركات
   function measure() {
     W = innerWidth; H = innerHeight;
     renderer.setSize(W, H, false);
-    camera.aspect = W / H; camera.position.set(0, 0, narrow() ? 6.4 : 5.4); camera.updateProjectionMatrix();
-    secs = [...document.querySelectorAll('main .sec')].map(s => ({
-      top: s.getBoundingClientRect().top + scrollY, h: s.offsetHeight,
-      shape: SH[s.dataset.shape] ? s.dataset.shape : 'sphere', hero: s.classList.contains('hero'), end: s.classList.contains('outro')
+    const cz = narrow() ? 6.4 : 5.4;
+    camera.aspect = W / H; camera.position.set(0, 0, cz); camera.updateProjectionMatrix(); uniforms.uCamZ.value = cz;
+    secs = [...document.querySelectorAll('main .sec')].map(el => ({
+      el, top: el.getBoundingClientRect().top + scrollY, h: el.offsetHeight,
+      shape: SH[el.dataset.shape] ? el.dataset.shape : 'sphere', hero: el.classList.contains('hero'), end: el.classList.contains('outro')
     }));
+    // المساحة الفاضية فوق العنوان (تحت الشريط العلوي): المخ يتمدد فيها على قد ما تسمح
+    const h1 = secs[0] && secs[0].hero ? secs[0].el.querySelector('h1') : null, bar = document.querySelector('.top');
+    heroBox = h1 ? { top: bar ? bar.offsetHeight : 64, bottom: docTop(h1) - secs[0].top } : null;
   }
   const SCALE = { circuits: .84 };   // الأشكال العريضة تصغر شوي عشان ما تطلع برا الشاشة
-  function place(sec) {   // بالكمبيوتر المجسم يسار والكلام يمين، وبالجوال المجسم فوق
+  function place(sec) {
     if (!sec) return;
-    if (W > 760) { target.x = -1.55 * Math.min(1, W / 1300); target.y = 0; target.s = W < 1000 ? .85 : 1; if (sec.end) { target.x = 0; target.s = .9; } }
-    else { target.x = 0; target.y = sec.hero ? 1.15 : 1.3; target.s = .66; if (sec.end) { target.y = .2; target.s = .8; } }
+    const half = Math.tan(20 * Math.PI / 180) * camera.position.z;          // نص ارتفاع الشاشة بوحدات المشهد
+    if (sec.hero) {                                                            // المخ فوق في النص، والكلام تحته
+      const ppu = H / (2 * half);                                              // كم بكسل في الوحدة
+      const top = heroBox ? heroBox.top + 14 : 80, bot = heroBox ? Math.min(heroBox.bottom - (narrow() ? 14 : 26), H * .82) : H * .6;
+      const avail = Math.max(140, bot - top);
+      // المخ من فوق (.95) لآخر الجذع (-1.07)، وعرضه وهو يتمايل حوالي 2.5
+      const s = Math.min(1.3, avail / (2.02 * ppu), W * .94 / ppu / 2.5);
+      target.x = 0; target.s = s; target.y = half - (top + (avail - 2.02 * s * ppu) / 2) / ppu - .95 * s;
+    } else if (W > 760) { target.x = -1.55 * Math.min(1, W / 1300); target.y = 0; target.s = W < 1000 ? .85 : 1; if (sec.end) { target.x = 0; target.s = .9; } }
+    else { target.x = 0; target.y = 1.3; target.s = .66; if (sec.end) { target.y = .2; target.s = .8; } }
     target.s *= SCALE[sec.shape] || 1;
   }
   measure(); place(secs[0]); Object.assign(layout, target);
 
   /* ---------- السكرول يقود التحوّل من شكل لشكل ---------- */
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  let cur = -1;
+  let cur = -1, shown = { from: 'brain', to: 'brain', mix: 0 }, jump = null;
   function onScroll() {
-    if (!secs.length) return;
+    if (!secs.length || jump) return;
     const a = scrollY + H * .5;
     let i = 0; while (i < secs.length - 1 && a >= secs[i + 1].top) i++;
     const s = secs[i], nxt = secs[Math.min(i + 1, secs.length - 1)];
@@ -332,7 +507,7 @@ function start() {
       aFrom.array.set(SH[s.shape]); aFrom.needsUpdate = true;
       aTo.array.set(SH[nxt.shape]); aTo.needsUpdate = true;
     }
-    uniforms.uMix.value = m;
+    uniforms.uMix.value = m; shown = { from: s.shape, to: nxt.shape, mix: m };
     place(m > .5 ? nxt : s);
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -343,36 +518,81 @@ function start() {
   if (document.fonts) document.fonts.ready.then(onResize);
   onScroll();
 
+  /* ---------- "ينقلني": لما تضغط على مادة، الشكل الحالي يتفكك ويتركّب شكلها ---------- */
+  addEventListener('hub-jump', e => {
+    const el = e.detail && e.detail.to, idx = secs.findIndex(s => s.el === el);
+    if (idx < 0) return;
+    const from = shown.mix > .5 ? shown.to : shown.from, to = secs[idx].shape;
+    if (from === to) return;
+    aFrom.array.set(SH[from]); aFrom.needsUpdate = true;
+    aTo.array.set(SH[to]); aTo.needsUpdate = true;
+    uniforms.uMix.value = 0; jump = { t: 0, dur: calm ? .01 : 1.25, from, to, idx };
+    place(secs[idx]);
+  });
+
   /* ---------- المؤشر يبعد النقاط ---------- */
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, last: 0 };
   const onMove = e => { pointer.tx = e.clientX / W * 2 - 1; pointer.ty = -(e.clientY / H * 2 - 1); pointer.on = 1; pointer.last = performance.now(); };
   if (!calm) { addEventListener('pointermove', onMove, { passive: true }); addEventListener('pointerdown', onMove, { passive: true }); }
   const v3 = new THREE.Vector3(), dir = new THREE.Vector3();
 
+  /* ---------- القطعة المضيئة: تمرّ على القطع وحدة وحدة، وإذا أشّرت على مادة تضوي قطعتها ---------- */
+  let hover = -1, cycle = 0, cycleT = 0;
+  addEventListener('brain-hi', e => { hover = e.detail ? e.detail.lobe : -1; });
+  const tell = n => dispatchEvent(new CustomEvent('brain-cycle', { detail: { lobe: n } }));
+
   /* ---------- الألوان ---------- */
   const palNow = pal0.map(c => new THREE.Color(c)), palTo = pal0.map(c => new THREE.Color(c));
-  skyHooks.push(s => (PALS[s.phase] || PALS.night).forEach((c, i) => palTo[i].set(c)));
+  skyHooks.push(s => palOf(s).pts.forEach((c, i) => palTo[i].set(c)));
+
+  /* ---------- التركيب أول ما تفتح الصفحة (بس لو أنت فوق عند المخ) ---------- */
+  let intro = (!calm && secs[0] && secs[0].hero && scrollY < H * .3) ? 0 : 1.1;
+  uniforms.uIntro.value = intro;
+  const stopIntro = () => { if (intro < 1.1) { intro = 1.1; uniforms.uIntro.value = intro; } };
+  addEventListener('wheel', stopIntro, { passive: true, once: true });
+  addEventListener('touchmove', stopIntro, { passive: true, once: true });
 
   /* ---------- لو الجهاز تعب نخفف: أول شي الدقة، بعدها عدد النقاط ---------- */
   let frames = 0, spent = 0, eased = 0;
-  function ease() {
+  function lighten() {
     eased++;
     if (eased === 1 && PR > 1) { PR = 1; renderer.setPixelRatio(1); uniforms.uPR.value = 1; renderer.setSize(W, H, false); }
     else geo.setDrawRange(0, Math.floor(N * (eased >= 3 ? .35 : .55)));
   }
 
   /* ---------- الرسم ---------- */
-  let last = performance.now(), visible = !document.hidden, rotY = 0, clock = 0, first = true;
+  let last = performance.now(), visible = !document.hidden, clock = 0, first = true;
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!visible) return;
     uniforms.uTime.value += calm ? dt * .3 : dt;
+    if (intro < 1.1) { intro = Math.min(1.1, intro + dt / 2.6); uniforms.uIntro.value = intro; }
+    if (jump) {
+      jump.t += dt; const k = Math.min(1, jump.t / jump.dur);
+      uniforms.uMix.value = ease(k); shown = { from: jump.from, to: jump.to, mix: uniforms.uMix.value };
+      if (k >= 1) { jump = null; cur = -1; onScroll(); }
+    }
+    // المخ ظاهر قد ايش (عشان الإضاءة والشبكة تختفي وهو يتحول)
+    const bv = shown.from === 'brain' ? 1 - shown.mix : shown.to === 'brain' ? shown.mix : 0;
+    uniforms.uBrain.value = bv;
+    lineU.uA.value = .16 * Math.pow(bv, 3) * smooth(.8, 1.1, intro);
+    // القطعة المضيئة
+    let hiTo = 0, dimTo = 0;
+    if (hover >= 0) { uniforms.uHi.value = hover; hiTo = 1; dimTo = .55; }
+    else if (!calm && intro >= 1.1 && bv > .5) {
+      cycleT += dt;
+      if (cycleT > 2.4) { cycleT = 0; cycle = (cycle + 1) % 6; tell(cycle); }
+      uniforms.uHi.value = cycle; hiTo = .5 * Math.sin(Math.min(1, cycleT / 2.4) * Math.PI);
+    }
+    uniforms.uHiAmt.value += (hiTo - uniforms.uHiAmt.value) * Math.min(1, dt * 6);
+    uniforms.uDim.value += (dimTo - uniforms.uDim.value) * Math.min(1, dt * 6);
+
     for (const k of ['x', 'y', 's']) layout[k] += (target[k] - layout[k]) * Math.min(1, dt * 3);
     group.position.set(layout.x, layout.y, 0); group.scale.setScalar(layout.s);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4); pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
     if (!calm) clock += dt;
-    rotY = Math.sin(clock * .21) * .62;   // يتمايل يمين ويسار بدل ما يلف كامل، عشان الأشكال المسطحة (المجرة والأوراق) ما تختفي من الجنب
+    const rotY = Math.sin(clock * .21) * (.62 - .26 * bv);   // يتمايل يمين ويسار بدل ما يلف كامل، عشان الأشكال المسطحة ما تختفي من الجنب
     group.rotation.set(-pointer.y * .18, rotY + pointer.x * .35, 0);
     if (pointer.last && now - pointer.last > 1600) pointer.on = 0;
     uniforms.uMouseOn.value += (pointer.on - uniforms.uMouseOn.value) * Math.min(1, dt * 3);
@@ -383,10 +603,11 @@ function start() {
     }
     for (let i = 0; i < 4; i++) palNow[i].lerp(palTo[i], Math.min(1, dt * 1.5));
     uniforms.uC1.value.copy(palNow[0]); uniforms.uC2.value.copy(palNow[1]); uniforms.uC3.value.copy(palNow[2]); uniforms.uC4.value.copy(palNow[3]);
+    lineU.uCol.value.copy(palNow[2]);
     renderer.render(scene, camera);
     if (first) { first = false; document.documentElement.classList.add('gl-ready'); }
-    // نقيس السرعة بعد أول ثانية: لو أقل من 40 إطار بالثانية تقريباً نخفف (ثلاث مرات بالكثير)
-    if (eased < 3 && uniforms.uTime.value > 1) { frames++; spent += dt; if (frames === 90) { if (spent / frames > 1 / 40) ease(); frames = 0; spent = 0; } }
+    // نقيس السرعة بعد ثانيتين: لو أقل من 40 إطار بالثانية تقريباً نخفف (ثلاث مرات بالكثير)
+    if (eased < 3 && uniforms.uTime.value > 2) { frames++; spent += dt; if (frames === 90) { if (spent / frames > 1 / 40) lighten(); frames = 0; spent = 0; } }
   }
   requestAnimationFrame(loop);
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); });
