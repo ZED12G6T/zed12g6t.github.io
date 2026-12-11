@@ -4,130 +4,180 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ملخصات المحاضرات</title>
-<meta name="description" content="ملخصات محاضرات المتجهات والكهرومغناطيسية والدوائر وأخلاقيات المهنة والاقتصاد الهندسي، والمرصد.">
-<meta name="theme-color" content="#05060a">
+<meta name="description" content="ملخصات محاضرات المتجهات والكهرومغناطيسية والدوائر وأخلاقيات المهنة والاقتصاد الهندسي وكتابة التقارير، والمرصد.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/thick-naskh-swash.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=2">
+<link rel="stylesheet" href="home.css?v=6">
+<script>document.documentElement.classList.add('js');try{localStorage.removeItem('em-only')}catch(e){}</script>
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
-<script type="module" src="home.js"></script>
-<script>try{localStorage.removeItem('em-only')}catch(e){}</script>
+<script type="module" src="home.js?v=6"></script>
+<script src="hub.js?v=4" defer></script>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
+<canvas class="cv" aria-hidden="true"></canvas>
 
 <header class="top">
-  <a class="brand" href="./">ملخصات المحاضرات</a>
-  <nav class="links" aria-label="روابط">
+  <a class="brand" href="./"><i class="mark" aria-hidden="true"></i>ملخصات المحاضرات</a>
+  <nav aria-label="روابط">
     <a href="#subjects">المواد</a>
     <a href="https://zed12g6t.github.io/marsad/">المرصد</a>
+    <a class="pill" href="#subjects" hidden>كمّل ←</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" data-cam="0">
-    <div class="pill-count">
-      <span class="dots"><i>∇</i><i>Φ</i><i>Ω</i><i>⚖</i><i>$</i></span>
-      6 مواد · 33 محاضرة · 11 تجربة في المرصد
-    </div>
-    <h1>ملخصات <em>المحاضرات</em></h1>
-    <p class="lead">كل المواد في مكان واحد. اختر المادة وافتح ملخص أي محاضرة، أو روح للمرصد وجرّب المعادلات بيدك.</p>
-    <a class="cta" href="#subjects"><span>اختر مادتك وابدأ المذاكرة</span><b>تصفح المواد</b></a>
-  </section>
-
-  <section class="subjects-sec" id="subjects" data-cam="1">
-    <p class="kicker">Lecture Notes</p>
-    <h2 class="big">المواد</h2>
-    <div class="subjects">
-      <article class="subj">
-        <a class="tile" href="vectors/" aria-label="المتجهات">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 L36 12 M36 12 h-11 M36 12 v11"/><path d="M10 38 L40 34 M40 34 l-7 -4 M40 34 l-6 5" opacity=".55"/><circle cx="10" cy="38" r="2.4"/></svg>
-        </a>
-        <div class="s-meta"><span class="code">Vector Calculus</span><span class="count">11 محاضرة · تمارين · حل الميد</span></div>
-        <h3><a href="vectors/">المتجهات</a></h3>
-        <p class="formula">∮<sub>C</sub> P dx + Q dy = ∬<sub>R</sub> (Q<sub>x</sub> − P<sub>y</sub>) dA</p>
-        <p class="latest">آخر محاضرة: <b>نظرية قرين</b></p>
-        <div class="lects"><a href="vectors/lecture1.html" aria-label="المحاضرة 1">1</a><a href="vectors/lecture2.html" aria-label="المحاضرة 2">2</a><a href="vectors/lecture3.html" aria-label="المحاضرة 3">3</a><a href="vectors/lecture4.html" aria-label="المحاضرة 4">4</a><a href="vectors/lecture5.html" aria-label="المحاضرة 5">5</a><a href="vectors/lecture6.html" aria-label="المحاضرة 6">6</a><a href="vectors/lecture7.html" aria-label="المحاضرة 7">7</a><a href="vectors/lecture8.html" aria-label="المحاضرة 8">8</a><a href="vectors/lecture9.html" aria-label="المحاضرة 9">9</a><a href="vectors/lecture10.html" aria-label="المحاضرة 10">10</a><a href="vectors/lecture11.html" aria-label="المحاضرة 11">11</a><a class="new" href="vectors/lecture12.html" aria-label="المحاضرة 12">12</a></div>
-        <a class="open" href="vectors/">افتح المادة ←</a>
-      </article>
-      <article class="subj">
-        <a class="tile" href="electromagnetism/" aria-label="الكهرومغناطيسية">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><ellipse cx="24" cy="24" rx="17" ry="7"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(-60 24 24)"/></svg>
-        </a>
-        <div class="s-meta"><span class="code">Electromagnetism II</span><span class="count">9 محاضرات</span></div>
-        <h3><a href="electromagnetism/">الكهرومغناطيسية (2)</a></h3>
-        <p class="formula">V<sub>emf</sub> = −dΨ / dt</p>
-        <p class="latest">آخر محاضرة: <b>خطوط النقل</b></p>
-        <div class="lects"><a href="electromagnetism/lecture1.html" aria-label="المحاضرة 1">1</a><a href="electromagnetism/lecture2.html" aria-label="المحاضرة 2">2</a><a href="electromagnetism/lecture3.html" aria-label="المحاضرة 3">3</a><a href="electromagnetism/lecture4-1.html" aria-label="المحاضرة 4 الجزء الأول">4.1</a><a href="electromagnetism/lecture4-2.html" aria-label="المحاضرة 4 الجزء الثاني">4.2</a><a href="electromagnetism/lecture5.html" aria-label="المحاضرة 5">5</a><a href="electromagnetism/lecture6-1.html" aria-label="المحاضرة 6 الجزء الأول">6.1</a><a href="electromagnetism/lecture7.html" aria-label="المحاضرة 7">7</a><a class="new" href="electromagnetism/lecture8.html" aria-label="المحاضرة 8">8</a></div>
-        <a class="open" href="electromagnetism/">افتح المادة ←</a>
-      </article>
-      <article class="subj">
-        <a class="tile" href="circuits2/" aria-label="الدوائر 2">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 C 11 10, 16 10, 20 24 S 29 38, 34 24 S 40 12, 42 18"/><path d="M6 36 h8 l2 -4 l3 8 l3 -8 l3 8 l3 -8 l2 4 h10" opacity=".55"/></svg>
-        </a>
-        <div class="s-meta"><span class="code">Circuits II</span><span class="count">11 محاضرة من 11</span></div>
-        <h3><a href="circuits2/">الدوائر 2</a></h3>
-        <p class="formula">Z = R + jX</p>
-        <p class="latest">آخر محاضرة: <b>تصحيح معامل القدرة</b></p>
-        <div class="lects"><a href="circuits2/lecture1.html" aria-label="المحاضرة 1">1</a><a href="circuits2/lecture2.html" aria-label="المحاضرة 2">2</a><a href="circuits2/lecture3.html" aria-label="المحاضرة 3">3</a><a href="circuits2/lecture4.html" aria-label="المحاضرة 4">4</a><a href="circuits2/lecture5.html" aria-label="المحاضرة 5">5</a><a href="circuits2/lecture6.html" aria-label="المحاضرة 6">6</a><a href="circuits2/lecture7.html" aria-label="المحاضرة 7">7</a><a href="circuits2/lecture8.html" aria-label="المحاضرة 8">8</a><a href="circuits2/lecture9.html" aria-label="المحاضرة 9">9</a><a href="circuits2/lecture10.html" aria-label="المحاضرة 10">10</a><a class="new" href="circuits2/lecture11.html" aria-label="المحاضرة 11">11</a></div>
-        <a class="open" href="circuits2/">افتح المادة ←</a>
-      </article>
-      <article class="subj">
-        <a class="tile" href="ethics/" aria-label="أخلاقيات المهنة">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 v32 M14 40 h20 M10 15 h28"/><path d="M10 15 l-5 12 h10 z M38 15 l-5 12 h10 z"/><circle cx="24" cy="8" r="2"/></svg>
-        </a>
-        <div class="s-meta"><span class="code">Professional Ethics</span><span class="count">3 محاضرات</span></div>
-        <h3><a href="ethics/">أخلاقيات المهنة</a></h3>
-        <p class="formula word">قانوني؟ ولا أخلاقي؟</p>
-        <p class="latest">جديد: <b>📐 القواعد و🧠 الاختبار</b> لكل محاضرة · ابدأ بالمحاضرة 3</p>
-        <div class="lects"><a href="ethics/lecture1.html" aria-label="المحاضرة 1">1</a><a href="ethics/lecture2.html" aria-label="المحاضرة 2">2</a><a class="new" href="ethics/lecture3.html" aria-label="المحاضرة 3">3</a></div>
-        <a class="open" href="ethics/">افتح المادة ←</a>
-      </article>
-      <article class="subj">
-        <a class="tile" href="economics/" aria-label="الاقتصاد الهندسي">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28 H43"/><path d="M11 28 V40 M8 37 l3 3 l3 -3" opacity=".55"/><path d="M20 28 V21 M17 24 l3 -3 l3 3"/><path d="M29 28 V15 M26 18 l3 -3 l3 3"/><path d="M38 28 V9 M35 12 l3 -3 l3 3"/></svg>
-        </a>
-        <div class="s-meta"><span class="code">Engineering Economy</span><span class="count">5 محاضرات · حل الميد</span></div>
-        <h3><a href="economics/">الاقتصاد الهندسي</a></h3>
-        <p class="formula">F = P(1 + i)<sup>N</sup></p>
-        <p class="latest">آخر محاضرة: <b>المقارنة والاختيار بين البدائل</b></p>
-        <div class="lects"><a href="economics/lecture2.html" aria-label="الفصل 2">2</a><a href="economics/lecture4-1.html" aria-label="الفصل 4 الجزء الأول">4.1</a><a href="economics/lecture4-2.html" aria-label="الفصل 4 الجزء الثاني">4.2</a><a href="economics/lecture5.html" aria-label="الفصل 5">5</a><a class="new" href="economics/lecture6.html" aria-label="الفصل 6">6</a></div>
-        <a class="open" href="economics/">افتح المادة ←</a>
-      </article>
-      <article class="subj">
-        <a class="tile" href="report-writing/" aria-label="كتابة التقارير الهندسية">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6 h18 l8 8 v28 h-26 z"/><path d="M30 6 v8 h8" opacity=".55"/><path d="M17 22 h14 M17 28 h14 M17 34 h9"/></svg>
-        </a>
-        <div class="s-meta"><span class="code">Report Writing · EENG 1278</span><span class="count">3 محاضرات</span></div>
-        <h3><a href="report-writing/">كتابة التقارير الهندسية</a></h3>
-        <p class="formula word">تحضير ← بحث ← تنظيم ← كتابة ← مراجعة</p>
-        <p class="latest">آخر محاضرة: <b>كتابة تقرير المختبر</b></p>
-        <div class="lects"><a href="report-writing/lecture2.html" aria-label="المحاضرة 2">2</a><a href="report-writing/lecture3.html" aria-label="المحاضرة 3">3</a><a class="new" href="report-writing/lecture4.html" aria-label="المحاضرة 4">4</a></div>
-        <a class="open" href="report-writing/">افتح المادة ←</a>
-      </article>
+  <section class="sec hero" data-shape="brain">
+    <div class="copy">
+      <h1><span class="w">افهم</span> <span class="w">الفكرة</span> <span class="w">قبل</span> <span class="w grad">المعادلة.</span></h1>
+      <p class="lead">ملخصات محاضراتك في مكان واحد. اختر مادة وننقلك لها.</p>
+      <div class="ctas" hidden><a class="btn pri" href="#subjects">تصفح المواد</a></div>
+      <p class="resume" hidden></p>
+      <!-- زر لكل مادة: يضوّي قطعتها في المخ، ولما تضغطه ينقلك لها (hub.js و home.js). data-lobe = ترتيب المادة من 0 -->
+      <nav class="subnav" aria-label="المواد">
+        <a href="#vectors" data-lobe="0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 L36 12 M36 12 h-11 M36 12 v11"/><path d="M10 38 L40 34 M40 34 l-7 -4 M40 34 l-6 5" opacity=".55"/><circle cx="10" cy="38" r="2.4"/></svg><span>المتجهات</span></a>
+        <a href="#electromagnetism" data-lobe="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><ellipse cx="24" cy="24" rx="17" ry="7"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(-60 24 24)"/></svg><span>الكهرومغناطيسية</span></a>
+        <a href="#circuits2" data-lobe="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 C 11 10, 16 10, 20 24 S 29 38, 34 24 S 40 12, 42 18"/><path d="M6 36 h8 l2 -4 l3 8 l3 -8 l3 8 l3 -8 l2 4 h10" opacity=".55"/></svg><span>الدوائر 2</span></a>
+        <a href="#ethics" data-lobe="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 v32 M14 40 h20 M10 15 h28"/><path d="M10 15 l-5 12 h10 z M38 15 l-5 12 h10 z"/><circle cx="24" cy="8" r="2"/></svg><span>الأخلاقيات</span></a>
+        <a href="#economics" data-lobe="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28 H43"/><path d="M11 28 V40 M8 37 l3 3 l3 -3" opacity=".55"/><path d="M20 28 V21 M17 24 l3 -3 l3 3"/><path d="M29 28 V15 M26 18 l3 -3 l3 3"/><path d="M38 28 V9 M35 12 l3 -3 l3 3"/></svg><span>الاقتصاد</span></a>
+        <a href="#report-writing" data-lobe="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6 h18 l8 8 v28 h-26 z"/><path d="M30 6 v8 h8" opacity=".55"/><path d="M17 22 h14 M17 28 h14 M17 34 h9"/></svg><span>التقارير</span></a>
+        <a href="#marsad" class="obs"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="3.2"/><path d="M24 24 C 31 15, 42 20, 40 30 M24 24 C 17 33, 6 28, 8 18 M24 24 C 33 31, 30 42, 20 41 M24 24 C 15 17, 18 6, 28 7" opacity=".8"/></svg><span>المرصد</span></a>
+      </nav>
     </div>
   </section>
 
-  <section class="obs-sec" data-cam="2" data-anchor="end">
-    <div class="obs">
-      <p class="kicker">Observatory</p>
-      <h2 class="big">المرصد</h2>
-      <p>إحدى عشرة تجربة علمية ثلاثية الأبعاد تشتغل في المتصفح، من ذرة الهيدروجين إلى تصادم مجرتين. كلها معادلات تقدر تغيّرها بيدك.</p>
+  <!--
+    المواد: كل مادة <section class="sec subj">، وكل محاضرة سطر <a class="row">.
+    عشان تضيف محاضرة: انسخ آخر سطر في المادة وغيّر الرابط والرقم والعنوان، وانقل class="new" له.
+    عشان تضيف مادة: انسخ قسم كامل، وزيد زرها في <nav class="subnav"> فوق. ترقيم المواد ينحسب تلقائياً (hub.js).
+    data-shape = الشكل اللي تتجمع فيه النقاط لهالمادة (home.js): vectors, em, circuits, ethics, econ, report, sphere.
+  -->
+  <div id="subjects">
+    <section class="sec subj" id="vectors" data-shape="vectors" data-short="المتجهات">
+      <div class="copy">
+        <p class="idx"><span class="pos" dir="ltr"><span class="no">01</span> <span class="of">/ 06</span></span><span class="code">Vector Calculus</span></p>
+        <h2><a href="vectors/">المتجهات</a></h2>
+        <div class="rows">
+          <a class="row" href="vectors/lecture1.html"><span class="no">1</span><span class="tt">المنحنيات والمماسات</span></a>
+          <a class="row" href="vectors/lecture2.html"><span class="no">2</span><span class="tt">طول القوس والانحناء</span></a>
+          <a class="row" href="vectors/lecture3.html"><span class="no">3</span><span class="tt">الانحدار والمشتقة الاتجاهية</span></a>
+          <a class="row" href="vectors/lecture4.html"><span class="no">4</span><span class="tt">التباعد والدوران</span></a>
+          <a class="row" href="vectors/lecture5.html"><span class="no">5</span><span class="tt">التكامل الثنائي فوق مستطيل</span></a>
+          <a class="row" href="vectors/lecture6.html"><span class="no">6</span><span class="tt">التكامل الثنائي فوق منطقة عامة</span></a>
+          <a class="row" href="vectors/lecture7.html"><span class="no">7</span><span class="tt">التكامل الثلاثي</span></a>
+          <a class="row" href="vectors/lecture8.html"><span class="no">8</span><span class="tt">تغيير المتغيرات</span></a>
+          <a class="row" href="vectors/lecture9.html"><span class="no">9</span><span class="tt">التكامل الخطي</span></a>
+          <a class="row" href="vectors/lecture10.html"><span class="no">10</span><span class="tt">التكامل الخطي للدالة المتجهة</span></a>
+          <a class="row" href="vectors/lecture11.html"><span class="no">11</span><span class="tt">نظرية قرين</span></a>
+          <a class="row new" href="vectors/lecture12.html"><span class="no">12</span><span class="tt">متسلسلة فورير</span></a>
+        </div>
+        <a class="btn open" href="vectors/"><span>افتح صفحة المادة</span><i aria-hidden="true">←</i></a>
+      </div>
+    </section>
+
+    <section class="sec subj" id="electromagnetism" data-shape="em" data-short="الكهرومغناطيسية">
+      <div class="copy">
+        <p class="idx"><span class="pos" dir="ltr"><span class="no">02</span> <span class="of">/ 06</span></span><span class="code">Electromagnetism II</span></p>
+        <h2><a href="electromagnetism/">الكهرومغناطيسية (2)</a></h2>
+        <div class="rows">
+          <a class="row" href="electromagnetism/lecture1.html"><span class="no">1</span><span class="tt">القوى المغناطيسية</span></a>
+          <a class="row" href="electromagnetism/lecture2.html"><span class="no">2</span><span class="tt">المواد والأجهزة المغناطيسية</span></a>
+          <a class="row" href="electromagnetism/lecture3.html"><span class="no">3</span><span class="tt">قانون فاراداي</span></a>
+          <a class="row" href="electromagnetism/lecture4-1.html"><span class="no">4.1</span><span class="tt">تيار الإزاحة ومعادلات ماكسويل</span></a>
+          <a class="row" href="electromagnetism/lecture4-2.html"><span class="no">4.2</span><span class="tt">المجالات التوافقية والفيزرات</span></a>
+          <a class="row" href="electromagnetism/lecture5.html"><span class="no">5</span><span class="tt">انتشار الموجات الكهرومغناطيسية</span></a>
+          <a class="row" href="electromagnetism/lecture6-1.html"><span class="no">6.1</span><span class="tt">الموجات في العازل والموصل</span></a>
+          <a class="row" href="electromagnetism/lecture7.html"><span class="no">7</span><span class="tt">الاستقطاب ومتجه بوينتنج</span></a>
+          <a class="row new" href="electromagnetism/lecture8.html"><span class="no">8</span><span class="tt">خطوط النقل</span></a>
+        </div>
+        <a class="btn open" href="electromagnetism/"><span>افتح صفحة المادة</span><i aria-hidden="true">←</i></a>
+      </div>
+    </section>
+
+    <section class="sec subj" id="circuits2" data-shape="circuits" data-short="الدوائر 2">
+      <div class="copy">
+        <p class="idx"><span class="pos" dir="ltr"><span class="no">03</span> <span class="of">/ 06</span></span><span class="code">Circuits II</span></p>
+        <h2><a href="circuits2/">الدوائر 2</a></h2>
+        <div class="rows">
+          <a class="row" href="circuits2/lecture1.html"><span class="no">1</span><span class="tt">الإشارات الجيبية</span></a>
+          <a class="row" href="circuits2/lecture2.html"><span class="no">2</span><span class="tt">الأعداد المركبة والفيزورات</span></a>
+          <a class="row" href="circuits2/lecture3.html"><span class="no">3</span><span class="tt">علاقات R و L و C</span></a>
+          <a class="row" href="circuits2/lecture4.html"><span class="no">4</span><span class="tt">المعاوقة والمسامحة</span></a>
+          <a class="row" href="circuits2/lecture5.html"><span class="no">5</span><span class="tt">قوانين كيرشوف</span></a>
+          <a class="row" href="circuits2/lecture6.html"><span class="no">6</span><span class="tt">تحليل العقد والحلقات</span></a>
+          <a class="row" href="circuits2/lecture7.html"><span class="no">7</span><span class="tt">مكافئ ثيفنن ونورتن</span></a>
+          <a class="row" href="circuits2/lecture8.html"><span class="no">8</span><span class="tt">القدرة اللحظية والمتوسطة</span></a>
+          <a class="row" href="circuits2/lecture9.html"><span class="no">9</span><span class="tt">نقل أقصى قدرة</span></a>
+          <a class="row" href="circuits2/lecture10.html"><span class="no">10</span><span class="tt">القدرة الظاهرية ومعامل القدرة</span></a>
+          <a class="row new" href="circuits2/lecture11.html"><span class="no">11</span><span class="tt">تصحيح معامل القدرة</span></a>
+        </div>
+        <a class="btn open" href="circuits2/"><span>افتح صفحة المادة</span><i aria-hidden="true">←</i></a>
+      </div>
+    </section>
+
+    <section class="sec subj" id="ethics" data-shape="ethics" data-short="الأخلاقيات">
+      <div class="copy">
+        <p class="idx"><span class="pos" dir="ltr"><span class="no">04</span> <span class="of">/ 06</span></span><span class="code">Professional Ethics</span></p>
+        <h2><a href="ethics/">أخلاقيات المهنة</a></h2>
+        <div class="rows">
+          <a class="row" href="ethics/lecture1.html"><span class="no">1</span><span class="tt">مقدمة في الأخلاقيات</span></a>
+          <a class="row" href="ethics/lecture2.html"><span class="no">2</span><span class="tt">أخلاقيات الهندسة</span></a>
+          <a class="row new" href="ethics/lecture3.html"><span class="no">3</span><span class="tt">ميثاق المهندس السعودي</span></a>
+        </div>
+        <a class="btn open" href="ethics/"><span>افتح صفحة المادة</span><i aria-hidden="true">←</i></a>
+      </div>
+    </section>
+
+    <section class="sec subj" id="economics" data-shape="econ" data-short="الاقتصاد" data-unit="الفصل">
+      <div class="copy">
+        <p class="idx"><span class="pos" dir="ltr"><span class="no">05</span> <span class="of">/ 06</span></span><span class="code">Engineering Economy</span></p>
+        <h2><a href="economics/">الاقتصاد الهندسي</a></h2>
+        <div class="rows">
+          <a class="row" href="economics/lecture2.html"><span class="no">2</span><span class="tt">مفاهيم التكلفة</span></a>
+          <a class="row" href="economics/lecture4-1.html"><span class="no">4.1</span><span class="tt">القيمة الزمنية للنقود</span></a>
+          <a class="row" href="economics/lecture4-2.html"><span class="no">4.2</span><span class="tt">التدرجات والفائدة الفعالة</span></a>
+          <a class="row" href="economics/lecture5.html"><span class="no">5</span><span class="tt">تقييم مشروع واحد</span></a>
+          <a class="row new" href="economics/lecture6.html"><span class="no">6</span><span class="tt">المقارنة والاختيار بين البدائل</span></a>
+        </div>
+        <a class="btn open" href="economics/"><span>افتح صفحة المادة</span><i aria-hidden="true">←</i></a>
+      </div>
+    </section>
+
+    <section class="sec subj" id="report-writing" data-shape="report" data-short="التقارير">
+      <div class="copy">
+        <p class="idx"><span class="pos" dir="ltr"><span class="no">06</span> <span class="of">/ 06</span></span><span class="code">Report Writing · EENG 1278</span></p>
+        <h2><a href="report-writing/">كتابة التقارير الهندسية</a></h2>
+        <div class="rows">
+          <a class="row" href="report-writing/lecture2.html"><span class="no">2</span><span class="tt">أنواع التقارير</span></a>
+          <a class="row" href="report-writing/lecture3.html"><span class="no">3</span><span class="tt">خطوات الكتابة الناجحة</span></a>
+          <a class="row new" href="report-writing/lecture4.html"><span class="no">4</span><span class="tt">كتابة تقرير المختبر</span></a>
+        </div>
+        <a class="btn open" href="report-writing/"><span>افتح صفحة المادة</span><i aria-hidden="true">←</i></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec obs" id="marsad" data-shape="galaxy">
+    <div class="copy">
+      <p class="idx"><span class="code">Observatory</span></p>
+      <h2><a href="https://zed12g6t.github.io/marsad/">المرصد</a></h2>
+      <p class="meta">إحدى عشرة تجربة علمية ثلاثية الأبعاد تشتغل في المتصفح، من ذرة الهيدروجين إلى تصادم مجرتين. كلها معادلات تقدر تغيّرها بيدك.</p>
       <div class="thumbs"><img src="https://zed12g6t.github.io/marsad/assets/thumbs/atom.jpg" alt="ذرة الهيدروجين" loading="lazy" width="64" height="64"><img src="https://zed12g6t.github.io/marsad/assets/thumbs/chladni.jpg" alt="لوحة كلادني" loading="lazy" width="64" height="64"><img src="https://zed12g6t.github.io/marsad/assets/thumbs/black-hole.jpg" alt="الثقب الأسود" loading="lazy" width="64" height="64"><img src="https://zed12g6t.github.io/marsad/assets/thumbs/galaxies.jpg" alt="تصادم مجرتين" loading="lazy" width="64" height="64"></div>
-      <a class="cta small" href="https://zed12g6t.github.io/marsad/"><b>افتح المرصد ←</b></a>
+      <a class="btn pri" href="https://zed12g6t.github.io/marsad/">افتح المرصد ←</a>
     </div>
   </section>
 
-  <section class="outro" data-cam="3">
-    <div class="outro-in">
-      <p class="reveal">مكان واحد يجمع محاضراتك، مختصرة ومرتبة، عشان تذاكر بفهم مو بحفظ.</p>
-      <p class="reveal sub">من المتجهات إلى ميثاق المهندس، كل ملخص مكتوب عشان تفهم الفكرة قبل المعادلة.</p>
+  <section class="sec outro" data-shape="sphere">
+    <div class="copy center">
+      <p class="big">مكان واحد يجمع محاضراتك، <span class="grad">مختصرة ومرتبة،</span> عشان تذاكر بفهم مو بحفظ.</p>
+      <p class="foot">ملخصات المحاضرات · <a href="#subjects">المواد</a> · <a href="https://zed12g6t.github.io/marsad/">المرصد</a></p>
     </div>
   </section>
 </main>
-
-<footer class="foot">ملخصات المحاضرات · <a href="#subjects">المواد</a> · <a href="https://zed12g6t.github.io/marsad/">المرصد</a></footer>
 </body>
 </html>
