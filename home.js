@@ -368,7 +368,6 @@ const canvas = document.querySelector('.cv');
 const narrow = () => innerWidth <= 760;
 const phone = narrow() || matchMedia('(pointer: coarse)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
 function start() {
   let renderer;
@@ -493,15 +492,19 @@ function start() {
   }
   measure(); place(secs[0]); Object.assign(layout, target);
 
-  /* ---------- السكرول يقود التحوّل من شكل لشكل ---------- */
+  /* ---------- السكرول يقود التحوّل من شكل لشكل، والتحوّل نفسه يمشي على مهله ---------- */
+  // goal = وين أنت في الصفحة (رقم القسم + نسبة التحوّل للي بعده)، pos = وين التحوّل واصل. pos يلحق goal بهدوء كل إطار.
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  let cur = -1, shown = { from: 'brain', to: 'brain', mix: 0 }, jump = null;
-  function onScroll() {
-    if (!secs.length || jump) return;
+  const FOLLOW = calm ? 60 : 1.2, JUMP = calm ? .01 : 3;   // سرعة اللحاق، ومدة التحوّل لما تضغط على مادة (بالثواني)
+  let cur = -1, shown = { from: 'brain', to: 'brain', mix: 0 }, jump = null, goal = 0, pos = -1;
+  function readScroll() {
     const a = scrollY + H * .5;
     let i = 0; while (i < secs.length - 1 && a >= secs[i + 1].top) i++;
+    return i + (i === secs.length - 1 ? 0 : smooth(.5, 1, (a - secs[i].top) / secs[i].h));
+  }
+  function show(p) {
+    const i = Math.min(Math.floor(p), secs.length - 1), m = Math.min(1, Math.max(0, p - i));
     const s = secs[i], nxt = secs[Math.min(i + 1, secs.length - 1)];
-    const m = i === secs.length - 1 ? 0 : smooth(.58, 1, (a - s.top) / s.h);
     if (i !== cur) {
       cur = i;
       aFrom.array.set(SH[s.shape]); aFrom.needsUpdate = true;
@@ -510,9 +513,31 @@ function start() {
     uniforms.uMix.value = m; shown = { from: s.shape, to: nxt.shape, mix: m };
     place(m > .5 ? nxt : s);
   }
+  // من الشكل الظاهر الحين لشكل القسم idx مباشرة (لما تضغط على مادة، أو تنزل مسافة كبيرة مرة وحدة)
+  function startJump(idx) {
+    const from = shown.mix > .5 ? shown.to : shown.from, to = secs[idx].shape;
+    if (from === to) return;
+    aFrom.array.set(SH[from]); aFrom.needsUpdate = true;
+    aTo.array.set(SH[to]); aTo.needsUpdate = true;
+    cur = -1; uniforms.uMix.value = 0; jump = { t: 0, dur: JUMP, from, to, idx };
+    place(secs[idx]);
+  }
+  function endJump() {
+    const idx = jump.idx, g = Math.min(Math.floor(goal), secs.length - 1);
+    jump = null;
+    if (g !== idx && secs[g].shape !== secs[idx].shape) { startJump(g); return; }   // نزلت لمكان ثاني وهو يتحول
+    pos = g; show(pos);
+  }
+  function onScroll() {
+    if (!secs.length) return;
+    goal = readScroll();
+    if (jump) return;
+    if (pos < 0) { pos = goal; show(pos); }
+    else if (Math.abs(goal - pos) > 1.2) startJump(Math.min(Math.floor(goal), secs.length - 1));
+  }
   addEventListener('scroll', onScroll, { passive: true });
   let rz = 0;
-  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { measure(); cur = -1; onScroll(); }); };
+  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { measure(); cur = -1; onScroll(); if (!jump && pos >= 0) show(pos); }); };
   addEventListener('resize', onResize);
   addEventListener('load', onResize);              // الخط والصور تغيّر طول الأقسام
   if (document.fonts) document.fonts.ready.then(onResize);
@@ -521,13 +546,7 @@ function start() {
   /* ---------- "ينقلني": لما تضغط على مادة، الشكل الحالي يتفكك ويتركّب شكلها ---------- */
   addEventListener('hub-jump', e => {
     const el = e.detail && e.detail.to, idx = secs.findIndex(s => s.el === el);
-    if (idx < 0) return;
-    const from = shown.mix > .5 ? shown.to : shown.from, to = secs[idx].shape;
-    if (from === to) return;
-    aFrom.array.set(SH[from]); aFrom.needsUpdate = true;
-    aTo.array.set(SH[to]); aTo.needsUpdate = true;
-    uniforms.uMix.value = 0; jump = { t: 0, dur: calm ? .01 : 1.25, from, to, idx };
-    place(secs[idx]);
+    if (idx >= 0) startJump(idx);
   });
 
   /* ---------- المؤشر يبعد النقاط ---------- */
@@ -570,8 +589,12 @@ function start() {
     if (intro < 1.1) { intro = Math.min(1.1, intro + dt / 2.6); uniforms.uIntro.value = intro; }
     if (jump) {
       jump.t += dt; const k = Math.min(1, jump.t / jump.dur);
-      uniforms.uMix.value = ease(k); shown = { from: jump.from, to: jump.to, mix: uniforms.uMix.value };
-      if (k >= 1) { jump = null; cur = -1; onScroll(); }
+      uniforms.uMix.value = .5 - .5 * Math.cos(Math.PI * k); shown = { from: jump.from, to: jump.to, mix: uniforms.uMix.value };   // منحنى هادي بدون اندفاع بالنص
+      if (k >= 1) endJump();
+    } else if (pos >= 0 && pos !== goal) {
+      pos += (goal - pos) * Math.min(1, dt * FOLLOW);
+      if (Math.abs(goal - pos) < 1e-3) pos = goal;
+      show(pos);
     }
     // المخ ظاهر قد ايش (عشان الإضاءة والشبكة تختفي وهو يتحول)
     const bv = shown.from === 'brain' ? 1 - shown.mix : shown.to === 'brain' ? shown.mix : 0;
@@ -588,7 +611,7 @@ function start() {
     uniforms.uHiAmt.value += (hiTo - uniforms.uHiAmt.value) * Math.min(1, dt * 6);
     uniforms.uDim.value += (dimTo - uniforms.uDim.value) * Math.min(1, dt * 6);
 
-    for (const k of ['x', 'y', 's']) layout[k] += (target[k] - layout[k]) * Math.min(1, dt * 3);
+    for (const k of ['x', 'y', 's']) layout[k] += (target[k] - layout[k]) * Math.min(1, dt * (calm ? 30 : 1.8));   // الشكل ينتقل لمكانه على مهله
     group.position.set(layout.x, layout.y, 0); group.scale.setScalar(layout.s);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4); pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
     if (!calm) clock += dt;
