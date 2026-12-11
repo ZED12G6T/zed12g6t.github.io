@@ -459,14 +459,17 @@ function start() {
   const stars = new THREE.Points(sgeo, smat); stars.frustumCulled = false; scene.add(stars);
 
   /* ---------- المقاس: وين كل قسم، ووين المجسم ---------- */
-  let W = 0, H = 0, secs = [], heroBox = null;
+  // W و H = الجزء الظاهر من الشاشة. CW و CH = مقاس اللوحة نفسها: على الجوال اللوحة بطول الشاشة كاملة (100lvh)،
+  // أطول من الظاهر لما يكون شريط العنوان طالع، فالرسم لازم ينحسب على مقاسها هي عشان ما يتمطط.
+  let W = 0, H = 0, CW = 0, CH = 0, secs = [], heroBox = null;
   const layout = { x: 0, y: 0, s: 1 }, target = { x: 0, y: 0, s: 1 };
   const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };   // بدون تأثير الحركات
   function measure() {
     W = innerWidth; H = innerHeight;
-    renderer.setSize(W, H, false);
+    const cw = canvas.clientWidth || W, ch = canvas.clientHeight || H;
+    if (cw !== CW || ch !== CH) { CW = cw; CH = ch; renderer.setSize(CW, CH, false); }   // شريط العنوان يطلع وينزل وما يتغير مقاس اللوحة
     const cz = narrow() ? 6.4 : 5.4;
-    camera.aspect = W / H; camera.position.set(0, 0, cz); camera.updateProjectionMatrix(); uniforms.uCamZ.value = cz;
+    camera.aspect = CW / CH; camera.position.set(0, 0, cz); camera.updateProjectionMatrix(); uniforms.uCamZ.value = cz;
     secs = [...document.querySelectorAll('main .sec')].map(el => ({
       el, top: el.getBoundingClientRect().top + scrollY, h: el.offsetHeight,
       shape: SH[el.dataset.shape] ? el.dataset.shape : 'sphere', hero: el.classList.contains('hero'), end: el.classList.contains('outro')
@@ -480,7 +483,7 @@ function start() {
     if (!sec) return;
     const half = Math.tan(20 * Math.PI / 180) * camera.position.z;          // نص ارتفاع الشاشة بوحدات المشهد
     if (sec.hero) {                                                            // المخ فوق في النص، والكلام تحته
-      const ppu = H / (2 * half);                                              // كم بكسل في الوحدة
+      const ppu = CH / (2 * half);                                             // كم بكسل في الوحدة
       const top = heroBox ? heroBox.top + 14 : 80, bot = heroBox ? Math.min(heroBox.bottom - (narrow() ? 14 : 26), H * .82) : H * .6;
       const avail = Math.max(140, bot - top);
       // المخ من فوق (.95) لآخر الجذع (-1.07)، وعرضه وهو يتمايل حوالي 2.5
@@ -551,7 +554,7 @@ function start() {
 
   /* ---------- المؤشر يبعد النقاط ---------- */
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, last: 0 };
-  const onMove = e => { pointer.tx = e.clientX / W * 2 - 1; pointer.ty = -(e.clientY / H * 2 - 1); pointer.on = 1; pointer.last = performance.now(); };
+  const onMove = e => { pointer.tx = e.clientX / CW * 2 - 1; pointer.ty = -(e.clientY / CH * 2 - 1); pointer.on = 1; pointer.last = performance.now(); };
   if (!calm) { addEventListener('pointermove', onMove, { passive: true }); addEventListener('pointerdown', onMove, { passive: true }); }
   const v3 = new THREE.Vector3(), dir = new THREE.Vector3();
 
@@ -575,7 +578,7 @@ function start() {
   let frames = 0, spent = 0, eased = 0;
   function lighten() {
     eased++;
-    if (eased === 1 && PR > 1) { PR = 1; renderer.setPixelRatio(1); uniforms.uPR.value = 1; renderer.setSize(W, H, false); }
+    if (eased === 1 && PR > 1) { PR = 1; renderer.setPixelRatio(1); uniforms.uPR.value = 1; renderer.setSize(CW, CH, false); }
     else geo.setDrawRange(0, Math.floor(N * (eased >= 3 ? .35 : .55)));
   }
 
