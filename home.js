@@ -364,8 +364,10 @@ setInterval(refreshSky, 30000);
 addEventListener('sky-preview', refreshSky);
 
 /* ---------------- النقاط ---------------- */
-const canvas = document.querySelector('.cv');
-const narrow = () => innerWidth <= 760;
+const canvas = document.querySelector('.cv'), main = document.querySelector('main');
+// شكل الجوال (المخ فوق والكلام تحته) يتبع عرض main نفسه، نفس @container في home.css.
+// كذا «نسخة الكمبيوتر» على الجوال (.dm) تاخذ شكل الجوال بعد ما يتكبّر المحتوى، لأن عرضه الحقيقي يرجع عرض الجوال
+const narrow = () => (main ? main.clientWidth : innerWidth) <= 760;
 const phone = narrow() || matchMedia('(pointer: coarse)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -461,22 +463,37 @@ function start() {
   /* ---------- المقاس: وين كل قسم، ووين المجسم ---------- */
   // W و H = الجزء الظاهر من الشاشة. CW و CH = مقاس اللوحة نفسها: على الجوال اللوحة بطول الشاشة كاملة (100lvh)،
   // أطول من الظاهر لما يكون شريط العنوان طالع، فالرسم لازم ينحسب على مقاسها هي عشان ما يتمطط.
-  let W = 0, H = 0, CW = 0, CH = 0, secs = [], heroBox = null;
+  let W = 0, H = 0, CW = 0, CH = 0, NW = false, secs = [], heroBox = null;   // NW = شكل الجوال
   const layout = { x: 0, y: 0, s: 1 }, target = { x: 0, y: 0, s: 1 };
   const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };   // بدون تأثير الحركات
   function measure() {
     W = innerWidth; H = innerHeight;
     const cw = canvas.clientWidth || W, ch = canvas.clientHeight || H;
     if (cw !== CW || ch !== CH) { CW = cw; CH = ch; renderer.setSize(CW, CH, false); }   // شريط العنوان يطلع وينزل وما يتغير مقاس اللوحة
-    const cz = narrow() ? 6.4 : 5.4;
+    NW = narrow();
+    const cz = NW ? 6.4 : 5.4;
     camera.aspect = CW / CH; camera.position.set(0, 0, cz); camera.updateProjectionMatrix(); uniforms.uCamZ.value = cz;
-    secs = [...document.querySelectorAll('main .sec')].map(el => ({
-      el, top: el.getBoundingClientRect().top + scrollY, h: el.offsetHeight,
-      shape: SH[el.dataset.shape] ? el.dataset.shape : 'sphere', hero: el.classList.contains('hero'), end: el.classList.contains('outro')
-    }));
+    // كل المقاسات هنا ببكسل الشاشة. offset* ترجع بمقاس المحتوى قبل التكبير (.dm)، فنضربها في Z
+    const Z = main ? main.getBoundingClientRect().width / (main.offsetWidth || 1) || 1 : 1;
+    secs = [...document.querySelectorAll('main .sec')].map(el => {
+      const r = el.getBoundingClientRect(), c = el.querySelector('.copy');
+      return { el, top: r.top + scrollY, h: r.height, left: c ? c.getBoundingClientRect().left : 0, shape: SH[el.dataset.shape] ? el.dataset.shape : 'sphere', hero: el.classList.contains('hero'), end: el.classList.contains('outro') };
+    });
     // المساحة الفاضية فوق العنوان (تحت الشريط العلوي): المخ يتمدد فيها على قد ما تسمح
     const h1 = secs[0] && secs[0].hero ? secs[0].el.querySelector('h1') : null, bar = document.querySelector('.top');
-    heroBox = h1 ? { top: bar ? bar.offsetHeight : 64, bottom: docTop(h1) - secs[0].top } : null;
+    heroBox = h1 ? { top: bar ? bar.getBoundingClientRect().height : 64, bottom: (docTop(h1) - docTop(secs[0].el)) * Z } : null;
+  }
+  // نص عرض الشكل وهو يتمايل يمين ويسار، ونص طوله (بوحدات المشهد قبل التكبير). نتجاهل أبعد 1.5% من النقاط (الغبار)
+  const EXT = {};
+  function ext(name) {
+    if (EXT[name]) return EXT[name];
+    const a = SH[name], xs = [], ys = [], T = .8;   // التمايل .62 وشوي من المؤشر
+    for (let i = 0; i < a.length; i += 3) {
+      const x = Math.abs(a[i]), y = Math.abs(a[i + 1]), z = Math.abs(a[i + 2]);
+      xs.push(Math.atan2(z, x) <= T ? Math.hypot(x, z) : x * Math.cos(T) + z * Math.sin(T)); ys.push(y);
+    }
+    const q = v => v.sort((p, r) => p - r)[Math.floor(v.length * .985)];
+    return (EXT[name] = { rx: q(xs), ry: q(ys) });
   }
   const SCALE = { circuits: .84 };   // الأشكال العريضة تصغر شوي عشان ما تطلع برا الشاشة
   function place(sec) {
@@ -484,13 +501,24 @@ function start() {
     const half = Math.tan(20 * Math.PI / 180) * camera.position.z;          // نص ارتفاع الشاشة بوحدات المشهد
     if (sec.hero) {                                                            // المخ فوق في النص، والكلام تحته
       const ppu = CH / (2 * half);                                             // كم بكسل في الوحدة
-      const top = heroBox ? heroBox.top + 14 : 80, bot = heroBox ? Math.min(heroBox.bottom - (narrow() ? 14 : 26), H * .82) : H * .6;
+      const top = heroBox ? heroBox.top + 14 : 80, bot = heroBox ? Math.min(heroBox.bottom - (NW ? 14 : 26), H * .82) : H * .6;
       const avail = Math.max(140, bot - top);
       // المخ من فوق (.95) لآخر الجذع (-1.07)، وعرضه وهو يتمايل حوالي 2.5
       const s = Math.min(1.3, avail / (2.02 * ppu), W * .94 / ppu / 2.5);
       target.x = 0; target.s = s; target.y = half - (top + (avail - 2.02 * s * ppu) / 2) / ppu - .95 * s;
-    } else if (W > 760) { target.x = -1.55 * Math.min(1, W / 1300); target.y = 0; target.s = W < 1000 ? .85 : 1; if (sec.end) { target.x = 0; target.s = .9; } }
-    else { target.x = 0; target.y = 1.3; target.s = .66; if (sec.end) { target.y = .2; target.s = .8; } }
+    } else if (NW) { target.x = 0; target.y = 1.3; target.s = .66; if (sec.end) { target.y = .2; target.s = .8; } }
+    else if (sec.end) { target.x = 0; target.y = 0; target.s = .9; }
+    else {
+      // الشكل على يسار الكلام. على الشاشات العريضة مكانه وحجمه زي ما هو، وعلى الطويلة (آيباد واقف مثلاً)
+      // يصغر ويتوسط المكان الفاضي عشان ما ينقص من طرف الشاشة ولا يدخل في الكلام
+      const ppu = CH / (2 * half), halfW = half * camera.aspect, pad = .12;
+      const edge = (sec.left - CW / 2) / ppu;   // بداية الكلام من اليسار، بوحدات المشهد
+      const { rx, ry } = ext(sec.shape);
+      const s = Math.max(.2, Math.min((W < 1000 ? .85 : 1) * (SCALE[sec.shape] || 1), (edge + halfW - 2 * pad) / (2 * rx), (half - pad) / ry));
+      const lo = -halfW + pad + s * rx, hi = edge - pad - s * rx;
+      target.x = lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, -1.55 * Math.min(1, W / 1300))); target.y = 0; target.s = s;
+      return;
+    }
     target.s *= SCALE[sec.shape] || 1;
   }
   measure(); place(secs[0]); Object.assign(layout, target);

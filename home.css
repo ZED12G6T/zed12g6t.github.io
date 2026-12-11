@@ -15,8 +15,14 @@
   --line: rgba(255, 255, 255, .08);
   --f: 'Naskh Swash', 'Segoe UI', Tahoma, sans-serif;
   --f-code: 'JetBrains Mono', ui-monospace, monospace;
+  --vh: 1vh; --svh: 1svh; --vw: 1vw;
   color-scheme: dark;
 }
+/* «نسخة الكمبيوتر» في متصفح الجوال (.dm و --z يحطها index.html): الصفحة تنفرض بعرض 980 وتتصغر،
+   فنكبّر الشريط والمحتوى بنفس النسبة. وحدات الشاشة داخل المكبّر تتكبّر معه، فنقسمها على --z عشان تبقى بمقاسها.
+   لهالسبب كل vh و vw تحت مكتوبة calc(N * var(--vh)). */
+.dm { --vh: calc(1vh / var(--z)); --svh: calc(1svh / var(--z)); --vw: calc(1vw / var(--z)); }
+.dm .top, .dm main { zoom: var(--z); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); }
@@ -31,7 +37,7 @@ a { color: inherit; text-decoration: none; }
 .gl-ready .cv { opacity: 1; }
 
 /* ---------- الشريط العلوي ---------- */
-.top { position: fixed; z-index: 5; top: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, 3vw, 40px); background: linear-gradient(180deg, rgba(5,5,7,.92), rgba(5,5,7,.6) 60%, rgba(5,5,7,0)); }
+.top { position: fixed; z-index: 5; top: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, calc(3 * var(--vw)), 40px); background: linear-gradient(180deg, rgba(5,5,7,.92), rgba(5,5,7,.6) 60%, rgba(5,5,7,0)); }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; }
 .mark { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--acc) 55%, transparent 72%); box-shadow: 0 0 18px var(--acc); transition: background 1.5s, box-shadow 1.5s; }
 .top nav { display: flex; align-items: center; gap: 22px; font-size: 17px; }
@@ -40,20 +46,20 @@ a { color: inherit; text-decoration: none; }
 .pill { padding: 7px 16px 9px; border-radius: 999px; background: var(--acc); color: #fff; box-shadow: 0 6px 24px -6px var(--acc); line-height: 1.4; transition: background 1.5s, box-shadow 1.5s; }
 
 /* ---------- الأقسام ---------- */
-main { position: relative; z-index: 1; transition: opacity .26s ease; }
+main { position: relative; z-index: 1; transition: opacity .26s ease; container-type: inline-size; }   /* شكل الجوال يتبع عرض main نفسه (@container تحت) */
 .jumping main { opacity: 0; }
-.sec { position: relative; min-height: 100vh; display: flex; align-items: center; }
-.copy { min-width: 0; width: min(580px, 44vw); margin-inline-start: clamp(24px, 7vw, 120px); padding: 16vh 0; }   /* min-width: 0 عشان شريط المواد ما يوسّع الصفحة على الجوال */
-.copy.center { width: min(900px, 86vw); margin: 0 auto; text-align: center; }
+.sec { position: relative; min-height: calc(100 * var(--vh)); display: flex; align-items: center; }
+.copy { min-width: 0; width: min(580px, calc(44 * var(--vw))); margin-inline-start: clamp(24px, calc(7 * var(--vw)), 120px); padding: calc(16 * var(--vh)) 0; }   /* min-width: 0 عشان شريط المواد ما يوسّع الصفحة على الجوال */
+.copy.center { width: min(900px, calc(86 * var(--vw))); margin: 0 auto; text-align: center; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px 14px; border-radius: 999px; font-size: 18px; line-height: 1.4; transition: transform .25s, background .3s, box-shadow 1.5s, border-color .3s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.pri { background: var(--acc); color: #fff; box-shadow: 0 10px 40px -8px var(--acc); }
 .grad { background: linear-gradient(100deg, var(--g1), var(--g2) 50%, var(--g3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- الواجهة: المخ فوق (في اللوحة) والكلام تحته ---------- */
-.hero { min-height: 100vh; min-height: 100svh; align-items: flex-end; }
-.hero .copy { width: min(1180px, 92vw); margin: 0 auto; padding: 57vh 0 6vh; text-align: center; }
-h1 { margin: 0; font-weight: 400; font-size: clamp(44px, 5.4vw, 84px); line-height: 1.15; text-wrap: balance; }
+.hero { min-height: calc(100 * var(--vh)); min-height: calc(100 * var(--svh)); align-items: flex-end; }
+.hero .copy { width: min(1180px, calc(92 * var(--vw))); margin: 0 auto; padding: calc(57 * var(--vh)) 0 calc(6 * var(--vh)); text-align: center; }
+h1 { margin: 0; font-weight: 400; font-size: clamp(44px, calc(5.4 * var(--vw)), 84px); line-height: 1.15; text-wrap: balance; }
 .lead { margin: 10px auto 0; max-width: 34em; font-size: 19px; line-height: 1.7; color: var(--ink-2); }
 .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
 .resume { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.6); }
@@ -74,7 +80,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(44px, 5.4vw, 84px); line-heig
 .idx .pos { display: inline-flex; gap: 4px; }
 .idx .no { color: #fff; }
 .idx .code { color: var(--soft); font-size: 13px; transition: color 1.5s; }
-h2 { margin: 0 0 18px; font-weight: 400; font-size: clamp(46px, 6vw, 96px); line-height: 1.22; }
+h2 { margin: 0 0 18px; font-weight: 400; font-size: clamp(46px, calc(6 * var(--vw)), 96px); line-height: 1.22; }
 h2 .w { display: inline-block; }
 /* قائمة المحاضرات «مسار»: خط عمودي، ورقم كل محاضرة داخل حلقة تمتلي مع التقدّم، و«كمّل» على اللي وقفت عندها */
 .rows { position: relative; display: grid; gap: 2px; margin-bottom: 22px; }
@@ -98,13 +104,13 @@ h2 .w { display: inline-block; }
 .open:hover i { transform: translateX(-4px); }
 
 /* ---------- المرصد والنهاية ---------- */
-.obs .copy { padding-bottom: 20vh; }
+.obs .copy { padding-bottom: calc(20 * var(--vh)); }
 .obs h2 { margin-bottom: 10px; }
 .obs .meta { margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
 .thumbs { display: flex; gap: 10px; margin: 0 0 26px; }
 .thumbs img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,.14); }
-.outro { min-height: 110vh; }
-.outro .big { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.6; margin: 0; }
+.outro { min-height: calc(110 * var(--vh)); }
+.outro .big { font-size: clamp(30px, calc(4.2 * var(--vw)), 60px); line-height: 1.6; margin: 0; }
 .outro .foot { margin-top: 40px; font-size: 15px; color: var(--ink-3); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
 .outro .foot a { color: rgba(255,255,255,.7); }
 
@@ -130,15 +136,24 @@ h2 .w { display: inline-block; }
 .js .copy.in .rows::before { transform: none; }
 
 /* ---------- الجوال: المخ فوق والكلام تحته ---------- */
+/* الشريط العلوي برا main، فيتبع عرض الشاشة، أو .dm (نسخة الكمبيوتر على الجوال) */
 @media (max-width: 760px) {
   .top { padding: 14px 16px; }
   .brand { font-size: 18px; }
   .top nav { gap: 14px; font-size: 15px; }
   .top nav a:not(.pill) { display: none; }
   .top nav .pill { padding: 6px 14px 8px; }
+}
+.dm .top { padding: 14px 16px; }
+.dm .brand { font-size: 18px; }
+.dm .top nav { gap: 14px; font-size: 15px; }
+.dm .top nav a:not(.pill) { display: none; }
+.dm .top nav .pill { padding: 6px 14px 8px; }
+/* الباقي يتبع عرض main نفسه: الجوال، ونسخة الكمبيوتر على الجوال بعد التكبير (home.js يقيس نفس العرض) */
+@container (max-width: 760px) {
   .sec { align-items: flex-start; }
-  .copy { width: auto; margin: 0; padding: 44vh 20px 12vh; background: linear-gradient(180deg, rgba(5,5,7,0) 0, rgba(5,5,7,0) 34vh, rgba(5,5,7,.8) 48vh, rgba(5,5,7,.92) 100%); }
-  .hero .copy { width: auto; padding: 47vh 20px 36px; background: linear-gradient(180deg, rgba(5,5,7,0) 0, rgba(5,5,7,0) 40vh, rgba(5,5,7,.75) 50vh); }
+  .copy { width: auto; margin: 0; padding: calc(44 * var(--vh)) 20px calc(12 * var(--vh)); background: linear-gradient(180deg, rgba(5,5,7,0) 0, rgba(5,5,7,0) calc(34 * var(--vh)), rgba(5,5,7,.8) calc(48 * var(--vh)), rgba(5,5,7,.92) 100%); }
+  .hero .copy { width: auto; padding: calc(47 * var(--vh)) 20px 36px; background: linear-gradient(180deg, rgba(5,5,7,0) 0, rgba(5,5,7,0) calc(40 * var(--vh)), rgba(5,5,7,.75) calc(50 * var(--vh))); }
   h1 { font-size: 46px; }
   .lead { font-size: 17px; }
   .btn { font-size: 17px; padding: 11px 20px 13px; }
@@ -148,11 +163,11 @@ h2 .w { display: inline-block; }
   .subnav a { flex: none; scroll-snap-align: start; font-size: 15px; }
   h2 { font-size: 46px; margin-bottom: 14px; }
   .row .tt { font-size: 16.5px; }
-  .copy.center { padding: 30vh 20px 26vh; background: none; }
+  .copy.center { padding: calc(30 * var(--vh)) 20px calc(26 * var(--vh)); background: none; }
   .outro .big { font-size: 28px; }
   .no-gl .copy, .no-gl .hero .copy { padding-top: 120px; background: none; }
 }
-@media (min-width: 761px) { .no-gl .hero .copy { padding-top: 22vh; } }
+@container (min-width: 761px) { .no-gl .hero .copy { padding-top: calc(22 * var(--vh)); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
