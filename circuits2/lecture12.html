@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="&lt;span lang=&quot;ar&quot;&gt;تحليل دوائر كهربائية 2&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;Circuit Analysis 2&lt;/span&gt;" data-title-en="Lecture 12 - Three-Phase Systems & the Wye-Wye Connection">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة 12 - الأنظمة ثلاثية الطور والتوصيل نجمة-نجمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  /* رسومات ثلاثي الطور: خاص بهذي الصفحة. الطور a أزرق، b أخضر، c برتقالي */
+  .grid-2 > .tile { min-width: 0; }
+  .fig .wire { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .lbox { fill: color-mix(in srgb, var(--cy) 14%, transparent); stroke: var(--ink-2); stroke-width: 1.8; }
+  .fig .nd, .fig .dot { fill: var(--ink-2); }
+  .fig .arc { stroke: var(--ink-3); stroke-width: 1.4; fill: none; }
+  .fig tspan.sb { font-size: 9px; }
+  .fig .pa { --c: var(--cx); } .fig .pb { --c: var(--cy); } .fig .pc { --c: var(--cz); }
+  .fig text.ta { fill: var(--cx); } .fig text.tb { fill: var(--cy); } .fig text.tc { fill: var(--cz); }
+  .fig text.at { fill: var(--accent); } .fig text.yt { fill: var(--ink-2); }
+  .fig .gl { stroke: var(--line-2); stroke-dasharray: 3 4; }
+  .sq-lab .lab-note { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+  .sq-lab .fig svg { max-width: 380px; }
+  .sq-lab .fig text { font-size: 14px; }
+  .sq-lab .sq-say { margin: 10px 0 0; text-align: center; font-weight: 500; color: var(--ink-2); }
+  .sq-lab .lab-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .sq-lab .ml-read { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .sq-lab .ml-read { grid-template-columns: 1fr 1fr; } .field input[type=range] { width: 130px; } }
+</style>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">المحاضرة 12 · تحليل دوائر كهربائية 2 · <span class="ltr">Ch 12.1–12.3</span></span><span lang="en">Lecture 12 · Circuit Analysis 2 · <span class="ltr">Ch 12.1–12.3</span></span></p>
+  <h1><span><span lang="ar">الأنظمة ثلاثية الطور والتوصيل نجمة-نجمة</span><span lang="en">Three-phase systems and the wye-wye connection</span></span> <span class="h1-math ltr">$V_L = \sqrt{3}\,V_p$</span></h1>
+  <p class="lead"><span lang="ar">لين الحين كل دوائرنا فيها مصدر واحد. لكن الكهرباء اللي توصل المصانع والمدن تجي من <b>ثلاث</b> مصادر شغالة مع بعض، بينها $120^\circ$. اليوم نفهم ليش، وكيف نحلل أبسط شكل لها: نجمة موصولة على نجمة.</span><span lang="en">Until now every circuit we solved had one source. But the electricity that reaches factories and cities comes from <b>three</b> sources working together, $120^\circ$ apart. Today we see why, and how to analyse the simplest form: a wye connected to a wye.</span></p>
+  <div class="xyz-bar">
+    <span class="x"><span lang="ar">الطور $a$</span><span lang="en">Phase $a$</span></span><span class="y"><span lang="ar">الطور $b$</span><span lang="en">Phase $b$</span></span><span class="z"><span lang="ar">الطور $c$</span><span lang="en">Phase $c$</span></span>
+    <small><span lang="ar">← لون ثابت لكل طور في الفصل 12</span><span lang="en">← one fixed color per phase in chapter 12</span></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الزبدة في 30 ثانية</span><span lang="en">⚡ The gist in 30 seconds</span></div>
+    <ol>
+      <li><span lang="ar">ثلاث جهود بنفس المقدار، بين كل وحدة والثانية $120^\circ$، ومجموعها صفر. الترتيب abc أو acb.</span><span lang="en">Three voltages of the same size, $120^\circ$ apart, whose sum is zero. The order is abc or acb.</span></li>
+      <li><span lang="ar">في النجمة: جهد الخط $V_L = \sqrt{3}V_p$ ومتقدم $30^\circ$، وتيار الخط = تيار الطور.</span><span lang="en">In a wye: the line voltage is $V_L = \sqrt{3}V_p$ and leads by $30^\circ$, and the line current = the phase current.</span></li>
+      <li><span lang="ar">الحيلة الكبيرة: حل <b>طور واحد</b> $\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$، والباقي بإزاحة $120^\circ$.</span><span lang="en">The big trick: solve <b>one phase</b> $\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$, and get the rest by shifting $120^\circ$.</span></li>
+    </ol>
+  </div>
+  <p><a class="btn" href="#board"><span lang="ar">🌳 روح للوحة القوانين</span><span lang="en">🌳 Go to the formula board</span></a></p>
+</section>
+
+<!-- ================= 01 ليش ================= -->
+<section class="card" id="why" data-num="01" data-nav="ليش؟|Why">
+  <h2><span lang="ar">ليش نحتاج هذا الدرس؟</span><span lang="en">Why do we need this lesson?</span></h2>
+  <p class="sub"><span lang="ar">سؤالين من الواقع</span><span lang="en">Two real-life questions</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">السؤال الأول</span><span lang="en">Question one</span></div><div class="t-desc"><span lang="ar">لو تطالع أعمدة الكهرباء الكبيرة، تلقى الأسلاك <b>ثلاثة</b> (أو مضاعفاتها)، مو اثنين مثل فيش البيت. ليش ثلاثة؟</span><span lang="en">If you look at the big power-line towers, you find the wires come in <b>threes</b> (or multiples of three), not twos like a home outlet. Why three?</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">السؤال الثاني</span><span lang="en">Question two</span></div><div class="t-desc"><span lang="ar">مصنع فيه ثلاث مصادر وثلاث أحمال. لو حلّيناها بتحليل الحلقات صارت ثلاث معادلات بأعداد مركبة. فيه طريقة أقصر بكثير؟</span><span lang="en">A factory with three sources and three loads. Solving it with mesh analysis means three equations with complex numbers. Is there a much shorter way?</span></div></div>
+  </div>
+  <p><span lang="ar">الجواب الأول هو <b>النظام ثلاثي الطور</b> <span class="ltr">(Three-phase system)</span>، والثاني هو <b>الدائرة أحادية الطور المكافئة</b> <span class="ltr">(Single-phase equivalent)</span>: نحل طور واحد بس.</span><span lang="en">The first answer is the <b>three-phase system</b>, and the second is the <b>single-phase equivalent circuit</b>: we solve just one phase.</span></p>
+  <div class="callout"><span lang="ar"><strong>💡 اللي تحتاجه من قبل:</strong> الفيزورات وتحويل القطبي والمستطيل (المحاضرة 2)، المعاوقة (المحاضرة 4)، توصيل المعاوقات وتحويل Δ-Y (المحاضرة 5).</span><span lang="en"><strong>💡 What you need from before:</strong> phasors and polar/rectangular conversion (lecture 2), impedance (lecture 4), combining impedances and the Δ-Y transform (lecture 5).</span></div>
+  <h3><span lang="ar">رموز الدرس اللي جاية من قبل</span><span lang="en">Symbols in this lesson from before</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{V}$</div><div class="sym-c"><div class="sym-n"><b>الفيزور</b><i>Phasor</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{V} = V_m\angle\phi$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">نفس وحدة الإشارة (V أو A)</span><span lang="en">same unit as the signal (V or A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 2</span><span lang="en">From lecture 2</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">عدد مركب يمثل الموجة الجيبية: مقدارها وزاويتها.</span><span lang="en">A complex number that stands for a sinusoid: its size and angle.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\mathbf{Z}$</div><div class="sym-c"><div class="sym-n"><b>المعاوقة</b><i>Impedance</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{Z} = \dfrac{\mathbf{V}}{\mathbf{I}} = R + jX$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 4</span><span lang="en">From lecture 4</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">قانون أوم بالفيزورات. موجبة التخيلي = حثية، سالبة = سعوية.</span><span lang="en">Ohm's law with phasors. Positive imaginary part = inductive, negative = capacitive.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$V_{rms}$</div><div class="sym-c"><div class="sym-n"><b>القيمة الفعالة</b><i>Effective (rms) value</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$V_{rms} = \dfrac{V_m}{\sqrt{2}}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)</span><span lang="en">volt (V)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 9</span><span lang="en">From lecture 9</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">كل جهود وتيارات الفصل 12 قيم فعالة إلا لو انقال غير كذا.</span><span lang="en">All the voltages and currents in chapter 12 are rms values unless stated otherwise.</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 من أحادي إلى ثلاثي ================= -->
+<section class="card" id="intro" data-num="02" data-nav="ثلاثي الطور|Three-phase">
+  <h2><span lang="ar">من أحادي الطور إلى ثلاثي الطور</span><span lang="en">From single-phase to three-phase</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.1</span><span lang="en">Section 12.1</span></p>
+
+  <h3><span lang="ar">الفكرة قبل المعادلات</span><span lang="en">The idea before the equations</span></h3>
+  <p><span lang="ar">كل اللي حليناه قبل كان <b>أحادي الطور</b> <span class="ltr">(Single-phase)</span>: مولد واحد موصول بحمل عن طريق سلكين. لو المولد فيه أكثر من ملف، وكل ملف يطلع جهد بنفس التردد بس بزاوية مختلفة، صار النظام <b>متعدد الأطوار</b> <span class="ltr">(Polyphase)</span>.</span><span lang="en">Everything we solved before was <b>single-phase</b>: one generator connected to a load by two wires. If the generator has more than one coil, and each coil produces a voltage at the same frequency but a different angle, the system is <b>polyphase</b>.</span></p>
+  <p><span lang="ar">أشهرها <b>ثلاثي الطور</b>: ثلاث جهود، بين كل وحدة والثانية $120^\circ$. تخيّل ثلاث أشخاص يدفّون مرجيحة بالدور: كل واحد يدف في وقت، فالمرجيحة ما توقف أبد. هذا بالضبط اللي يخلي القدرة ثابتة.</span><span lang="en">The most common is <b>three-phase</b>: three voltages, $120^\circ$ apart. Picture three people pushing a swing in turns: each pushes at a different moment, so the swing never stops. That is exactly what keeps the power constant.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 370 172" role="img" aria-label="ثلاث موجات جيبية لها نفس القيمة العظمى، بينها 120 درجة" style="max-width:420px"><path class="ax" d="M40 85H348"/><path class="ax" d="M40 20V150"/><path class="sk pa" d="M40 30L43.3 30.3L46.7 31.2L50 32.7L53.3 34.8L56.7 37.4L60 40.5L63.3 44.1L66.7 48.2L70 52.7L73.3 57.5L76.7 62.6L80 68L83.3 73.6L86.7 79.3L90 85L93.3 90.7L96.7 96.4L100 102L103.3 107.4L106.7 112.5L110 117.3L113.3 121.8L116.7 125.9L120 129.5L123.3 132.6L126.7 135.2L130 137.3L133.3 138.8L136.7 139.7L140 140L143.3 139.7L146.7 138.8L150 137.3L153.3 135.2L156.7 132.6L160 129.5L163.3 125.9L166.7 121.8L170 117.3L173.3 112.5L176.7 107.4L180 102L183.3 96.4L186.7 90.7L190 85L193.3 79.3L196.7 73.6L200 68L203.3 62.6L206.7 57.5L210 52.7L213.3 48.2L216.7 44.1L220 40.5L223.3 37.4L226.7 34.8L230 32.7L233.3 31.2L236.7 30.3L240 30L243.3 30.3L246.7 31.2L250 32.7L253.3 34.8L256.7 37.4L260 40.5L263.3 44.1L266.7 48.2L270 52.7L273.3 57.5L276.7 62.6L280 68L283.3 73.6L286.7 79.3L290 85L293.3 90.7L296.7 96.4L300 102L303.3 107.4L306.7 112.5L310 117.3L313.3 121.8L316.7 125.9L320 129.5L323.3 132.6L326.7 135.2L330 137.3L333.3 138.8L336.7 139.7L340 140"/><path class="sk pb" d="M40 112.5L43.3 107.4L46.7 102L50 96.4L53.3 90.7L56.7 85L60 79.3L63.3 73.6L66.7 68L70 62.6L73.3 57.5L76.7 52.7L80 48.2L83.3 44.1L86.7 40.5L90 37.4L93.3 34.8L96.7 32.7L100 31.2L103.3 30.3L106.7 30L110 30.3L113.3 31.2L116.7 32.7L120 34.8L123.3 37.4L126.7 40.5L130 44.1L133.3 48.2L136.7 52.7L140 57.5L143.3 62.6L146.7 68L150 73.6L153.3 79.3L156.7 85L160 90.7L163.3 96.4L166.7 102L170 107.4L173.3 112.5L176.7 117.3L180 121.8L183.3 125.9L186.7 129.5L190 132.6L193.3 135.2L196.7 137.3L200 138.8L203.3 139.7L206.7 140L210 139.7L213.3 138.8L216.7 137.3L220 135.2L223.3 132.6L226.7 129.5L230 125.9L233.3 121.8L236.7 117.3L240 112.5L243.3 107.4L246.7 102L250 96.4L253.3 90.7L256.7 85L260 79.3L263.3 73.6L266.7 68L270 62.6L273.3 57.5L276.7 52.7L280 48.2L283.3 44.1L286.7 40.5L290 37.4L293.3 34.8L296.7 32.7L300 31.2L303.3 30.3L306.7 30L310 30.3L313.3 31.2L316.7 32.7L320 34.8L323.3 37.4L326.7 40.5L330 44.1L333.3 48.2L336.7 52.7L340 57.5"/><path class="sk pc" d="M40 112.5L43.3 117.3L46.7 121.8L50 125.9L53.3 129.5L56.7 132.6L60 135.2L63.3 137.3L66.7 138.8L70 139.7L73.3 140L76.7 139.7L80 138.8L83.3 137.3L86.7 135.2L90 132.6L93.3 129.5L96.7 125.9L100 121.8L103.3 117.3L106.7 112.5L110 107.4L113.3 102L116.7 96.4L120 90.7L123.3 85L126.7 79.3L130 73.6L133.3 68L136.7 62.6L140 57.5L143.3 52.7L146.7 48.2L150 44.1L153.3 40.5L156.7 37.4L160 34.8L163.3 32.7L166.7 31.2L170 30.3L173.3 30L176.7 30.3L180 31.2L183.3 32.7L186.7 34.8L190 37.4L193.3 40.5L196.7 44.1L200 48.2L203.3 52.7L206.7 57.5L210 62.6L213.3 68L216.7 73.6L220 79.3L223.3 85L226.7 90.7L230 96.4L233.3 102L236.7 107.4L240 112.5L243.3 117.3L246.7 121.8L250 125.9L253.3 129.5L256.7 132.6L260 135.2L263.3 137.3L266.7 138.8L270 139.7L273.3 140L276.7 139.7L280 138.8L283.3 137.3L286.7 135.2L290 132.6L293.3 129.5L296.7 125.9L300 121.8L303.3 117.3L306.7 112.5L310 107.4L313.3 102L316.7 96.4L320 90.7L323.3 85L326.7 79.3L330 73.6L333.3 68L336.7 62.6L340 57.5"/><text class="lbl ta" x="50" y="22" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><text class="lbl tb" x="106.7" y="22" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><text class="lbl tc" x="173.3" y="22" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><path class="ax" d="M40 158V150M106.7 158V150M173.3 158V150"/><text class="tick" x="73.3" y="165" text-anchor="middle">120°</text><text class="tick" x="140" y="165" text-anchor="middle">120°</text><path class="sk"  d="M44 154L102.7 154M98.1 155.9L102.7 154L98.1 152.1"/><path class="sk"  d="M110.7 154L169.3 154M164.7 155.9L169.3 154L164.7 152.1"/><text class="tick" x="352" y="89">ωt</text></svg>
+    <figcaption><span lang="ar">Figure 12.5: الجهود الثلاثة: نفس الشكل، كل وحدة متأخرة عن اللي قبلها $120^\circ$.</span><span lang="en">Figure 12.5: the three voltages: the same shape, each one $120^\circ$ behind the one before.</span></figcaption>
+  </figure>
+
+  <h3><span lang="ar">ليش ثلاثي الطور؟ ثلاث أسباب من الكتاب</span><span lang="en">Why three-phase? Three reasons from the textbook</span></h3>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">١. الكهرباء كلها تنتج كذا</span><span lang="en">1. Nearly all power is made this way</span></div><div class="t-desc"><span lang="ar">تقريبًا كل الكهرباء تنتج وتتوزع ثلاثي الطور، بتردد 60 Hz ($\omega = 377$ rad/s) أو 50 Hz ($\omega = 314$ rad/s). ولو بيت يبغى طور واحد، ياخذ واحد من الثلاثة.</span><span lang="en">Nearly all electric power is generated and distributed as three-phase, at 60 Hz ($\omega = 377$ rad/s) or 50 Hz ($\omega = 314$ rad/s). A house that needs one phase just takes one of the three.</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">٢. القدرة اللحظية ثابتة</span><span lang="en">2. The instantaneous power is constant</span></div><div class="t-desc"><span lang="ar">في أحادي الطور القدرة تنبض (تطلع وتنزل). في ثلاثي الطور المتزن مجموعها <b>ثابت</b>، فالمواتير تشتغل بنعومة وبدون اهتزاز. (نثبتها في المحاضرة 14.)</span><span lang="en">In single-phase the power pulsates (goes up and down). In balanced three-phase the total is <b>constant</b>, so motors run smoothly without vibration. (We prove it in lecture 14.)</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">٣. أسلاك أقل</span><span lang="en">3. Less wire</span></div><div class="t-desc"><span lang="ar">لنفس القدرة، ثلاثي الطور يحتاج نحاس أقل من أحادي الطور. أرخص وأخف.</span><span lang="en">For the same power, three-phase needs less copper than single-phase. Cheaper and lighter.</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">أحادي بثلاث أسلاك</span><span lang="en">Single-phase three-wire</span></div><div class="t-desc"><span lang="ar">البيوت عادة "أحادي الطور ثلاثي الأسلاك" (Figure 12.1b): مصدرين متساويين ومحايد، فتشغّل أجهزة 120 V و 240 V من نفس النظام.</span><span lang="en">Homes usually use "single-phase three-wire" (Figure 12.1b): two equal sources and a neutral, so you can run both 120 V and 240 V appliances from the same system.</span></div></div>
+  </div>
+</section>
+
+<!-- ================= 03 الجهود المتزنة ================= -->
+<section class="card" id="balanced" data-num="03" data-nav="الجهود المتزنة|Balanced voltages">
+  <h2><span lang="ar">الجهود ثلاثية الطور المتزنة</span><span lang="en">Balanced three-phase voltages</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.2</span><span lang="en">Section 12.2</span></p>
+
+  <h3><span lang="ar">من وين تجي؟ المولد</span><span lang="en">Where do they come from? The generator</span></h3>
+  <p><span lang="ar">المولد (Figure 12.4) فيه مغناطيس يدور اسمه <b>الدوّار</b> <span class="ltr">(Rotor)</span>، وحوله جزء ثابت اسمه <b>العضو الساكن</b> <span class="ltr">(Stator)</span> فيه ثلاث ملفات مفصولة: $a{-}a'$ و $b{-}b'$ و $c{-}c'$، بين كل ملف والثاني $120^\circ$ في المكان. لما يدور المغناطيس، يقطع الملفات واحد ورا الثاني، فيطلع في كل ملف جهد بنفس المقدار بس متأخر $120^\circ$ في الزمن.</span><span lang="en">The generator (Figure 12.4) has a rotating magnet called the <b>rotor</b>, surrounded by a fixed part called the <b>stator</b> holding three separate coils: $a{-}a'$, $b{-}b'$ and $c{-}c'$, placed $120^\circ$ apart in space. As the magnet turns, it sweeps the coils one after another, so each coil gets a voltage of the same size but $120^\circ$ later in time.</span></p>
+  <p><span lang="ar">نسمي كل ملف <b>طور</b> <span class="ltr">(Phase)</span>. والجهد بين طرف الطور والنقطة المشتركة $n$ (المحايد، <span class="ltr">Neutral</span>) اسمه <b>جهد الطور</b>:</span><span lang="en">We call each coil a <b>phase</b>. The voltage between the end of a phase and the common point $n$ (the neutral) is called the <b>phase voltage</b>:</span></p>
+  <div class="sym"><div class="sym-s">$V_p$</div><div class="sym-c"><div class="sym-n"><b>جهد الطور</b><i>Phase voltage</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$V_p = |\mathbf{V}_{an}| = |\mathbf{V}_{bn}| = |\mathbf{V}_{cn}|$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)، قيمة فعالة</span><span lang="en">volt (V), rms</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">الجهد بين خط واحد ($a$ أو $b$ أو $c$) والنقطة المحايدة $n$.</span><span lang="en">The voltage between one line ($a$, $b$ or $c$) and the neutral point $n$.</span></p></div></div>
+
+  <h3><span lang="ar">متى نقول "متزنة"؟</span><span lang="en">When do we call them "balanced"?</span></h3>
+  <p><span lang="ar">لو الثلاث جهود نفس المقدار ونفس التردد، وبين كل وحدة والثانية $120^\circ$ بالضبط:</span><span lang="en">If the three voltages have the same size and frequency, and are exactly $120^\circ$ apart:</span></p>
+  <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} + \Y{\mathbf{V}_{bn}} + \Z{\mathbf{V}_{cn}} = 0 \\ |\mathbf{V}_{an}| = |\mathbf{V}_{bn}| = |\mathbf{V}_{cn}|\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\Sigma = 0$</div><div class="sym-c"><div class="sym-n"><b>جهود متزنة</b><i>Balanced voltages</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{V}_{an} + \mathbf{V}_{bn} + \mathbf{V}_{cn} = 0 \\ |\mathbf{V}_{an}| = |\mathbf{V}_{bn}| = |\mathbf{V}_{cn}|\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">بدون وحدة (وصف)</span><span lang="en">no unit (a description)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">نفس المقدار ونفس التردد، وبين كل طورين $120^\circ$. ومجموعها دايمًا صفر.</span><span lang="en">Same size and same frequency, with $120^\circ$ between every two phases. Their sum is always zero.</span></p></div></div>
+
+  <h3><span lang="ar">تتابع الأطوار: abc ولا acb؟</span><span lang="en">Phase sequence: abc or acb?</span></h3>
+  <p><span lang="ar">الجهود متأخرة عن بعض، بس مين ورا مين؟ فيه احتمالين بس:</span><span lang="en">The voltages lag one another, but who follows whom? There are only two possibilities:</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">تتابع abc (موجب)</span><span lang="en">abc sequence (positive)</span></div><div class="t-desc"><span lang="ar">الدوّار يلف عكس عقارب الساعة. $\mathbf{V}_{an}$ يسبق $\mathbf{V}_{bn}$، و $\mathbf{V}_{bn}$ يسبق $\mathbf{V}_{cn}$.</span><span lang="en">The rotor turns counterclockwise. $\mathbf{V}_{an}$ leads $\mathbf{V}_{bn}$, which leads $\mathbf{V}_{cn}$.</span></div>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} = V_p\angle 0^\circ \\ \Y{\mathbf{V}_{bn}} = V_p\angle{-120^\circ} \\ \Z{\mathbf{V}_{cn}} = V_p\angle{+120^\circ}\end{gathered}\]</div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">تتابع acb (سالب)</span><span lang="en">acb sequence (negative)</span></div><div class="t-desc"><span lang="ar">الدوّار يلف مع عقارب الساعة. $\mathbf{V}_{an}$ يسبق $\mathbf{V}_{cn}$، و $\mathbf{V}_{cn}$ يسبق $\mathbf{V}_{bn}$.</span><span lang="en">The rotor turns clockwise. $\mathbf{V}_{an}$ leads $\mathbf{V}_{cn}$, which leads $\mathbf{V}_{bn}$.</span></div>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} = V_p\angle 0^\circ \\ \Z{\mathbf{V}_{cn}} = V_p\angle{-120^\circ} \\ \Y{\mathbf{V}_{bn}} = V_p\angle{+120^\circ}\end{gathered}\]</div></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 360 190" role="img" aria-label="مخططين فيزور: يسار تتابع abc حيث Vbn متأخر 120 درجة، ويمين تتابع acb حيث Vcn متأخر 120 درجة" style="max-width:420px"><path class="ax" d="M18 92H168"/><path class="sk pa"  d="M90 92L148 92M139.7 95.5L148 92L139.7 88.5"/><text class="lbl ta" x="163" y="96" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><path class="sk pb"  d="M90 92L61 142.2M62.1 133.3L61 142.2L68.2 136.8"/><text class="lbl tb" x="53.5" y="159.2" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><path class="sk pc"  d="M90 92L61 41.8M68.2 47.2L61 41.8L62.1 50.7"/><text class="lbl tc" x="53.5" y="32.8" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><path class="arc" d="M120 84A31 31 0 0 0 108 66"/><text class="lbl" x="90" y="180" text-anchor="middle">abc</text><path class="ax" d="M198 92H348"/><path class="sk pa"  d="M270 92L328 92M319.7 95.5L328 92L319.7 88.5"/><text class="lbl ta" x="343" y="96" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><path class="sk pb"  d="M270 92L241 41.8M248.2 47.2L241 41.8L242.1 50.7"/><text class="lbl tb" x="233.5" y="32.8" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><path class="sk pc"  d="M270 92L241 142.2M242.1 133.3L241 142.2L248.2 136.8"/><text class="lbl tc" x="233.5" y="159.2" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><path class="arc" d="M300 84A31 31 0 0 0 288 66"/><text class="lbl" x="270" y="180" text-anchor="middle">acb</text><text class="tick" x="126" y="70">ω</text><text class="tick" x="306" y="70">ω</text></svg>
+    <figcaption><span lang="ar">Figure 12.7: الفيزورات تلف عكس عقارب الساعة. اللي يمر على المحور الأفقي بعد $a$ يحدد التتابع.</span><span lang="en">Figure 12.7: the phasors rotate counterclockwise. Whichever passes the horizontal axis after $a$ sets the sequence.</span></figcaption>
+  </figure>
+  <div class="sym"><div class="sym-s">abc<br>acb</div><div class="sym-c"><div class="sym-n"><b>تتابع الأطوار</b><i>Phase sequence</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}abc:\ \mathbf{V}_{bn} = V_p\angle{-120^\circ} \\ acb:\ \mathbf{V}_{bn} = V_p\angle{+120^\circ}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">بدون وحدة</span><span lang="en">no unit</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">الترتيب الزمني اللي توصل فيه الجهود لقمتها. abc موجب و acb سالب.</span><span lang="en">The time order in which the voltages reach their peaks. abc is positive and acb is negative.</span></p></div></div>
+  <details class="think"><summary><span lang="ar">🤔 فكّر قبل تكمل: ليش يهمنا التتابع أصلًا؟</span><span lang="en">🤔 Think before you go on: why do we even care about the sequence?</span></summary>
+    <p><span lang="ar">لأنه يحدد <b>اتجاه دوران</b> الماطور الموصول على المصدر. لو بدّلت سلكين، ينقلب التتابع والماطور يلف بالعكس. وفي الحسابات: يحدد إشارة الزاوية ($-120^\circ$ أو $+120^\circ$) لـ $\mathbf{V}_{bn}$.</span><span lang="en">Because it sets the <b>direction of rotation</b> of a motor connected to the source. Swap two wires and the sequence flips, so the motor turns the other way. In the math: it sets the sign of the angle ($-120^\circ$ or $+120^\circ$) for $\mathbf{V}_{bn}$.</span></p>
+  </details>
+  <p><span lang="ar">ليش المجموع صفر؟ نجرب على abc (المعادلة 12.5):</span><span lang="en">Why is the sum zero? Let's try it for abc (equation 12.5):</span></p>
+  <div class="m">\[\begin{gathered}\mathbf{V}_{an} + \mathbf{V}_{bn} + \mathbf{V}_{cn} \\ = V_p(1 - 0.5 - j0.866 \\ - 0.5 + j0.866) = 0\end{gathered}\]</div>
+
+  <h3><span lang="ar">نجمة ولا دلتا؟</span><span lang="en">Wye or delta?</span></h3>
+  <p><span lang="ar">المصدر والحمل كل واحد يتوصل بطريقتين: <b>نجمة</b> <span class="ltr">(Wye, Y)</span>: الثلاث فروع تلتقي في نقطة وحدة (المحايد). أو <b>دلتا</b> <span class="ltr">(Delta, Δ)</span>: الثلاث فروع على أضلاع مثلث، وما فيه محايد.</span><span lang="en">The source and the load can each be connected two ways: <b>wye (Y)</b>: the three branches meet at one point (the neutral). Or <b>delta (Δ)</b>: the three branches sit on the sides of a triangle, with no neutral.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 360 192" role="img" aria-label="حمل نجمة: ثلاث معاوقات تلتقي في نقطة N، وحمل دلتا: ثلاث معاوقات على أضلاع مثلث" style="max-width:420px"><path class="wire" d="M90 28L90 100L35 150M90 100L145 150"/><rect class="lbox" x="73" y="55" width="34" height="14" rx="3" transform="rotate(90 90 62)"/><rect class="lbox" x="45" y="118" width="34" height="14" rx="3" transform="rotate(42 62 125)"/><rect class="lbox" x="101" y="118" width="34" height="14" rx="3" transform="rotate(-42 118 125)"/><circle class="nd" cx="90" cy="100" r="3.2"/><circle class="nd" cx="90" cy="28" r="3.2"/><circle class="nd" cx="35" cy="150" r="3.2"/><circle class="nd" cx="145" cy="150" r="3.2"/><text class="lbl" x="90" y="18" text-anchor="middle">A</text><text class="lbl" x="26" y="162" text-anchor="middle">B</text><text class="lbl" x="154" y="162" text-anchor="middle">C</text><text class="lbl" x="102" y="106">N</text><text class="lbl yt" x="104" y="66">Z<tspan class="sb" dy="3">Y</tspan></text><path class="wire" d="M270 28L210 145L330 145Z"/><rect class="lbox" x="223" y="79.5" width="34" height="14" rx="3" transform="rotate(63 240 86.5)"/><rect class="lbox" x="283" y="79.5" width="34" height="14" rx="3" transform="rotate(-63 300 86.5)"/><rect class="lbox" x="253" y="138" width="34" height="14" rx="3" transform="rotate(0 270 145)"/><circle class="nd" cx="270" cy="28" r="3.2"/><circle class="nd" cx="210" cy="145" r="3.2"/><circle class="nd" cx="330" cy="145" r="3.2"/><text class="lbl" x="270" y="18" text-anchor="middle">A</text><text class="lbl" x="200" y="160" text-anchor="middle">B</text><text class="lbl" x="340" y="160" text-anchor="middle">C</text><text class="lbl yt" x="270" y="132" text-anchor="middle">Z<tspan class="sb" dy="3">Δ</tspan></text><text class="lbl" x="90" y="185" text-anchor="middle">(a) Y</text><text class="lbl" x="270" y="185" text-anchor="middle">(b) Δ</text></svg>
+    <figcaption><span lang="ar">Figure 12.8: (a) حمل نجمة، (b) حمل دلتا.</span><span lang="en">Figure 12.8: (a) a Y-connected load, (b) a Δ-connected load.</span></figcaption>
+  </figure>
+  <p><span lang="ar">الحمل <b>متزن</b> <span class="ltr">(Balanced load)</span> لو معاوقات الأطوار الثلاثة متساوية في المقدار والزاوية: $\mathbf{Z}_1 = \mathbf{Z}_2 = \mathbf{Z}_3$. ومن تحويل Δ-Y (المحاضرة 5)، الحمل المتزن نقدر نحوله من شكل للثاني:</span><span lang="en">The load is <b>balanced</b> if the three phase impedances are equal in size and angle: $\mathbf{Z}_1 = \mathbf{Z}_2 = \mathbf{Z}_3$. And from the Δ-Y transform (lecture 5), a balanced load can be switched from one form to the other:</span></p>
+  <div class="m">\[\mathbf{Z}_\Delta = 3\mathbf{Z}_Y \qquad \mathbf{Z}_Y = \tfrac{1}{3}\mathbf{Z}_\Delta\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{Z}_Y$<br>$\mathbf{Z}_\Delta$</div><div class="sym-c"><div class="sym-n"><b>معاوقة الطور للحمل</b><i>Load impedance per phase</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{Z}_\Delta = 3\mathbf{Z}_Y$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">معاوقة كل فرع في الحمل. الحمل متزن لو الثلاث متساوية في المقدار والزاوية.</span><span lang="en">The impedance of each branch of the load. The load is balanced if all three are equal in size and angle.</span></p></div></div>
+  <p><span lang="ar">فعندنا أربع توصيلات ممكنة: <b>Y-Y</b> و <b>Y-Δ</b> و <b>Δ-Δ</b> و <b>Δ-Y</b> (الأول المصدر والثاني الحمل). اليوم Y-Y، والباقي في المحاضرة 13.</span><span lang="en">So there are four possible connections: <b>Y-Y</b>, <b>Y-Δ</b>, <b>Δ-Δ</b> and <b>Δ-Y</b> (first the source, then the load). Today is Y-Y; the rest are in lecture 13.</span></p>
+  <div class="callout"><span lang="ar"><strong>💡 من الواقع:</strong> الكتاب يقول الحمل الدلتا أشهر من النجمة، لأن تضيف أو تشيل حمل من أي طور بسهولة. أما المصدر الدلتا فقليل، لأن لو الجهود فيها أي عدم اتزان بسيط يدور تيار داخل المثلث.</span><span lang="en"><strong>💡 In real life:</strong> the textbook says delta loads are more common than wye loads, because you can add or remove a load on any phase easily. Delta sources are rare, because any slight imbalance in the voltages drives a current circulating inside the triangle.</span></div>
+</section>
+
+<!-- ================= 04 نجمة-نجمة ================= -->
+<section class="card" id="yy" data-num="04" data-nav="نجمة-نجمة|Wye-wye">
+  <h2><span lang="ar">التوصيل نجمة-نجمة المتزن</span><span lang="en">The balanced wye-wye connection</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.3 · مفتاح كل الفصل</span><span lang="en">Section 12.3 · the key to the whole chapter</span></p>
+  <p><span lang="ar">الكتاب يبدأ بـ Y-Y لأن <b>أي</b> نظام متزن نقدر نحوله لـ Y-Y مكافئ. يعني لو فهمت هذا القسم، فهمت الفصل.</span><span lang="en">The textbook starts with Y-Y because <b>any</b> balanced system can be turned into an equivalent Y-Y. So if you understand this section, you understand the chapter.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 380 235" role="img" aria-label="نظام نجمة-نجمة بأربع أسلاك: ثلاث مصادر من النقطة n، وثلاث خطوط، وثلاث معاوقات ZY تلتقي في N، وسلك محايد" style="max-width:440px"><path class="wire" d="M30 50V170V215H352V170"/><path class="wire" d="M352 50V170"/><path class="wire" d="M30 50H64M92 50H282M318 50H352"/><circle class="wire" cx="78" cy="50" r="14"/><text class="lbl" x="84" y="54" text-anchor="middle">+</text><text class="lbl" x="72" y="54" text-anchor="middle">−</text><rect class="lbox" x="282" y="42" width="36" height="16" rx="3"/><text class="lbl ta" x="78" y="30" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><text class="lbl" x="104" y="43">a</text><text class="lbl" x="262" y="43">A</text><path class="sk e2"  d="M196 50L222 50M215.6 52.7L222 50L215.6 47.3"/><text class="lbl" x="209" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><path class="wire" d="M30 110H64M92 110H282M318 110H352"/><circle class="wire" cx="78" cy="110" r="14"/><text class="lbl" x="84" y="114" text-anchor="middle">+</text><text class="lbl" x="72" y="114" text-anchor="middle">−</text><rect class="lbox" x="282" y="102" width="36" height="16" rx="3"/><circle class="nd" cx="30" cy="110" r="3.2"/><text class="lbl tb" x="78" y="90" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><text class="lbl" x="104" y="103">b</text><text class="lbl" x="262" y="103">B</text><path class="sk e2"  d="M196 110L222 110M215.6 112.7L222 110L215.6 107.3"/><text class="lbl" x="209" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><path class="wire" d="M30 170H64M92 170H282M318 170H352"/><circle class="wire" cx="78" cy="170" r="14"/><text class="lbl" x="84" y="174" text-anchor="middle">+</text><text class="lbl" x="72" y="174" text-anchor="middle">−</text><rect class="lbox" x="282" y="162" width="36" height="16" rx="3"/><text class="lbl tc" x="78" y="150" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><text class="lbl" x="104" y="163">c</text><text class="lbl" x="262" y="163">C</text><path class="sk e2"  d="M196 170L222 170M215.6 172.7L222 170L215.6 167.3"/><text class="lbl" x="209" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><text class="lbl" x="22" y="200" text-anchor="middle">n</text><text class="lbl" x="361" y="200" text-anchor="middle">N</text><text class="lbl yt" x="300" y="36" text-anchor="middle">Z<tspan class="sb" dy="3">Y</tspan></text><path class="sk e2"  d="M222 215L196 215M202.4 212.3L196 215L202.4 217.7"/><text class="lbl" x="209" y="208" text-anchor="middle">I<tspan class="sb" dy="3">n</tspan></text></svg>
+    <figcaption><span lang="ar">Figure 12.10: نظام Y-Y متزن بأربع أسلاك: ثلاث خطوط ($aA$ و $bB$ و $cC$) والمحايد ($nN$).</span><span lang="en">Figure 12.10: a balanced four-wire Y-Y system: three lines ($aA$, $bB$, $cC$) and the neutral ($nN$).</span></figcaption>
+  </figure>
+
+  <h3><span lang="ar">معاوقة الطور الكلية</span><span lang="en">The total phase impedance</span></h3>
+  <p><span lang="ar">في الواقع كل طور فيه ثلاث معاوقات على التوالي: داخل ملف المولد، وسلك الخط، والحمل نفسه. على التوالي تنجمع (المحاضرة 5):</span><span lang="en">In reality each phase has three impedances in series: inside the generator coil, the line wire, and the load itself. In series they add (lecture 5):</span></p>
+  <div class="m">\[\mathbf{Z}_Y = \mathbf{Z}_s + \mathbf{Z}_\ell + \mathbf{Z}_L\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{Z}_s$<br>$\mathbf{Z}_\ell$<br>$\mathbf{Z}_L$</div><div class="sym-c"><div class="sym-n"><b>معاوقة المصدر والخط والحمل</b><i>Source, line and load impedance</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{Z}_Y = \mathbf{Z}_s + \mathbf{Z}_\ell + \mathbf{Z}_L$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">في كل طور الثلاث على التوالي، فنجمعها في معاوقة طور وحدة $\mathbf{Z}_Y$.</span><span lang="en">In each phase the three are in series, so we add them into one phase impedance $\mathbf{Z}_Y$.</span></p></div></div>
+  <p><span lang="ar">غالبًا $\mathbf{Z}_s$ و $\mathbf{Z}_\ell$ صغيرة جدًا جنب $\mathbf{Z}_L$، فلو ما انعطت نعتبرها صفر.</span><span lang="en">Usually $\mathbf{Z}_s$ and $\mathbf{Z}_\ell$ are tiny compared with $\mathbf{Z}_L$, so if they aren't given we take them as zero.</span></p>
+
+  <h3><span lang="ar">جهد الخط: من وين جا $\sqrt{3}$؟</span><span lang="en">The line voltage: where does $\sqrt{3}$ come from?</span></h3>
+  <p><span lang="ar">جهد الطور بين خط والمحايد. أما <b>جهد الخط</b> <span class="ltr">(Line voltage)</span> فبين خطين. من KVL: $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}$. نعوّض تتابع abc:</span><span lang="en">The phase voltage is between a line and the neutral. The <b>line voltage</b> is between two lines. From KVL: $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}$. Substituting the abc sequence:</span></p>
+  <div class="m">\[\begin{gathered}\mathbf{V}_{ab} = V_p\angle 0^\circ - V_p\angle{-120^\circ} \\ = V_p\left(1 + \tfrac{1}{2} + j\tfrac{\sqrt{3}}{2}\right) \\ = \sqrt{3}\,V_p\angle 30^\circ\end{gathered}\]</div>
+  <figure class="fig">
+    <svg viewBox="0 0 300 228" role="img" aria-label="مخطط فيزور: Vab يساوي Van ناقص Vbn، طوله جذر 3 مرات جهد الطور، ومتقدم عن Van بثلاثين درجة" style="max-width:360px"><path class="ax" d="M30 140H275"/><path class="sk pa"  d="M110 140L190 140M181.7 143.5L190 140L181.7 136.5"/><text class="lbl ta" x="186" y="158" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><path class="sk pb"  d="M110 140L70 209.3M71.1 200.4L70 209.3L77.2 203.9"/><text class="lbl tb" x="62" y="227.1" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><path class="sk pc"  d="M110 140L70 70.7M77.2 76.1L70 70.7L71.1 79.6"/><text class="lbl tc" x="62" y="60.9" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><path class="sk pb dash"  d="M110 140L150 70.7M148.9 79.6L150 70.7L142.8 76.1"/><text class="lbl tb" x="130" y="66" text-anchor="middle">−V<tspan class="sb" dy="3">bn</tspan></text><path class="sk pb dash" d="M190 140L230 70.7"/><path class="sk a"  d="M110 140L230 70.7M224.6 77.9L230 70.7L221.1 71.8"/><text class="lbl at" x="248" y="66.7" text-anchor="middle">V<tspan class="sb" dy="3">ab</tspan></text><path class="arc" d="M154 140A44 44 0 0 0 148.1 118"/><text class="tick" x="162" y="130">30°</text></svg>
+    <figcaption><span lang="ar">Figure 12.11(a): نطرح $\mathbf{V}_{bn}$ يعني نجمع $-\mathbf{V}_{bn}$. الناتج أطول بـ $\sqrt{3}$ ومتقدم $30^\circ$.</span><span lang="en">Figure 12.11(a): subtracting $\mathbf{V}_{bn}$ means adding $-\mathbf{V}_{bn}$. The result is $\sqrt{3}$ longer and $30^\circ$ ahead.</span></figcaption>
+  </figure>
+  <p><span lang="ar">وبنفس الطريقة $\mathbf{V}_{bc} = \sqrt{3}V_p\angle{-90^\circ}$ و $\mathbf{V}_{ca} = \sqrt{3}V_p\angle{-210^\circ}$. يعني جهود الخط بعد متزنة ومجموعها صفر. القاعدة:</span><span lang="en">In the same way $\mathbf{V}_{bc} = \sqrt{3}V_p\angle{-90^\circ}$ and $\mathbf{V}_{ca} = \sqrt{3}V_p\angle{-210^\circ}$. So the line voltages are balanced too and add to zero. The rule:</span></p>
+  <div class="m">\[\begin{gathered}V_L = \sqrt{3}\,V_p \\ \mathbf{V}_{ab} = \sqrt{3}\,\mathbf{V}_{an}\angle{+30^\circ}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$V_L$</div><div class="sym-c"><div class="sym-n"><b>جهد الخط</b><i>Line voltage</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}V_L = \sqrt{3}\,V_p \\ \mathbf{V}_{ab} = \sqrt{3}\,\mathbf{V}_{an}\angle 30^\circ\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)، قيمة فعالة</span><span lang="en">volt (V), rms</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">الجهد بين خطين ($a$ و $b$ مثلًا). في النجمة أكبر من جهد الطور بـ $\sqrt{3}$ ومتقدم عليه $30^\circ$.</span><span lang="en">The voltage between two lines ($a$ and $b$, say). In a wye it is $\sqrt{3}$ times the phase voltage and leads it by $30^\circ$.</span></p></div></div>
+  <div class="callout warn"><span lang="ar"><strong>⚠️ انتبه:</strong> $+30^\circ$ هذي لتتابع abc. في acb جهد الخط <b>متأخر</b> $30^\circ$: $\mathbf{V}_{ab} = \sqrt{3}\mathbf{V}_{an}\angle{-30^\circ}$. والمقدار $\sqrt{3}$ نفسه في الحالتين.</span><span lang="en"><strong>⚠️ Careful:</strong> that $+30^\circ$ is for the abc sequence. In acb the line voltage <b>lags</b> by $30^\circ$: $\mathbf{V}_{ab} = \sqrt{3}\mathbf{V}_{an}\angle{-30^\circ}$. The size $\sqrt{3}$ is the same in both.</span></div>
+
+  <h3><span lang="ar">تيارات الخط وتيار المحايد</span><span lang="en">The line currents and the neutral current</span></h3>
+  <p><span lang="ar">كل طور: مصدر على معاوقة. فمن قانون أوم:</span><span lang="en">Each phase: a source across an impedance. So from Ohm's law:</span></p>
+  <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \frac{\mathbf{V}_{an}}{\mathbf{Z}_Y} \\ \Y{\mathbf{I}_b} = \mathbf{I}_a\angle{-120^\circ} \\ \Z{\mathbf{I}_c} = \mathbf{I}_a\angle{-240^\circ}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$I_L$</div><div class="sym-c"><div class="sym-n"><b>تيار الخط</b><i>Line current</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_Y} \\ I_L = I_p\ \text{(Y)}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التيار اللي يمشي في كل خط. في النجمة هو نفسه تيار الطور.</span><span lang="en">The current in each line. In a wye it is the same as the phase current.</span></p></div></div>
+  <p><span lang="ar">التيارات بعد متزنة، فمجموعها صفر. ومن KCL عند $N$:</span><span lang="en">The currents are balanced too, so they add to zero. And from KCL at $N$:</span></p>
+  <div class="m">\[\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c) = 0\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{I}_n$</div><div class="sym-c"><div class="sym-n"><b>تيار المحايد</b><i>Neutral current</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c) \\ = 0\ \text{(balanced)}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 12</span><span lang="en">New in lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التيار الراجع في سلك المحايد. في النظام المتزن صفر، فنقدر نشيل السلك.</span><span lang="en">The current returning in the neutral wire. In a balanced system it is zero, so we can remove the wire.</span></p></div></div>
+  <p><span lang="ar">يعني جهد $nN$ صفر، وسلك المحايد ما يشيل شي. نقدر نشيله والدائرة ما تتغير، فيصير النظام <b>ثلاثي الأسلاك</b> <span class="ltr">(Three-wire)</span>.</span><span lang="en">So the voltage across $nN$ is zero and the neutral wire carries nothing. We can remove it without changing the circuit, which makes the system <b>three-wire</b>.</span></p>
+
+  <h3><span lang="ar">الحيلة الكبيرة: حل طور واحد</span><span lang="en">The big trick: solve one phase</span></h3>
+  <p><span lang="ar">بدل ثلاث معادلات حلقات، ناخذ طور $a$ لحاله ونحطه في دائرة صغيرة: مصدر $\mathbf{V}_{an}$ على $\mathbf{Z}_Y$. هذي اسمها <b>الدائرة أحادية الطور المكافئة</b>. نطلع $\mathbf{I}_a$، وبعدها $\mathbf{I}_b$ و $\mathbf{I}_c$ بإزاحة الزاوية بس. ويصلح حتى لو ما فيه محايد.</span><span lang="en">Instead of three mesh equations, we take phase $a$ alone and put it in a small circuit: a source $\mathbf{V}_{an}$ across $\mathbf{Z}_Y$. This is the <b>single-phase equivalent circuit</b>. We find $\mathbf{I}_a$, then $\mathbf{I}_b$ and $\mathbf{I}_c$ just by shifting the angle. It works even with no neutral.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 280 140" role="img" aria-label="الدائرة أحادية الطور المكافئة: مصدر Van موصول على المعاوقة ZY ويمر فيه التيار Ia" style="max-width:320px"><path class="wire" d="M60 46V35H210V52M210 88V115H60V74"/><circle class="wire" cx="60" cy="60" r="14"/><text class="lbl" x="60" y="58" text-anchor="middle">+</text><text class="lbl" x="60" y="71" text-anchor="middle">−</text><rect class="lbox" x="202" y="52" width="16" height="36" rx="3"/><path class="sk e2"  d="M120 35L146 35M139.6 37.7L146 35L139.6 32.3"/><text class="lbl" x="133" y="26" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><text class="lbl ta" x="40" y="64" text-anchor="end">V<tspan class="sb" dy="3">an</tspan></text><text class="lbl yt" x="226" y="74">Z<tspan class="sb" dy="3">Y</tspan></text><text class="lbl" x="60" y="28" text-anchor="middle">a</text><text class="lbl" x="210" y="28" text-anchor="middle">A</text><text class="lbl" x="60" y="132" text-anchor="middle">n</text><text class="lbl" x="210" y="132" text-anchor="middle">N</text></svg>
+    <figcaption><span lang="ar">Figure 12.12: الدائرة أحادية الطور المكافئة: $\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$.</span><span lang="en">Figure 12.12: the single-phase equivalent circuit: $\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$.</span></figcaption>
+  </figure>
+  <div class="callout key"><span lang="ar"><strong>🔑 القاعدة:</strong> النظام متزن؟ حل طور $a$ بس، وخذ الباقي: abc يعني $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ و $\mathbf{I}_c = \mathbf{I}_a\angle{+120^\circ}$.</span><span lang="en"><strong>🔑 The rule:</strong> is the system balanced? Solve phase $a$ only and take the rest: abc means $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ and $\mathbf{I}_c = \mathbf{I}_a\angle{+120^\circ}$.</span></div>
+</section>
+
+<!-- ================= لوحة القوانين ================= -->
+<section class="card" id="board" data-num="🌳" data-nav="🌳 لوحة القوانين|🌳 Formulas">
+  <h2><span lang="ar">لوحة القوانين</span><span lang="en">Formula board</span></h2>
+  <p class="sub"><span lang="ar">ابدأ من فوق: وش جاك في المسألة؟ وانزل مع الخطوط لين الناتج</span><span lang="en">Start at the top: what does the problem give you? Follow the lines down to the result</span></p>
+  <p><span lang="ar">كل بطاقة قانون أو خطوة. اضغط على أي بطاقة عشان تشوف متى تستخدمها ومثال سريع. والأزرار فوق كل شجرة تضيّء لك مسار الحل كامل.</span><span lang="en">Each card is a formula or a step. Tap any card to see when to use it and a quick example. The buttons above each tree light up the whole solution path.</span></p>
+  <div class="fb-legend">
+    <span><span lang="ar"><i class="ask"></i>نوع المسألة</span><span lang="en"><i class="ask"></i>Problem type</span></span><span><span lang="ar"><i></i>قانون من هذا الدرس</span><span lang="en"><i></i>Formula from this lesson</span></span><span><span lang="ar"><i class="prev"></i>قانون من درس سابق</span><span lang="en"><i class="prev"></i>Formula from an earlier lesson</span></span><span><span lang="ar"><i class="trick"></i>حيلة أو تجهيز</span><span lang="en"><i class="trick"></i>Trick or prep step</span></span><span><span lang="ar"><i class="out"></i>الناتج</span><span lang="en"><i class="out"></i>Result</span></span>
+  </div>
+
+  <!-- ===== الشجرة 1 ===== -->
+  <div class="fboard" id="board1">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 1: حدد تتابع الأطوار</span><span lang="en">Tree 1: find the phase sequence</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r1 pz lg sa o1"><span lang="ar">مسار: abc</span><span lang="en">Path: abc</span></button>
+      <button class="btn small" type="button" data-path="r1 pz lg sb o1"><span lang="ar">مسار: acb</span><span lang="en">Path: acb</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r1"><span class="fb-k"><span lang="ar">إذا جاك: ثلاث جهود، و«حدد التتابع» <span class="ltr">(phase sequence)</span></span><span lang="en">If you get: three voltages, and “find the phase sequence”</span></span></button>
+      <button type="button" class="fb-node prev c12" data-id="pz" data-from="r1"><span class="fb-k"><span lang="ar">اكتب كل جهد فيزور (بصيغة cos)</span><span lang="en">Write each voltage as a phasor (cos form)</span></span><span class="fb-f">$V_m\cos(\omega t + \phi) \to V_m\angle\phi$</span><span class="fb-b"><span lang="ar">المحاضرة 2</span><span lang="en">Lecture 2</span></span></button>
+      <button type="button" class="fb-node trick c12" data-id="lg" data-from="pz"><span class="fb-k"><span lang="ar">مين متأخر عن $\mathbf{V}_{an}$ بـ $120^\circ$؟</span><span lang="en">Who lags $\mathbf{V}_{an}$ by $120^\circ$?</span></span><span class="fb-f">$\phi_{an} - 120^\circ$</span></button>
+      <button type="button" class="fb-node c1" data-id="sa" data-from="lg"><span class="fb-k"><span lang="ar">لو $\mathbf{V}_{bn}$</span><span lang="en">If it is $\mathbf{V}_{bn}$</span></span><span class="fb-f">abc</span></button>
+      <button type="button" class="fb-node c2" data-id="sb" data-from="lg"><span class="fb-k"><span lang="ar">لو $\mathbf{V}_{cn}$</span><span lang="en">If it is $\mathbf{V}_{cn}$</span></span><span class="fb-f">acb</span></button>
+      <button type="button" class="fb-node out c12" data-id="o1" data-from="sa sb"><span class="fb-k"><span lang="ar">الناتج: التتابع abc (موجب) أو acb (سالب)</span><span lang="en">Result: the sequence abc (positive) or acb (negative)</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r1" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">Determine the phase sequence</span>، ومعطيك $v_{an}$ و $v_{bn}$ و $v_{cn}$ كدوال زمن.</span><span lang="en"><span class="ltr">Determine the phase sequence</span>, with $v_{an}$, $v_{bn}$ and $v_{cn}$ given as functions of time.</span></dd>
+      <dt><span lang="ar">أول شي تسويه</span><span lang="en">First thing to do</span></dt><dd><span lang="ar">تأكد إن الثلاث بنفس الصيغة (كلها cos) وبنفس المقدار.</span><span lang="en">Make sure all three are in the same form (all cos) and the same size.</span></dd></dl></div>
+    <div class="fb-info" data-for="pz" hidden><h4><span lang="ar">من الزمن للفيزور</span><span lang="en">From time to phasor</span></h4><dl>
+      <dt><span lang="ar">كيف؟</span><span lang="en">How?</span></dt><dd><span lang="ar">خذ المقدار والزاوية: $200\cos(\omega t - 230^\circ) \to 200\angle{-230^\circ}$. لو فيه sin حوّلها: $\sin x = \cos(x - 90^\circ)$.</span><span lang="en">Take the size and angle: $200\cos(\omega t - 230^\circ) \to 200\angle{-230^\circ}$. If there is a sin, convert it: $\sin x = \cos(x - 90^\circ)$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تخلط sin مع cos، فتطلع الزوايا غلط بـ $90^\circ$.</span><span lang="en">Mixing sin with cos, so the angles come out wrong by $90^\circ$.</span></dd></dl></div>
+    <div class="fb-info" data-for="lg" hidden><h4><span lang="ar">مين متأخر بـ $120^\circ$؟</span><span lang="en">Who lags by $120^\circ$?</span></h4><dl>
+      <dt><span lang="ar">الحيلة</span><span lang="en">The trick</span></dt><dd><span lang="ar">اطرح $120^\circ$ من زاوية $\mathbf{V}_{an}$، وشوف أي جهد عنده هذي الزاوية (أو تساويها بعد ما تزيد أو تنقص $360^\circ$).</span><span lang="en">Subtract $120^\circ$ from the angle of $\mathbf{V}_{an}$, and see which voltage has that angle (or the same after adding or subtracting $360^\circ$).</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$\mathbf{V}_{an}$ عند $10^\circ$: $10 - 120 = -110^\circ$، وهذي زاوية $\mathbf{V}_{cn}$. فالتتابع acb.</span><span lang="en">$\mathbf{V}_{an}$ at $10^\circ$: $10 - 120 = -110^\circ$, which is the angle of $\mathbf{V}_{cn}$. So the sequence is acb.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تقارن الزوايا بدون ما توحّدها: $-230^\circ$ هي نفسها $+130^\circ$.</span><span lang="en">Comparing angles without bringing them to one range: $-230^\circ$ is the same as $+130^\circ$.</span></dd></dl></div>
+    <div class="fb-info" data-for="sa" hidden><h4><span lang="ar">تتابع abc</span><span lang="en">abc sequence</span></h4><dl>
+      <dt><span lang="ar">يعني</span><span lang="en">Means</span></dt><dd>$\mathbf{V}_{bn} = \mathbf{V}_{an}\angle{-120^\circ}$, $\mathbf{V}_{cn} = \mathbf{V}_{an}\angle{+120^\circ}$</dd></dl></div>
+    <div class="fb-info" data-for="sb" hidden><h4><span lang="ar">تتابع acb</span><span lang="en">acb sequence</span></h4><dl>
+      <dt><span lang="ar">يعني</span><span lang="en">Means</span></dt><dd>$\mathbf{V}_{cn} = \mathbf{V}_{an}\angle{-120^\circ}$, $\mathbf{V}_{bn} = \mathbf{V}_{an}\angle{+120^\circ}$</dd></dl></div>
+    <div class="fb-info" data-for="o1" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">الجهد الثالث لازم يكون متقدم $120^\circ$ على $\mathbf{V}_{an}$. لو لا، الجهود مو متزنة.</span><span lang="en">The third voltage must lead $\mathbf{V}_{an}$ by $120^\circ$. If not, the voltages aren't balanced.</span></dd></dl></div>
+  </div>
+
+  <!-- ===== الشجرة 2 ===== -->
+  <div class="fboard" id="board2">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 2: تحليل نظام Y-Y متزن</span><span lang="en">Tree 2: analysing a balanced Y-Y system</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r2 g1 zy ia sh o2"><span lang="ar">مسار: معطيك جهد الطور</span><span lang="en">Path: phase voltage given</span></button>
+      <button class="btn small" type="button" data-path="r2 g2 vp zy ia sh o2"><span lang="ar">مسار: معطيك جهد الخط</span><span lang="en">Path: line voltage given</span></button>
+      <button class="btn small" type="button" data-path="r2 g1 vl o2"><span lang="ar">مسار: المطلوب جهود الخط</span><span lang="en">Path: line voltages asked</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r2"><span class="fb-k"><span lang="ar">إذا جاك: نظام Y-Y متزن (ثلاثي أو رباعي الأسلاك)، و«أوجد تيارات الخط» أو «جهود الخط»</span><span lang="en">If you get: a balanced Y-Y system (three- or four-wire), and “find the line currents” or “the line voltages”</span></span></button>
+      <button type="button" class="fb-node ask c1" data-id="g1" data-from="r2"><span class="fb-k"><span lang="ar">معطيك جهد الطور $\mathbf{V}_{an}$</span><span lang="en">Given the phase voltage $\mathbf{V}_{an}$</span></span></button>
+      <button type="button" class="fb-node ask c2" data-id="g2" data-from="r2"><span class="fb-k"><span lang="ar">معطيك جهد الخط $V_L$</span><span lang="en">Given the line voltage $V_L$</span></span></button>
+      <button type="button" class="fb-node c1" data-id="vl" data-from="g1"><span class="fb-k"><span lang="ar">جهود الخط</span><span lang="en">Line voltages</span></span><span class="fb-f">$\begin{gathered}\mathbf{V}_{ab} = \sqrt{3}\,\mathbf{V}_{an} \\ \angle{+30^\circ}\end{gathered}$</span></button>
+      <button type="button" class="fb-node trick c2" data-id="vp" data-from="g2"><span class="fb-k"><span lang="ar">رجّعه لجهد طور</span><span lang="en">Turn it into a phase voltage</span></span><span class="fb-f">$V_p = \dfrac{V_L}{\sqrt{3}}$</span></button>
+      <button type="button" class="fb-node c12" data-id="zy" data-from="g1 vp"><span class="fb-k"><span lang="ar">اجمع معاوقات الطور</span><span lang="en">Add up the phase impedances</span></span><span class="fb-f">$\mathbf{Z}_Y = \mathbf{Z}_s + \mathbf{Z}_\ell + \mathbf{Z}_L$</span></button>
+      <button type="button" class="fb-node c12" data-id="ia" data-from="zy"><span class="fb-k"><span lang="ar">حل طور $a$ بس</span><span lang="en">Solve phase $a$ only</span></span><span class="fb-f">$\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_Y}$</span></button>
+      <button type="button" class="fb-node trick c12" data-id="sh" data-from="ia"><span class="fb-k"><span lang="ar">الباقي بالإزاحة (abc)</span><span lang="en">The rest by shifting (abc)</span></span><span class="fb-f">$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ},\ \mathbf{I}_c = \mathbf{I}_a\angle{+120^\circ}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o2" data-from="sh vl"><span class="fb-k"><span lang="ar">الناتج: $\mathbf{I}_a$ و $\mathbf{I}_b$ و $\mathbf{I}_c$ (و $\mathbf{I}_n = 0$)، أو جهود الخط</span><span lang="en">Result: $\mathbf{I}_a$, $\mathbf{I}_b$, $\mathbf{I}_c$ (and $\mathbf{I}_n = 0$), or the line voltages</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r2" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">balanced</span> و <span class="ltr">Y-Y</span> أو <span class="ltr">wye-connected source and load</span>. المعاوقات الثلاث متساوية.</span><span lang="en"><span class="ltr">balanced</span> and <span class="ltr">Y-Y</span> or <span class="ltr">wye-connected source and load</span>. The three impedances are equal.</span></dd>
+      <dt><span lang="ar">أول شي تسويه</span><span lang="en">First thing to do</span></dt><dd><span lang="ar">شوف الجهد المعطى: طور (خط-محايد) ولا خط (خط-خط)؟ لو ما قال، الكتاب غالبًا يقصد جهد الخط لما يقول "<span class="ltr">line voltage</span>".</span><span lang="en">Check the given voltage: phase (line-to-neutral) or line (line-to-line)? The textbook says “<span class="ltr">line voltage</span>” when it means line-to-line.</span></dd></dl></div>
+    <div class="fb-info" data-for="g1" hidden><h4><span lang="ar">معطيك جهد الطور</span><span lang="en">Phase voltage given</span></h4><dl>
+      <dt><span lang="ar">كيف تعرفه؟</span><span lang="en">How do you spot it?</span></dt><dd><span lang="ar">مكتوب $\mathbf{V}_{an}$ أو $V_p$ أو "خط إلى محايد"، أو المصادر مرسومة نجمة وكل مصدر عليه رقمه.</span><span lang="en">It says $\mathbf{V}_{an}$, $V_p$ or “line-to-neutral”, or the sources are drawn as a wye with a value on each.</span></dd></dl></div>
+    <div class="fb-info" data-for="g2" hidden><h4><span lang="ar">معطيك جهد الخط</span><span lang="en">Line voltage given</span></h4><dl>
+      <dt><span lang="ar">كيف تعرفه؟</span><span lang="en">How do you spot it?</span></dt><dd><span lang="ar">مكتوب $V_L$ أو $\mathbf{V}_{ab}$ أو "<span class="ltr">line voltage</span>". مثل 208 V أو 240 V أو 380 V.</span><span lang="en">It says $V_L$, $\mathbf{V}_{ab}$ or “<span class="ltr">line voltage</span>”. Like 208 V, 240 V or 380 V.</span></dd></dl></div>
+    <div class="fb-info" data-for="vl" hidden><h4>$\mathbf{V}_{ab} = \sqrt{3}\,\mathbf{V}_{an}\angle 30^\circ$</h4><dl>
+      <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">KVL: $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}$، والطرح يطلع $\sqrt{3}$ و $30^\circ$.</span><span lang="en">KVL: $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}$, and the subtraction gives $\sqrt{3}$ and $30^\circ$.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$\mathbf{V}_{an} = 100\angle 10^\circ$: $\mathbf{V}_{ab} = 173.2\angle 40^\circ\ \text{V}$.</span><span lang="en">$\mathbf{V}_{an} = 100\angle 10^\circ$: $\mathbf{V}_{ab} = 173.2\angle 40^\circ\ \text{V}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى الـ $30^\circ$، أو تحطها بالسالب في abc.</span><span lang="en">Forgetting the $30^\circ$, or making it negative in abc.</span></dd></dl></div>
+    <div class="fb-info" data-for="vp" hidden><h4>$V_p = V_L/\sqrt{3}$</h4><dl>
+      <dt><span lang="ar">والزاوية؟</span><span lang="en">And the angle?</span></dt><dd><span lang="ar">لو $\mathbf{V}_{ab}$ هو المرجع ($0^\circ$)، فـ $\mathbf{V}_{an} = \dfrac{V_L}{\sqrt{3}}\angle{-30^\circ}$ (abc). ولو ما حدد مرجع، خذ $\mathbf{V}_{an}$ عند $0^\circ$.</span><span lang="en">If $\mathbf{V}_{ab}$ is the reference ($0^\circ$), then $\mathbf{V}_{an} = \dfrac{V_L}{\sqrt{3}}\angle{-30^\circ}$ (abc). If no reference is set, take $\mathbf{V}_{an}$ at $0^\circ$.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$V_L = 208$: $V_p = 120.1\ \text{V}$.</span><span lang="en">$V_L = 208$: $V_p = 120.1\ \text{V}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تضرب في $\sqrt{3}$ بدل ما تقسم. تذكّر: جهد الطور هو الأصغر.</span><span lang="en">Multiplying by $\sqrt{3}$ instead of dividing. Remember: the phase voltage is the smaller one.</span></dd></dl></div>
+    <div class="fb-info" data-for="zy" hidden><h4>$\mathbf{Z}_Y = \mathbf{Z}_s + \mathbf{Z}_\ell + \mathbf{Z}_L$</h4><dl>
+      <dt><span lang="ar">ليش نجمع؟</span><span lang="en">Why add?</span></dt><dd><span lang="ar">في كل طور الثلاث على التوالي، والتوالي ينجمع. اللي مو معطى اعتبره صفر.</span><span lang="en">In each phase the three are in series, and series impedances add. Anything not given counts as zero.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$(5 - j2) + (10 + j8) = 15 + j6 = 16.155\angle 21.8^\circ\ \Omega$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى معاوقة الخط وتقسم على $\mathbf{Z}_L$ بس.</span><span lang="en">Forgetting the line impedance and dividing by $\mathbf{Z}_L$ alone.</span></dd></dl></div>
+    <div class="fb-info" data-for="ia" hidden><h4>$\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$</h4><dl>
+      <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">دايمًا في النظام المتزن، بمحايد أو بدونه، لأن $\mathbf{V}_{nN} = 0$.</span><span lang="en">Always in a balanced system, with or without a neutral, because $\mathbf{V}_{nN} = 0$.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{110\angle 0^\circ}{16.155\angle 21.8^\circ} = 6.81\angle{-21.8^\circ}\ \text{A}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تقسم جهد <b>الخط</b> على $\mathbf{Z}_Y$. لازم جهد الطور.</span><span lang="en">Dividing the <b>line</b> voltage by $\mathbf{Z}_Y$. It must be the phase voltage.</span></dd></dl></div>
+    <div class="fb-info" data-for="sh" hidden><h4><span lang="ar">الإزاحة</span><span lang="en">The shift</span></h4><dl>
+      <dt><span lang="ar">abc</span><span lang="en">abc</span></dt><dd>$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$, $\mathbf{I}_c = \mathbf{I}_a\angle{-240^\circ} = \mathbf{I}_a\angle{+120^\circ}$</dd>
+      <dt><span lang="ar">acb</span><span lang="en">acb</span></dt><dd><span lang="ar">بالعكس: $\mathbf{I}_b = \mathbf{I}_a\angle{+120^\circ}$ و $\mathbf{I}_c = \mathbf{I}_a\angle{-120^\circ}$.</span><span lang="en">The other way round: $\mathbf{I}_b = \mathbf{I}_a\angle{+120^\circ}$ and $\mathbf{I}_c = \mathbf{I}_a\angle{-120^\circ}$.</span></dd>
+      <dt><span lang="ar">حيلة</span><span lang="en">Trick</span></dt><dd><span lang="ar">لو طلعت زاوية أكبر من $180^\circ$ زِد أو انقص $360^\circ$: $-261.8^\circ = 98.2^\circ$.</span><span lang="en">If an angle comes out beyond $180^\circ$, add or subtract $360^\circ$: $-261.8^\circ = 98.2^\circ$.</span></dd></dl></div>
+    <div class="fb-info" data-for="o2" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">التيارات الثلاثة نفس المقدار، وبينها $120^\circ$، ومجموعها صفر.</span><span lang="en">The three currents have the same size, are $120^\circ$ apart, and add to zero.</span></dd></dl></div>
+  </div>
+</section>
+
+<!-- ================= المختبر ================= -->
+<section class="card" id="lab" data-num="05" data-nav="المختبر|Lab">
+  <h2><span lang="ar">جرّب بنفسك: الجهود الثلاثة وجهد الخط</span><span lang="en">Try it yourself: the three voltages and the line voltage</span></h2>
+  <p class="sub"><span lang="ar">بدّل التتابع، وشغّل الدوران، وشوف جهد الخط ينبني</span><span lang="en">Switch the sequence, start the rotation, and watch the line voltage build</span></p>
+  <div class="sq-lab">
+    <p class="lab-note"><span lang="ar">الأسهم الملونة جهود الطور، والنحاسي $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}$. الفيزورات كلها تلف عكس عقارب الساعة، والنقطة الحمراء على المحور الأفقي تسجّل مين يمر عليها.</span><span lang="en">The colored arrows are the phase voltages, and the copper one is $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}$. All phasors rotate counterclockwise, and the red dot on the horizontal axis records who passes it.</span></p>
+    <div class="lab-controls">
+      <div class="seg" id="sqSeq"><button type="button" class="on" data-s="abc">abc</button><button type="button" data-s="acb">acb</button></div>
+      <div class="field"><label><span lang="ar">$V_p$ (V)</span><span lang="en">$V_p$ (V)</span></label><input type="range" dir="ltr" id="sqV" min="50" max="240" step="10" value="120"><span class="rv" id="sqVv"></span></div>
+      <button class="btn small" type="button" id="sqRun"><span lang="ar">▶ شغّل الدوران</span><span lang="en">▶ Start rotating</span></button>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 360 330" role="img" aria-label="مخطط فيزور الجهود الثلاثة وجهد الخط، يتغير مع اختيارك" id="sqSvg"><path class="ax" d="M20 165H340M180 15V315"/><circle class="gl" cx="180" cy="165" r="120"/><g id="sqG"></g></svg>
+      <figcaption><span lang="ar">الدائرة المنقطة نصف قطرها $V_p$. لاحظ إن $\mathbf{V}_{ab}$ يطلع برا الدائرة دايمًا ($\sqrt{3} \approx 1.73$ مرة).</span><span lang="en">The dotted circle has radius $V_p$. Notice that $\mathbf{V}_{ab}$ always reaches outside it ($\sqrt{3} \approx 1.73$ times).</span></figcaption>
+    </figure>
+    <div class="ml-read">
+      <div><span class="k">$\mathbf{V}_{an}$</span><span class="v" id="sqA"></span></div>
+      <div><span class="k">$\mathbf{V}_{bn}$</span><span class="v" id="sqB"></span></div>
+      <div><span class="k">$\mathbf{V}_{cn}$</span><span class="v" id="sqC"></span></div>
+      <div class="hl"><span class="k">$\mathbf{V}_{ab}$</span><span class="v" id="sqAB"></span></div>
+      <div><span class="k"><span lang="ar">$V_L / V_p$</span><span lang="en">$V_L / V_p$</span></span><span class="v" id="sqR"></span></div>
+      <div><span class="k"><span lang="ar">المجموع</span><span lang="en">The sum</span></span><span class="v" id="sqS"></span></div>
+    </div>
+    <p class="sq-say" id="sqSay"></p>
+  </div>
+  <div class="callout key"><span lang="ar"><strong>🔑 جرّب:</strong> شغّل الدوران على abc واقرأ ترتيب المرور. بعدها حوّل لـ acb. لاحظ إن زاوية $\mathbf{V}_{ab}$ صارت أقل من $\mathbf{V}_{an}$ بـ $30^\circ$ بدل ما تكون أكبر، والطول $\sqrt{3}V_p$ ما تغير.</span><span lang="en"><strong>🔑 Try it:</strong> start the rotation in abc and read the passing order. Then switch to acb. Notice that the angle of $\mathbf{V}_{ab}$ is now $30^\circ$ below $\mathbf{V}_{an}$ instead of above, while its length $\sqrt{3}V_p$ stays the same.</span></div>
+</section>
+
+<!-- ================= الأمثلة ================= -->
+<section class="card" id="ex1" data-nav="مثال 1|Ex 1">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 1</span></span><span lang="en"><span class="ex-badge">Example 1</span></span><h2><span lang="ar">حدد تتابع الأطوار</span><span lang="en">Find the phase sequence</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.1</span><span class="tag"><span lang="ar">الشجرة 1</span><span lang="en">Tree 1</span></span></div>
+  <p><span lang="ar">حدد تتابع الأطوار لهذي الجهود:</span><span lang="en">Determine the phase sequence of this set of voltages:</span></p>
+  <div class="m">\[\begin{gathered}v_{an} = 200\cos(\omega t + 10^\circ) \\ v_{bn} = 200\cos(\omega t - 230^\circ) \\ v_{cn} = 200\cos(\omega t - 110^\circ)\end{gathered}\]</div>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 pz lg sb o1">فيزور، ثم مين متأخر بـ $120^\circ$، ثم acb</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 pz lg sb o1">phasors, then who lags by $120^\circ$, then acb</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">ثلاث جهود بنفس المقدار 200، كلها cos. المطلوب الترتيب بس، فما نحتاج أي حساب كبير.</span><span lang="en">Three voltages of the same size 200, all cos. Only the order is asked, so no heavy math is needed.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">حوّلها فيزورات</span><span lang="en">Convert to phasors</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} = 200\angle 10^\circ \\ \Y{\mathbf{V}_{bn}} = 200\angle{-230^\circ} \\ \Z{\mathbf{V}_{cn}} = 200\angle{-110^\circ}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">مين متأخر عن $\mathbf{V}_{an}$ بـ $120^\circ$؟</span><span lang="en">Who lags $\mathbf{V}_{an}$ by $120^\circ$?</span></h4>
+      <p class="why"><span lang="ar">قبل ما تقرأ: احسب $10^\circ - 120^\circ$ وقارنها بالزاويتين.</span><span lang="en">Before you read on: compute $10^\circ - 120^\circ$ and compare it with the two angles.</span></p>
+      <div class="m">\[10^\circ - 120^\circ = -110^\circ\ \Rightarrow\ \Z{\mathbf{V}_{cn}}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">والثالث؟</span><span lang="en">And the third?</span></h4>
+      <p class="why"><span lang="ar">$\mathbf{V}_{cn}$ عند $-110^\circ$، ناقص $120^\circ$ يعطي $-230^\circ$، وهذي زاوية $\mathbf{V}_{bn}$. فـ $\mathbf{V}_{cn}$ يسبق $\mathbf{V}_{bn}$ بـ $120^\circ$.</span><span lang="en">$\mathbf{V}_{cn}$ is at $-110^\circ$; minus $120^\circ$ gives $-230^\circ$, which is the angle of $\mathbf{V}_{bn}$. So $\mathbf{V}_{cn}$ leads $\mathbf{V}_{bn}$ by $120^\circ$.</span></p>
+    </li>
+    <li class="step final">
+      <div class="result"><span lang="ar">$a$ ثم $c$ ثم $b$: التتابع <b>acb</b> (سالب)</span><span lang="en">$a$, then $c$, then $b$: the sequence is <b>acb</b> (negative)</span></div>
+      <p class="sanity"><span lang="ar">$-230^\circ$ هي نفسها $+130^\circ$، يعني $\mathbf{V}_{bn}$ متقدم على $\mathbf{V}_{an}$ بـ $120^\circ$، وهذا بالضبط شكل acb ✓</span><span lang="en">$-230^\circ$ is the same as $+130^\circ$, so $\mathbf{V}_{bn}$ leads $\mathbf{V}_{an}$ by $120^\circ$, which is exactly the acb pattern ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex2" data-nav="مثال 2|Ex 2">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 2</span></span><span lang="en"><span class="ex-badge">Example 2</span></span><h2><span lang="ar">تيارات الخط في نظام Y-Y ثلاثي الأسلاك</span><span lang="en">Line currents in a three-wire Y-Y system</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.2</span><span class="tag"><span lang="ar">طور واحد</span><span lang="en">One phase</span></span></div>
+  <p><span lang="ar">احسب تيارات الخط في النظام Y-Y ثلاثي الأسلاك اللي في الرسم.</span><span lang="en">Calculate the line currents in the three-wire Y-Y system shown.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 380 235" role="img" aria-label="نظام نجمة-نجمة ثلاثي الأسلاك: مصادر 110 فولت، معاوقة خط 5 ناقص j2، وحمل 10 زائد j8 لكل طور" style="max-width:440px"><path class="wire" d="M30 50V170"/><path class="wire" d="M352 50V170"/><path class="wire" d="M30 50H64M92 50H132M168 50H282M318 50H352"/><circle class="wire" cx="78" cy="50" r="14"/><text class="lbl" x="84" y="54" text-anchor="middle">+</text><text class="lbl" x="72" y="54" text-anchor="middle">−</text><rect class="lbox" x="132" y="42" width="36" height="16" rx="3"/><rect class="lbox" x="282" y="42" width="36" height="16" rx="3"/><text class="lbl ta" x="78" y="30" text-anchor="middle">110∠0° V</text><text class="lbl" x="104" y="43">a</text><text class="lbl" x="262" y="43">A</text><path class="sk e2"  d="M196 50L222 50M215.6 52.7L222 50L215.6 47.3"/><text class="lbl" x="209" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><path class="wire" d="M30 110H64M92 110H132M168 110H282M318 110H352"/><circle class="wire" cx="78" cy="110" r="14"/><text class="lbl" x="84" y="114" text-anchor="middle">+</text><text class="lbl" x="72" y="114" text-anchor="middle">−</text><rect class="lbox" x="132" y="102" width="36" height="16" rx="3"/><rect class="lbox" x="282" y="102" width="36" height="16" rx="3"/><circle class="nd" cx="30" cy="110" r="3.2"/><text class="lbl tb" x="78" y="90" text-anchor="middle">110∠−120° V</text><text class="lbl" x="104" y="103">b</text><text class="lbl" x="262" y="103">B</text><path class="sk e2"  d="M196 110L222 110M215.6 112.7L222 110L215.6 107.3"/><text class="lbl" x="209" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><path class="wire" d="M30 170H64M92 170H132M168 170H282M318 170H352"/><circle class="wire" cx="78" cy="170" r="14"/><text class="lbl" x="84" y="174" text-anchor="middle">+</text><text class="lbl" x="72" y="174" text-anchor="middle">−</text><rect class="lbox" x="132" y="162" width="36" height="16" rx="3"/><rect class="lbox" x="282" y="162" width="36" height="16" rx="3"/><text class="lbl tc" x="78" y="150" text-anchor="middle">110∠−240° V</text><text class="lbl" x="104" y="163">c</text><text class="lbl" x="262" y="163">C</text><path class="sk e2"  d="M196 170L222 170M215.6 172.7L222 170L215.6 167.3"/><text class="lbl" x="209" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><text class="lbl" x="22" y="192" text-anchor="middle">n</text><text class="lbl" x="361" y="192" text-anchor="middle">N</text><text class="lbl yt" x="300" y="36" text-anchor="middle">10 + j8 Ω</text><text class="lbl yt" x="150" y="36" text-anchor="middle">5 − j2 Ω</text></svg>
+    <figcaption><span lang="ar">Figure 12.13: خط $5 - j2\ \Omega$ وحمل $10 + j8\ \Omega$ في كل طور، والمصادر $110\ \text{V}$ تتابع abc.</span><span lang="en">Figure 12.13: a $5 - j2\ \Omega$ line and a $10 + j8\ \Omega$ load in each phase, with $110\ \text{V}$ sources in abc sequence.</span></figcaption>
+  </figure>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 g1 zy ia sh o2">جهد الطور، ثم $\mathbf{Z}_Y$، ثم طور $a$، ثم الإزاحة</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 g1 zy ia sh o2">phase voltage, then $\mathbf{Z}_Y$, then phase $a$, then the shift</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">المصادر الثلاثة نفس المقدار وبينها $120^\circ$، والمعاوقات متساوية. يعني متزن. ما فيه محايد، بس ما يفرق: نحل طور واحد (الشجرة 2).</span><span lang="en">The three sources have the same size and are $120^\circ$ apart, and the impedances are equal. So it's balanced. There's no neutral, but that doesn't matter: we solve one phase (tree 2).</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">معاوقة الطور</span><span lang="en">Phase impedance</span></h4>
+      <p class="why"><span lang="ar">الخط والحمل على التوالي في كل طور، فنجمعهم.</span><span lang="en">The line and load are in series in each phase, so we add them.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_Y = (5 - j2) + (10 + j8) \\ = 15 + j6 \\ = 16.155\angle 21.8^\circ\ \Omega\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيار الطور $a$</span><span lang="en">Phase $a$ current</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \frac{\mathbf{V}_{an}}{\mathbf{Z}_Y} = \frac{110\angle 0^\circ}{16.155\angle 21.8^\circ} \\ = 6.81\angle{-21.8^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الباقي بالإزاحة</span><span lang="en">The rest by shifting</span></h4>
+      <p class="why"><span lang="ar">المصادر abc، فالتيارات بعد abc: كل واحد متأخر $120^\circ$ عن اللي قبله.</span><span lang="en">The sources are abc, so the currents are abc too: each one $120^\circ$ behind the one before.</span></p>
+      <div class="m">\[\begin{gathered}\Y{\mathbf{I}_b} = \mathbf{I}_a\angle{-120^\circ} \\ = 6.81\angle{-141.8^\circ}\ \text{A} \\ \Z{\mathbf{I}_c} = \mathbf{I}_a\angle{-240^\circ} \\ = 6.81\angle{-261.8^\circ} \\ = 6.81\angle 98.2^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{I}_a = 6.81\angle{-21.8^\circ}$</span> <span>$\mathbf{I}_b = 6.81\angle{-141.8^\circ}$</span> <span>$\mathbf{I}_c = 6.81\angle 98.2^\circ\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">$\mathbf{Z}_Y$ حثية (زاوية موجبة)، فالتيار متأخر عن الجهد بـ $21.8^\circ$ ✓ والمقادير الثلاثة متساوية ✓</span><span lang="en">$\mathbf{Z}_Y$ is inductive (positive angle), so the current lags the voltage by $21.8^\circ$ ✓ and the three sizes are equal ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex3" data-nav="مثال 3|Ex 3">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 3</span></span><span lang="en"><span class="ex-badge">Example 3</span></span><h2><span lang="ar">معطيك جهد الخط</span><span lang="en">Given the line voltage</span></h2></div>
+  <div class="tags"><span class="tag"><span lang="ar">مثال إضافي (مو من الملف)</span><span lang="en">Extra example (not in the file)</span></span><span class="tag">$V_L \to V_p$</span></div>
+  <p><span lang="ar">حمل نجمة متزن معاوقته $6 + j8\ \Omega$ لكل طور، موصول على مصدر نجمة متزن تتابعه abc وجهد خطه $208\ \text{V}$، و $\mathbf{V}_{ab}$ هو المرجع. أوجد $\mathbf{V}_{an}$ وتيارات الخط.</span><span lang="en">A balanced wye load of $6 + j8\ \Omega$ per phase is connected to a balanced abc wye source with a line voltage of $208\ \text{V}$, and $\mathbf{V}_{ab}$ is the reference. Find $\mathbf{V}_{an}$ and the line currents.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 g2 vp zy ia sh o2">جهد الخط، ثم $V_L/\sqrt{3}$، ثم طور $a$، ثم الإزاحة</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 g2 vp zy ia sh o2">line voltage, then $V_L/\sqrt{3}$, then phase $a$, then the shift</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">المعطى جهد <b>خط</b>، والقانون $\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$ يبغى جهد <b>طور</b>. فأول خطوة نرجع لجهد الطور.</span><span lang="en">The given value is a <b>line</b> voltage, while $\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y$ needs a <b>phase</b> voltage. So the first step is to get back to the phase voltage.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">جهد الطور</span><span lang="en">Phase voltage</span></h4>
+      <p class="why"><span lang="ar">$\mathbf{V}_{ab}$ متقدم على $\mathbf{V}_{an}$ بـ $30^\circ$. وهو عند $0^\circ$، فـ $\mathbf{V}_{an}$ عند $-30^\circ$.</span><span lang="en">$\mathbf{V}_{ab}$ leads $\mathbf{V}_{an}$ by $30^\circ$. It is at $0^\circ$, so $\mathbf{V}_{an}$ is at $-30^\circ$.</span></p>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} = \frac{208}{\sqrt{3}}\angle{-30^\circ} \\ = 120.1\angle{-30^\circ}\ \text{V}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">معاوقة الطور</span><span lang="en">Phase impedance</span></h4>
+      <div class="m">\[\mathbf{Z}_Y = 6 + j8 = 10\angle 53.13^\circ\ \Omega\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيار الطور $a$</span><span lang="en">Phase $a$ current</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \frac{120.1\angle{-30^\circ}}{10\angle 53.13^\circ} \\ = 12.01\angle{-83.13^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الباقي بالإزاحة</span><span lang="en">The rest by shifting</span></h4>
+      <div class="m">\[\begin{gathered}\Y{\mathbf{I}_b} = 12.01\angle{-203.13^\circ} \\ = 12.01\angle 156.87^\circ\ \text{A} \\ \Z{\mathbf{I}_c} = 12.01\angle 36.87^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{V}_{an} = 120.1\angle{-30^\circ}\ \text{V}$</span> <span>$\mathbf{I}_a = 12.01\angle{-83.13^\circ}\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">لو قسمنا 208 على 10 بالغلط كان طلع 20.8 A، أكبر بـ $\sqrt{3}$. التأكد السريع: $|\mathbf{I}_a| = V_p/|\mathbf{Z}_Y| = 120.1/10$ ✓</span><span lang="en">Dividing 208 by 10 by mistake would give 20.8 A, $\sqrt{3}$ too big. Quick check: $|\mathbf{I}_a| = V_p/|\mathbf{Z}_Y| = 120.1/10$ ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= التمارين ================= -->
+<section class="card" id="practice" data-num="✏️" data-nav="✏️ تمارين|✏️ Practice">
+  <h2><span lang="ar">دورك: تمارين</span><span lang="en">Your turn: practice</span></h2>
+  <p class="sub"><span lang="ar">اكتب الرقم بس. وقبل ما تحل، حدد مسارك في لوحة القوانين.</span><span lang="en">Type just the number. Before you solve, pick your path on the formula board.</span></p>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين أ</span><span lang="en">Exercise A</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">مصدر نجمة متزن جهد طوره $120\ \text{V}$. كم جهد الخط بالفولت؟</span><span lang="en">A balanced wye source has a phase voltage of $120\ \text{V}$. What is the line voltage in volts?</span></p>
+    <div class="check" data-answer="207.85"></div>
+    <details class="hint"><p><span lang="ar">$V_L = \sqrt{3}V_p$.</span><span lang="en">$V_L = \sqrt{3}V_p$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[V_L = \sqrt{3}(120)\]</div><div class="result">$V_L = 207.8\ \text{V}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ب</span><span lang="en">Exercise B</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">جهد الخط $400\ \text{V}$ في نظام نجمة متزن. كم جهد الطور بالفولت؟</span><span lang="en">The line voltage is $400\ \text{V}$ in a balanced wye system. What is the phase voltage in volts?</span></p>
+    <div class="check" data-answer="230.94"></div>
+    <details class="hint"><p><span lang="ar">جهد الطور هو الأصغر: اقسم.</span><span lang="en">The phase voltage is the smaller one: divide.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[V_p = \frac{400}{\sqrt{3}}\]</div><div class="result">$V_p = 230.9\ \text{V}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ج</span><span lang="en">Exercise C</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">تتابع abc و $\mathbf{V}_{an} = 220\angle 30^\circ\ \text{V}$. كم زاوية $\mathbf{V}_{cn}$ بالدرجات (بين $-180$ و $180$)؟</span><span lang="en">abc sequence and $\mathbf{V}_{an} = 220\angle 30^\circ\ \text{V}$. What is the angle of $\mathbf{V}_{cn}$ in degrees (between $-180$ and $180$)?</span></p>
+    <div class="check" data-answer="150"></div>
+    <details class="hint"><p><span lang="ar">في abc: $\mathbf{V}_{cn} = \mathbf{V}_{an}\angle{+120^\circ}$.</span><span lang="en">In abc: $\mathbf{V}_{cn} = \mathbf{V}_{an}\angle{+120^\circ}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[30^\circ + 120^\circ\]</div><div class="result">$\mathbf{V}_{cn} = 220\angle 150^\circ\ \text{V}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين د</span><span lang="en">Exercise D</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">نظام Y-Y متزن: $\mathbf{V}_{an} = 220\angle 0^\circ\ \text{V}$ و $\mathbf{Z}_Y = 8 + j6\ \Omega$. كم مقدار تيار الخط $|\mathbf{I}_a|$ بالأمبير؟</span><span lang="en">A balanced Y-Y system: $\mathbf{V}_{an} = 220\angle 0^\circ\ \text{V}$ and $\mathbf{Z}_Y = 8 + j6\ \Omega$. What is the line current size $|\mathbf{I}_a|$ in amperes?</span></p>
+    <div class="check" data-answer="22"></div>
+    <details class="hint"><p><span lang="ar">$|8 + j6| = 10$.</span><span lang="en">$|8 + j6| = 10$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\mathbf{I}_a = \frac{220\angle 0^\circ}{10\angle 36.87^\circ} \\ = 22\angle{-36.87^\circ}\ \text{A}\end{gathered}\]</div><div class="result">$|\mathbf{I}_a| = 22\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين هـ</span><span lang="en">Exercise E</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">كمّل تمرين د (تتابع abc). كم زاوية $\mathbf{I}_b$ بالدرجات؟</span><span lang="en">Continue Exercise D (abc sequence). What is the angle of $\mathbf{I}_b$ in degrees?</span></p>
+    <div class="check" data-answer="-156.87"></div>
+    <details class="hint"><p><span lang="ar">$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$.</span><span lang="en">$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[-36.87^\circ - 120^\circ\]</div><div class="result">$\mathbf{I}_b = 22\angle{-156.87^\circ}\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين و</span><span lang="en">Exercise F</span></b><span class="lvl"><span lang="ar">صعب</span><span lang="en">Hard</span></span></div>
+    <p><span lang="ar">نظام Y-Y متزن: $V_p = 240\ \text{V}$، معاوقة الخط $1 + j2\ \Omega$، والحمل $11 + j14\ \Omega$ لكل طور. كم مقدار الجهد على طور الحمل $|\mathbf{V}_{AN}|$ بالفولت؟</span><span lang="en">A balanced Y-Y system: $V_p = 240\ \text{V}$, line impedance $1 + j2\ \Omega$, and load $11 + j14\ \Omega$ per phase. What is the size of the voltage across a load phase, $|\mathbf{V}_{AN}|$, in volts?</span></p>
+    <div class="check" data-answer="213.65"></div>
+    <details class="hint"><p><span lang="ar">$\mathbf{Z}_Y = 12 + j16$ ومقدارها 20. اطلع $|\mathbf{I}_a|$، واضربه في $|\mathbf{Z}_L|$.</span><span lang="en">$\mathbf{Z}_Y = 12 + j16$ with size 20. Find $|\mathbf{I}_a|$, then multiply by $|\mathbf{Z}_L|$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}|\mathbf{I}_a| = \frac{240}{20} = 12\ \text{A} \\ |\mathbf{Z}_L| = \sqrt{11^2 + 14^2} \\ = 17.80\ \Omega \\ |\mathbf{V}_{AN}| = 12 \times 17.80\end{gathered}\]</div><div class="result">$|\mathbf{V}_{AN}| = 213.6\ \text{V}$</div><p class="sanity"><span lang="ar">أقل من 240 لأن جزء من الجهد راح على الخط ✓</span><span lang="en">Less than 240 because part of the voltage dropped on the line ✓</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2><span lang="ar">الأخطاء اللي تضيّع الدرجات</span><span lang="en">Mistakes that cost you marks</span></h2>
+  <div class="mk"><div class="mk-title"><span lang="ar">تقلب العلاقة بين الخط والطور</span><span lang="en">Flipping the line/phase relation</span></div>
+    <div class="pair"><div class="no">$V_L = \dfrac{V_p}{\sqrt{3}}$</div><div class="yes"><span lang="ar">$V_L = \sqrt{3}V_p$: جهد الخط هو الأكبر</span><span lang="en">$V_L = \sqrt{3}V_p$: the line voltage is the bigger one</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى زاوية الـ $30^\circ$</span><span lang="en">Forgetting the $30^\circ$ angle</span></div>
+    <div class="pair"><div class="no">$\mathbf{V}_{ab} = 173.2\angle 10^\circ$</div><div class="yes">$\mathbf{V}_{ab} = 173.2\angle 40^\circ\ \text{V}$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تقسم جهد الخط على $\mathbf{Z}_Y$</span><span lang="en">Dividing the line voltage by $\mathbf{Z}_Y$</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_a = \dfrac{\mathbf{V}_{ab}}{\mathbf{Z}_Y}$</div><div class="yes"><span lang="ar">$\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_Y}$: جهد الطور بس</span><span lang="en">$\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_Y}$: the phase voltage only</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى معاوقة الخط</span><span lang="en">Forgetting the line impedance</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_a = \dfrac{110\angle 0^\circ}{10 + j8}$</div><div class="yes">$\mathbf{I}_a = \dfrac{110\angle 0^\circ}{(5 - j2) + (10 + j8)}$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تعكس الإزاحة في abc</span><span lang="en">Reversing the shift in abc</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_b = \mathbf{I}_a\angle{+120^\circ}$</div><div class="yes"><span lang="ar">abc: $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ (متأخر)</span><span lang="en">abc: $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ (lagging)</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تطرح المقادير</span><span lang="en">Subtracting the sizes</span></div>
+    <div class="pair"><div class="no"><span lang="ar">$V_{ab} = V_{an} - V_{bn} = 0$ لأنهم نفس المقدار</span><span lang="en">$V_{ab} = V_{an} - V_{bn} = 0$ because they have the same size</span></div><div class="yes"><span lang="ar">اطرح الفيزورات (مستطيلة): $\sqrt{3}V_p\angle 30^\circ$</span><span lang="en">Subtract the phasors (rectangular): $\sqrt{3}V_p\angle 30^\circ$</span></div></div></div>
+</section>
+
+<!-- ================= الاختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h2>
+  <div class="quiz">
+    <div class="q" data-answer="3"><p><span lang="ar">الجهود الثلاثة المتزنة بين كل وحدة والثانية:</span><span lang="en">Balanced three-phase voltages are separated by:</span></p>
+      <button>$90^\circ$</button><button>$60^\circ$</button><button>$120^\circ$</button><button>$180^\circ$</button>
+      <p class="q-why"><span lang="ar">$360^\circ$ مقسومة على ثلاثة أطوار.</span><span lang="en">$360^\circ$ divided among three phases.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">مجموع جهود الطور الثلاثة في نظام متزن:</span><span lang="en">The sum of the three phase voltages in a balanced system:</span></p>
+      <button><span lang="ar">صفر</span><span lang="en">Zero</span></button><button>$3V_p$</button><button>$\sqrt{3}V_p$</button><button>$V_p$</button>
+      <p class="q-why"><span lang="ar">نفس المقدار و $120^\circ$ بينها، فتلغي بعض (المعادلة 12.5).</span><span lang="en">Same size and $120^\circ$ apart, so they cancel (equation 12.5).</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">في تتابع abc، $\mathbf{V}_{bn}$:</span><span lang="en">In the abc sequence, $\mathbf{V}_{bn}$:</span></p>
+      <button><span lang="ar">متقدم على $\mathbf{V}_{an}$ بـ $120^\circ$</span><span lang="en">Leads $\mathbf{V}_{an}$ by $120^\circ$</span></button><button><span lang="ar">متأخر عن $\mathbf{V}_{an}$ بـ $120^\circ$</span><span lang="en">Lags $\mathbf{V}_{an}$ by $120^\circ$</span></button><button><span lang="ar">نفس طور $\mathbf{V}_{an}$</span><span lang="en">In phase with $\mathbf{V}_{an}$</span></button><button><span lang="ar">متأخر $30^\circ$</span><span lang="en">Lags by $30^\circ$</span></button>
+      <p class="q-why"><span lang="ar">abc: $a$ يوصل قمته أول، بعده $b$ بعد $120^\circ$.</span><span lang="en">abc: $a$ peaks first, then $b$ $120^\circ$ later.</span></p></div>
+    <div class="q" data-answer="4"><p><span lang="ar">في نظام نجمة متزن تتابعه abc، جهد الخط $\mathbf{V}_{ab}$:</span><span lang="en">In a balanced abc wye system, the line voltage $\mathbf{V}_{ab}$:</span></p>
+      <button><span lang="ar">يساوي $\mathbf{V}_{an}$</span><span lang="en">Equals $\mathbf{V}_{an}$</span></button><button><span lang="ar">$\sqrt{3}$ مرة ومتأخر $30^\circ$</span><span lang="en">$\sqrt{3}$ times and lags by $30^\circ$</span></button><button><span lang="ar">ضعف $\mathbf{V}_{an}$</span><span lang="en">Twice $\mathbf{V}_{an}$</span></button><button><span lang="ar">$\sqrt{3}$ مرة ومتقدم $30^\circ$</span><span lang="en">$\sqrt{3}$ times and leads by $30^\circ$</span></button>
+      <p class="q-why">$\mathbf{V}_{ab} = \sqrt{3}\mathbf{V}_{an}\angle{+30^\circ}$.</p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">في نظام Y-Y <b>متزن</b> رباعي الأسلاك، تيار المحايد:</span><span lang="en">In a <b>balanced</b> four-wire Y-Y system, the neutral current:</span></p>
+      <button><span lang="ar">صفر</span><span lang="en">Zero</span></button><button>$\mathbf{I}_a$</button><button>$3\mathbf{I}_a$</button><button>$\sqrt{3}\mathbf{I}_a$</button>
+      <p class="q-why"><span lang="ar">$\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c) = 0$ لأن التيارات متزنة.</span><span lang="en">$\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c) = 0$ because the currents are balanced.</span></p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">حمل دلتا متزن $\mathbf{Z}_\Delta = 30\angle 20^\circ\ \Omega$. النجمة المكافئة:</span><span lang="en">A balanced delta load $\mathbf{Z}_\Delta = 30\angle 20^\circ\ \Omega$. Its equivalent wye:</span></p>
+      <button>$90\angle 20^\circ$</button><button>$10\angle 60^\circ$</button><button>$10\angle 20^\circ$</button><button>$30\angle{-20^\circ}$</button>
+      <p class="q-why"><span lang="ar">$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$، والزاوية ما تتغير.</span><span lang="en">$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$, and the angle doesn't change.</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">ليش نقدر نحل طور واحد بس في النظام المتزن؟</span><span lang="en">Why can we solve just one phase in a balanced system?</span></p>
+      <button><span lang="ar">لأن المحايد دايمًا موجود</span><span lang="en">Because the neutral is always there</span></button><button><span lang="ar">لأن $\mathbf{V}_{nN} = 0$ والأطوار نسخ من بعض مزاحة $120^\circ$</span><span lang="en">Because $\mathbf{V}_{nN} = 0$ and the phases are copies of each other shifted by $120^\circ$</span></button><button><span lang="ar">لأن التيارات كلها نفس الزاوية</span><span lang="en">Because all the currents have the same angle</span></button><button><span lang="ar">لأن المعاوقة صفر</span><span lang="en">Because the impedance is zero</span></button>
+      <p class="q-why"><span lang="ar">كل طور يشوف نفس الدائرة بالضبط، بس جهده متأخر $120^\circ$، فنحل وحدة وننسخ.</span><span lang="en">Each phase sees exactly the same circuit, just with its voltage $120^\circ$ later, so we solve one and copy.</span></p></div>
+  </div>
+</section>
+
+</main>
+<a class="fb-fab" href="#board"><span lang="ar">🌳 القوانين</span><span lang="en">🌳 Formulas</span></a>
+<script>
+/* مختبر التتابع وجهد الخط */
+(function () {
+  const $ = id => document.getElementById(id);
+  const CX = 180, CY = 165, R = 82, NS = 'http://www.w3.org/2000/svg';
+  let seq = 'abc', rot = 0, run = false, last = 0, passes = [], prevAng = null;
+  const col = { a: 'pa', b: 'pb', c: 'pc' };
+  const fmt = (m, d) => { d = ((d + 540) % 360) - 180; return m.toFixed(1) + '∠' + d.toFixed(0) + '°'; };
+  function arr(g, ang, len, cls, lab) {
+    const t = ang * Math.PI / 180, x = CX + len * Math.cos(t), y = CY - len * Math.sin(t);
+    const a = Math.atan2(y - CY, x - CX), h = 11;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', 'sk ' + cls);
+    p.setAttribute('d', `M${CX} ${CY}L${x.toFixed(1)} ${y.toFixed(1)}M${(x - h * Math.cos(a - .4)).toFixed(1)} ${(y - h * Math.sin(a - .4)).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x - h * Math.cos(a + .4)).toFixed(1)} ${(y - h * Math.sin(a + .4)).toFixed(1)}`);
+    g.appendChild(p);
+    const tx = document.createElementNS(NS, 'text');
+    tx.setAttribute('class', 'lbl ' + cls.replace(/^p/, 't').replace(/^a$/, 'at'));
+    tx.setAttribute('x', (CX + (len + 18) * Math.cos(t)).toFixed(1)); tx.setAttribute('y', (CY - (len + 18) * Math.sin(t) + 5).toFixed(1));
+    tx.setAttribute('text-anchor', 'middle'); tx.textContent = lab; g.appendChild(tx);
+  }
+  function draw() {
+    const V = +$('sqV').value; $('sqVv').textContent = V;
+    const ang = { a: rot, b: rot + (seq === 'abc' ? -120 : 120), c: rot + (seq === 'abc' ? 120 : -120) };
+    const ab = rot + (seq === 'abc' ? 30 : -30);
+    const g = $('sqG'); g.innerHTML = '';
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', CX + R); dot.setAttribute('cy', CY); dot.setAttribute('r', 5); dot.setAttribute('fill', '#e0453a'); g.appendChild(dot);
+    // -Vbn dashed + construction
+    const tb = (ang.b + 180) * Math.PI / 180, ta = ang.a * Math.PI / 180;
+    const ax = CX + R * Math.cos(ta), ay = CY - R * Math.sin(ta);
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'sk pb dash');
+    p.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}l${(R * Math.cos(tb)).toFixed(1)} ${(-R * Math.sin(tb)).toFixed(1)}`); g.appendChild(p);
+    ['a', 'b', 'c'].forEach(k => arr(g, ang[k], R, col[k], 'V' + k + 'n'));
+    arr(g, ab, R * Math.sqrt(3), 'a', 'Vab');
+    $('sqA').textContent = fmt(V, ang.a); $('sqB').textContent = fmt(V, ang.b); $('sqC').textContent = fmt(V, ang.c);
+    $('sqAB').textContent = fmt(V * Math.sqrt(3), ab); $('sqR').textContent = '√3 = 1.732'; $('sqS').textContent = '0';
+    const ord = passes.slice(-3).join(' → ');
+    $('sqSay').innerHTML = passes.length >= 3
+      ? Lec.L('المرور على النقطة: ' + ord + ' ، يعني التتابع ' + seq + '.', 'Passing the dot: ' + ord + ', so the sequence is ' + seq + '.')
+      : Lec.L('التتابع ' + seq + ': ' + (seq === 'abc' ? 'Vbn متأخر 120° عن Van، و Vab متقدم 30°.' : 'Vcn متأخر 120° عن Van، و Vab متأخر 30°.'),
+              'Sequence ' + seq + ': ' + (seq === 'abc' ? 'Vbn lags Van by 120°, and Vab leads by 30°.' : 'Vcn lags Van by 120°, and Vab lags by 30°.'));
+  }
+  function tick(t) {
+    if (!run) return;
+    const dt = last ? Math.min(t - last, 50) : 16; last = t;
+    const before = rot; rot += dt * 0.06;
+    ['a', 'b', 'c'].forEach(k => {
+      const off = k === 'a' ? 0 : (k === 'b' ? (seq === 'abc' ? -120 : 120) : (seq === 'abc' ? 120 : -120));
+      const n0 = Math.floor((before + off) / 360), n1 = Math.floor((rot + off) / 360);
+      if (n1 > n0) passes.push(k);
+    });
+    draw(); requestAnimationFrame(tick);
+  }
+  $('sqSeq').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    $('sqSeq').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    seq = b.dataset.s; passes = []; draw();
+  }));
+  $('sqV').addEventListener('input', draw);
+  $('sqRun').addEventListener('click', () => {
+    run = !run; last = 0;
+    $('sqRun').innerHTML = run ? Lec.L('⏸ وقّف', '⏸ Pause') : Lec.L('▶ شغّل الدوران', '▶ Start rotating');
+    if (run) { passes = []; requestAnimationFrame(tick); }
+  });
+  draw();
+})();
+</script>
+<script src="board.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
