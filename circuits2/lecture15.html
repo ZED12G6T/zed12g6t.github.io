@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="&lt;span lang=&quot;ar&quot;&gt;تحليل دوائر كهربائية 2&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;Circuit Analysis 2&lt;/span&gt;" data-title-en="Lecture 15 - Unbalanced Three-Phase Systems">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة 15 - الأنظمة ثلاثية الطور غير المتزنة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  /* رسومات ثلاثي الطور: خاص بهذي الصفحة. الطور a أزرق، b أخضر، c برتقالي */
+  .grid-2 > .tile { min-width: 0; }
+  .fig .wire { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .lbox { fill: color-mix(in srgb, var(--cy) 14%, transparent); stroke: var(--ink-2); stroke-width: 1.8; }
+  .fig .nd, .fig .dot { fill: var(--ink-2); }
+  .fig tspan.sb { font-size: 9px; }
+  .fig .pa { --c: var(--cx); } .fig .pb { --c: var(--cy); } .fig .pc { --c: var(--cz); }
+  .fig text.ta { fill: var(--cx); } .fig text.tb { fill: var(--cy); } .fig text.tc { fill: var(--cz); }
+  .fig text.at { fill: var(--accent); } .fig text.yt { fill: var(--ink-2); }
+  .ub-lab .lab-note { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+  .ub-lab .fig svg { max-width: 340px; }
+  .ub-lab .fig text { font-size: 14px; }
+  .ub-lab .fig .nN { fill: var(--accent); }
+  .ub-lab .ub-say { margin: 10px 0 0; text-align: center; font-weight: 500; color: var(--ink-2); }
+  .ub-lab .lab-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .ub-lab .ml-read { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .ub-lab .ml-read { grid-template-columns: 1fr 1fr; } .field input[type=range] { width: 130px; } }
+</style>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">المحاضرة 15 · تحليل دوائر كهربائية 2 · <span class="ltr">Ch 12.8</span></span><span lang="en">Lecture 15 · Circuit Analysis 2 · <span class="ltr">Ch 12.8</span></span></p>
+  <h1><span><span lang="ar">الأنظمة ثلاثية الطور غير المتزنة</span><span lang="en">Unbalanced three-phase systems</span></span> <span class="h1-math ltr">$\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)$</span></h1>
+  <p class="lead"><span lang="ar">كل اللي فات كان متزن: نحل طور واحد ونضرب في 3. بس في الواقع البيت الأول يشغّل مكيف والثاني لمبة، فالأحمال ما تتساوى. اليوم نتعلم كيف نحل لما <b>يخرب التوازن</b>: بقانون أوم لكل طور لو فيه محايد، وبالحلقات لو ما فيه.</span><span lang="en">Everything so far was balanced: solve one phase and multiply by 3. But in real life one house runs an AC and another a lamp, so the loads aren't equal. Today we learn how to solve when <b>the balance breaks</b>: Ohm's law per phase if there is a neutral, and mesh analysis if there isn't.</span></p>
+  <div class="xyz-bar">
+    <span class="x"><span lang="ar">الطور $a$</span><span lang="en">Phase $a$</span></span><span class="y"><span lang="ar">الطور $b$</span><span lang="en">Phase $b$</span></span><span class="z"><span lang="ar">الطور $c$</span><span lang="en">Phase $c$</span></span>
+    <small><span lang="ar">← والنحاسي للمحايد</span><span lang="en">← and copper for the neutral</span></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الزبدة في 30 ثانية</span><span lang="en">⚡ The gist in 30 seconds</span></div>
+    <ol>
+      <li><span lang="ar">غير متزن = المصادر مو متساوية، أو المعاوقات $\mathbf{Z}_A, \mathbf{Z}_B, \mathbf{Z}_C$ مو متساوية. نفترض المصادر متزنة والحمل هو اللي مختلف.</span><span lang="en">Unbalanced = unequal sources, or unequal impedances $\mathbf{Z}_A, \mathbf{Z}_B, \mathbf{Z}_C$. We assume balanced sources and an unequal load.</span></li>
+      <li><span lang="ar">فيه محايد (4 أسلاك): $\mathbf{I}_a = \mathbf{V}_{AN}/\mathbf{Z}_A$ لكل طور لحاله، و $\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)$ ما يصير صفر.</span><span lang="en">With a neutral (4 wires): $\mathbf{I}_a = \mathbf{V}_{AN}/\mathbf{Z}_A$ for each phase on its own, and $\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)$ is not zero.</span></li>
+      <li><span lang="ar">ما فيه محايد (3 أسلاك): حلقتين + كرامر، و $\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0$. والقدرة = مجموع الأطوار الثلاثة، مو $3 \times$ طور.</span><span lang="en">No neutral (3 wires): two meshes + Cramer, and $\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0$. And the power = the sum of the three phases, not $3 \times$ one phase.</span></li>
+    </ol>
+  </div>
+  <p><a class="btn" href="#board"><span lang="ar">🌳 روح للوحة القوانين</span><span lang="en">🌳 Go to the formula board</span></a></p>
+</section>
+
+<!-- ================= 01 ليش ================= -->
+<section class="card" id="why" data-num="01" data-nav="ليش؟|Why">
+  <h2><span lang="ar">ليش نحتاج هذا الدرس؟</span><span lang="en">Why do we need this lesson?</span></h2>
+  <p class="sub"><span lang="ar">لأن الحي كله على نفس الثلاث أسلاك، وكل بيت يسحب غير</span><span lang="en">Because the whole neighborhood is on the same three wires, and each house draws differently</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">المسألة</span><span lang="en">The problem</span></div><div class="t-desc"><span lang="ar">شركة الكهرباء توزع البيوت على الأطوار $a$ و $b$ و $c$. لو الطور $a$ عليه أحمال أكثر، وش يصير في سلك المحايد؟ ووش يصير لو انقطع المحايد؟</span><span lang="en">The power company spreads the houses over phases $a$, $b$ and $c$. If phase $a$ carries more load, what happens in the neutral wire? And what happens if the neutral breaks?</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">الفكرة</span><span lang="en">The idea</span></div><div class="t-desc"><span lang="ar">ما فيه قانون جديد كبير. نرجع للأدوات الأساسية: قانون أوم و KCL وتحليل الحلقات (المحاضرة 6)، ونطبقها على كل طور.</span><span lang="en">No big new formula. We go back to the basic tools: Ohm's law, KCL and mesh analysis (lecture 6), and apply them to each phase.</span></div></div>
+  </div>
+  <div class="callout"><span lang="ar"><strong>💡 اللي تحتاجه من قبل:</strong> الحلقات وكرامر (المحاضرة 6)، القدرة المركبة (المحاضرة 10)، ونظام نجمة-نجمة وتيار المحايد (المحاضرة 12).</span><span lang="en"><strong>💡 What you need from before:</strong> meshes and Cramer (lecture 6), complex power (lecture 10), and the wye-wye system with its neutral current (lecture 12).</span></div>
+  <h3><span lang="ar">رموز الدرس اللي جاية من قبل</span><span lang="en">Symbols in this lesson from before</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{I}_n$</div><div class="sym-c"><div class="sym-n"><b>تيار المحايد</b><i>Neutral current</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 12</span><span lang="en">From lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التيار اللي يرجع في سلك المحايد. في النظام المتزن صفر.</span><span lang="en">The current returning in the neutral wire. In a balanced system it is zero.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\mathbf{S}$</div><div class="sym-c"><div class="sym-n"><b>القدرة المركبة</b><i>Complex power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{S} = \mathbf{V}\mathbf{I}^* = I^2\mathbf{Z}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت أمبير (VA)</span><span lang="en">volt-ampere (VA)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 10</span><span lang="en">From lecture 10</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">عدد مركب فيه $P$ (الحقيقي) و $Q$ (التخيلي).</span><span lang="en">A complex number holding $P$ (real part) and $Q$ (imaginary part).</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\Delta$<br>$\Delta_1, \Delta_2$</div><div class="sym-c"><div class="sym-n"><b>محددات كرامر</b><i>Cramer determinants</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{I}_1 = \dfrac{\Delta_1}{\Delta} \quad \mathbf{I}_2 = \dfrac{\Delta_2}{\Delta}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">بدون وحدة ثابتة</span><span lang="en">no fixed unit</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 6</span><span lang="en">From lecture 6</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">نحل فيها معادلتين الحلقات. $\Delta_1$ نبدّل فيها العمود الأول بالطرف اليمين.</span><span lang="en">We use them to solve the two mesh equations. In $\Delta_1$ the first column is replaced by the right-hand side.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\mathbf{I}_1, \mathbf{I}_2$</div><div class="sym-c"><div class="sym-n"><b>تيارات الحلقات</b><i>Mesh currents</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\sum \mathbf{V} = 0$ <span lang="ar">حول كل حلقة</span><span lang="en">around each mesh</span></span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 6</span><span lang="en">From lecture 6</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">تيار وهمي يلف في كل حلقة. تيار الفرع المشترك = الفرق بينهم.</span><span lang="en">An imaginary current circling each mesh. The shared branch current = their difference.</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 وش يعني غير متزن ================= -->
+<section class="card" id="what" data-num="02" data-nav="غير متزن؟|Unbalanced?">
+  <h2><span lang="ar">وش يعني غير متزن؟</span><span lang="en">What does unbalanced mean?</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.8</span><span lang="en">Section 12.8</span></p>
+  <p><span lang="ar">النظام يصير غير متزن لسبب من اثنين:</span><span lang="en">A system becomes unbalanced for one of two reasons:</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">1. المصادر</span><span lang="en">1. The sources</span></div><div class="t-desc"><span lang="ar">جهود المصادر مو متساوية في المقدار، أو الفرق بينها مو <span class="ltr">120°</span> بالضبط.</span><span lang="en">The source voltages differ in size, or they are not exactly <span class="ltr">120°</span> apart.</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">2. الحمل</span><span lang="en">2. The load</span></div><div class="t-desc"><span lang="ar">معاوقات الأطوار مو متساوية. هذا اللي بندرسه: <b>المصادر متزنة والحمل لا</b>.</span><span lang="en">The phase impedances are not equal. This is what we study: <b>balanced sources, unbalanced load</b>.</span></div></div>
+  </div>
+<div class="sym"><div class="sym-s">$\mathbf{Z}_A, \mathbf{Z}_B, \mathbf{Z}_C$</div><div class="sym-c"><div class="sym-n"><b>الحمل غير المتزن</b><i>Unbalanced load</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{Z}_A \neq \mathbf{Z}_B \neq \mathbf{Z}_C$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 15</span><span lang="en">New in lecture 15</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">معاوقة كل طور تختلف. فكل طور له تيار بمقدار وزاوية خاصة فيه، وما نقدر نحل طور واحد ونضرب في 3.</span><span lang="en">Each phase has a different impedance. So each phase has its own current size and angle, and we can’t solve one phase and multiply by 3.</span></p></div></div>
+  <div class="callout warn"><span lang="ar"><strong>⚠️ أهم نقطة:</strong> مع حمل غير متزن ما فيه "دائرة طور واحد مكافئة". التيارات الثلاثة مقاديرها مختلفة، والزوايا مو بينها <span class="ltr">120°</span>. فلازم تحسب كل طور.</span><span lang="en"><strong>⚠️ The key point:</strong> with an unbalanced load there is no "single-phase equivalent circuit". The three currents have different sizes, and their angles are not <span class="ltr">120°</span> apart. So you must compute every phase.</span></div>
+  <div class="callout"><span lang="ar">ℹ️ فيه طريقة خاصة اسمها المركبات المتماثلة <span class="ltr">(symmetrical components)</span>، بس هي خارج المقرر.</span><span lang="en">ℹ️ There is a special method called symmetrical components, but it is beyond this course.</span></div>
+</section>
+
+<!-- ================= 03 أربعة أسلاك ================= -->
+<section class="card" id="four" data-num="03" data-nav="مع محايد|With neutral">
+  <h2><span lang="ar">مع سلك محايد: كل طور لحاله</span><span lang="en">With a neutral wire: each phase on its own</span></h2>
+  <p class="sub"><span lang="ar">المعادلتين 12.59 و 12.60، الشكل 12.23</span><span lang="en">Equations 12.59 and 12.60, Figure 12.23</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 385 232" role="img" aria-label="مصدر نجمة متزن يغذي حمل نجمة غير متزن بمعاوقات ZA و ZB و ZC، ومعه سلك محايد يرجع فيه In" style="max-width:440px"><path class="wire" d="M30 50V170"/><path class="wire" d="M30 50H64M92 50H300M336 50H355"/><circle class="wire" cx="78" cy="50" r="14"/><text class="lbl" x="84" y="54" text-anchor="middle">+</text><text class="lbl" x="72" y="54" text-anchor="middle">−</text><text class="lbl ta" x="78" y="30" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><text class="lbl" x="114" y="43">a</text><text class="lbl" x="278" y="43">A</text><rect class="lbox" x="300" y="42" width="36" height="16" rx="3"/><text class="lbl yt" x="318" y="36" text-anchor="middle">Z<tspan class="sb" dy="3">A</tspan></text><path class="sk e2"  d="M214 50L240 50M233.6 52.7L240 50L233.6 47.3"/><text class="lbl" x="227" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><path class="wire" d="M30 110H64M92 110H300M336 110H355"/><circle class="wire" cx="78" cy="110" r="14"/><text class="lbl" x="84" y="114" text-anchor="middle">+</text><text class="lbl" x="72" y="114" text-anchor="middle">−</text><text class="lbl tb" x="78" y="90" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><text class="lbl" x="114" y="103">b</text><text class="lbl" x="278" y="103">B</text><rect class="lbox" x="300" y="102" width="36" height="16" rx="3"/><text class="lbl yt" x="318" y="96" text-anchor="middle">Z<tspan class="sb" dy="3">B</tspan></text><path class="sk e2"  d="M214 110L240 110M233.6 112.7L240 110L233.6 107.3"/><text class="lbl" x="227" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><path class="wire" d="M30 170H64M92 170H300M336 170H355"/><circle class="wire" cx="78" cy="170" r="14"/><text class="lbl" x="84" y="174" text-anchor="middle">+</text><text class="lbl" x="72" y="174" text-anchor="middle">−</text><text class="lbl tc" x="78" y="150" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><text class="lbl" x="114" y="163">c</text><text class="lbl" x="278" y="163">C</text><rect class="lbox" x="300" y="162" width="36" height="16" rx="3"/><text class="lbl yt" x="318" y="156" text-anchor="middle">Z<tspan class="sb" dy="3">C</tspan></text><path class="sk e2"  d="M214 170L240 170M233.6 172.7L240 170L233.6 167.3"/><text class="lbl" x="227" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><path class="wire" d="M355 50V170"/><circle class="nd" cx="355" cy="110" r="3.2"/><text class="lbl" x="364" y="114">N</text><text class="lbl" x="20" y="114" text-anchor="middle">n</text><circle class="nd" cx="30" cy="110" r="3.2"/><path class="wire" d="M355 170V205H30V170"/><path class="sk a"  d="M214 205L188 205M195.4 201.9L188 205L195.4 208.1"/><text class="lbl at" x="200" y="224" text-anchor="middle">I<tspan class="sb" dy="3">n</tspan></text></svg>
+    <figcaption><span lang="ar">الشكل 12.23: حمل نجمة غير متزن، ومعه سلك محايد بين $N$ و $n$.</span><span lang="en">Figure 12.23: an unbalanced wye load, with a neutral wire between $N$ and $n$.</span></figcaption>
+  </figure>
+  <p><span lang="ar">السلك المحايد يربط $N$ بـ $n$، فجهدهم واحد. يعني كل حمل عليه جهد طوره بالضبط: $\mathbf{V}_{AN} = \mathbf{V}_{an}$. فنطبق قانون أوم على كل طور:</span><span lang="en">The neutral wire ties $N$ to $n$, so they are at the same voltage. So each load gets exactly its phase voltage: $\mathbf{V}_{AN} = \mathbf{V}_{an}$. So we apply Ohm's law to each phase:</span></p>
+<div class="sym"><div class="sym-s">$\mathbf{I}_a, \mathbf{I}_b, \mathbf{I}_c$</div><div class="sym-c"><div class="sym-n"><b>تيارات الخط (أربعة أسلاك)</b><i>Line currents (four-wire)</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{I}_a = \dfrac{\mathbf{V}_{AN}}{\mathbf{Z}_A},\ \mathbf{I}_b = \dfrac{\mathbf{V}_{BN}}{\mathbf{Z}_B},\ \mathbf{I}_c = \dfrac{\mathbf{V}_{CN}}{\mathbf{Z}_C}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 15</span><span lang="en">New in lecture 15</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">مع سلك محايد، كل حمل عليه جهد طوره بالضبط، فنطبق قانون أوم على كل طور لحاله (المعادلة 12.59).</span><span lang="en">With a neutral wire, each load gets exactly its phase voltage, so we apply Ohm’s law to each phase on its own (equation 12.59).</span></p></div></div>
+  <p><span lang="ar">التيارات الثلاثة ما تلغي بعض الحين. KCL عند العقدة $N$: اللي داخل من الخطوط لازم يطلع من المحايد:</span><span lang="en">Now the three currents don't cancel. KCL at node $N$: what comes in on the lines must leave through the neutral:</span></p>
+  <div class="m">\[\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)\]</div>
+  <details class="think"><summary><span lang="ar">🤔 فكّر قبل تكمل: ليش في المتزن كان صفر؟</span><span lang="en">🤔 Think before you go on: why was it zero when balanced?</span></summary>
+    <p><span lang="ar">في المتزن الثلاثة نفس المقدار وبينهم <span class="ltr">120°</span>، فمثل ثلاث قوى متساوية في مثلث: مجموعها صفر (المحاضرة 12). لو كبّرت واحد بس، المجموع يطلع، وهذا الزايد هو $\mathbf{I}_n$. جرّبها في المختبر تحت.</span><span lang="en">In the balanced case the three have the same size and are <span class="ltr">120°</span> apart, like three equal forces in a triangle: their sum is zero (lecture 12). If you make just one bigger, a sum appears, and that extra is $\mathbf{I}_n$. Try it in the lab below.</span></p>
+  </details>
+  <div class="callout key"><span lang="ar"><strong>🔑 الخلاصة:</strong> مع المحايد، كل طور دائرة مستقلة. والمحايد يشيل "الفرق" بين الأطوار. عشان كذا الشركات تحاول توزع البيوت بالتساوي، عشان تيار المحايد يقل.</span><span lang="en"><strong>🔑 Summary:</strong> with a neutral, each phase is an independent circuit. The neutral carries the "difference" between the phases. That's why utilities try to spread houses evenly, so the neutral current stays small.</span></div>
+</section>
+
+<!-- ================= 04 ثلاثة أسلاك ================= -->
+<section class="card" id="three" data-num="04" data-nav="بدون محايد|No neutral">
+  <h2><span lang="ar">بدون محايد: تحليل الحلقات</span><span lang="en">Without a neutral: mesh analysis</span></h2>
+  <p class="sub"><span lang="ar">النظام ثلاثي الأسلاك، الشكل 12.25</span><span lang="en">The three-wire system, Figure 12.25</span></p>
+  <p><span lang="ar">لو شلنا المحايد، $N$ ما عاد مربوط بـ $n$. فجهد الحمل ما عاد يساوي جهد المصدر، وقانون أوم لكل طور ما يمشي. بس KCL عند $N$ صار أبسط: ما فيه طريق رابع للتيار.</span><span lang="en">If we remove the neutral, $N$ is no longer tied to $n$. So the load voltage no longer equals the source voltage, and Ohm's law per phase doesn't work. But KCL at $N$ gets simpler: there's no fourth path for the current.</span></p>
+  <div class="m">\[\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0\]</div>
+  <p><span lang="ar">نحل بالحلقات. فيه حلقتين: الأولى تمر بالمصدرين $a$ و $b$ والحملين $\mathbf{Z}_A$ و $\mathbf{Z}_B$، والثانية بالمصدرين $b$ و $c$ والحملين $\mathbf{Z}_B$ و $\mathbf{Z}_C$:</span><span lang="en">We solve with meshes. There are two: the first passes through sources $a$ and $b$ and loads $\mathbf{Z}_A$ and $\mathbf{Z}_B$; the second through sources $b$ and $c$ and loads $\mathbf{Z}_B$ and $\mathbf{Z}_C$:</span></p>
+  <div class="m">\[\begin{gathered}(\mathbf{Z}_A + \mathbf{Z}_B)\mathbf{I}_1 - \mathbf{Z}_B\mathbf{I}_2 \\ = \mathbf{V}_{an} - \mathbf{V}_{bn} \\ -\mathbf{Z}_B\mathbf{I}_1 + (\mathbf{Z}_B + \mathbf{Z}_C)\mathbf{I}_2 \\ = \mathbf{V}_{bn} - \mathbf{V}_{cn}\end{gathered}\]</div>
+  <p><span lang="ar">الطرف اليمين جهود خط: $\mathbf{V}_{ab}$ و $\mathbf{V}_{bc}$. وبعد ما تطلع $\mathbf{I}_1$ و $\mathbf{I}_2$ بكرامر، تيارات الخط:</span><span lang="en">The right-hand sides are line voltages: $\mathbf{V}_{ab}$ and $\mathbf{V}_{bc}$. After you get $\mathbf{I}_1$ and $\mathbf{I}_2$ with Cramer, the line currents are:</span></p>
+  <div class="m">\[\begin{gathered}\mathbf{I}_a = \mathbf{I}_1 \quad \mathbf{I}_c = -\mathbf{I}_2 \\ \mathbf{I}_b = \mathbf{I}_2 - \mathbf{I}_1\end{gathered}\]</div>
+  <p><span lang="ar">جمعهم صفر تلقائيًا، وهذا تأكيد ممتاز لحلك. ونفس الشي ينفع لأي نظام ثلاثي الأسلاك غير متزن: <span class="ltr">Δ-Y</span> أو <span class="ltr">Y-Δ</span> أو <span class="ltr">Δ-Δ</span>.</span><span lang="en">Their sum is automatically zero, which is a great check on your work. The same works for any unbalanced three-wire system: <span class="ltr">Δ-Y</span>, <span class="ltr">Y-Δ</span> or <span class="ltr">Δ-Δ</span>.</span></p>
+  <h3><span lang="ar">وش يصير لجهد الحمل؟</span><span lang="en">What happens to the load voltage?</span></h3>
+  <p><span lang="ar">بدون محايد، نقطة النجمة $N$ "تنزاح" عن $n$. هذي الإزاحة لها اسم:</span><span lang="en">Without a neutral, the star point $N$ "shifts" away from $n$. That shift has a name:</span></p>
+<div class="sym"><div class="sym-s">$\mathbf{V}_{Nn}$</div><div class="sym-c"><div class="sym-n"><b>جهد إزاحة المحايد</b><i>Neutral shift voltage</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{V}_{Nn} = \mathbf{V}_{an} - \mathbf{I}_a\mathbf{Z}_A$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)</span><span lang="en">volt (V)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 15</span><span lang="en">New in lecture 15</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">الجهد بين نقطة نجمة الحمل $N$ ونقطة نجمة المصدر $n$. يصير مو صفر لما ما فيه محايد والحمل غير متزن، فتتغير جهود الأحمال.</span><span lang="en">The voltage between the load star point $N$ and the source star point $n$. It becomes non-zero when there is no neutral and the load is unbalanced, so the load voltages change.</span></p></div></div>
+  <p><span lang="ar">وجهد كل حمل صار $\mathbf{V}_{AN} = \mathbf{V}_{an} - \mathbf{V}_{Nn}$. يعني حمل ياخذ أقل من 120 V وحمل ياخذ أكثر. هذا ليش انقطاع المحايد في بيت ممكن يحرق أجهزة.</span><span lang="en">And each load's voltage becomes $\mathbf{V}_{AN} = \mathbf{V}_{an} - \mathbf{V}_{Nn}$. So one load gets less than 120 V and another gets more. That's why a broken neutral in a house can burn appliances.</span></p>
+</section>
+
+<!-- ================= 05 القدرة ================= -->
+<section class="card" id="power" data-num="05" data-nav="القدرة|Power">
+  <h2><span lang="ar">القدرة: اجمع الأطوار</span><span lang="en">Power: add up the phases</span></h2>
+  <p class="sub"><span lang="ar">المعادلات 12.46 إلى 12.49 لكل طور</span><span lang="en">Equations 12.46 to 12.49 for each phase</span></p>
+  <p><span lang="ar">في المتزن كنا نقول $\mathbf{S} = 3\mathbf{S}_p$ لأن الأطوار نسخ من بعض. هنا كل طور غير، فنحسب قدرة كل طور لحاله ونجمع:</span><span lang="en">In the balanced case we said $\mathbf{S} = 3\mathbf{S}_p$ because the phases were copies. Here every phase is different, so we compute each phase's power on its own and add:</span></p>
+<div class="sym"><div class="sym-s">$\mathbf{S}_L$</div><div class="sym-c"><div class="sym-n"><b>القدرة الكلية لحمل غير متزن</b><i>Total power of an unbalanced load</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{S}_L = \mathbf{S}_A + \mathbf{S}_B + \mathbf{S}_C \\ \mathbf{S}_A = |\mathbf{I}_a|^2\mathbf{Z}_A\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت أمبير (VA)</span><span lang="en">volt-ampere (VA)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 15</span><span lang="en">New in lecture 15</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">نحسب كل طور لحاله ونجمع. مو $3 \times$ طور واحد.</span><span lang="en">We compute each phase on its own and add. Not $3 \times$ one phase.</span></p></div></div>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">قدرة الحمل</span><span lang="en">Load power</span></div><div class="t-desc"><span lang="ar">نستخدم التيار والمعاوقة، لأنها مضمونة حتى بدون محايد:</span><span lang="en">We use the current and the impedance, because that's safe even without a neutral:</span><div class="m">\[\mathbf{S}_A = |\mathbf{I}_a|^2\mathbf{Z}_A\]</div></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">قدرة المصدر</span><span lang="en">Source power</span></div><div class="t-desc"><span lang="ar">الممتصة في المصدر سالبة لأنه يعطي:</span><span lang="en">The power absorbed by the source is negative because it supplies:</span><div class="m">\[\mathbf{S}_a = -\mathbf{V}_{an}\mathbf{I}_a^*\]</div></div></div>
+  </div>
+  <div class="callout warn"><span lang="ar"><strong>⚠️ انتبه:</strong> بدون محايد لا تكتب $\mathbf{S}_A = \mathbf{V}_{an}\mathbf{I}_a^*$ للحمل. جهد الحمل مو $\mathbf{V}_{an}$ (انزاح). استخدم $|\mathbf{I}_a|^2\mathbf{Z}_A$.</span><span lang="en"><strong>⚠️ Watch out:</strong> without a neutral, don't write $\mathbf{S}_A = \mathbf{V}_{an}\mathbf{I}_a^*$ for the load. The load voltage is not $\mathbf{V}_{an}$ (it shifted). Use $|\mathbf{I}_a|^2\mathbf{Z}_A$.</span></div>
+  <p><span lang="ar">وتأكد في الأخير بحفظ القدرة (المحاضرة 11): $\mathbf{S}_s + \mathbf{S}_L = 0$.</span><span lang="en">And check at the end with conservation of power (lecture 11): $\mathbf{S}_s + \mathbf{S}_L = 0$.</span></p>
+</section>
+
+<!-- ================= لوحة القوانين ================= -->
+<section class="card" id="board" data-num="🌳" data-nav="🌳 لوحة القوانين|🌳 Formulas">
+  <h2><span lang="ar">لوحة القوانين</span><span lang="en">Formula board</span></h2>
+  <p class="sub"><span lang="ar">ابدأ من فوق: وش جاك في المسألة؟ وانزل مع الخطوط لين الناتج</span><span lang="en">Start at the top: what does the problem give you? Follow the lines down to the result</span></p>
+  <p><span lang="ar">كل بطاقة قانون أو خطوة. اضغط على أي بطاقة عشان تشوف متى تستخدمها ومثال سريع. والأزرار فوق كل شجرة تضيّء لك مسار الحل كامل.</span><span lang="en">Each card is a formula or a step. Tap any card to see when to use it and a quick example. The buttons above each tree light up the whole solution path.</span></p>
+  <div class="fb-legend">
+    <span><span lang="ar"><i class="ask"></i>نوع المسألة</span><span lang="en"><i class="ask"></i>Problem type</span></span><span><span lang="ar"><i></i>قانون من هذا الدرس</span><span lang="en"><i></i>Formula from this lesson</span></span><span><span lang="ar"><i class="prev"></i>قانون من درس سابق</span><span lang="en"><i class="prev"></i>Formula from an earlier lesson</span></span><span><span lang="ar"><i class="trick"></i>حيلة أو تجهيز</span><span lang="en"><i class="trick"></i>Trick or prep step</span></span><span><span lang="ar"><i class="out"></i>الناتج</span><span lang="en"><i class="out"></i>Result</span></span>
+  </div>
+
+  <!-- ===== الشجرة 1 ===== -->
+  <div class="fboard" id="board1">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 1: تيارات حمل نجمة غير متزن</span><span lang="en">Tree 1: currents of an unbalanced wye load</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r1 g1 oh in o1"><span lang="ar">مسار: فيه محايد</span><span lang="en">Path: with neutral</span></button>
+      <button class="btn small" type="button" data-path="r1 g2 ms cr li o1"><span lang="ar">مسار: بدون محايد</span><span lang="en">Path: no neutral</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r1"><span class="fb-k"><span lang="ar">إذا جاك: مصادر متزنة وحمل $\mathbf{Z}_A, \mathbf{Z}_B, \mathbf{Z}_C$ مختلفة، و«أوجد تيارات الخط أو تيار المحايد»</span><span lang="en">If you get: balanced sources, a load with different $\mathbf{Z}_A, \mathbf{Z}_B, \mathbf{Z}_C$, and “find the line currents or the neutral current”</span></span></button>
+      <button type="button" class="fb-node ask c1" data-id="g1" data-from="r1"><span class="fb-k"><span lang="ar">فيه سلك محايد (4 أسلاك)</span><span lang="en">There is a neutral wire (4 wires)</span></span></button>
+      <button type="button" class="fb-node ask c2" data-id="g2" data-from="r1"><span class="fb-k"><span lang="ar">ما فيه محايد (3 أسلاك)</span><span lang="en">No neutral (3 wires)</span></span></button>
+      <button type="button" class="fb-node c1" data-id="oh" data-from="g1"><span class="fb-k"><span lang="ar">أوم لكل طور</span><span lang="en">Ohm per phase</span></span><span class="fb-f">$\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_A}$</span></button>
+      <button type="button" class="fb-node prev c2" data-id="ms" data-from="g2"><span class="fb-k"><span lang="ar">KVL لحلقتين</span><span lang="en">KVL on two meshes</span></span><span class="fb-f">$\begin{gathered}(\mathbf{Z}_A + \mathbf{Z}_B)\mathbf{I}_1 - \mathbf{Z}_B\mathbf{I}_2 \\ = \mathbf{V}_{ab}\end{gathered}$</span><span class="fb-b"><span lang="ar">المحاضرة 6</span><span lang="en">Lecture 6</span></span></button>
+      <button type="button" class="fb-node prev c1" data-id="in" data-from="oh"><span class="fb-k"><span lang="ar">KCL عند $N$</span><span lang="en">KCL at $N$</span></span><span class="fb-f">$\begin{gathered}\mathbf{I}_n = \\ -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)\end{gathered}$</span><span class="fb-b"><span lang="ar">المحاضرة 12</span><span lang="en">Lecture 12</span></span></button>
+      <button type="button" class="fb-node prev c2" data-id="cr" data-from="ms"><span class="fb-k"><span lang="ar">كرامر</span><span lang="en">Cramer</span></span><span class="fb-f">$\mathbf{I}_1 = \dfrac{\Delta_1}{\Delta}$</span><span class="fb-b"><span lang="ar">المحاضرة 6</span><span lang="en">Lecture 6</span></span></button>
+      <button type="button" class="fb-node c2" data-id="li" data-from="cr"><span class="fb-k"><span lang="ar">من الحلقات للخطوط</span><span lang="en">From meshes to lines</span></span><span class="fb-f">$\begin{gathered}\mathbf{I}_a = \mathbf{I}_1,\ \mathbf{I}_c = -\mathbf{I}_2 \\ \mathbf{I}_b = \mathbf{I}_2 - \mathbf{I}_1\end{gathered}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o1" data-from="in li"><span class="fb-k"><span lang="ar">الناتج: $\mathbf{I}_a$ و $\mathbf{I}_b$ و $\mathbf{I}_c$ (و $\mathbf{I}_n$ لو فيه محايد)</span><span lang="en">Result: $\mathbf{I}_a$, $\mathbf{I}_b$ and $\mathbf{I}_c$ (and $\mathbf{I}_n$ if there is a neutral)</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r1" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">unbalanced Y-load</span>، <span class="ltr">neutral current</span>، <span class="ltr">four-wire / three-wire</span>.</span><span lang="en"><span class="ltr">unbalanced Y-load</span>, <span class="ltr">neutral current</span>, <span class="ltr">four-wire / three-wire</span>.</span></dd>
+      <dt><span lang="ar">أول شي تسويه</span><span lang="en">First thing to do</span></dt><dd><span lang="ar">شوف الرسمة: فيه سلك بين $N$ و $n$ ولا لا؟ هذا يحدد الطريق كله.</span><span lang="en">Look at the drawing: is there a wire between $N$ and $n$ or not? That decides the whole route.</span></dd></dl></div>
+    <div class="fb-info" data-for="g1" hidden><h4><span lang="ar">فيه محايد</span><span lang="en">With neutral</span></h4><dl>
+      <dt><span lang="ar">مثال</span><span lang="en">Example</span></dt><dd><span lang="ar">المثال 12.9: حمل نجمة $15$ و $10 + j5$ و $6 - j8\ \Omega$ مع محايد.</span><span lang="en">Example 12.9: a wye load of $15$, $10 + j5$ and $6 - j8\ \Omega$ with a neutral.</span></dd></dl></div>
+    <div class="fb-info" data-for="g2" hidden><h4><span lang="ar">بدون محايد</span><span lang="en">No neutral</span></h4><dl>
+      <dt><span lang="ar">مثال</span><span lang="en">Example</span></dt><dd><span lang="ar">المثال 12.10: حمل $j5$ و $10$ و $-j10\ \Omega$ بدون سلك بين $N$ و $n$.</span><span lang="en">Example 12.10: a load of $j5$, $10$ and $-j10\ \Omega$ with no wire between $N$ and $n$.</span></dd></dl></div>
+    <div class="fb-info" data-for="oh" hidden><h4>$\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_A$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{100\angle 120^\circ}{10 + j5} = \dfrac{100\angle 120^\circ}{11.18\angle 26.57^\circ} = 8.94\angle 93.43^\circ\ \text{A}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تحسب طور واحد وتنسخ الباقي بإزاحة <span class="ltr">120°</span>. هذا للمتزن بس.</span><span lang="en">Computing one phase and copying the rest with a <span class="ltr">120°</span> shift. That's only for balanced.</span></dd></dl></div>
+    <div class="fb-info" data-for="in" hidden><h4>$\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)$</h4><dl>
+      <dt><span lang="ar">كيف؟</span><span lang="en">How?</span></dt><dd><span lang="ar">حوّل كل تيار لصيغة $x + jy$، اجمع، واقلب الإشارة.</span><span lang="en">Turn each current into $x + jy$ form, add them, and flip the sign.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تجمع المقادير $6.67 + 8.94 + 10$. التيارات تنجمع مركبة.</span><span lang="en">Adding the sizes $6.67 + 8.94 + 10$. Currents add as complex numbers.</span></dd></dl></div>
+    <div class="fb-info" data-for="ms" hidden><h4><span lang="ar">معادلتين الحلقات</span><span lang="en">The two mesh equations</span></h4><dl>
+      <dt><span lang="ar">الحلقة 2</span><span lang="en">Mesh 2</span></dt><dd>$-\mathbf{Z}_B\mathbf{I}_1 + (\mathbf{Z}_B + \mathbf{Z}_C)\mathbf{I}_2 = \mathbf{V}_{bc}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى إن $\mathbf{Z}_B$ مشتركة، فيصير الحد $-\mathbf{Z}_B\mathbf{I}_2$ ناقص.</span><span lang="en">Forgetting that $\mathbf{Z}_B$ is shared, so the $-\mathbf{Z}_B\mathbf{I}_2$ term goes missing.</span></dd></dl></div>
+    <div class="fb-info" data-for="cr" hidden><h4>$\mathbf{I}_1 = \Delta_1/\Delta,\ \mathbf{I}_2 = \Delta_2/\Delta$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\Delta = (10 + j5)(10 - j10) - 100 = 50 - j50$</dd>
+      <dt><span lang="ar">تذكّر</span><span lang="en">Remember</span></dt><dd><span lang="ar">$\Delta_1$: بدّل العمود الأول بالطرف اليمين. $\Delta_2$: بدّل الثاني.</span><span lang="en">$\Delta_1$: replace the first column with the right-hand side. $\Delta_2$: replace the second.</span></dd></dl></div>
+    <div class="fb-info" data-for="li" hidden><h4><span lang="ar">من الحلقات للخطوط</span><span lang="en">From meshes to lines</span></h4><dl>
+      <dt><span lang="ar">ليش؟</span><span lang="en">Why?</span></dt><dd><span lang="ar">الخط $a$ فيه $\mathbf{I}_1$ بس، والخط $c$ فيه $\mathbf{I}_2$ بس (بعكس السهم)، والخط $b$ مشترك فيه الفرق.</span><span lang="en">Line $a$ carries only $\mathbf{I}_1$, line $c$ carries only $\mathbf{I}_2$ (against its arrow), and the shared line $b$ carries the difference.</span></dd>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd>$\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0$ ✓</dd></dl></div>
+    <div class="fb-info" data-for="o1" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">لو خليت المعاوقات متساوية، لازم يطلع $\mathbf{I}_n = 0$ وتيارات متساوية بينها <span class="ltr">120°</span>.</span><span lang="en">If you make the impedances equal, you must get $\mathbf{I}_n = 0$ and equal currents <span class="ltr">120°</span> apart.</span></dd></dl></div>
+  </div>
+
+  <!-- ===== الشجرة 2 ===== -->
+  <div class="fboard" id="board2">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 2: قدرة النظام غير المتزن</span><span lang="en">Tree 2: power of an unbalanced system</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r2 cu sa sl o2"><span lang="ar">مسار: قدرة الحمل</span><span lang="en">Path: load power</span></button>
+      <button class="btn small" type="button" data-path="r2 cu ss ck o2"><span lang="ar">مسار: قدرة المصدر</span><span lang="en">Path: source power</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r2"><span class="fb-k"><span lang="ar">إذا جاك: «القدرة المركبة الممتصة في الحمل أو المصدر» لنظام غير متزن</span><span lang="en">If you get: “the complex power absorbed by the load or the source” for an unbalanced system</span></span></button>
+      <button type="button" class="fb-node trick c12" data-id="cu" data-from="r2"><span class="fb-k"><span lang="ar">طلّع التيارات الثلاثة أول (الشجرة 1)</span><span lang="en">Get the three currents first (tree 1)</span></span></button>
+      <button type="button" class="fb-node c1" data-id="sa" data-from="cu"><span class="fb-k"><span lang="ar">لكل حمل</span><span lang="en">For each load</span></span><span class="fb-f">$\mathbf{S}_A = |\mathbf{I}_a|^2\mathbf{Z}_A$</span></button>
+      <button type="button" class="fb-node c2" data-id="ss" data-from="cu"><span class="fb-k"><span lang="ar">لكل مصدر</span><span lang="en">For each source</span></span><span class="fb-f">$\mathbf{S}_a = -\mathbf{V}_{an}\mathbf{I}_a^*$</span></button>
+      <button type="button" class="fb-node c1" data-id="sl" data-from="sa"><span class="fb-k"><span lang="ar">اجمع الأطوار</span><span lang="en">Add the phases</span></span><span class="fb-f">$\begin{gathered}\mathbf{S}_L = \mathbf{S}_A \\ + \mathbf{S}_B + \mathbf{S}_C\end{gathered}$</span></button>
+      <button type="button" class="fb-node prev c2" data-id="ck" data-from="ss"><span class="fb-k"><span lang="ar">حفظ القدرة</span><span lang="en">Conservation of power</span></span><span class="fb-f">$\mathbf{S}_s + \mathbf{S}_L = 0$</span><span class="fb-b"><span lang="ar">المحاضرة 11</span><span lang="en">Lecture 11</span></span></button>
+      <button type="button" class="fb-node out c12" data-id="o2" data-from="sl ck"><span class="fb-k"><span lang="ar">الناتج: $\mathbf{S}_L = P + jQ$ والمصدر $\mathbf{S}_s = -\mathbf{S}_L$</span><span lang="en">Result: $\mathbf{S}_L = P + jQ$ and the source $\mathbf{S}_s = -\mathbf{S}_L$</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r2" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">total complex power absorbed by the load</span>، <span class="ltr">by the source</span>.</span><span lang="en"><span class="ltr">total complex power absorbed by the load</span>, <span class="ltr">by the source</span>.</span></dd></dl></div>
+    <div class="fb-info" data-for="cu" hidden><h4><span lang="ar">التيارات أول</span><span lang="en">Currents first</span></h4><dl>
+      <dt><span lang="ar">ليش؟</span><span lang="en">Why?</span></dt><dd><span lang="ar">كل قوانين القدرة هنا تحتاج تيار كل طور. ما فيه اختصار $\sqrt{3}V_LI_L$ لأن التيارات مختلفة.</span><span lang="en">Every power formula here needs each phase current. There is no $\sqrt{3}V_LI_L$ shortcut because the currents differ.</span></dd></dl></div>
+    <div class="fb-info" data-for="sa" hidden><h4>$\mathbf{S}_A = |\mathbf{I}_a|^2\mathbf{Z}_A$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$(25.46)^2(10) = 6480\ \text{VA}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تربّع التيار المركب $\mathbf{I}_a^2$ بدل مقداره $|\mathbf{I}_a|^2$.</span><span lang="en">Squaring the complex current $\mathbf{I}_a^2$ instead of its size $|\mathbf{I}_a|^2$.</span></dd></dl></div>
+    <div class="fb-info" data-for="ss" hidden><h4>$\mathbf{S}_a = -\mathbf{V}_{an}\mathbf{I}_a^*$</h4><dl>
+      <dt><span lang="ar">ليش سالب؟</span><span lang="en">Why negative?</span></dt><dd><span lang="ar">التيار يطلع من طرف المصدر الموجب، فالمصدر يعطي قدرة، والممتصة فيه سالبة.</span><span lang="en">The current leaves the source's positive terminal, so the source supplies power, and the power it absorbs is negative.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى المرافق: زاوية التيار تنقلب إشارتها.</span><span lang="en">Forgetting the conjugate: the current's angle flips sign.</span></dd></dl></div>
+    <div class="fb-info" data-for="sl" hidden><h4>$\mathbf{S}_L = \mathbf{S}_A + \mathbf{S}_B + \mathbf{S}_C$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$j16{,}122 + 6480 - j18{,}282 = 6480 - j2160\ \text{VA}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">$3\mathbf{S}_A$. هذا للمتزن بس.</span><span lang="en">$3\mathbf{S}_A$. That's only for balanced.</span></dd></dl></div>
+    <div class="fb-info" data-for="ck" hidden><h4>$\mathbf{S}_s + \mathbf{S}_L = 0$</h4><dl>
+      <dt><span lang="ar">الفايدة</span><span lang="en">Why bother</span></dt><dd><span lang="ar">لو ما طلع صفر (تقريبًا)، فيه غلط في التيارات أو في الإشارات.</span><span lang="en">If it doesn't come out (about) zero, there's a mistake in the currents or the signs.</span></dd></dl></div>
+    <div class="fb-info" data-for="o2" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">اقرأه</span><span lang="en">Read it</span></dt><dd><span lang="ar">$P$ موجبة دايمًا في الحمل. $Q$ سالبة يعني الحمل بالمجموع سعوي.</span><span lang="en">$P$ is always positive in the load. A negative $Q$ means the load is capacitive overall.</span></dd></dl></div>
+  </div>
+</section>
+
+<!-- ================= المختبر ================= -->
+<section class="card" id="lab" data-num="06" data-nav="المختبر|Lab">
+  <h2><span lang="ar">جرّب بنفسك: خرّب التوازن</span><span lang="en">Try it yourself: break the balance</span></h2>
+  <p class="sub"><span lang="ar">غيّر مقاومة كل طور، وشوف تيار المحايد. بعدها اقطع المحايد وشوف وين تروح نقطة النجمة</span><span lang="en">Change each phase's resistance and watch the neutral current. Then cut the neutral and see where the star point goes</span></p>
+  <div class="ub-lab">
+    <p class="lab-note"><span lang="ar">مصدر نجمة متزن $V_p = 120\ \text{V}$ وتتابع abc. الحمل ثلاث مقاومات نجمة.</span><span lang="en">A balanced wye source, $V_p = 120\ \text{V}$, abc sequence. The load is three wye resistors.</span></p>
+    <div class="lab-controls">
+      <div class="field"><label><span lang="ar">$R_A$ (Ω)</span><span lang="en">$R_A$ (Ω)</span></label><input type="range" dir="ltr" id="ubRa" min="5" max="40" step="1" value="10"><span class="rv" id="ubRav"></span></div>
+      <div class="field"><label><span lang="ar">$R_B$ (Ω)</span><span lang="en">$R_B$ (Ω)</span></label><input type="range" dir="ltr" id="ubRb" min="5" max="40" step="1" value="20"><span class="rv" id="ubRbv"></span></div>
+      <div class="field"><label><span lang="ar">$R_C$ (Ω)</span><span lang="en">$R_C$ (Ω)</span></label><input type="range" dir="ltr" id="ubRc" min="5" max="40" step="1" value="20"><span class="rv" id="ubRcv"></span></div>
+      <div class="seg" id="ubM"><button type="button" class="on" data-m="4"><span lang="ar">مع محايد</span><span lang="en">With neutral</span></button><button type="button" data-m="3"><span lang="ar">اقطع المحايد</span><span lang="en">Cut the neutral</span></button></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 320 300" role="img" aria-label="مخطط فيزور يتغير مع المقاومات: تيارات الأطوار وتيار المحايد، أو جهود الأحمال بدون محايد"><g id="ubG"></g></svg>
+      <figcaption id="ubCap"></figcaption>
+    </figure>
+    <div class="ml-read">
+      <div><span class="k"><span lang="ar">الطور $a$</span><span lang="en">Phase $a$</span></span><span class="v" id="ubA"></span></div>
+      <div><span class="k"><span lang="ar">الطور $b$</span><span lang="en">Phase $b$</span></span><span class="v" id="ubB"></span></div>
+      <div><span class="k"><span lang="ar">الطور $c$</span><span lang="en">Phase $c$</span></span><span class="v" id="ubC"></span></div>
+      <div class="hl"><span class="k" id="ubNk"></span><span class="v" id="ubN"></span></div>
+      <div><span class="k"><span lang="ar">أعلى جهد على حمل</span><span lang="en">Highest load voltage</span></span><span class="v" id="ubX"></span></div>
+      <div><span class="k"><span lang="ar">$P$ الكلية</span><span lang="en">Total $P$</span></span><span class="v" id="ubP"></span></div>
+    </div>
+    <p class="ub-say" id="ubSay"></p>
+  </div>
+  <div class="callout key"><span lang="ar"><strong>🔑 جرّب:</strong> خل الثلاث مقاومات متساوية: $\mathbf{I}_n = 0$ ونقطة $N$ ما تتحرك. بعدين خل $R_A = 5$ والباقي $40$ واقطع المحايد: الحملين $B$ و $C$ ياخذون أكثر من 120 V بكثير.</span><span lang="en"><strong>🔑 Try:</strong> make the three resistors equal: $\mathbf{I}_n = 0$ and point $N$ doesn't move. Then set $R_A = 5$ and the others $40$ and cut the neutral: loads $B$ and $C$ get far more than 120 V.</span></div>
+</section>
+
+<!-- ================= الأمثلة ================= -->
+<section class="card" id="ex1" data-nav="مثال 1|Ex 1">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 1</span></span><span lang="en"><span class="ex-badge">Example 1</span></span><h2><span lang="ar">تيار المحايد لحمل غير متزن</span><span lang="en">The neutral current of an unbalanced load</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.9</span><span class="tag"><span lang="ar">4 أسلاك، تتابع acb</span><span lang="en">4 wires, acb sequence</span></span></div>
+  <p><span lang="ar">حمل النجمة غير المتزن في الشكل 12.23 عليه جهود متزنة $100\ \text{V}$ وتتابع acb. احسب تيارات الخط وتيار المحايد. خذ $\mathbf{Z}_A = 15\ \Omega$ و $\mathbf{Z}_B = 10 + j5\ \Omega$ و $\mathbf{Z}_C = 6 - j8\ \Omega$.</span><span lang="en">The unbalanced Y-load of Figure 12.23 has balanced voltages of $100\ \text{V}$ and the acb sequence. Calculate the line currents and the neutral current. Take $\mathbf{Z}_A = 15\ \Omega$, $\mathbf{Z}_B = 10 + j5\ \Omega$ and $\mathbf{Z}_C = 6 - j8\ \Omega$.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 g1 oh in o1">فيه محايد، ثم أوم لكل طور، ثم KCL</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 g1 oh in o1">with neutral, then Ohm per phase, then KCL</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">الشكل 12.23 فيه محايد، فكل طور لحاله. وانتبه للتتابع acb: $\mathbf{V}_{bn}$ عند <span class="ltr">+120°</span> مو <span class="ltr">−120°</span>.</span><span lang="en">Figure 12.23 has a neutral, so each phase stands alone. And watch the acb sequence: $\mathbf{V}_{bn}$ is at <span class="ltr">+120°</span>, not <span class="ltr">−120°</span>.</span></p>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} = 100\angle 0^\circ \\ \Y{\mathbf{V}_{bn}} = 100\angle 120^\circ \\ \Z{\mathbf{V}_{cn}} = 100\angle{-120^\circ}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">أوم لكل طور</span><span lang="en">Ohm for each phase</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \frac{100\angle 0^\circ}{15} = 6.67\angle 0^\circ\ \text{A} \\ \Y{\mathbf{I}_b} = \frac{100\angle 120^\circ}{11.18\angle 26.57^\circ} \\ = 8.94\angle 93.43^\circ\ \text{A} \\ \Z{\mathbf{I}_c} = \frac{100\angle{-120^\circ}}{10\angle{-53.13^\circ}} \\ = 10\angle{-66.87^\circ}\ \text{A}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">لاحظ: المقادير مختلفة، والزوايا مو بينها <span class="ltr">120°</span>.</span><span lang="en">Notice: the sizes differ, and the angles are not <span class="ltr">120°</span> apart.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">حوّل لصيغة $x + jy$ واجمع</span><span lang="en">Convert to $x + jy$ and add</span></h4>
+      <p class="why"><span lang="ar">قبل ما تقرأ: الجمع يصير بالصيغة المستطيلة، مو بالمقادير.</span><span lang="en">Before you read on: adding is done in rectangular form, not with the sizes.</span></p>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = 6.67 \\ \Y{\mathbf{I}_b} = -0.54 + j8.92 \\ \Z{\mathbf{I}_c} = 3.93 - j9.20 \\ \text{sum} = 10.06 - j0.28\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="m">\[\begin{gathered}\mathbf{I}_n = -(10.06 - j0.28) \\ = -10.06 + j0.28\end{gathered}\]</div>
+      <div class="result"><span>$\mathbf{I}_n = 10.06\angle 178.4^\circ\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">تيار المحايد ($10.06$ A) قريب من أكبر تيار خط. يعني عدم التوازن هنا كبير ✓ (الحساب الدقيق <span class="ltr">178.47°</span>.)</span><span lang="en">The neutral current ($10.06$ A) is close to the largest line current, so the imbalance here is large ✓ (The exact angle is <span class="ltr">178.47°</span>.)</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex2" data-nav="مثال 2|Ex 2">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 2</span></span><span lang="en"><span class="ex-badge">Example 2</span></span><h2><span lang="ar">بدون محايد: حلقات وقدرة</span><span lang="en">No neutral: meshes and power</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.10</span><span class="tag"><span lang="ar">3 أسلاك، كرامر</span><span lang="en">3 wires, Cramer</span></span></div>
+  <p><span lang="ar">للدائرة غير المتزنة في الشكل 12.25 أوجد: (أ) تيارات الخط، (ب) القدرة المركبة الكلية الممتصة في الحمل، (ج) القدرة المركبة الكلية الممتصة في المصدر.</span><span lang="en">For the unbalanced circuit in Figure 12.25, find: (a) the line currents, (b) the total complex power absorbed by the load, and (c) the total complex power absorbed by the source.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 385 200" role="img" aria-label="دائرة المثال 12.10: مصدر نجمة 120 فولت، وحمل نجمة j5 و 10 و سالب j10 أوم بدون محايد، وتياري حلقتين I1 و I2" style="max-width:440px"><path class="wire" d="M30 50V170"/><path class="wire" d="M30 50H64M92 50H300M336 50H355"/><circle class="wire" cx="78" cy="50" r="14"/><text class="lbl" x="84" y="54" text-anchor="middle">+</text><text class="lbl" x="72" y="54" text-anchor="middle">−</text><text class="lbl ta" x="78" y="30" text-anchor="middle">120∠0°</text><text class="lbl" x="114" y="43">a</text><text class="lbl" x="278" y="43">A</text><rect class="lbox" x="300" y="42" width="36" height="16" rx="3"/><text class="lbl yt" x="318" y="36" text-anchor="middle">j5 Ω</text><path class="sk e2"  d="M214 50L240 50M233.6 52.7L240 50L233.6 47.3"/><text class="lbl" x="227" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><path class="wire" d="M30 110H64M92 110H300M336 110H355"/><circle class="wire" cx="78" cy="110" r="14"/><text class="lbl" x="84" y="114" text-anchor="middle">+</text><text class="lbl" x="72" y="114" text-anchor="middle">−</text><text class="lbl tb" x="78" y="90" text-anchor="middle">120∠−120°</text><text class="lbl" x="114" y="103">b</text><text class="lbl" x="278" y="103">B</text><rect class="lbox" x="300" y="102" width="36" height="16" rx="3"/><text class="lbl yt" x="318" y="96" text-anchor="middle">10 Ω</text><path class="sk e2"  d="M214 110L240 110M233.6 112.7L240 110L233.6 107.3"/><text class="lbl" x="227" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><path class="wire" d="M30 170H64M92 170H300M336 170H355"/><circle class="wire" cx="78" cy="170" r="14"/><text class="lbl" x="84" y="174" text-anchor="middle">+</text><text class="lbl" x="72" y="174" text-anchor="middle">−</text><text class="lbl tc" x="78" y="150" text-anchor="middle">120∠120°</text><text class="lbl" x="114" y="163">c</text><text class="lbl" x="278" y="163">C</text><rect class="lbox" x="300" y="162" width="36" height="16" rx="3"/><text class="lbl yt" x="318" y="156" text-anchor="middle">−j10 Ω</text><path class="sk e2"  d="M214 170L240 170M233.6 172.7L240 170L233.6 167.3"/><text class="lbl" x="227" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><path class="wire" d="M355 50V170"/><circle class="nd" cx="355" cy="110" r="3.2"/><text class="lbl" x="364" y="114">N</text><text class="lbl" x="20" y="114" text-anchor="middle">n</text><circle class="nd" cx="30" cy="110" r="3.2"/><path class="sk e2" d="M169.5 68.7A13 13 0 1 1 163.8 75.6"/><path class="sk e2"  d="M169.8 70.6L163.8 75.6M166.5 70.2L163.8 75.6L169.5 73.8"/><text class="lbl" x="176" y="84" text-anchor="middle">I<tspan class="sb" dy="3">1</tspan></text><path class="sk e2" d="M169.5 128.7A13 13 0 1 1 163.8 135.6"/><path class="sk e2"  d="M169.8 130.6L163.8 135.6M166.5 130.2L163.8 135.6L169.5 133.8"/><text class="lbl" x="176" y="144" text-anchor="middle">I<tspan class="sb" dy="3">2</tspan></text></svg>
+    <figcaption><span lang="ar">الشكل 12.25: مصدر نجمة $120\ \text{V rms}$ وحمل $j5$ و $10$ و $-j10\ \Omega$، وما فيه محايد.</span><span lang="en">Figure 12.25: a $120\ \text{V rms}$ wye source and a load of $j5$, $10$ and $-j10\ \Omega$, with no neutral.</span></figcaption>
+  </figure>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 g2 ms cr li o1">(أ) بدون محايد: حلقات وكرامر</a>، و <a class="fb-go" href="#board2" data-path="r2 cu sa sl o2">(ب)</a> و <a class="fb-go" href="#board2" data-path="r2 cu ss ck o2">(ج)</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 g2 ms cr li o1">(a) no neutral: meshes and Cramer</a>, <a class="fb-go" href="#board2" data-path="r2 cu sa sl o2">(b)</a> and <a class="fb-go" href="#board2" data-path="r2 cu ss ck o2">(c)</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">ما فيه سلك بين $N$ و $n$، فقانون أوم لكل طور غلط هنا. نستخدم حلقتين. تتابع abc: $\mathbf{V}_{bn} = 120\angle{-120^\circ}$ و $\mathbf{V}_{cn} = 120\angle 120^\circ$.</span><span lang="en">There is no wire between $N$ and $n$, so Ohm's law per phase is wrong here. We use two meshes. abc sequence: $\mathbf{V}_{bn} = 120\angle{-120^\circ}$ and $\mathbf{V}_{cn} = 120\angle 120^\circ$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الحلقة 1</span><span lang="en">Mesh 1</span></h4>
+      <div class="m">\[\begin{gathered}120\angle{-120^\circ} - 120\angle 0^\circ \\ + (10 + j5)\mathbf{I}_1 - 10\mathbf{I}_2 = 0 \\ (10 + j5)\mathbf{I}_1 - 10\mathbf{I}_2 \\ = 120\sqrt{3}\angle 30^\circ\end{gathered}\]</div>
+      <p class="why"><span lang="ar">$120\sqrt{3}\angle 30^\circ$ هو $\mathbf{V}_{ab}$ (المحاضرة 12).</span><span lang="en">$120\sqrt{3}\angle 30^\circ$ is $\mathbf{V}_{ab}$ (lecture 12).</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الحلقة 2</span><span lang="en">Mesh 2</span></h4>
+      <div class="m">\[\begin{gathered}120\angle 120^\circ - 120\angle{-120^\circ} \\ + (10 - j10)\mathbf{I}_2 - 10\mathbf{I}_1 = 0 \\ -10\mathbf{I}_1 + (10 - j10)\mathbf{I}_2 \\ = 120\sqrt{3}\angle{-90^\circ}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">كرامر</span><span lang="en">Cramer</span></h4>
+      <div class="m">\[\begin{gathered}\Delta = \begin{vmatrix}10 + j5 & -10 \\ -10 & 10 - j10\end{vmatrix} \\ = 50 - j50 = 70.71\angle{-45^\circ} \\ \Delta_1 = 4015\angle{-45^\circ} \\ \Delta_2 = 3023.4\angle{-20.1^\circ}\end{gathered}\]</div>
+      <div class="m">\[\begin{gathered}\mathbf{I}_1 = \frac{\Delta_1}{\Delta} = 56.78\angle 0^\circ\ \text{A} \\ \mathbf{I}_2 = \frac{\Delta_2}{\Delta} = 42.75\angle 24.9^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) تيارات الخط</span><span lang="en">(a) The line currents</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \mathbf{I}_1 = 56.78\angle 0^\circ\ \text{A} \\ \Y{\mathbf{I}_b} = \mathbf{I}_2 - \mathbf{I}_1 \\ = 38.78 + j18 - 56.78 \\ = 25.46\angle 135^\circ\ \text{A} \\ \Z{\mathbf{I}_c} = -\mathbf{I}_2 = 42.75\angle{-155.1^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ب) قدرة الحمل</span><span lang="en">(b) The load power</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{S}_A = (56.78)^2(j5) \\ = j16{,}122 \\ \mathbf{S}_B = (25.46)^2(10) = 6480 \\ \mathbf{S}_C = (42.75)^2(-j10) \\ = -j18{,}282 \\ \mathbf{S}_L = 6480 - j2160\ \text{VA}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) قدرة المصدر</span><span lang="en">(c) The source power</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{S}_a = -(120\angle 0^\circ)(56.78) \\ = -6814 \\ \mathbf{S}_b = -(120\angle{-120^\circ}) \\ \times (25.46\angle{-135^\circ}) \\ = 790.6 - j2951 \\ \mathbf{S}_c = -(120\angle 120^\circ) \\ \times (42.75\angle 155.1^\circ) \\ = -456.5 + j5111\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{S}_L = 6480 - j2160\ \text{VA}$</span> <span>$\mathbf{S}_s = -6480 + j2160\ \text{VA}$</span></div>
+      <p class="sanity"><span lang="ar">$\mathbf{S}_s + \mathbf{S}_L = 0$ ✓ حفظ القدرة. (الكتاب يكتب $2156$ بسبب التقريب، والدقيق $2160$.) وشي يخوّف: جهد الحمل $A$ صار $|\mathbf{I}_a||\mathbf{Z}_A| = 56.78 \times 5 = 284\ \text{V}$، أكثر من ضعف الـ 120! هذا اللي يسويه غياب المحايد.</span><span lang="en">$\mathbf{S}_s + \mathbf{S}_L = 0$ ✓ conservation of power. (The textbook writes $2156$ because of rounding; the exact value is $2160$.) And something scary: the voltage on load $A$ is $|\mathbf{I}_a||\mathbf{Z}_A| = 56.78 \times 5 = 284\ \text{V}$, more than twice the 120! That's what a missing neutral does.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex3" data-nav="مثال 3|Ex 3">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 3</span></span><span lang="en"><span class="ex-badge">Example 3</span></span><h2><span lang="ar">ليش ما نضرب في 3؟</span><span lang="en">Why don't we multiply by 3?</span></h2></div>
+  <div class="tags"><span class="tag"><span lang="ar">تكملة المثال 12.9</span><span lang="en">Continuing Example 12.9</span></span><span class="tag"><span lang="ar">القدرة</span><span lang="en">Power</span></span></div>
+  <p><span lang="ar">لحمل المثال 1 (المثال 12.9)، احسب القدرة المركبة الكلية الممتصة في الحمل.</span><span lang="en">For the load of Example 1 (Example 12.9), calculate the total complex power absorbed by the load.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 cu sa sl o2">التيارات، ثم كل حمل، ثم الجمع</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 cu sa sl o2">the currents, then each load, then the sum</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">التيارات جاهزة من المثال 1: $6.67$ و $8.94$ و $10$ A. كل طور له معاوقة غير، فنحسب الثلاثة.</span><span lang="en">The currents are ready from Example 1: $6.67$, $8.94$ and $10$ A. Each phase has a different impedance, so we compute all three.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">كل حمل لحاله</span><span lang="en">Each load on its own</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{S}_A} = (6.67)^2(15) = 666.7\ \text{VA} \\ \Y{\mathbf{S}_B} = (8.94)^2(10 + j5) \\ = 800 + j400 \\ \Z{\mathbf{S}_C} = (10)^2(6 - j8) \\ = 600 - j800\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="m">\[\mathbf{S}_L = 2066.7 - j400\ \text{VA}\]</div>
+      <div class="result"><span>$P = 2066.7\ \text{W}$</span> <span>$Q = -400\ \text{VAR}$</span></div>
+      <p class="sanity"><span lang="ar">لو ضربت طور $A$ في 3 بيطلع $2000 + j0$: غلط في $P$ وغلط كبير في $Q$. و $Q$ سالبة يعني الحمل بالمجموع سعوي، لأن $\mathbf{Z}_C$ سعوية قوية ✓</span><span lang="en">If you multiplied phase $A$ by 3 you'd get $2000 + j0$: wrong in $P$ and badly wrong in $Q$. And a negative $Q$ means the load is capacitive overall, because $\mathbf{Z}_C$ is strongly capacitive ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= التمارين ================= -->
+<section class="card" id="practice" data-num="✏️" data-nav="✏️ تمارين|✏️ Practice">
+  <h2><span lang="ar">دورك: تمارين</span><span lang="en">Your turn: practice</span></h2>
+  <p class="sub"><span lang="ar">اكتب الرقم بس. وقبل ما تحل، حدد مسارك في لوحة القوانين.</span><span lang="en">Type just the number. Before you solve, pick your path on the formula board.</span></p>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين أ</span><span lang="en">Exercise A</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">حمل نجمة مع محايد، $V_p = 200\ \text{V}$ وتتابع abc. $\mathbf{Z}_A = 10\ \Omega$ و $\mathbf{Z}_B = \mathbf{Z}_C = 20\ \Omega$. كم مقدار تيار المحايد بالأمبير؟</span><span lang="en">A wye load with a neutral, $V_p = 200\ \text{V}$, abc sequence. $\mathbf{Z}_A = 10\ \Omega$ and $\mathbf{Z}_B = \mathbf{Z}_C = 20\ \Omega$. What is the size of the neutral current in amperes?</span></p>
+    <div class="check" data-answer="10"></div>
+    <details class="hint"><p><span lang="ar">$\mathbf{I}_b + \mathbf{I}_c$ لما يكونون متساوين في المقدار = $-|\mathbf{I}_b|$ (على المحور الحقيقي).</span><span lang="en">$\mathbf{I}_b + \mathbf{I}_c$ when they're equal in size = $-|\mathbf{I}_b|$ (on the real axis).</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\mathbf{I}_a = 20\angle 0^\circ \\ \mathbf{I}_b = 10\angle{-120^\circ} \\ \mathbf{I}_c = 10\angle 120^\circ \\ \mathbf{I}_b + \mathbf{I}_c = -10 \\ \mathbf{I}_n = -(20 - 10) = -10\end{gathered}\]</div><div class="result">$|\mathbf{I}_n| = 10\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ب</span><span lang="en">Exercise B</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">نفس الحمل. كم القدرة الحقيقية الكلية بالواط؟</span><span lang="en">The same load. What is the total real power in watts?</span></p>
+    <div class="check" data-answer="8000"></div>
+    <details class="hint"><p><span lang="ar">مع المحايد كل مقاومة عليها $200$ V، فـ $P = V^2/R$ لكل طور.</span><span lang="en">With the neutral each resistor gets $200$ V, so $P = V^2/R$ per phase.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}P = \frac{200^2}{10} + \frac{200^2}{20} \\ + \frac{200^2}{20} \\ = 4000 + 2000 + 2000\end{gathered}\]</div><div class="result">$P = 8000\ \text{W}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ج</span><span lang="en">Exercise C</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">حمل نجمة مع محايد، $V_p = 120\ \text{V}$ وتتابع abc. $\mathbf{Z}_A = 12\ \Omega$ و $\mathbf{Z}_B = j12\ \Omega$ و $\mathbf{Z}_C = -j12\ \Omega$. كل التيارات $10$ A، بس كم مقدار تيار المحايد؟</span><span lang="en">A wye load with a neutral, $V_p = 120\ \text{V}$, abc sequence. $\mathbf{Z}_A = 12\ \Omega$, $\mathbf{Z}_B = j12\ \Omega$ and $\mathbf{Z}_C = -j12\ \Omega$. All the currents are $10$ A, but what is the size of the neutral current?</span></p>
+    <div class="check" data-answer="7.321"></div>
+    <details class="hint"><p><span lang="ar">نفس المقادير ما تكفي. $\mathbf{I}_b = 10\angle 150^\circ$ و $\mathbf{I}_c = 10\angle{-150^\circ}$.</span><span lang="en">Equal sizes aren't enough. $\mathbf{I}_b = 10\angle 150^\circ$ and $\mathbf{I}_c = 10\angle{-150^\circ}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\mathbf{I}_b = \frac{120\angle{-120^\circ}}{12\angle 90^\circ} \\ = 10\angle 150^\circ \\ \mathbf{I}_c = \frac{120\angle 120^\circ}{12\angle{-90^\circ}} \\ = 10\angle{-150^\circ} \\ \mathbf{I}_b + \mathbf{I}_c = -17.32 \\ \mathbf{I}_n = -(10 - 17.32) \\ = 7.32\end{gathered}\]</div><div class="result">$|\mathbf{I}_n| = 7.32\ \text{A}$</div><p class="sanity"><span lang="ar">التوازن يحتاج نفس المقدار <b>و</b> نفس الزاوية في كل طور ✓</span><span lang="en">Balance needs the same size <b>and</b> the same angle in every phase ✓</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين د</span><span lang="en">Exercise D</span></b><span class="lvl"><span lang="ar">صعب</span><span lang="en">Hard</span></span></div>
+    <p><span lang="ar">نفس دائرة الشكل 12.25 (بدون محايد، $120\ \text{V}$، abc) بس الحمل مقاومات: $\mathbf{Z}_A = \mathbf{Z}_B = 10\ \Omega$ و $\mathbf{Z}_C = 20\ \Omega$. كم مقدار $\mathbf{I}_c$ بالأمبير؟</span><span lang="en">The same circuit as Figure 12.25 (no neutral, $120\ \text{V}$, abc) but the load is resistors: $\mathbf{Z}_A = \mathbf{Z}_B = 10\ \Omega$ and $\mathbf{Z}_C = 20\ \Omega$. What is the size of $\mathbf{I}_c$ in amperes?</span></p>
+    <div class="check" data-answer="7.2"></div>
+    <details class="hint"><p><span lang="ar">$20\mathbf{I}_1 - 10\mathbf{I}_2 = 207.85\angle 30^\circ$ و $-10\mathbf{I}_1 + 30\mathbf{I}_2 = 207.85\angle{-90^\circ}$، و $\mathbf{I}_c = -\mathbf{I}_2$.</span><span lang="en">$20\mathbf{I}_1 - 10\mathbf{I}_2 = 207.85\angle 30^\circ$ and $-10\mathbf{I}_1 + 30\mathbf{I}_2 = 207.85\angle{-90^\circ}$, and $\mathbf{I}_c = -\mathbf{I}_2$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\Delta = 20(30) - 100 = 500 \\ \Delta_2 = 20(207.85\angle{-90^\circ}) \\ + 10(207.85\angle 30^\circ) \\ = 3600\angle{-60^\circ} \\ \mathbf{I}_2 = \frac{\Delta_2}{\Delta} = 7.2\angle{-60^\circ}\end{gathered}\]</div><div class="result">$|\mathbf{I}_c| = 7.2\ \text{A}$</div><p class="sanity"><span lang="ar">مع محايد كان بيطلع $120/20 = 6$ A. بدونه تغيّر ✓</span><span lang="en">With a neutral it would be $120/20 = 6$ A. Without it, it changed ✓</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين هـ</span><span lang="en">Exercise E</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">في تمرين د، $|\mathbf{I}_a| = |\mathbf{I}_b| = 11.0\ \text{A}$ و $|\mathbf{I}_c| = 7.2\ \text{A}$. كم القدرة الحقيقية الكلية في الحمل بالواط؟ (خذ $11.0^2 = 121$.)</span><span lang="en">In Exercise D, $|\mathbf{I}_a| = |\mathbf{I}_b| = 11.0\ \text{A}$ and $|\mathbf{I}_c| = 7.2\ \text{A}$. What is the total real power in the load in watts? (Take $11.0^2 = 121$.)</span></p>
+    <div class="check" data-answer="3456"></div>
+    <details class="hint"><p>$P = |\mathbf{I}_a|^2R_A + |\mathbf{I}_b|^2R_B + |\mathbf{I}_c|^2R_C$</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}P = 121(10) + 121(10) \\ + (7.2)^2(20) \\ = 1210 + 1210 + 1036.8\end{gathered}\]</div><div class="result">$P \approx 3456\ \text{W}$</div><p class="sanity"><span lang="ar">بالتيارات الدقيقة ($10.998$ A) يطلع $3456$ بالضبط ✓</span><span lang="en">With the exact currents ($10.998$ A) it comes out exactly $3456$ ✓</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين و</span><span lang="en">Exercise F</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">في تمرين د، كم الجهد على الحمل $C$ بالفولت؟ (المصدر $120$ V.)</span><span lang="en">In Exercise D, what is the voltage on load $C$ in volts? (The source is $120$ V.)</span></p>
+    <div class="check" data-answer="144"></div>
+    <details class="hint"><p>$V_{CN} = |\mathbf{I}_c| \times R_C$</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[V_{CN} = 7.2 \times 20\]</div><div class="result">$V_{CN} = 144\ \text{V}$</div><p class="sanity"><span lang="ar">أكثر من 120 V: انزاحت $N$ بمقدار $|\mathbf{V}_{Nn}| = 24$ V بعيد عن الطور $c$ ✓ (جرّبها في المختبر: $10$ و $10$ و $20$ مع قطع المحايد.)</span><span lang="en">More than 120 V: $N$ shifted by $|\mathbf{V}_{Nn}| = 24$ V away from phase $c$ ✓ (Try it in the lab: $10$, $10$ and $20$ with the neutral cut.)</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2><span lang="ar">الأخطاء اللي تضيّع الدرجات</span><span lang="en">Mistakes that cost you marks</span></h2>
+  <div class="mk"><div class="mk-title"><span lang="ar">تحل طور واحد وتنسخ</span><span lang="en">Solving one phase and copying</span></div>
+    <div class="pair"><div class="no"><span lang="ar">$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$</span><span lang="en">$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$</span></div><div class="yes"><span lang="ar">احسب $\mathbf{I}_b = \mathbf{V}_{bn}/\mathbf{Z}_B$ لحاله</span><span lang="en">Compute $\mathbf{I}_b = \mathbf{V}_{bn}/\mathbf{Z}_B$ on its own</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تجمع مقادير التيارات</span><span lang="en">Adding current sizes</span></div>
+    <div class="pair"><div class="no">$I_n = 6.67 + 8.94 + 10$</div><div class="yes"><span lang="ar">اجمع بصيغة $x + jy$: $|\mathbf{I}_n| = 10.06$</span><span lang="en">Add in $x + jy$ form: $|\mathbf{I}_n| = 10.06$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">أوم لكل طور بدون محايد</span><span lang="en">Ohm per phase with no neutral</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_A}$</div><div class="yes"><span lang="ar">3 أسلاك: حلقات وكرامر</span><span lang="en">3 wires: meshes and Cramer</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">$3 \times$ قدرة طور</span><span lang="en">$3 \times$ one phase's power</span></div>
+    <div class="pair"><div class="no">$\mathbf{S} = 3|\mathbf{I}_a|^2\mathbf{Z}_A$</div><div class="yes">$\mathbf{S} = \mathbf{S}_A + \mathbf{S}_B + \mathbf{S}_C$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">إشارة تيار الخط $b$</span><span lang="en">The sign of line current $b$</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_b = \mathbf{I}_1 - \mathbf{I}_2$</div><div class="yes"><span lang="ar">$\mathbf{I}_b = \mathbf{I}_2 - \mathbf{I}_1$ (مع اتجاه السهم)</span><span lang="en">$\mathbf{I}_b = \mathbf{I}_2 - \mathbf{I}_1$ (along the arrow)</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">نسيت التتابع acb</span><span lang="en">Forgetting the acb sequence</span></div>
+    <div class="pair"><div class="no">$\mathbf{V}_{bn} = 100\angle{-120^\circ}$</div><div class="yes"><span lang="ar">acb: $\mathbf{V}_{bn} = 100\angle 120^\circ$</span><span lang="en">acb: $\mathbf{V}_{bn} = 100\angle 120^\circ$</span></div></div></div>
+</section>
+
+<!-- ================= الاختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p><span lang="ar">النظام ثلاثي الطور يصير غير متزن إذا:</span><span lang="en">A three-phase system becomes unbalanced if:</span></p>
+      <button><span lang="ar">التتابع acb</span><span lang="en">The sequence is acb</span></button><button><span lang="ar">المصادر أو معاوقات الحمل مو متساوية</span><span lang="en">The sources or the load impedances are unequal</span></button><button><span lang="ar">الحمل دلتا</span><span lang="en">The load is delta</span></button><button><span lang="ar">فيه سلك محايد</span><span lang="en">There is a neutral wire</span></button>
+      <p class="q-why"><span lang="ar">السببين حسب الكتاب: مصادر غير متزنة أو حمل غير متزن.</span><span lang="en">The two reasons in the textbook: unbalanced sources or an unbalanced load.</span></p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">مع سلك محايد وحمل غير متزن، تيار المحايد:</span><span lang="en">With a neutral wire and an unbalanced load, the neutral current:</span></p>
+      <button><span lang="ar">صفر دايمًا</span><span lang="en">Is always zero</span></button><button><span lang="ar">يساوي $\mathbf{I}_a$</span><span lang="en">Equals $\mathbf{I}_a$</span></button><button>$-(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)$</button><button>$3\mathbf{I}_a$</button>
+      <p class="q-why"><span lang="ar">KCL عند $N$ (المعادلة 12.60).</span><span lang="en">KCL at $N$ (equation 12.60).</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">في نظام ثلاثي الأسلاك (بدون محايد):</span><span lang="en">In a three-wire system (no neutral):</span></p>
+      <button>$\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0$</button><button>$\mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_A$</button><button>$\mathbf{I}_a = \mathbf{I}_b = \mathbf{I}_c$</button><button>$\mathbf{V}_{Nn} = 0$</button>
+      <p class="q-why"><span lang="ar">ما فيه طريق رابع، فمجموع التيارات الداخلة لـ $N$ صفر. والباقي صحيح بس لو متزن أو فيه محايد.</span><span lang="en">There is no fourth path, so the currents into $N$ sum to zero. The others hold only if balanced or with a neutral.</span></p></div>
+    <div class="q" data-answer="4"><p><span lang="ar">القدرة الكلية لحمل غير متزن:</span><span lang="en">The total power of an unbalanced load:</span></p>
+      <button>$3\mathbf{S}_A$</button><button>$\sqrt{3}V_LI_L$</button><button>$3V_pI_p\cos\theta$</button><button>$\mathbf{S}_A + \mathbf{S}_B + \mathbf{S}_C$</button>
+      <p class="q-why"><span lang="ar">كل طور غير، فنجمع.</span><span lang="en">Each phase is different, so we add.</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">بالحلقات في الشكل 12.25، تيار الخط $\mathbf{I}_c$ يساوي:</span><span lang="en">With the meshes of Figure 12.25, the line current $\mathbf{I}_c$ equals:</span></p>
+      <button>$\mathbf{I}_2$</button><button>$-\mathbf{I}_2$</button><button>$\mathbf{I}_2 - \mathbf{I}_1$</button><button>$\mathbf{I}_1$</button>
+      <p class="q-why"><span lang="ar">الحلقة 2 تمر في الخط $c$ بعكس اتجاه سهم $\mathbf{I}_c$.</span><span lang="en">Mesh 2 runs through line $c$ against the direction of the $\mathbf{I}_c$ arrow.</span></p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">لو انقطع المحايد في حمل غير متزن:</span><span lang="en">If the neutral breaks in an unbalanced load:</span></p>
+      <button><span lang="ar">ما يتغير شي</span><span lang="en">Nothing changes</span></button><button><span lang="ar">كل الأحمال تطفي</span><span lang="en">All loads switch off</span></button><button><span lang="ar">جهود الأحمال تتغير، بعضها يزيد عن جهد الطور</span><span lang="en">The load voltages change, some above the phase voltage</span></button><button><span lang="ar">التيارات تصير متساوية</span><span lang="en">The currents become equal</span></button>
+      <p class="q-why"><span lang="ar">نقطة $N$ تنزاح ($\mathbf{V}_{Nn} \neq 0$)، فحمل ياخذ أقل وحمل ياخذ أكثر.</span><span lang="en">Point $N$ shifts ($\mathbf{V}_{Nn} \neq 0$), so one load gets less and another gets more.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">ثلاث تيارات كل واحد $10$ A بس زواياها $0^\circ$ و $150^\circ$ و $-150^\circ$. تيار المحايد:</span><span lang="en">Three currents of $10$ A each but at angles $0^\circ$, $150^\circ$ and $-150^\circ$. The neutral current:</span></p>
+      <button>7.32 A</button><button>0 A</button><button>30 A</button><button>10 A</button>
+      <p class="q-why"><span lang="ar">نفس المقدار ما يكفي، لازم <span class="ltr">120°</span> بينهم. هذا تمرين ج.</span><span lang="en">Equal sizes aren't enough; they need to be <span class="ltr">120°</span> apart. This is Exercise C.</span></p></div>
+  </div>
+</section>
+
+</main>
+<a class="fb-fab" href="#board"><span lang="ar">🌳 القوانين</span><span lang="en">🌳 Formulas</span></a>
+
+<script>
+/* مختبر: حمل نجمة غير متزن، مع محايد وبدونه. Vp = 120، تتابع abc */
+(function () {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg', CX = 160, CY = 150, Vp = 120;
+  let M = '4';
+  const C = (re, im) => ({ re, im });
+  const P = (m, d) => C(m * Math.cos(d * Math.PI / 180), m * Math.sin(d * Math.PI / 180));
+  const add = (a, b) => C(a.re + b.re, a.im + b.im), sub = (a, b) => C(a.re - b.re, a.im - b.im);
+  const sc = (a, k) => C(a.re * k, a.im * k), ab = a => Math.hypot(a.re, a.im);
+  const ang = a => Math.atan2(a.im, a.re) * 180 / Math.PI;
+  const fmt = (a, u) => ab(a).toFixed(2) + '∠' + ang(a).toFixed(1) + '° ' + u;
+  const V = [P(Vp, 0), P(Vp, -120), P(Vp, 120)];
+  function el(g, tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); g.appendChild(e); return e; }
+  function arr(g, x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 10, L = Math.hypot(x2 - x1, y2 - y1);
+    let d = `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    if (L > 6) d += `M${(x2 - h * Math.cos(a - .4)).toFixed(1)} ${(y2 - h * Math.sin(a - .4)).toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${(x2 - h * Math.cos(a + .4)).toFixed(1)} ${(y2 - h * Math.sin(a + .4)).toFixed(1)}`;
+    el(g, 'path', { class: 'sk ' + cls, d });
+  }
+  function lab(g, x, y, s, cls) { const t = el(g, 'text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': 'middle', class: 'lbl ' + cls }); t.textContent = s; }
+  const px = (z, k) => [CX + z.re * k, CY - z.im * k];
+  function draw() {
+    const R = ['ubRa', 'ubRb', 'ubRc'].map(id => +$(id).value);
+    ['ubRa', 'ubRb', 'ubRc'].forEach((id, i) => { $(id + 'v').textContent = R[i]; });
+    const g = $('ubG'); g.innerHTML = '';
+    const cls = ['pa', 'pb', 'pc'], tc = ['ta', 'tb', 'tc'];
+    let I, VN, P_ = 0, vmax;
+    if (M === '4') {
+      VN = C(0, 0); I = V.map((v, i) => sc(v, 1 / R[i]));
+    } else {
+      const Y = R.map(r => 1 / r), sy = Y[0] + Y[1] + Y[2];
+      VN = sc(V.reduce((s, v, i) => add(s, sc(v, Y[i])), C(0, 0)), 1 / sy);
+      I = V.map((v, i) => sc(sub(v, VN), 1 / R[i]));
+    }
+    const VL = V.map(v => sub(v, VN));
+    I.forEach((x, i) => { P_ += ab(x) * ab(x) * R[i]; });
+    vmax = Math.max(...VL.map(ab));
+    const In = sc(add(add(I[0], I[1]), I[2]), -1);
+    el(g, 'path', { class: 'ax', d: `M${CX - 140} ${CY}H${CX + 140}M${CX} ${CY - 135}V${CY + 135}` });
+    if (M === '4') {
+      const k = 120 / Math.max(...I.map(ab), ab(In), 0.01);
+      I.forEach((x, i) => { const [x2, y2] = px(x, k); arr(g, CX, CY, x2, y2, cls[i]); const [lx, ly] = px(sc(x, 1 + 14 / Math.max(ab(x) * k, 1)), k); lab(g, lx, ly + 5, 'I' + 'abc'[i], tc[i]); });
+      if (ab(In) > 0.05) { const [x2, y2] = px(In, k); arr(g, CX, CY, x2, y2, 'a'); const [lx, ly] = px(sc(In, 1 + 16 / Math.max(ab(In) * k, 1)), k); lab(g, lx, ly + 5, 'In', 'at'); }
+      $('ubCap').innerHTML = Lec.L('أسهم التيارات (المقياس يتعدل تلقائي). النحاسي I<sub>n</sub>.', 'Current arrows (auto scale). Copper is I<sub>n</sub>.');
+      $('ubNk').innerHTML = Lec.L('تيار المحايد', 'Neutral current');
+      $('ubN').textContent = ab(In).toFixed(2) + ' A';
+    } else {
+      const k = 105 / Vp, T = V.map(v => px(v, k)), [nx, ny] = px(VN, k);
+      el(g, 'path', { class: 'gl', d: `M${T[0][0]} ${T[0][1]}L${T[1][0]} ${T[1][1]}L${T[2][0]} ${T[2][1]}Z` });
+      T.forEach(([x, y]) => el(g, 'path', { class: 'sk dash', d: `M${CX} ${CY}L${x.toFixed(1)} ${y.toFixed(1)}` }));
+      T.forEach(([x, y], i) => { arr(g, nx, ny, x, y, cls[i]); const d = Math.hypot(x - CX, y - CY); lab(g, CX + (x - CX) * (d + 16) / d, CY + (y - CY) * (d + 16) / d + 5, 'ABC'[i], tc[i]); });
+      if (ab(VN) > 0.3) arr(g, CX, CY, nx, ny, 'a');
+      el(g, 'circle', { cx: CX, cy: CY, r: 3.5, class: 'nd' }); el(g, 'circle', { cx: nx.toFixed(1), cy: ny.toFixed(1), r: 5, class: 'nN' });
+      lab(g, CX - 12, CY + 18, 'n', 'yt'); lab(g, nx + 14, ny - 8, 'N', 'at');
+      $('ubCap').innerHTML = Lec.L('المتقطع: جهود المصدر من n. الملون: جهود الأحمال من N. النحاسي: إزاحة المحايد.', 'Dashed: source voltages from n. Colored: load voltages from N. Copper: the neutral shift.');
+      $('ubNk').innerHTML = Lec.L('إزاحة المحايد |V<sub>Nn</sub>|', 'Neutral shift |V<sub>Nn</sub>|');
+      $('ubN').textContent = ab(VN).toFixed(1) + ' V';
+    }
+    const show = M === '4' ? I.map(x => fmt(x, 'A')) : VL.map(x => ab(x).toFixed(1) + ' V');
+    ['ubA', 'ubB', 'ubC'].forEach((id, i) => { $(id).textContent = show[i]; });
+    $('ubX').textContent = vmax.toFixed(1) + ' V';
+    $('ubP').textContent = P_.toFixed(0) + ' W';
+    const bal = R[0] === R[1] && R[1] === R[2];
+    $('ubSay').innerHTML = M === '4'
+      ? (bal ? Lec.L('متزن: التيارات متساوية وبينها 120°، فـ I<sub>n</sub> = 0.', 'Balanced: equal currents 120° apart, so I<sub>n</sub> = 0.')
+             : Lec.L('مع المحايد كل حمل عليه 120 V بالضبط، والفرق بين التيارات يرجع في المحايد: |I<sub>n</sub>| = ' + ab(In).toFixed(2) + ' A.', 'With the neutral every load gets exactly 120 V, and the difference between the currents returns in the neutral: |I<sub>n</sub>| = ' + ab(In).toFixed(2) + ' A.'))
+      : (bal ? Lec.L('متزن: N فوق n بالضبط، فقطع المحايد ما يغيّر شي.', 'Balanced: N sits right on n, so cutting the neutral changes nothing.')
+             : Lec.L('بدون محايد: N انزاحت ' + ab(VN).toFixed(1) + ' V عن n. الأحمال صارت عليها جهود مختلفة، وأعلاها ' + vmax.toFixed(1) + ' V بدل 120.', 'No neutral: N shifted ' + ab(VN).toFixed(1) + ' V away from n. The loads now see different voltages, the highest being ' + vmax.toFixed(1) + ' V instead of 120.'));
+  }
+  ['ubRa', 'ubRb', 'ubRc'].forEach(id => $(id).addEventListener('input', draw));
+  $('ubM').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    $('ubM').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); M = b.dataset.m; draw();
+  }));
+  draw();
+})();
+</script>
+<script src="board.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
