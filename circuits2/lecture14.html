@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="&lt;span lang=&quot;ar&quot;&gt;تحليل دوائر كهربائية 2&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;Circuit Analysis 2&lt;/span&gt;" data-title-en="Lecture 14 - Power in a Balanced Three-Phase System">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة 14 - القدرة في النظام ثلاثي الطور المتزن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  /* رسومات ثلاثي الطور: خاص بهذي الصفحة. الطور a أزرق، b أخضر، c برتقالي */
+  .grid-2 > .tile { min-width: 0; }
+  .fig .wire { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .elm { stroke: var(--accent); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .fig .lbox { fill: color-mix(in srgb, var(--cy) 14%, transparent); stroke: var(--ink-2); stroke-width: 1.8; }
+  .fig .nd, .fig .dot { fill: var(--ink-2); }
+  .fig tspan.sb { font-size: 9px; }
+  .fig .pa { --c: var(--cx); } .fig .pb { --c: var(--cy); } .fig .pc { --c: var(--cz); }
+  .fig text.ta { fill: var(--cx); } .fig text.tb { fill: var(--cy); } .fig text.tc { fill: var(--cz); }
+  .fig text.at { fill: var(--accent); } .fig text.yt { fill: var(--ink-2); }
+  .pw-lab .lab-note { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+  .pw-lab .fig text { font-size: 15px; }
+  .pw-lab .fig .sk { stroke-width: 3; }
+  .pw-lab .fig .tot { stroke: var(--accent); stroke-width: 4.5; fill: none; }
+  .pw-lab .fig .totl { fill: var(--accent); font-size: 17px; font-weight: 700; direction: ltr; }
+  .pw-lab .pw-say { margin: 10px 0 0; text-align: center; font-weight: 500; color: var(--ink-2); }
+  .pw-lab .lab-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .pw-lab .ml-read { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .pw-lab .ml-read { grid-template-columns: 1fr 1fr; } .field input[type=range] { width: 130px; } }
+</style>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">المحاضرة 14 · تحليل دوائر كهربائية 2 · <span class="ltr">Ch 12.7</span></span><span lang="en">Lecture 14 · Circuit Analysis 2 · <span class="ltr">Ch 12.7</span></span></p>
+  <h1><span><span lang="ar">القدرة في النظام ثلاثي الطور المتزن</span><span lang="en">Power in a balanced three-phase system</span></span> <span class="h1-math ltr">$P = \sqrt{3}V_LI_L\cos\theta$</span></h1>
+  <p class="lead"><span lang="ar">عرفنا التيارات والجهود. اليوم القدرة: نثبت إن القدرة اللحظية في ثلاثي الطور <b>ثابتة</b>، ونطلع قانون القدرة الكلية بقيم الخط، ونشوف ليش ثلاثي الطور يوفر في النحاس.</span><span lang="en">We know the currents and voltages. Today, power: we prove that instantaneous power in three-phase is <b>constant</b>, derive the total-power formula with line values, and see why three-phase saves copper.</span></p>
+  <div class="xyz-bar">
+    <span class="x"><span lang="ar">الطور $a$</span><span lang="en">Phase $a$</span></span><span class="y"><span lang="ar">الطور $b$</span><span lang="en">Phase $b$</span></span><span class="z"><span lang="ar">الطور $c$</span><span lang="en">Phase $c$</span></span>
+    <small><span lang="ar">← والنحاسي للمجموع</span><span lang="en">← and copper for the total</span></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الزبدة في 30 ثانية</span><span lang="en">⚡ The gist in 30 seconds</span></div>
+    <ol>
+      <li><span lang="ar">القدرة اللحظية الكلية ثابتة: $p = 3V_pI_p\cos\theta$. عشان كذا المواتير تشتغل بنعومة.</span><span lang="en">The total instantaneous power is constant: $p = 3V_pI_p\cos\theta$. That's why motors run smoothly.</span></li>
+      <li><span lang="ar">الكلية = 3 × الطور: $P = \sqrt{3}V_LI_L\cos\theta$ و $\mathbf{S} = 3\mathbf{V}_p\mathbf{I}_p^*$، ونفس القانون للنجمة والدلتا.</span><span lang="en">Total = 3 × one phase: $P = \sqrt{3}V_LI_L\cos\theta$ and $\mathbf{S} = 3\mathbf{V}_p\mathbf{I}_p^*$, the same formula for wye and delta.</span></li>
+      <li><span lang="ar">$\theta$ زاوية <b>معاوقة الحمل</b>، مو الزاوية بين جهد الخط وتيار الخط.</span><span lang="en">$\theta$ is the <b>load impedance</b> angle, not the angle between the line voltage and line current.</span></li>
+    </ol>
+  </div>
+  <p><a class="btn" href="#board"><span lang="ar">🌳 روح للوحة القوانين</span><span lang="en">🌳 Go to the formula board</span></a></p>
+</section>
+
+<!-- ================= 01 ليش ================= -->
+<section class="card" id="why" data-num="01" data-nav="ليش؟|Why">
+  <h2><span lang="ar">ليش نحتاج هذا الدرس؟</span><span lang="en">Why do we need this lesson?</span></h2>
+  <p class="sub"><span lang="ar">لأن الفاتورة والماطور يتكلمون بالقدرة</span><span lang="en">Because the bill and the motor speak in power</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">المسألة</span><span lang="en">The problem</span></div><div class="t-desc"><span lang="ar">لوحة ماطور مكتوب فيها: $5.6\ \text{kW}$، $220\ \text{V}$، $18.2\ \text{A}$. بأي قانون نوصل لمعامل القدرة؟ وهل نضرب $220 \times 18.2$ ولا فيه شي ناقص؟</span><span lang="en">A motor nameplate says: $5.6\ \text{kW}$, $220\ \text{V}$, $18.2\ \text{A}$. Which formula gets us the power factor? Do we just multiply $220 \times 18.2$, or is something missing?</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">الفكرة</span><span lang="en">The idea</span></div><div class="t-desc"><span lang="ar">كل اللي تعلمناه في المحاضرات 10 و 11 ينطبق على <b>كل طور</b>. القدرة الكلية بس ثلاث أضعاف الطور، والـ $\sqrt{3}$ تجي لما نكتبها بقيم الخط.</span><span lang="en">Everything from lectures 10 and 11 applies to <b>each phase</b>. The total power is just three times one phase, and the $\sqrt{3}$ appears when we write it with line values.</span></div></div>
+  </div>
+  <div class="callout"><span lang="ar"><strong>💡 اللي تحتاجه من قبل:</strong> القدرة المركبة ومثلث القدرة (المحاضرة 10)، حفظ القدرة وتصحيح معامل القدرة (المحاضرة 11)، قيم الخط والطور (المحاضرتين 12 و 13).</span><span lang="en"><strong>💡 What you need from before:</strong> complex power and the power triangle (lecture 10), conservation of power and power factor correction (lecture 11), line and phase values (lectures 12 and 13).</span></div>
+  <h3><span lang="ar">رموز الدرس اللي جاية من قبل</span><span lang="en">Symbols in this lesson from before</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{S}$</div><div class="sym-c"><div class="sym-n"><b>القدرة المركبة</b><i>Complex power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{S} = \mathbf{V}\mathbf{I}^* = P + jQ$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت أمبير (VA)</span><span lang="en">volt-ampere (VA)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 10</span><span lang="en">From lecture 10</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">عدد مركب واحد فيه $P$ و $Q$. مقداره $S$ القدرة الظاهرية.</span><span lang="en">One complex number holding $P$ and $Q$. Its size $S$ is the apparent power.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$P$<br>$Q$</div><div class="sym-c"><div class="sym-n"><b>القدرة الحقيقية وغير الفعالة</b><i>Real and reactive power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$P = S\cos\theta \quad Q = S\sin\theta$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">W و VAR</span><span lang="en">W and VAR</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 10</span><span lang="en">From lecture 10</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">$P$ تنصرف فعلًا، و $Q$ تروح وترجع.</span><span lang="en">$P$ is really used, and $Q$ goes back and forth.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\theta$<br>pf</div><div class="sym-c"><div class="sym-n"><b>زاوية ومعامل القدرة</b><i>Power factor angle and power factor</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\text{pf} = \cos\theta = \dfrac{P}{S}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">درجة / بدون وحدة</span><span lang="en">degree / no unit</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 10</span><span lang="en">From lecture 10</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">$\theta$ زاوية معاوقة الحمل، يعني الزاوية بين جهد الطور وتيار الطور.</span><span lang="en">$\theta$ is the load impedance angle, i.e. the angle between the phase voltage and the phase current.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$Q_C$</div><div class="sym-c"><div class="sym-n"><b>قدرة المكثف للتصحيح</b><i>Capacitor reactive power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$Q_C = P(\tan\theta_{old} - \tan\theta_{new})$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">VAR</span><span lang="en">VAR</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 11</span><span lang="en">From lecture 11</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">اللي لازم يعطيه المكثف عشان يرفع pf.</span><span lang="en">What the capacitor must supply to raise pf.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$V_L, I_L$<br>$V_p, I_p$</div><div class="sym-c"><div class="sym-n"><b>قيم الخط والطور</b><i>Line and phase values</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}Y:\ V_L = \sqrt{3}V_p,\ I_L = I_p \\ \Delta:\ V_L = V_p,\ I_L = \sqrt{3}I_p\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">V و A (فعالة)</span><span lang="en">V and A (rms)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 13</span><span lang="en">From lecture 13</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">الخط اللي نقيسه بين الأسلاك، والطور اللي على كل فرع من الحمل.</span><span lang="en">Line values are what we measure on the wires; phase values are what each load branch sees.</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 القدرة اللحظية ================= -->
+<section class="card" id="inst" data-num="02" data-nav="القدرة اللحظية|Instantaneous">
+  <h2><span lang="ar">القدرة اللحظية ثابتة</span><span lang="en">The instantaneous power is constant</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.7، المعادلات 12.41 إلى 12.45</span><span lang="en">Section 12.7, equations 12.41 to 12.45</span></p>
+  <p><span lang="ar">نشتغل في الزمن. حمل نجمة، وجهود الطور ($V_p$ قيمة فعالة، فنضرب في $\sqrt{2}$ عشان القيمة العظمى):</span><span lang="en">We work in the time domain. A wye load, with phase voltages ($V_p$ is rms, so we multiply by $\sqrt{2}$ for the peak):</span></p>
+  <div class="m">\[\begin{gathered}\X{v_{AN}} = \sqrt{2}V_p\cos\omega t \\ \Y{v_{BN}} = \sqrt{2}V_p\cos(\omega t - 120^\circ) \\ \Z{v_{CN}} = \sqrt{2}V_p\cos(\omega t + 120^\circ)\end{gathered}\]</div>
+  <p><span lang="ar">لو $\mathbf{Z}_Y = Z\angle\theta$، كل تيار متأخر $\theta$ عن جهده:</span><span lang="en">If $\mathbf{Z}_Y = Z\angle\theta$, each current lags its voltage by $\theta$:</span></p>
+  <div class="m">\[\begin{gathered}\X{i_a} = \sqrt{2}I_p\cos(\omega t - \theta) \\ \Y{i_b} = \sqrt{2}I_p\cos(\omega t - \theta - 120^\circ) \\ \Z{i_c} = \sqrt{2}I_p\cos(\omega t - \theta + 120^\circ)\end{gathered}\]</div>
+  <p><span lang="ar">القدرة الكلية مجموع $v \times i$ للثلاثة. نستخدم:</span><span lang="en">The total power is the sum of $v \times i$ for the three. We use:</span></p>
+  <div class="m">\[\begin{gathered}\cos A\cos B \\ = \tfrac{1}{2}[\cos(A + B) + \cos(A - B)]\end{gathered}\]</div>
+  <div class="m">\[\begin{gathered}p = v_{AN}i_a + v_{BN}i_b + v_{CN}i_c \\ = V_pI_p[3\cos\theta + \cos\alpha \\ + \cos(\alpha - 240^\circ) \\ + \cos(\alpha + 240^\circ)] \\ \alpha = 2\omega t - \theta\end{gathered}\]</div>
+  <p><span lang="ar">الثلاث حدود اللي فيها $\alpha$ هي ثلاث موجات بينها $120^\circ$ (لأن $240^\circ = -120^\circ$)، ومجموعها <b>صفر</b> مثل الجهود المتزنة. يبقى:</span><span lang="en">The three terms with $\alpha$ are three waves $120^\circ$ apart (since $240^\circ = -120^\circ$), and they add to <b>zero</b>, just like balanced voltages. What remains:</span></p>
+  <div class="m">\[p = 3V_pI_p\cos\theta\]</div>
+  <div class="sym"><div class="sym-s">$p(t)$</div><div class="sym-c"><div class="sym-n"><b>القدرة اللحظية الكلية</b><i>Total instantaneous power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$p = p_a + p_b + p_c = 3V_pI_p\cos\theta$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">واط (W)</span><span lang="en">watt (W)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 14</span><span lang="en">New in lecture 14</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">مجموع القدرات اللحظية للأطوار الثلاثة. في النظام المتزن <b>ثابت</b> ما يتغير مع الزمن.</span><span lang="en">The sum of the three phases’ instantaneous powers. In a balanced system it is <b>constant</b> and does not change with time.</span></p></div></div>
+  <details class="think"><summary><span lang="ar">🤔 فكّر قبل تكمل: وش الفرق عن أحادي الطور؟</span><span lang="en">🤔 Think before you go on: what's different from single-phase?</span></summary>
+    <p><span lang="ar">في المحاضرة 8 القدرة اللحظية لطور واحد كانت $p = VI\cos\theta + VI\cos(2\omega t - \theta)$: تنبض بضعف التردد. هنا كل طور ينبض، بس النبضات الثلاث تلغي بعض، والمجموع خط مستقيم. الماطور ياخذ عزم ثابت بدون اهتزاز. جرّبها في المختبر تحت.</span><span lang="en">In lecture 8 the instantaneous power of one phase was $p = VI\cos\theta + VI\cos(2\omega t - \theta)$: it pulses at twice the frequency. Here each phase pulses, but the three pulses cancel, and the total is a flat line. The motor gets a steady torque with no vibration. Try it in the lab below.</span></p>
+  </details>
+</section>
+
+<!-- ================= 03 القدرة لكل طور والكلية ================= -->
+<section class="card" id="total" data-num="03" data-nav="القدرة الكلية|Total power">
+  <h2><span lang="ar">القدرة لكل طور والقدرة الكلية</span><span lang="en">Power per phase and total power</span></h2>
+  <p class="sub"><span lang="ar">المعادلات 12.46 إلى 12.53</span><span lang="en">Equations 12.46 to 12.53</span></p>
+  <h3><span lang="ar">لكل طور: نفس المحاضرة 10</span><span lang="en">Per phase: the same as lecture 10</span></h3>
+  <p><span lang="ar">كل طور حمل عادي: عليه جهد $V_p$ ويمر فيه $I_p$ بزاوية $\theta$ بينهم:</span><span lang="en">Each phase is an ordinary load: it has $V_p$ across it and $I_p$ through it with angle $\theta$ between them:</span></p>
+  <div class="m">\[\begin{gathered}P_p = V_pI_p\cos\theta \\ Q_p = V_pI_p\sin\theta \\ S_p = V_pI_p \\ \mathbf{S}_p = \mathbf{V}_p\mathbf{I}_p^*\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$P_p$<br>$Q_p$<br>$\mathbf{S}_p$</div><div class="sym-c"><div class="sym-n"><b>القدرة لكل طور</b><i>Power per phase</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}P_p = V_pI_p\cos\theta \\ Q_p = V_pI_p\sin\theta \\ \mathbf{S}_p = \mathbf{V}_p\mathbf{I}_p^*\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">W و VAR و VA</span><span lang="en">W, VAR and VA</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 14</span><span lang="en">New in lecture 14</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">قدرة فرع واحد من الحمل. القيم هنا قيم الطور، مو الخط.</span><span lang="en">The power of one load branch. The values here are phase values, not line values.</span></p></div></div>
+  <h3><span lang="ar">الكلية: ثلاث أضعاف</span><span lang="en">The total: three times</span></h3>
+  <p><span lang="ar">الأطوار متساوية، فالكلية $3P_p$. ونكتبها بقيم الخط لأنها اللي نقيسها:</span><span lang="en">The phases are equal, so the total is $3P_p$. And we write it with line values because those are what we measure:</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">نجمة</span><span lang="en">Wye</span></div><div class="t-desc"><span lang="ar">$I_p = I_L$ و $V_p = V_L/\sqrt{3}$:</span><span lang="en">$I_p = I_L$ and $V_p = V_L/\sqrt{3}$:</span><div class="m">\[3V_pI_p = 3\frac{V_L}{\sqrt{3}}I_L = \sqrt{3}V_LI_L\]</div></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">دلتا</span><span lang="en">Delta</span></div><div class="t-desc"><span lang="ar">$V_p = V_L$ و $I_p = I_L/\sqrt{3}$:</span><span lang="en">$V_p = V_L$ and $I_p = I_L/\sqrt{3}$:</span><div class="m">\[3V_pI_p = 3V_L\frac{I_L}{\sqrt{3}} = \sqrt{3}V_LI_L\]</div></div></div>
+  </div>
+  <p><span lang="ar">نفس النتيجة! فالقانون واحد للنجمة والدلتا:</span><span lang="en">The same result! So one formula works for wye and delta:</span></p>
+  <div class="m">\[\begin{gathered}P = 3V_pI_p\cos\theta = \sqrt{3}V_LI_L\cos\theta \\ Q = 3V_pI_p\sin\theta = \sqrt{3}V_LI_L\sin\theta\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$P$<br>$Q$</div><div class="sym-c"><div class="sym-n"><b>القدرة الكلية ثلاثية الطور</b><i>Total three-phase power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}P = 3V_pI_p\cos\theta = \sqrt{3}V_LI_L\cos\theta \\ Q = \sqrt{3}V_LI_L\sin\theta\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">W و VAR</span><span lang="en">W and VAR</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 14</span><span lang="en">New in lecture 14</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">ثلاث أضعاف الطور. بقيم الخط نفس القانون للنجمة والدلتا.</span><span lang="en">Three times one phase. With line values the formula is the same for wye and delta.</span></p></div></div>
+  <p><span lang="ar">والقدرة المركبة الكلية، بكل صيغها:</span><span lang="en">And the total complex power, in all its forms:</span></p>
+  <div class="m">\[\begin{gathered}\mathbf{S} = 3\mathbf{S}_p = 3\mathbf{V}_p\mathbf{I}_p^* \\ = 3I_p^2\mathbf{Z}_p = \frac{3V_p^2}{\mathbf{Z}_p^*} \\ \mathbf{S} = P + jQ \\ = \sqrt{3}V_LI_L\angle\theta\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{S}$</div><div class="sym-c"><div class="sym-n"><b>القدرة المركبة الكلية</b><i>Total complex power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{S} = 3\mathbf{V}_p\mathbf{I}_p^* = 3I_p^2\mathbf{Z}_p \\ = \frac{3V_p^2}{\mathbf{Z}_p^*} = \sqrt{3}V_LI_L\angle\theta\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت أمبير (VA)</span><span lang="en">volt-ampere (VA)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 14</span><span lang="en">New in lecture 14</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">كل معلومات قدرة الحمل الثلاثي في عدد مركب واحد. $\mathbf{Z}_p$ هي $\mathbf{Z}_Y$ أو $\mathbf{Z}_\Delta$.</span><span lang="en">All of a three-phase load’s power information in one complex number. $\mathbf{Z}_p$ is $\mathbf{Z}_Y$ or $\mathbf{Z}_\Delta$.</span></p></div></div>
+  <div class="callout warn"><span lang="ar"><strong>⚠️ أهم نقطة:</strong> $\theta$ هي زاوية معاوقة الحمل، يعني الزاوية بين جهد <b>الطور</b> وتيار <b>الطور</b>. مو الزاوية بين جهد الخط وتيار الخط (هذي فيها $30^\circ$ زيادة). وكل القيم هنا فعالة (rms).</span><span lang="en"><strong>⚠️ The key point:</strong> $\theta$ is the load impedance angle, i.e. the angle between the <b>phase</b> voltage and the <b>phase</b> current. Not the angle between the line voltage and line current (which has an extra $30^\circ$). And all values here are rms.</span></div>
+</section>
+
+<!-- ================= 04 ليش أوفر ================= -->
+<section class="card" id="economy" data-num="04" data-nav="التوفير|Economy">
+  <h2><span lang="ar">ليش ثلاثي الطور أوفر؟</span><span lang="en">Why is three-phase cheaper?</span></h2>
+  <p class="sub"><span lang="ar">المعادلات 12.54 إلى 12.58</span><span lang="en">Equations 12.54 to 12.58</span></p>
+  <p><span lang="ar">نقارن نظامين يوصلون نفس القدرة $P_L$ بنفس جهد الخط $V_L$، والأسلاك من نفس المعدن ونفس الطول، والحمل مقاومة (pf $= 1$):</span><span lang="en">We compare two systems delivering the same power $P_L$ at the same line voltage $V_L$, with wires of the same metal and length, and a resistive load (pf $= 1$):</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 385 150" role="img" aria-label="مقارنة: (a) نظام أحادي الطور بسلكين مقاومة كل واحد R، و (b) نظام ثلاثي الطور بثلاث أسلاك مقاومة كل واحد R شرطة، والاثنين يوصلون نفس القدرة PL" style="max-width:440px"><rect class="lbox" x="10" y="45" width="52" height="70" rx="5"/><text class="lbl" x="36" y="76" text-anchor="middle">1φ</text><text class="tick" x="36" y="92" text-anchor="middle">source</text><path class="wire" d="M62 60H85M115 60H150M62 100H85M115 100H150"/><rect class="lbox" x="85" y="54" width="30" height="12" rx="3"/><rect class="lbox" x="85" y="94" width="30" height="12" rx="3"/><text class="lbl yt" x="100" y="50" text-anchor="middle">R</text><text class="lbl yt" x="100" y="90" text-anchor="middle">R</text><rect class="lbox" x="150" y="45" width="34" height="70" rx="5"/><text class="lbl" x="167" y="84" text-anchor="middle">P<tspan class="sb" dy="3">L</tspan></text><path class="sk e2"  d="M66 50L84 50M78.5 52.3L84 50L78.5 47.7"/><text class="lbl" x="72" y="40" text-anchor="middle">I<tspan class="sb" dy="3">L</tspan></text><text class="lbl" x="97" y="140" text-anchor="middle">(a)</text><rect class="lbox" x="200" y="35" width="52" height="90" rx="5"/><text class="lbl" x="226" y="76" text-anchor="middle">3φ</text><text class="tick" x="226" y="92" text-anchor="middle">source</text><path class="wire" d="M252 50H275M305 50H340"/><rect class="lbox" x="275" y="44" width="30" height="12" rx="3"/><path class="wire" d="M252 80H275M305 80H340"/><rect class="lbox" x="275" y="74" width="30" height="12" rx="3"/><path class="wire" d="M252 110H275M305 110H340"/><rect class="lbox" x="275" y="104" width="30" height="12" rx="3"/><text class="lbl yt" x="290" y="41" text-anchor="middle">R′</text><rect class="lbox" x="340" y="35" width="34" height="90" rx="5"/><text class="lbl" x="357" y="84" text-anchor="middle">P<tspan class="sb" dy="3">L</tspan></text><text class="lbl" x="287" y="140" text-anchor="middle">(b)</text></svg>
+    <figcaption><span lang="ar">Figure 12.21: (a) أحادي الطور بسلكين مقاومة كل واحد $R$، (b) ثلاثي الطور بثلاث أسلاك مقاومة كل واحد $R'$.</span><span lang="en">Figure 12.21: (a) single-phase with two wires of resistance $R$ each, (b) three-phase with three wires of resistance $R'$ each.</span></figcaption>
+  </figure>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">أحادي الطور</span><span lang="en">Single-phase</span></div><div class="t-desc"><div class="m">\[\begin{gathered}I_L = \frac{P_L}{V_L} \\ P_{loss} = 2I_L^2R = 2R\frac{P_L^2}{V_L^2}\end{gathered}\]</div></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">ثلاثي الطور</span><span lang="en">Three-phase</span></div><div class="t-desc"><div class="m">\[\begin{gathered}I_L' = \frac{P_L}{\sqrt{3}V_L} \\ P_{loss}' = 3(I_L')^2R' = R'\frac{P_L^2}{V_L^2}\end{gathered}\]</div></div></div>
+  </div>
+  <div class="sym prev"><div class="sym-s">$P_{loss}$</div><div class="sym-c"><div class="sym-n"><b>خسارة الأسلاك</b><i>Line loss</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}1\phi:\ 2R\dfrac{P_L^2}{V_L^2} \\ 3\phi:\ R^\prime\dfrac{P_L^2}{V_L^2}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">واط (W)</span><span lang="en">watt (W)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 11</span><span lang="en">From lecture 11</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">القدرة اللي تضيع حرارة في أسلاك النقل. ثلاثي الطور يضيّع أقل لنفس القدرة والجهد.</span><span lang="en">Power wasted as heat in the transmission wires. Three-phase wastes less for the same power and voltage.</span></p></div></div>
+  <p><span lang="ar">النسبة بينهم $\dfrac{P_{loss}}{P_{loss}'} = \dfrac{2R}{R'}$. والمقاومة $R = \rho\ell/\pi r^2$ ($r$ نصف قطر السلك)، فـ:</span><span lang="en">The ratio between them is $\dfrac{P_{loss}}{P_{loss}'} = \dfrac{2R}{R'}$. And resistance is $R = \rho\ell/\pi r^2$ ($r$ is the wire radius), so:</span></p>
+  <div class="m">\[\frac{P_{loss}}{P_{loss}'} = \frac{2r'^2}{r^2}\]</div>
+  <p><span lang="ar">لو نبغى نفس الخسارة، لازم $r^2 = 2r'^2$. وكمية المعدن = عدد الأسلاك × حجم السلك:</span><span lang="en">If we want the same loss, we need $r^2 = 2r'^2$. And the amount of metal = number of wires × wire volume:</span></p>
+  <div class="m">\[\begin{gathered}\frac{\text{1φ}}{\text{3φ}} = \frac{2(\pi r^2\ell)}{3(\pi r'^2\ell)} = \frac{2r^2}{3r'^2} \\ = \frac{2}{3}(2) = 1.333\end{gathered}\]</div>
+  <div class="callout key"><span lang="ar"><strong>🔑 النتيجة:</strong> أحادي الطور يحتاج معدن أكثر بـ 33%. يعني ثلاثي الطور يوصل نفس القدرة بـ 75% بس من النحاس. هذا السبب الثالث من المحاضرة 12.</span><span lang="en"><strong>🔑 The result:</strong> single-phase needs 33% more metal. So three-phase delivers the same power with only 75% of the copper. This is the third reason from lecture 12.</span></div>
+</section>
+
+<!-- ================= لوحة القوانين ================= -->
+<section class="card" id="board" data-num="🌳" data-nav="🌳 لوحة القوانين|🌳 Formulas">
+  <h2><span lang="ar">لوحة القوانين</span><span lang="en">Formula board</span></h2>
+  <p class="sub"><span lang="ar">ابدأ من فوق: وش جاك في المسألة؟ وانزل مع الخطوط لين الناتج</span><span lang="en">Start at the top: what does the problem give you? Follow the lines down to the result</span></p>
+  <p><span lang="ar">كل بطاقة قانون أو خطوة. اضغط على أي بطاقة عشان تشوف متى تستخدمها ومثال سريع. والأزرار فوق كل شجرة تضيّء لك مسار الحل كامل.</span><span lang="en">Each card is a formula or a step. Tap any card to see when to use it and a quick example. The buttons above each tree light up the whole solution path.</span></p>
+  <div class="fb-legend">
+    <span><span lang="ar"><i class="ask"></i>نوع المسألة</span><span lang="en"><i class="ask"></i>Problem type</span></span><span><span lang="ar"><i></i>قانون من هذا الدرس</span><span lang="en"><i></i>Formula from this lesson</span></span><span><span lang="ar"><i class="prev"></i>قانون من درس سابق</span><span lang="en"><i class="prev"></i>Formula from an earlier lesson</span></span><span><span lang="ar"><i class="trick"></i>حيلة أو تجهيز</span><span lang="en"><i class="trick"></i>Trick or prep step</span></span><span><span lang="ar"><i class="out"></i>الناتج</span><span lang="en"><i class="out"></i>Result</span></span>
+  </div>
+
+  <!-- ===== الشجرة 1 ===== -->
+  <div class="fboard" id="board1">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 1: قدرة حمل ثلاثي متزن</span><span lang="en">Tree 1: power of a balanced three-phase load</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r1 g1 pl st o1"><span lang="ar">مسار: قياسات خط</span><span lang="en">Path: line measurements</span></button>
+      <button class="btn small" type="button" data-path="r1 g2 ph sp st o1"><span lang="ar">مسار: معطيك الدائرة</span><span lang="en">Path: circuit given</span></button>
+      <button class="btn small" type="button" data-path="r1 g1 pf o1"><span lang="ar">مسار: المطلوب pf</span><span lang="en">Path: pf asked</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r1"><span class="fb-k"><span lang="ar">إذا جاك: حمل ثلاثي متزن (نجمة أو دلتا) و«أوجد $P$ أو $Q$ أو $\mathbf{S}$ أو pf»</span><span lang="en">If you get: a balanced three-phase load (wye or delta) and “find $P$, $Q$, $\mathbf{S}$ or pf”</span></span></button>
+      <button type="button" class="fb-node ask c1" data-id="g1" data-from="r1"><span class="fb-k"><span lang="ar">معطيك $V_L$ و $I_L$ (لوحة ماطور، قياسات)</span><span lang="en">Given $V_L$ and $I_L$ (nameplate, measurements)</span></span></button>
+      <button type="button" class="fb-node ask c2" data-id="g2" data-from="r1"><span class="fb-k"><span lang="ar">معطيك الدائرة: المصادر و $\mathbf{Z}$</span><span lang="en">Given the circuit: sources and $\mathbf{Z}$</span></span></button>
+      <button type="button" class="fb-node c1" data-id="pl" data-from="g1"><span class="fb-k"><span lang="ar">القدرة بقيم الخط</span><span lang="en">Power from line values</span></span><span class="fb-f">$\begin{gathered}P = \sqrt{3}V_LI_L\cos\theta \\ Q = \sqrt{3}V_LI_L\sin\theta\end{gathered}$</span></button>
+      <button type="button" class="fb-node prev c2" data-id="ph" data-from="g2"><span class="fb-k"><span lang="ar">طلّع $\mathbf{I}_p$ بحل طور واحد</span><span lang="en">Find $\mathbf{I}_p$ by solving one phase</span></span><span class="fb-f">$\mathbf{I}_p = \dfrac{\mathbf{V}_p}{\mathbf{Z}_p}$</span><span class="fb-b"><span lang="ar">المحاضرتين 12 و 13</span><span lang="en">Lectures 12 and 13</span></span></button>
+      <button type="button" class="fb-node trick c1" data-id="pf" data-from="g1"><span class="fb-k"><span lang="ar">المطلوب pf ومعطيك $P$</span><span lang="en">pf asked, $P$ given</span></span><span class="fb-f">$\text{pf} = \dfrac{P}{\sqrt{3}V_LI_L}$</span></button>
+      <button type="button" class="fb-node c2" data-id="sp" data-from="ph"><span class="fb-k"><span lang="ar">القدرة المركبة × 3</span><span lang="en">Complex power × 3</span></span><span class="fb-f">$\mathbf{S} = 3I_p^2\mathbf{Z}_p$</span></button>
+      <button type="button" class="fb-node prev c12" data-id="st" data-from="pl sp"><span class="fb-k"><span lang="ar">مثلث القدرة للكل</span><span lang="en">Power triangle of the whole</span></span><span class="fb-f">$\mathbf{S} = P + jQ,\ S = \sqrt{3}V_LI_L$</span><span class="fb-b"><span lang="ar">المحاضرة 10</span><span lang="en">Lecture 10</span></span></button>
+      <button type="button" class="fb-node out c12" data-id="o1" data-from="st pf"><span class="fb-k"><span lang="ar">الناتج: $P$ (W) و $Q$ (VAR) و $\mathbf{S}$ (VA) و pf</span><span lang="en">Result: $P$ (W), $Q$ (VAR), $\mathbf{S}$ (VA) and pf</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r1" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">total average power</span>، <span class="ltr">reactive power</span>، <span class="ltr">complex power</span>، <span class="ltr">power factor of the motor</span>.</span><span lang="en"><span class="ltr">total average power</span>, <span class="ltr">reactive power</span>, <span class="ltr">complex power</span>, <span class="ltr">power factor of the motor</span>.</span></dd>
+      <dt><span lang="ar">أول شي تسويه</span><span lang="en">First thing to do</span></dt><dd><span lang="ar">شوف وش معطيك: أرقام خط جاهزة؟ ولا دائرة لازم تحلها أول؟</span><span lang="en">See what you're given: ready line numbers? Or a circuit you must solve first?</span></dd></dl></div>
+    <div class="fb-info" data-for="g1" hidden><h4><span lang="ar">قياسات خط</span><span lang="en">Line measurements</span></h4><dl>
+      <dt><span lang="ar">مثال</span><span lang="en">Example</span></dt><dd><span lang="ar">"ماطور يسحب 5.6 kW وجهد الخط 220 V وتيار الخط 18.2 A".</span><span lang="en">“A motor draws 5.6 kW with a 220 V line voltage and an 18.2 A line current.”</span></dd>
+      <dt><span lang="ar">ملاحظة</span><span lang="en">Note</span></dt><dd><span lang="ar">ما تحتاج تعرف نجمة ولا دلتا، القانون واحد.</span><span lang="en">You don't need to know whether it's wye or delta; the formula is the same.</span></dd></dl></div>
+    <div class="fb-info" data-for="g2" hidden><h4><span lang="ar">معطيك الدائرة</span><span lang="en">Circuit given</span></h4><dl>
+      <dt><span lang="ar">مثال</span><span lang="en">Example</span></dt><dd><span lang="ar">نفس دائرة المثال 12.2 بمصادرها ومعاوقاتها.</span><span lang="en">The same circuit as Example 12.2 with its sources and impedances.</span></dd></dl></div>
+    <div class="fb-info" data-for="pl" hidden><h4>$P = \sqrt{3}V_LI_L\cos\theta$</h4><dl>
+      <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">$3V_pI_p\cos\theta$ وعوضنا قيم الخط، والنتيجة نفسها للنجمة والدلتا.</span><span lang="en">$3V_pI_p\cos\theta$ with line values substituted; the result is the same for wye and delta.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$V_L = 400$ و $I_L = 10$ و pf $= 0.8$: $P = 5543\ \text{W}$.</span><span lang="en">$V_L = 400$, $I_L = 10$ and pf $= 0.8$: $P = 5543\ \text{W}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تكتب $3V_LI_L$ (ثلاثة مع قيم الخط). الثلاثة مع قيم الطور بس.</span><span lang="en">Writing $3V_LI_L$ (three with line values). The three only goes with phase values.</span></dd></dl></div>
+    <div class="fb-info" data-for="ph" hidden><h4>$\mathbf{I}_p = \mathbf{V}_p/\mathbf{Z}_p$</h4><dl>
+      <dt><span lang="ar">تذكّر</span><span lang="en">Remember</span></dt><dd><span lang="ar">في الدلتا $\mathbf{V}_p$ هو جهد الخط، وفي النجمة $\mathbf{V}_{an}$.</span><span lang="en">In a delta $\mathbf{V}_p$ is the line voltage; in a wye it's $\mathbf{V}_{an}$.</span></dd></dl></div>
+    <div class="fb-info" data-for="pf" hidden><h4>$\text{pf} = P/(\sqrt{3}V_LI_L)$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{5600}{\sqrt{3}(220)(18.2)} = \dfrac{5600}{6935} = 0.8075$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تقسم على $V_LI_L$ بدون $\sqrt{3}$، فيطلع pf أكبر من 1.</span><span lang="en">Dividing by $V_LI_L$ without $\sqrt{3}$, so pf comes out above 1.</span></dd></dl></div>
+    <div class="fb-info" data-for="sp" hidden><h4>$\mathbf{S} = 3I_p^2\mathbf{Z}_p$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$3(6.81)^2(12.81\angle 38.66^\circ) = 1782\angle 38.66^\circ\ \text{VA}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى الـ 3، أو تربّع التيار المركب بدل مقداره.</span><span lang="en">Forgetting the 3, or squaring the complex current instead of its size.</span></dd></dl></div>
+    <div class="fb-info" data-for="st" hidden><h4><span lang="ar">مثلث القدرة</span><span lang="en">Power triangle</span></h4><dl>
+      <dt><span lang="ar">كيف؟</span><span lang="en">How?</span></dt><dd><span lang="ar">$S = \sqrt{P^2 + Q^2}$ و pf $= P/S$، والنوع من إشارة $Q$ (موجبة = متأخر).</span><span lang="en">$S = \sqrt{P^2 + Q^2}$ and pf $= P/S$, and the type from the sign of $Q$ (positive = lagging).</span></dd></dl></div>
+    <div class="fb-info" data-for="o1" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">$|\mathbf{S}|$ لازم يساوي $\sqrt{3}V_LI_L$. وقدرة المصدر = قدرة الخطوط + قدرة الحمل.</span><span lang="en">$|\mathbf{S}|$ must equal $\sqrt{3}V_LI_L$. And the source power = line power + load power.</span></dd></dl></div>
+  </div>
+
+  <!-- ===== الشجرة 2 ===== -->
+  <div class="fboard" id="board2">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 2: أحمال على خط ثلاثي، وتيار الخط، ومكثفات التصحيح</span><span lang="en">Tree 2: loads on a three-phase line, line current and correction capacitors</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r2 sm il o2"><span lang="ar">مسار: تيار الخط</span><span lang="en">Path: line current</span></button>
+      <button class="btn small" type="button" data-path="r2 sm qc q1 cc o2"><span lang="ar">مسار: المكثفات</span><span lang="en">Path: the capacitors</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r2"><span class="fb-k"><span lang="ar">إذا جاك: أكثر من حمل متزن على نفس الخط، و«القدرة الكلية» أو «تيار الخط» أو «مكثفات ترفع pf»</span><span lang="en">If you get: more than one balanced load on the same line, and “total power”, “line current” or “capacitors to raise pf”</span></span></button>
+      <button type="button" class="fb-node prev c12" data-id="sm" data-from="r2"><span class="fb-k"><span lang="ar">حفظ القدرة: اجمع المركبة</span><span lang="en">Conservation of power: add the complex powers</span></span><span class="fb-f">$\mathbf{S} = \mathbf{S}_1 + \mathbf{S}_2$</span><span class="fb-b"><span lang="ar">المحاضرة 11</span><span lang="en">Lecture 11</span></span></button>
+      <button type="button" class="fb-node c1" data-id="il" data-from="sm"><span class="fb-k"><span lang="ar">تيار الخط الكلي</span><span lang="en">Total line current</span></span><span class="fb-f">$I_L = \dfrac{S}{\sqrt{3}V_L}$</span></button>
+      <button type="button" class="fb-node prev c2" data-id="qc" data-from="sm"><span class="fb-k"><span lang="ar">$Q$ المكثفات الثلاثة</span><span lang="en">$Q$ of the three capacitors</span></span><span class="fb-f">$Q_C = P(\tan\theta_{old} - \tan\theta_{new})$</span><span class="fb-b"><span lang="ar">المحاضرة 11</span><span lang="en">Lecture 11</span></span></button>
+      <button type="button" class="fb-node trick c2" data-id="q1" data-from="qc"><span class="fb-k"><span lang="ar">لكل مكثف ثلث</span><span lang="en">A third for each capacitor</span></span><span class="fb-f">$Q_C' = \dfrac{Q_C}{3}$</span></button>
+      <button type="button" class="fb-node c2" data-id="cc" data-from="q1"><span class="fb-k"><span lang="ar">السعة (دلتا: $V = V_L$، نجمة: $V = V_p$)</span><span lang="en">Capacitance (delta: $V = V_L$, wye: $V = V_p$)</span></span><span class="fb-f">$C = \dfrac{Q_C'}{\omega V^2}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o2" data-from="il cc"><span class="fb-k"><span lang="ar">الناتج: $\mathbf{S}$ الكلية و $I_L$ و $Q_C$ و $C$ لكل مكثف</span><span lang="en">Result: total $\mathbf{S}$, $I_L$, $Q_C$ and $C$ per capacitor</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r2" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">two balanced loads</span>، <span class="ltr">combined load</span>، <span class="ltr">kVAR rating of the capacitors</span>.</span><span lang="en"><span class="ltr">two balanced loads</span>, <span class="ltr">combined load</span>, <span class="ltr">kVAR rating of the capacitors</span>.</span></dd></dl></div>
+    <div class="fb-info" data-for="sm" hidden><h4>$\mathbf{S} = \mathbf{S}_1 + \mathbf{S}_2$</h4><dl>
+      <dt><span lang="ar">كيف؟</span><span lang="en">How?</span></dt><dd><span lang="ar">لكل حمل طلّع $P$ و $Q$ من مثلث القدرة، واجمع الحقيقي مع الحقيقي والتخيلي مع التخيلي.</span><span lang="en">For each load get $P$ and $Q$ from the power triangle, and add real to real and imaginary to imaginary.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$(30 + j40) + (60 + j45) = 90 + j85\ \text{kVA}$</dd></dl></div>
+    <div class="fb-info" data-for="il" hidden><h4>$I_L = S/(\sqrt{3}V_L)$</h4><dl>
+      <dt><span lang="ar">والزاوية؟</span><span lang="en">And the angle?</span></dt><dd><span lang="ar">لو pf متأخر، $\mathbf{I}_a$ متأخر عن مرجعه بزاوية $\theta$ (الكتاب في 12.8 ياخذ المرجع بزاوية صفر).</span><span lang="en">If pf is lagging, $\mathbf{I}_a$ lags its reference by $\theta$ (in 12.8 the textbook takes the reference at zero).</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تجمع $I_{L1} + I_{L2}$ كمقادير. التيارات تنجمع مركبة.</span><span lang="en">Adding $I_{L1} + I_{L2}$ as sizes. Currents add as complex numbers.</span></dd></dl></div>
+    <div class="fb-info" data-for="qc" hidden><h4>$Q_C = P(\tan\theta_{old} - \tan\theta_{new})$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$90000(\tan 43.36^\circ - \tan 25.84^\circ) = 41.4\ \text{kVAR}$</dd>
+      <dt><span lang="ar">تذكّر</span><span lang="en">Remember</span></dt><dd><span lang="ar">$P$ هنا الكلية للأطوار الثلاثة، فـ $Q_C$ للمكثفات الثلاثة مع بعض.</span><span lang="en">$P$ here is the total for all three phases, so $Q_C$ is for the three capacitors together.</span></dd></dl></div>
+    <div class="fb-info" data-for="q1" hidden><h4>$Q_C' = Q_C/3$</h4><dl>
+      <dt><span lang="ar">ليش؟</span><span lang="en">Why?</span></dt><dd><span lang="ar">ثلاث مكثفات متساوية، كل واحد ياخذ ثلث.</span><span lang="en">Three equal capacitors, each takes a third.</span></dd></dl></div>
+    <div class="fb-info" data-for="cc" hidden><h4>$C = Q_C'/(\omega V^2)$</h4><dl>
+      <dt><span lang="ar">أي جهد؟</span><span lang="en">Which voltage?</span></dt><dd><span lang="ar">الجهد اللي على المكثف نفسه: دلتا بين خطين ($V_L$)، نجمة بين خط ومحايد ($V_p$).</span><span lang="en">The voltage across the capacitor itself: delta is between two lines ($V_L$), wye is between a line and neutral ($V_p$).</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{13800}{(2\pi 60)(240000)^2} = 635.5\ \text{pF}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تستخدم $Q_C$ الكلية مع مكثف واحد، أو $V_p$ لمكثفات دلتا.</span><span lang="en">Using the total $Q_C$ for one capacitor, or $V_p$ for delta capacitors.</span></dd></dl></div>
+    <div class="fb-info" data-for="o2" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">بعد التصحيح $P$ نفسها و $Q$ أقل، فـ $S$ وتيار الخط أقل.</span><span lang="en">After correction $P$ is the same and $Q$ is smaller, so $S$ and the line current are smaller.</span></dd></dl></div>
+  </div>
+</section>
+
+<!-- ================= المختبر ================= -->
+<section class="card" id="lab" data-num="05" data-nav="المختبر|Lab">
+  <h2><span lang="ar">جرّب بنفسك: ثلاث نبضات ومجموع ثابت</span><span lang="en">Try it yourself: three pulses and a flat total</span></h2>
+  <p class="sub"><span lang="ar">حرّك زاوية الحمل، وشوف قدرة كل طور تنبض والمجموع ما يتحرك</span><span lang="en">Move the load angle, and watch each phase's power pulse while the total stays put</span></p>
+  <div class="pw-lab">
+    <p class="lab-note"><span lang="ar">$V_p = 120\ \text{V}$ و $I_p = 10\ \text{A}$ (فعالة). المنحنيات الملونة $p_a$ و $p_b$ و $p_c$، والنحاسي العريض مجموعها.</span><span lang="en">$V_p = 120\ \text{V}$ and $I_p = 10\ \text{A}$ (rms). The colored curves are $p_a$, $p_b$ and $p_c$, and the thick copper one is their sum.</span></p>
+    <div class="lab-controls">
+      <div class="field"><label><span lang="ar">$\theta$ (°)</span><span lang="en">$\theta$ (°)</span></label><input type="range" dir="ltr" id="pwT" min="-90" max="90" step="1" value="30"><span class="rv" id="pwTv"></span></div>
+      <div class="seg" id="pwM"><button type="button" class="on" data-m="3"><span lang="ar">ثلاثة أطوار</span><span lang="en">Three phases</span></button><button type="button" data-m="1"><span lang="ar">طور واحد بس</span><span lang="en">One phase only</span></button></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 600 260" role="img" aria-label="القدرة اللحظية لكل طور والمجموع الثابت"><path class="ax" d="M40 170H585M40 15V245"/><g id="pwG"></g></svg>
+      <figcaption><span lang="ar">المحور الأفقي $\omega t$ من $0$ إلى $720^\circ$، والخط الرمادي المتقطع هو الصفر.</span><span lang="en">The horizontal axis is $\omega t$ from $0$ to $720^\circ$, and the grey dashed line is zero.</span></figcaption>
+    </figure>
+    <div class="ml-read">
+      <div class="hl"><span class="k"><span lang="ar">المجموع $p$</span><span lang="en">Total $p$</span></span><span class="v" id="pwP"></span></div>
+      <div><span class="k"><span lang="ar">لكل طور $P_p$</span><span lang="en">Per phase $P_p$</span></span><span class="v" id="pwPp"></span></div>
+      <div><span class="k">pf</span><span class="v" id="pwF"></span></div>
+      <div><span class="k"><span lang="ar">قمة $p_a$</span><span lang="en">Peak of $p_a$</span></span><span class="v" id="pwMx"></span></div>
+      <div><span class="k"><span lang="ar">قاع $p_a$</span><span lang="en">Bottom of $p_a$</span></span><span class="v" id="pwMn"></span></div>
+      <div><span class="k">$Q$</span><span class="v" id="pwQ"></span></div>
+    </div>
+    <p class="pw-say" id="pwSay"></p>
+  </div>
+  <div class="callout key"><span lang="ar"><strong>🔑 جرّب:</strong> خل $\theta = 90^\circ$ (حمل ملف بس): كل طور ينبض بقوة، بس المجموع صفر بالضبط. بعدها اختر "طور واحد بس" وشوف كيف أحادي الطور ينبض حتى مع pf $= 1$.</span><span lang="en"><strong>🔑 Try it:</strong> set $\theta = 90^\circ$ (a pure inductor load): each phase pulses hard, but the total is exactly zero. Then pick “one phase only” and see how single-phase pulses even at pf $= 1$.</span></div>
+</section>
+
+<!-- ================= الأمثلة ================= -->
+<section class="card" id="ex1" data-nav="مثال 1|Ex 1">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 1</span></span><span lang="en"><span class="ex-badge">Example 1</span></span><h2><span lang="ar">القدرة في المصدر والحمل والخط</span><span lang="en">Power at the source, the load and the line</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.6</span><span class="tag"><span lang="ar">دائرة المثال 12.2</span><span lang="en">The circuit of Example 12.2</span></span></div>
+  <p><span lang="ar">ارجع لدائرة المثال 12.2 (المحاضرة 12): مصادر $110\ \text{V}$، خط $5 - j2\ \Omega$، وحمل $10 + j8\ \Omega$ لكل طور. أوجد القدرة الحقيقية وغير الفعالة والمركبة الكلية في المصدر وفي الحمل.</span><span lang="en">Go back to the circuit of Example 12.2 (lecture 12): $110\ \text{V}$ sources, a $5 - j2\ \Omega$ line, and a $10 + j8\ \Omega$ load per phase. Find the total real, reactive and complex power at the source and at the load.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 g2 ph sp st o1">معطيك الدائرة، ثم $\mathbf{I}_p$، ثم $3I_p^2\mathbf{Z}_p$</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 g2 ph sp st o1">circuit given, then $\mathbf{I}_p$, then $3I_p^2\mathbf{Z}_p$</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">متزن، فيكفي طور $a$ ونضرب في 3. من المثال 12.2: $\mathbf{V}_p = 110\angle 0^\circ$ و $\mathbf{I}_p = 6.81\angle{-21.8^\circ}\ \text{A}$.</span><span lang="en">Balanced, so phase $a$ is enough and we multiply by 3. From Example 12.2: $\mathbf{V}_p = 110\angle 0^\circ$ and $\mathbf{I}_p = 6.81\angle{-21.8^\circ}\ \text{A}$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">المصدر</span><span lang="en">The source</span></h4>
+      <p class="why"><span lang="ar">المصدر <b>يعطي</b> قدرة، فالقدرة <b>الممتصة</b> فيه سالبة. عشان كذا الإشارة السالبة.</span><span lang="en">The source <b>supplies</b> power, so the power it <b>absorbs</b> is negative. Hence the minus sign.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{S}_s = -3\mathbf{V}_p\mathbf{I}_p^* \\ = -3(110\angle 0^\circ)(6.81\angle 21.8^\circ) \\ = -2247\angle 21.8^\circ \\ = -(2087 + j834.6)\ \text{VA}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الحمل</span><span lang="en">The load</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_p = 10 + j8 = 12.81\angle 38.66^\circ \\ \mathbf{S}_L = 3|\mathbf{I}_p|^2\mathbf{Z}_p \\ = 3(6.81)^2(12.81\angle 38.66^\circ) \\ = 1782\angle 38.66^\circ \\ = 1392 + j1113\ \text{VA}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">وين راح الفرق؟ الخط</span><span lang="en">Where did the difference go? The line</span></h4>
+      <p class="why"><span lang="ar">قبل ما تقرأ: المصدر يعطي 2087 W والحمل ياخذ 1392 W. وين الباقي؟</span><span lang="en">Before you read on: the source gives 2087 W and the load takes 1392 W. Where's the rest?</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{S}_\ell = 3|\mathbf{I}_p|^2\mathbf{Z}_\ell \\ = 3(6.81)^2(5 - j2) \\ = 695.6 - j278.3\ \text{VA}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span lang="ar">المصدر: $-2087$ W و $-834.6$ VAR. الحمل: $1392$ W و $1113$ VAR</span><span lang="en">Source: $-2087$ W and $-834.6$ VAR. Load: $1392$ W and $1113$ VAR</span></div>
+      <p class="sanity"><span lang="ar">$\mathbf{S}_s + \mathbf{S}_\ell + \mathbf{S}_L = 0$ ✓ حفظ القدرة (المحاضرة 11). (الحساب الدقيق $-2086$، والكتاب يقرّب لـ $-2087$.)</span><span lang="en">$\mathbf{S}_s + \mathbf{S}_\ell + \mathbf{S}_L = 0$ ✓ conservation of power (lecture 11). (The exact value is $-2086$; the textbook rounds to $-2087$.)</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex2" data-nav="مثال 2|Ex 2">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 2</span></span><span lang="en"><span class="ex-badge">Example 2</span></span><h2><span lang="ar">معامل قدرة ماطور</span><span lang="en">A motor's power factor</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.7</span><span class="tag"><span lang="ar">قياسات خط</span><span lang="en">Line measurements</span></span></div>
+  <p><span lang="ar">ماطور ثلاثي الطور نعتبره حمل نجمة متزن. يسحب $5.6\ \text{kW}$ لما جهد الخط $220\ \text{V}$ وتيار الخط $18.2\ \text{A}$. أوجد معامل قدرة الماطور.</span><span lang="en">A three-phase motor can be regarded as a balanced Y-load. It draws $5.6\ \text{kW}$ when the line voltage is $220\ \text{V}$ and the line current is $18.2\ \text{A}$. Determine the power factor of the motor.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 g1 pf o1">قياسات خط، ثم pf</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 g1 pf o1">line measurements, then pf</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">معطيك قيم خط جاهزة و $P$. pf $= P/S$، فنحتاج $S$ بقيم الخط.</span><span lang="en">You're given ready line values and $P$. pf $= P/S$, so we need $S$ from line values.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">القدرة الظاهرية</span><span lang="en">Apparent power</span></h4>
+      <div class="m">\[\begin{gathered}S = \sqrt{3}V_LI_L = \sqrt{3}(220)(18.2) \\ = 6935.13\ \text{VA}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">معامل القدرة</span><span lang="en">Power factor</span></h4>
+      <div class="m">\[\text{pf} = \cos\theta = \frac{P}{S} = \frac{5600}{6935.13}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result">$\text{pf} = 0.8075$</div>
+      <p class="sanity"><span lang="ar">لو نسيت $\sqrt{3}$: $5600/4004 = 1.40$، وهذا مستحيل لأن pf ما يزيد عن 1 ✓ والماطور حمل حثي فهو متأخر.</span><span lang="en">If you forgot the $\sqrt{3}$: $5600/4004 = 1.40$, which is impossible because pf can't exceed 1 ✓ And a motor is inductive, so it's lagging.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex3" data-nav="مثال 3|Ex 3">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 3</span></span><span lang="en"><span class="ex-badge">Example 3</span></span><h2><span lang="ar">حملين ومكثفات تصحيح دلتا</span><span lang="en">Two loads and delta correction capacitors</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.8</span><span class="tag"><span lang="ar">الشجرة 2</span><span lang="en">Tree 2</span></span></div>
+  <p><span lang="ar">حملين متزنين على خط $240\ \text{kV rms}$ و $60\ \text{Hz}$. الحمل 1 يسحب $30\ \text{kW}$ بمعامل قدرة $0.6$ متأخر، والحمل 2 يسحب $45\ \text{kVAR}$ بمعامل قدرة $0.8$ متأخر. بتتابع abc أوجد: (أ) القدرة المركبة والحقيقية وغير الفعالة للحمل المشترك، (ب) تيارات الخط، (ج) قدرة الثلاث مكثفات الموصولة دلتا على التوازي مع الحمل اللي ترفع pf إلى $0.9$ متأخر، وسعة كل مكثف.</span><span lang="en">Two balanced loads are connected to a $240\ \text{kV rms}$, $60\ \text{Hz}$ line. Load 1 draws $30\ \text{kW}$ at a power factor of $0.6$ lagging, while load 2 draws $45\ \text{kVAR}$ at a power factor of $0.8$ lagging. Assuming the abc sequence, determine: (a) the complex, real and reactive powers absorbed by the combined load, (b) the line currents, and (c) the kVAR rating of the three capacitors Δ-connected in parallel with the load that will raise the power factor to $0.9$ lagging, and the capacitance of each capacitor.</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 320 192" role="img" aria-label="ثلاث مكثفات C موصولة دلتا بين الخطوط ab و bc و ca، على التوازي مع الحمل المشترك" style="max-width:360px"><path class="wire" d="M20 40H290"/><text class="lbl" x="14" y="44" text-anchor="end">a</text><path class="wire" d="M20 80H290"/><text class="lbl" x="14" y="84" text-anchor="end">b</text><path class="wire" d="M20 120H290"/><text class="lbl" x="14" y="124" text-anchor="end">c</text><path class="wire" d="M110 40V56.0M110 64.0V80"/><path class="elm" d="M100 56.0H120M100 64.0H120"/><circle class="nd" cx="110" cy="40" r="3.2"/><circle class="nd" cx="110" cy="80" r="3.2"/><text class="lbl at" x="124" y="64">C</text><path class="wire" d="M150 80V96.0M150 104.0V120"/><path class="elm" d="M140 96.0H160M140 104.0H160"/><circle class="nd" cx="150" cy="80" r="3.2"/><circle class="nd" cx="150" cy="120" r="3.2"/><text class="lbl at" x="164" y="104">C</text><path class="wire" d="M190 40V74M190 86V96"/><path class="wire" d="M190 74a6 6 0 0 1 0 12"/><path class="wire" d="M190 96V100M190 108V120"/><path class="elm" d="M180 100H200M180 108H200"/><circle class="nd" cx="190" cy="40" r="3.2"/><circle class="nd" cx="190" cy="120" r="3.2"/><text class="lbl at" x="204" y="108">C</text><path class="wire" d="M250 40V150M265 80V150M280 120V150"/><circle class="nd" cx="250" cy="40" r="3.2"/><circle class="nd" cx="265" cy="80" r="3.2"/><circle class="nd" cx="280" cy="120" r="3.2"/><rect class="lbox" x="230" y="150" width="70" height="34" rx="5"/><text class="lbl" x="265" y="171" text-anchor="middle" lang="en">Load</text><text class="lbl" x="265" y="171" text-anchor="middle" lang="ar">الحمل</text></svg>
+    <figcaption><span lang="ar">Figure 12.22(b): الحمل المشترك مع ثلاث مكثفات دلتا على التوازي.</span><span lang="en">Figure 12.22(b): the combined load with three delta capacitors in parallel.</span></figcaption>
+  </figure>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 sm il o2">(أ) و (ب): الجمع ثم تيار الخط</a>، و <a class="fb-go" href="#board2" data-path="r2 sm qc q1 cc o2">(ج): المكثفات</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 sm il o2">(a) and (b): the sum, then the line current</a>, and <a class="fb-go" href="#board2" data-path="r2 sm qc q1 cc o2">(c): the capacitors</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">كل حمل معطيك عنه شي مختلف ($P$ للأول و $Q$ للثاني). نكمّل مثلث كل واحد، نجمع، وبعدها التيار والمكثفات.</span><span lang="en">Each load gives you something different ($P$ for the first and $Q$ for the second). We complete each triangle, add, then the current and the capacitors.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) الحمل 1</span><span lang="en">(a) Load 1</span></h4>
+      <p class="why"><span lang="ar">$\cos\theta_1 = 0.6$ يعني $\sin\theta_1 = 0.8$.</span><span lang="en">$\cos\theta_1 = 0.6$ means $\sin\theta_1 = 0.8$.</span></p>
+      <div class="m">\[\begin{gathered}S_1 = \frac{P_1}{\cos\theta_1} = \frac{30}{0.6} = 50\ \text{kVA} \\ Q_1 = 50(0.8) = 40\ \text{kVAR} \\ \mathbf{S}_1 = 30 + j40\ \text{kVA}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) الحمل 2</span><span lang="en">(a) Load 2</span></h4>
+      <p class="why"><span lang="ar">$\cos\theta_2 = 0.8$ يعني $\sin\theta_2 = 0.6$، ومعطيك $Q_2$.</span><span lang="en">$\cos\theta_2 = 0.8$ means $\sin\theta_2 = 0.6$, and you're given $Q_2$.</span></p>
+      <div class="m">\[\begin{gathered}S_2 = \frac{Q_2}{\sin\theta_2} = \frac{45}{0.6} = 75\ \text{kVA} \\ P_2 = 75(0.8) = 60\ \text{kW} \\ \mathbf{S}_2 = 60 + j45\ \text{kVA}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) الحمل المشترك</span><span lang="en">(a) The combined load</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{S} = \mathbf{S}_1 + \mathbf{S}_2 = 90 + j85\ \text{kVA} \\ = 123.8\angle 43.36^\circ\ \text{kVA}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">يعني $P = 90\ \text{kW}$ و $Q = 85\ \text{kVAR}$، و pf $= \cos 43.36^\circ = 0.727$ متأخر.</span><span lang="en">So $P = 90\ \text{kW}$ and $Q = 85\ \text{kVAR}$, and pf $= \cos 43.36^\circ = 0.727$ lagging.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ب) تيار الخط</span><span lang="en">(b) Line current</span></h4>
+      <p class="why"><span lang="ar">من $S = \sqrt{3}V_LI_L$. والتيار متأخر عن المرجع بزاوية الحمل المشترك.</span><span lang="en">From $S = \sqrt{3}V_LI_L$. And the current lags the reference by the combined load's angle.</span></p>
+      <div class="m">\[\begin{gathered}I_L = \frac{123{,}800}{\sqrt{3}(240{,}000)} \\ = 297.82\ \text{mA} \\ \X{\mathbf{I}_a} = 297.82\angle{-43.36^\circ}\ \text{mA} \\ \Y{\mathbf{I}_b} = 297.82\angle{-163.36^\circ}\ \text{mA} \\ \Z{\mathbf{I}_c} = 297.82\angle 76.64^\circ\ \text{mA}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">الكتاب يطلعه بطريقة ثانية بعد: تيار كل حمل لحاله ($120.28\angle{-53.13^\circ}$ و $180.42\angle{-36.87^\circ}$ mA) ويجمعهم مركب، ونفس الجواب.</span><span lang="en">The textbook also gets it another way: each load's current alone ($120.28\angle{-53.13^\circ}$ and $180.42\angle{-36.87^\circ}$ mA) added as complex numbers, with the same answer.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) قدرة المكثفات</span><span lang="en">(c) Capacitor power</span></h4>
+      <div class="m">\[\begin{gathered}\theta_{new} = \cos^{-1}0.9 = 25.84^\circ \\ Q_C = 90{,}000\,(\tan 43.36^\circ \\ - \tan 25.84^\circ) = 41.4\ \text{kVAR}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">هذي للثلاثة مع بعض، فكل مكثف $Q_C' = 13.8\ \text{kVAR}$.</span><span lang="en">That's for all three together, so each capacitor has $Q_C' = 13.8\ \text{kVAR}$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) سعة كل مكثف</span><span lang="en">(c) Each capacitance</span></h4>
+      <p class="why"><span lang="ar">قبل ما تقرأ: المكثفات دلتا، فأي جهد عليها؟ جهد الخط $240\ \text{kV}$.</span><span lang="en">Before you read on: the capacitors are delta, so what voltage do they see? The line voltage, $240\ \text{kV}$.</span></p>
+      <div class="m">\[\begin{gathered}C = \frac{Q_C'}{\omega V_{rms}^2} \\ = \frac{13{,}800}{(2\pi 60)(240{,}000)^2}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{S} = 90 + j85\ \text{kVA}$</span> <span>$I_L = 297.8\ \text{mA}$</span> <span>$Q_C = 41.4\ \text{kVAR}$</span> <span>$C = 635.5\ \text{pF}$</span></div>
+      <p class="sanity"><span lang="ar">السعة صغيرة جدًا لأن الجهد عالي جدًا ($V^2$ في المقام) ✓</span><span lang="en">The capacitance is tiny because the voltage is very high ($V^2$ in the denominator) ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= التمارين ================= -->
+<section class="card" id="practice" data-num="✏️" data-nav="✏️ تمارين|✏️ Practice">
+  <h2><span lang="ar">دورك: تمارين</span><span lang="en">Your turn: practice</span></h2>
+  <p class="sub"><span lang="ar">اكتب الرقم بس. وقبل ما تحل، حدد مسارك في لوحة القوانين.</span><span lang="en">Type just the number. Before you solve, pick your path on the formula board.</span></p>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين أ</span><span lang="en">Exercise A</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">حمل ثلاثي متزن: $V_L = 400\ \text{V}$ و $I_L = 10\ \text{A}$ و pf $= 0.8$ متأخر. كم القدرة الحقيقية بالواط؟</span><span lang="en">A balanced three-phase load: $V_L = 400\ \text{V}$, $I_L = 10\ \text{A}$ and pf $= 0.8$ lagging. What is the real power in watts?</span></p>
+    <div class="check" data-answer="5542.6"></div>
+    <details class="hint"><p>$P = \sqrt{3}V_LI_L\cos\theta$</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[P = \sqrt{3}(400)(10)(0.8)\]</div><div class="result">$P = 5543\ \text{W}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ب</span><span lang="en">Exercise B</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">نفس الحمل. كم القدرة غير الفعالة بالـ VAR؟</span><span lang="en">The same load. What is the reactive power in VAR?</span></p>
+    <div class="check" data-answer="4156.9"></div>
+    <details class="hint"><p><span lang="ar">$\sin\theta = 0.6$.</span><span lang="en">$\sin\theta = 0.6$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[Q = \sqrt{3}(400)(10)(0.6)\]</div><div class="result">$Q = 4157\ \text{VAR}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ج</span><span lang="en">Exercise C</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">حمل نجمة متزن $\mathbf{Z}_p = 6 + j8\ \Omega$ و $V_p = 120\ \text{V}$. كم القدرة الحقيقية الكلية بالواط؟</span><span lang="en">A balanced wye load $\mathbf{Z}_p = 6 + j8\ \Omega$ with $V_p = 120\ \text{V}$. What is the total real power in watts?</span></p>
+    <div class="check" data-answer="2592"></div>
+    <details class="hint"><p><span lang="ar">$\mathbf{S} = \dfrac{3V_p^2}{\mathbf{Z}_p^*}$، أو $I_p = 12$ و $P = 3I_p^2R$.</span><span lang="en">$\mathbf{S} = \dfrac{3V_p^2}{\mathbf{Z}_p^*}$, or $I_p = 12$ and $P = 3I_p^2R$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}I_p = \frac{120}{10} = 12\ \text{A} \\ P = 3(12)^2(6)\end{gathered}\]</div><div class="result">$P = 2592\ \text{W}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين د</span><span lang="en">Exercise D</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">ماطور ثلاثي $10\ \text{kW}$ بمعامل قدرة $0.85$ متأخر على خط $380\ \text{V}$. كم تيار الخط بالأمبير؟</span><span lang="en">A $10\ \text{kW}$ three-phase motor at a power factor of $0.85$ lagging on a $380\ \text{V}$ line. What is the line current in amperes?</span></p>
+    <div class="check" data-answer="17.875"></div>
+    <details class="hint"><p>$I_L = \dfrac{P}{\sqrt{3}V_L\,\text{pf}}$</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[I_L = \frac{10{,}000}{\sqrt{3}(380)(0.85)}\]</div><div class="result">$I_L = 17.87\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين هـ</span><span lang="en">Exercise E</span></b><span class="lvl"><span lang="ar">صعب</span><span lang="en">Hard</span></span></div>
+    <p><span lang="ar">نبغى نرفع pf ماطور تمرين د إلى 1 بثلاث مكثفات دلتا، و $f = 60\ \text{Hz}$. كم سعة كل مكثف بالميكروفاراد (μF)؟</span><span lang="en">We want to raise the pf of the Exercise D motor to 1 with three delta capacitors, and $f = 60\ \text{Hz}$. What is each capacitance in microfarads (μF)?</span></p>
+    <div class="check" data-answer="37.95"></div>
+    <details class="hint"><p><span lang="ar">pf $= 1$ يعني $Q_C = P\tan\theta_{old}$. اقسم على 3، والجهد $V_L = 380$.</span><span lang="en">pf $= 1$ means $Q_C = P\tan\theta_{old}$. Divide by 3, and the voltage is $V_L = 380$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}Q_C = 10{,}000\tan 31.79^\circ \\ = 6197\ \text{VAR} \\ Q_C' = 2066\ \text{VAR} \\ C = \frac{2066}{377(380)^2}\end{gathered}\]</div><div class="result">$C = 37.95\ \mu\text{F}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين و</span><span lang="en">Exercise F</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">خط ثلاثي الطور يوصل $120\ \text{kW}$ بـ $V_L = 4\ \text{kV}$ و pf $= 1$. مقاومة كل سلك $2\ \Omega$. كم خسارة الأسلاك بالواط؟</span><span lang="en">A three-phase line delivers $120\ \text{kW}$ at $V_L = 4\ \text{kV}$ and pf $= 1$. Each wire has $2\ \Omega$. What is the wire loss in watts?</span></p>
+    <div class="check" data-answer="1800"></div>
+    <details class="hint"><p>$P_{loss}' = R'\dfrac{P_L^2}{V_L^2}$</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}I_L' = \frac{120{,}000}{\sqrt{3}(4000)} \\ = 17.32\ \text{A} \\ P_{loss}' = 3(17.32)^2(2)\end{gathered}\]</div><div class="result">$P_{loss}' = 1800\ \text{W}$</div><p class="sanity"><span lang="ar">نفس الجواب من $2\dfrac{120000^2}{4000^2} = 1800$ ✓ (1.5% بس من القدرة)</span><span lang="en">Same answer from $2\dfrac{120000^2}{4000^2} = 1800$ ✓ (only 1.5% of the power)</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2><span lang="ar">الأخطاء اللي تضيّع الدرجات</span><span lang="en">Mistakes that cost you marks</span></h2>
+  <div class="mk"><div class="mk-title"><span lang="ar">3 مع قيم الخط</span><span lang="en">3 with line values</span></div>
+    <div class="pair"><div class="no">$P = 3V_LI_L\cos\theta$</div><div class="yes"><span lang="ar">$P = \sqrt{3}V_LI_L\cos\theta$ أو $3V_pI_p\cos\theta$</span><span lang="en">$P = \sqrt{3}V_LI_L\cos\theta$ or $3V_pI_p\cos\theta$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى $\sqrt{3}$</span><span lang="en">Forgetting the $\sqrt{3}$</span></div>
+    <div class="pair"><div class="no">$S = V_LI_L = 220 \times 18.2$</div><div class="yes">$S = \sqrt{3}V_LI_L = 6935\ \text{VA}$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">$\theta$ الغلط</span><span lang="en">The wrong $\theta$</span></div>
+    <div class="pair"><div class="no"><span lang="ar">الزاوية بين $\mathbf{V}_{ab}$ و $\mathbf{I}_a$</span><span lang="en">The angle between $\mathbf{V}_{ab}$ and $\mathbf{I}_a$</span></div><div class="yes"><span lang="ar">زاوية معاوقة الحمل: بين $\mathbf{V}_p$ و $\mathbf{I}_p$</span><span lang="en">The load impedance angle: between $\mathbf{V}_p$ and $\mathbf{I}_p$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى الـ 3 في القدرة المركبة</span><span lang="en">Forgetting the 3 in complex power</span></div>
+    <div class="pair"><div class="no">$\mathbf{S} = |\mathbf{I}_p|^2\mathbf{Z}_p$</div><div class="yes"><span lang="ar">$\mathbf{S} = 3|\mathbf{I}_p|^2\mathbf{Z}_p$ للأطوار الثلاثة</span><span lang="en">$\mathbf{S} = 3|\mathbf{I}_p|^2\mathbf{Z}_p$ for all three phases</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">مكثف واحد ياخذ $Q_C$ كاملة</span><span lang="en">One capacitor takes all of $Q_C$</span></div>
+    <div class="pair"><div class="no">$C = \dfrac{41{,}400}{\omega V^2}$</div><div class="yes"><span lang="ar">$Q_C' = Q_C/3 = 13{,}800$ لكل مكثف</span><span lang="en">$Q_C' = Q_C/3 = 13{,}800$ per capacitor</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">جهد غلط لمكثفات الدلتا</span><span lang="en">The wrong voltage for delta capacitors</span></div>
+    <div class="pair"><div class="no">$V = V_L/\sqrt{3}$</div><div class="yes"><span lang="ar">مكثف الدلتا بين خطين: $V = V_L$</span><span lang="en">A delta capacitor is between two lines: $V = V_L$</span></div></div></div>
+</section>
+
+<!-- ================= الاختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h2>
+  <div class="quiz">
+    <div class="q" data-answer="3"><p><span lang="ar">القدرة اللحظية الكلية في نظام ثلاثي متزن:</span><span lang="en">The total instantaneous power in a balanced three-phase system:</span></p>
+      <button><span lang="ar">تنبض بضعف التردد</span><span lang="en">Pulses at twice the frequency</span></button><button><span lang="ar">صفر دايمًا</span><span lang="en">Always zero</span></button><button><span lang="ar">ثابتة</span><span lang="en">Constant</span></button><button><span lang="ar">تنبض بثلاث أضعاف التردد</span><span lang="en">Pulses at three times the frequency</span></button>
+      <p class="q-why">$p = 3V_pI_p\cos\theta$<span lang="ar">، ما فيها $t$.</span><span lang="en">, with no $t$ in it.</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">القانون $P = \sqrt{3}V_LI_L\cos\theta$ يصلح لـ:</span><span lang="en">The formula $P = \sqrt{3}V_LI_L\cos\theta$ works for:</span></p>
+      <button><span lang="ar">النجمة بس</span><span lang="en">Wye only</span></button><button><span lang="ar">النجمة والدلتا</span><span lang="en">Wye and delta</span></button><button><span lang="ar">الدلتا بس</span><span lang="en">Delta only</span></button><button><span lang="ar">غير المتزن</span><span lang="en">Unbalanced</span></button>
+      <p class="q-why"><span lang="ar">التعويض بقيم الخط يطلع نفس الشي للاثنين.</span><span lang="en">Substituting line values gives the same thing for both.</span></p></div>
+    <div class="q" data-answer="4"><p><span lang="ar">$\theta$ في $P = \sqrt{3}V_LI_L\cos\theta$ هي:</span><span lang="en">The $\theta$ in $P = \sqrt{3}V_LI_L\cos\theta$ is:</span></p>
+      <button><span lang="ar">الزاوية بين جهد الخط وتيار الخط</span><span lang="en">The angle between the line voltage and line current</span></button><button>$30^\circ$</button><button>$120^\circ$</button><button><span lang="ar">زاوية معاوقة الحمل</span><span lang="en">The load impedance angle</span></button>
+      <p class="q-why"><span lang="ar">الزاوية بين جهد الطور وتيار الطور.</span><span lang="en">The angle between the phase voltage and the phase current.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">$V_L = 200\ \text{V}$ و $I_L = 10\ \text{A}$. القدرة الظاهرية:</span><span lang="en">$V_L = 200\ \text{V}$ and $I_L = 10\ \text{A}$. The apparent power:</span></p>
+      <button>3464 VA</button><button>2000 VA</button><button>6000 VA</button><button>1155 VA</button>
+      <p class="q-why">$S = \sqrt{3}(200)(10) = 3464\ \text{VA}$.</p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">لنفس القدرة والجهد والخسارة، أحادي الطور يحتاج معدن أكثر بـ:</span><span lang="en">For the same power, voltage and loss, single-phase needs more metal by:</span></p>
+      <button>10%</button><button>50%</button><button>33%</button><button>73%</button>
+      <p class="q-why"><span lang="ar">النسبة $4/3 = 1.333$ (المعادلة 12.58).</span><span lang="en">The ratio is $4/3 = 1.333$ (equation 12.58).</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">ثلاث مكثفات تصحيح موصولة نجمة. الجهد في قانون $C$:</span><span lang="en">Three correction capacitors connected in wye. The voltage in the $C$ formula:</span></p>
+      <button>$V_L$</button><button>$V_L/\sqrt{3}$</button><button>$\sqrt{3}V_L$</button><button>$3V_L$</button>
+      <p class="q-why"><span lang="ar">مكثف النجمة بين خط ومحايد، فعليه جهد الطور.</span><span lang="en">A wye capacitor is between a line and the neutral, so it sees the phase voltage.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">في المثال 12.6، القدرة الممتصة في المصدر سالبة لأن:</span><span lang="en">In Example 12.6, the power absorbed by the source is negative because:</span></p>
+      <button><span lang="ar">المصدر يعطي القدرة</span><span lang="en">The source supplies the power</span></button><button><span lang="ar">الحمل سعوي</span><span lang="en">The load is capacitive</span></button><button><span lang="ar">التتابع acb</span><span lang="en">The sequence is acb</span></button><button><span lang="ar">خطأ في الكتاب</span><span lang="en">A textbook error</span></button>
+      <p class="q-why"><span lang="ar">اللي يعطي قدرة، القدرة الممتصة فيه سالبة، والمجموع صفر.</span><span lang="en">Whatever supplies power has negative absorbed power, and the total is zero.</span></p></div>
+  </div>
+</section>
+
+</main>
+<a class="fb-fab" href="#board"><span lang="ar">🌳 القوانين</span><span lang="en">🌳 Formulas</span></a>
+<script>
+/* مختبر القدرة اللحظية: Vp = 120، Ip = 10 */
+(function () {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg', X0 = 40, X1 = 585, Y0 = 170, Vp = 120, Ip = 10;
+  let M = '3';
+  const K = 140 / (3 * Vp * Ip);
+  const pPhase = (d, th, sh) => Vp * Ip * (Math.cos(th) + Math.cos((2 * d - 2 * sh) * Math.PI / 180 - th));
+  function line(g, d, cls) { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', cls); p.setAttribute('d', d); g.appendChild(p); }
+  function draw() {
+    const tdeg = +$('pwT').value, th = tdeg * Math.PI / 180; $('pwTv').textContent = tdeg;
+    const g = $('pwG'); g.innerHTML = '';
+    line(g, `M${X0} ${Y0}H${X1}`, 'gl dash');
+    const shifts = M === '3' ? [0, 120, -120] : [0], cls = ['sk pa', 'sk pb', 'sk pc'];
+    const tot = [];
+    shifts.forEach((sh, i) => {
+      let d = '';
+      for (let k = 0; k <= 240; k++) {
+        const deg = k * 3, x = X0 + (X1 - X0) * deg / 720, v = pPhase(deg, th, sh);
+        d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + (Y0 - K * v).toFixed(1);
+        tot[k] = (tot[k] || 0) + v;
+      }
+      line(g, d, cls[i]);
+    });
+    if (M === '3') {
+      let d = '';
+      tot.forEach((v, k) => { const x = X0 + (X1 - X0) * k * 3 / 720; d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + (Y0 - K * v).toFixed(1); });
+      line(g, d, 'tot');
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('x', X1 - 4); t.setAttribute('y', (Y0 - K * tot[0] - 8).toFixed(1)); t.setAttribute('text-anchor', 'end'); t.setAttribute('class', 'totl'); t.textContent = 'Σp = ' + tot[0].toFixed(0) + ' W'; g.appendChild(t);
+    }
+    const Pp = Vp * Ip * Math.cos(th);
+    $('pwP').textContent = (M === '3' ? (3 * Pp).toFixed(0) + ' W' : Lec.L('تنبض', 'pulsing'));
+    if (M !== '3') $('pwP').innerHTML = Lec.L('تنبض', 'pulsing');
+    $('pwPp').textContent = Pp.toFixed(0) + ' W';
+    $('pwF').textContent = Math.cos(th).toFixed(3) + (tdeg > 0 ? ' lag' : tdeg < 0 ? ' lead' : '');
+    $('pwMx').textContent = (Vp * Ip * (Math.cos(th) + 1)).toFixed(0) + ' W';
+    $('pwMn').textContent = (Vp * Ip * (Math.cos(th) - 1)).toFixed(0) + ' W';
+    $('pwQ').textContent = ((M === '3' ? 3 : 1) * Vp * Ip * Math.sin(th)).toFixed(0) + ' VAR';
+    $('pwSay').innerHTML = M === '3'
+      ? Lec.L('كل طور ينبض بين ' + (Vp * Ip * (Math.cos(th) - 1)).toFixed(0) + ' و ' + (Vp * Ip * (Math.cos(th) + 1)).toFixed(0) + ' W، والمجموع ثابت: <bdi dir="ltr">3V<sub>p</sub>I<sub>p</sub> cos θ = ' + (3 * Pp).toFixed(0) + ' W</bdi>.',
+              'Each phase pulses between ' + (Vp * Ip * (Math.cos(th) - 1)).toFixed(0) + ' and ' + (Vp * Ip * (Math.cos(th) + 1)).toFixed(0) + ' W, and the total is constant = 3V<sub>p</sub>I<sub>p</sub> cos θ = ' + (3 * Pp).toFixed(0) + ' W.')
+      : Lec.L('طور واحد: القدرة تطلع وتنزل بضعف التردد، حتى لو pf = 1. هذا اللي يهز الماطور أحادي الطور.', 'One phase: the power goes up and down at twice the frequency, even at pf = 1. That is what shakes a single-phase motor.');
+  }
+  $('pwT').addEventListener('input', draw);
+  $('pwM').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    $('pwM').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); M = b.dataset.m; draw();
+  }));
+  draw();
+})();
+</script>
+<script src="board.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

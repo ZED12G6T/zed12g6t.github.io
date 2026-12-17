@@ -13,7 +13,8 @@ const lectures = [
   { name: "المحاضرة 10 · القدرة المركبة ومعامل القدرة", en: "Lecture 10 · Complex power & power factor", url: "lecture10.html" },
   { name: "المحاضرة 11 · حفظ القدرة وتصحيح معامل القدرة", en: "Lecture 11 · Power conservation & pf correction", url: "lecture11.html" },
   { name: "المحاضرة 12 · ثلاثي الطور ونجمة-نجمة", en: "Lecture 12 · Three-phase & wye-wye", url: "lecture12.html" },
-  { name: "المحاضرة 13 · نجمة-دلتا ودلتا-دلتا ودلتا-نجمة", en: "Lecture 13 · Y-Δ, Δ-Δ & Δ-Y", url: "lecture13.html" }
+  { name: "المحاضرة 13 · نجمة-دلتا ودلتا-دلتا ودلتا-نجمة", en: "Lecture 13 · Y-Δ, Δ-Δ & Δ-Y", url: "lecture13.html" },
+  { name: "المحاضرة 14 · القدرة في النظام المتزن", en: "Lecture 14 · Power in a balanced system", url: "lecture14.html" }
 ];
 
 function renderNavigation() {
