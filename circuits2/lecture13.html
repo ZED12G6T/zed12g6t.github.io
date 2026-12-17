@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="&lt;span lang=&quot;ar&quot;&gt;تحليل دوائر كهربائية 2&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;Circuit Analysis 2&lt;/span&gt;" data-title-en="Lecture 13 - Wye-Delta, Delta-Delta & Delta-Wye Connections">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة 13 - التوصيلات نجمة-دلتا ودلتا-دلتا ودلتا-نجمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  /* رسومات ثلاثي الطور: خاص بهذي الصفحة. الطور a أزرق، b أخضر، c برتقالي */
+  .grid-2 > .tile { min-width: 0; }
+  .fig .wire { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .lbox { fill: color-mix(in srgb, var(--cy) 14%, transparent); stroke: var(--ink-2); stroke-width: 1.8; }
+  .fig .nd, .fig .dot { fill: var(--ink-2); }
+  .fig .arc { stroke: var(--ink-3); stroke-width: 1.4; fill: none; }
+  .fig tspan.sb { font-size: 9px; }
+  .fig .pa { --c: var(--cx); } .fig .pb { --c: var(--cy); } .fig .pc { --c: var(--cz); }
+  .fig text.ta { fill: var(--cx); } .fig text.tb { fill: var(--cy); } .fig text.tc { fill: var(--cz); }
+  .fig text.at { fill: var(--accent); } .fig text.yt { fill: var(--ink-2); }
+  .sum4 .tile .m { font-size: .92em; }
+  .cn-lab .lab-note { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+  .cn-lab .fig svg { max-width: 360px; }
+  .cn-lab .fig text { font-size: 14px; }
+  .cn-lab .cn-say { margin: 10px 0 0; text-align: center; font-weight: 500; color: var(--ink-2); }
+  .cn-lab .lab-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .cn-lab .ml-read { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .cn-lab .ml-read { grid-template-columns: 1fr 1fr; } .field input[type=range] { width: 130px; } }
+</style>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">المحاضرة 13 · تحليل دوائر كهربائية 2 · <span class="ltr">Ch 12.4–12.6</span></span><span lang="en">Lecture 13 · Circuit Analysis 2 · <span class="ltr">Ch 12.4–12.6</span></span></p>
+  <h1><span><span lang="ar">التوصيلات نجمة-دلتا ودلتا-دلتا ودلتا-نجمة</span><span lang="en">The wye-delta, delta-delta and delta-wye connections</span></span> <span class="h1-math ltr">$I_L = \sqrt{3}\,I_p$</span></h1>
+  <p class="lead"><span lang="ar">في المحاضرة 12 حلّينا نجمة على نجمة. اليوم نكمل الثلاث توصيلات الباقية. الخبر الحلو: كلها ترجع لنفس الحيلة، طور واحد وإزاحة $120^\circ$، مع قاعدة جديدة للدلتا: $\sqrt{3}$ و $30^\circ$ تنتقل من الجهد للتيار.</span><span lang="en">In lecture 12 we solved a wye feeding a wye. Today we finish the other three connections. The good news: they all come back to the same trick, one phase and a $120^\circ$ shift, plus one new rule for the delta: the $\sqrt{3}$ and $30^\circ$ move from the voltage to the current.</span></p>
+  <div class="xyz-bar">
+    <span class="x"><span lang="ar">الطور $a$</span><span lang="en">Phase $a$</span></span><span class="y"><span lang="ar">الطور $b$</span><span lang="en">Phase $b$</span></span><span class="z"><span lang="ar">الطور $c$</span><span lang="en">Phase $c$</span></span>
+    <small><span lang="ar">← نفس ألوان المحاضرة 12</span><span lang="en">← same colors as lecture 12</span></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الزبدة في 30 ثانية</span><span lang="en">⚡ The gist in 30 seconds</span></div>
+    <ol>
+      <li><span lang="ar">الحمل الدلتا: كل فرع عليه جهد <b>خط</b>، فـ $\mathbf{I}_{AB} = \mathbf{V}_{AB}/\mathbf{Z}_\Delta$.</span><span lang="en">Delta load: each branch has a <b>line</b> voltage across it, so $\mathbf{I}_{AB} = \mathbf{V}_{AB}/\mathbf{Z}_\Delta$.</span></li>
+      <li><span lang="ar">تيار الخط في الدلتا: $\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$، يعني $I_L = \sqrt{3}I_p$.</span><span lang="en">Line current in a delta: $\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$, so $I_L = \sqrt{3}I_p$.</span></li>
+      <li><span lang="ar">الطريق المختصر لأي توصيل: حوّل كل شي لنجمة ($\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$ و $\mathbf{V}_{an} = \mathbf{V}_{ab}/\sqrt{3}\angle{-30^\circ}$) وحل طور واحد.</span><span lang="en">The shortcut for any connection: turn everything into a wye ($\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$ and $\mathbf{V}_{an} = \mathbf{V}_{ab}/\sqrt{3}\angle{-30^\circ}$) and solve one phase.</span></li>
+    </ol>
+  </div>
+  <p><a class="btn" href="#board"><span lang="ar">🌳 روح للوحة القوانين</span><span lang="en">🌳 Go to the formula board</span></a></p>
+</section>
+
+<!-- ================= 01 ليش ================= -->
+<section class="card" id="why" data-num="01" data-nav="ليش؟|Why">
+  <h2><span lang="ar">ليش نحتاج هذا الدرس؟</span><span lang="en">Why do we need this lesson?</span></h2>
+  <p class="sub"><span lang="ar">لأن الدلتا هي الأشهر في الأحمال</span><span lang="en">Because the delta is the most common load</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">المسألة</span><span lang="en">The problem</span></div><div class="t-desc"><span lang="ar">ماطور ثلاثي الطور ملفاته موصولة دلتا. ما فيه نقطة محايد، فما نقدر نكتب $\mathbf{V}_{an}/\mathbf{Z}$ مباشرة. طيب كيف نحسب التيار في كل ملف، وفي كل سلك؟</span><span lang="en">A three-phase motor with its windings in delta. There's no neutral point, so we can't write $\mathbf{V}_{an}/\mathbf{Z}$ directly. So how do we find the current in each winding, and in each wire?</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">الفكرة</span><span lang="en">The idea</span></div><div class="t-desc"><span lang="ar">في الدلتا فيه تيارين مختلفين: تيار <b>داخل</b> الفرع (تيار الطور)، وتيار <b>في السلك</b> (تيار الخط). السلك يغذي فرعين، فتياره أكبر.</span><span lang="en">In a delta there are two different currents: the current <b>inside</b> a branch (the phase current), and the current <b>in the wire</b> (the line current). Each wire feeds two branches, so its current is bigger.</span></div></div>
+  </div>
+  <div class="callout"><span lang="ar"><strong>💡 اللي تحتاجه من قبل:</strong> المحاضرة 12 كاملة (جهد الطور والخط، التتابع، حل الطور الواحد)، و KCL (المحاضرة 5).</span><span lang="en"><strong>💡 What you need from before:</strong> all of lecture 12 (phase and line voltage, sequence, the one-phase solution), and KCL (lecture 5).</span></div>
+  <h3><span lang="ar">رموز الدرس اللي جاية من قبل</span><span lang="en">Symbols in this lesson from before</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$V_p$</div><div class="sym-c"><div class="sym-n"><b>جهد الطور</b><i>Phase voltage</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$V_p = |\mathbf{V}_{an}|$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)</span><span lang="en">volt (V)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 12</span><span lang="en">From lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">جهد كل فرع من المصدر أو الحمل.</span><span lang="en">The voltage across each branch of the source or load.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$V_L$</div><div class="sym-c"><div class="sym-n"><b>جهد الخط</b><i>Line voltage</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$V_L = |\mathbf{V}_{ab}|$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)</span><span lang="en">volt (V)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 12</span><span lang="en">From lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">الجهد بين خطين. في النجمة $V_L = \sqrt{3}V_p$.</span><span lang="en">The voltage between two lines. In a wye $V_L = \sqrt{3}V_p$.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$I_L$</div><div class="sym-c"><div class="sym-n"><b>تيار الخط</b><i>Line current</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$I_L = |\mathbf{I}_a| = |\mathbf{I}_b| = |\mathbf{I}_c|$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 12</span><span lang="en">From lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التيار في كل خط بين المصدر والحمل.</span><span lang="en">The current in each line between the source and the load.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\mathbf{Z}_Y$<br>$\mathbf{Z}_\Delta$</div><div class="sym-c"><div class="sym-n"><b>معاوقة الطور للحمل</b><i>Load impedance per phase</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{Z}_\Delta = 3\mathbf{Z}_Y$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 12</span><span lang="en">From lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">معاوقة كل فرع. للتحويل بين النجمة والدلتا.</span><span lang="en">The impedance of each branch. Used to switch between wye and delta.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">abc</div><div class="sym-c"><div class="sym-n"><b>تتابع الأطوار</b><i>Phase sequence</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{V}_{bn} = \mathbf{V}_{an}\angle{-120^\circ}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">بدون وحدة</span><span lang="en">no unit</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 12</span><span lang="en">From lecture 12</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">كل الأمثلة هنا abc (موجب) إلا لو انقال غير كذا.</span><span lang="en">All examples here are abc (positive) unless stated otherwise.</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 نجمة-دلتا ================= -->
+<section class="card" id="yd" data-num="02" data-nav="نجمة-دلتا|Wye-delta">
+  <h2><span lang="ar">نجمة-دلتا المتزن (Y-Δ)</span><span lang="en">Balanced wye-delta (Y-Δ)</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.4 · مصدر نجمة يغذي حمل دلتا</span><span lang="en">Section 12.4 · a wye source feeding a delta load</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 385 200" role="img" aria-label="مصدر نجمة يغذي حمل دلتا: ثلاث معاوقات Z دلتا بين الخطوط AB و BC و CA وتيارات الطور فيها" style="max-width:440px"><path class="wire" d="M30 50V170"/><circle class="nd" cx="30" cy="110" r="3.2"/><path class="wire" d="M30 50H64M92 50H110"/><circle class="wire" cx="78" cy="50" r="14"/><text class="lbl" x="84" y="54" text-anchor="middle">+</text><text class="lbl" x="72" y="54" text-anchor="middle">−</text><text class="lbl ta" x="78" y="30" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><path class="wire" d="M30 110H64M92 110H110"/><circle class="wire" cx="78" cy="110" r="14"/><text class="lbl" x="84" y="114" text-anchor="middle">+</text><text class="lbl" x="72" y="114" text-anchor="middle">−</text><text class="lbl tb" x="78" y="90" text-anchor="middle">V<tspan class="sb" dy="3">bn</tspan></text><path class="wire" d="M30 170H64M92 170H110"/><circle class="wire" cx="78" cy="170" r="14"/><text class="lbl" x="84" y="174" text-anchor="middle">+</text><text class="lbl" x="72" y="174" text-anchor="middle">−</text><text class="lbl tc" x="78" y="150" text-anchor="middle">V<tspan class="sb" dy="3">cn</tspan></text><text class="lbl" x="22" y="192" text-anchor="middle">n</text><text class="lbl" x="106" y="43">a</text><path class="wire" d="M110 50H290"/><text class="lbl" x="278" y="43">A</text><path class="sk e2"  d="M214 50L240 50M233.6 52.7L240 50L233.6 47.3"/><text class="lbl" x="227" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><text class="lbl" x="106" y="103">b</text><path class="wire" d="M110 110H290"/><text class="lbl" x="278" y="103">B</text><path class="sk e2"  d="M214 110L240 110M233.6 112.7L240 110L233.6 107.3"/><text class="lbl" x="227" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><text class="lbl" x="106" y="163">c</text><path class="wire" d="M110 170H290"/><text class="lbl" x="278" y="163">C</text><path class="sk e2"  d="M214 170L240 170M233.6 172.7L240 170L233.6 167.3"/><text class="lbl" x="227" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><path class="wire" d="M290 50H340V92M340 128V170H290M290 50V62M290 98V122M290 158V170"/><rect class="lbox" x="282" y="62" width="16" height="36" rx="3"/><rect class="lbox" x="282" y="122" width="16" height="36" rx="3"/><rect class="lbox" x="332" y="92" width="16" height="36" rx="3"/><circle class="nd" cx="290" cy="50" r="3.2"/><circle class="nd" cx="290" cy="110" r="3.2"/><circle class="nd" cx="290" cy="170" r="3.2"/><path class="sk e2"  d="M312 66L312 92M309.3 85.6L312 92L314.7 85.6"/><text class="lbl" x="318" y="84">I<tspan class="sb" dy="3">AB</tspan></text><path class="sk e2"  d="M312 126L312 152M309.3 145.6L312 152L314.7 145.6"/><text class="lbl" x="318" y="144">I<tspan class="sb" dy="3">BC</tspan></text><path class="sk e2"  d="M356 124L356 98M358.7 104.4L356 98L353.3 104.4"/><text class="lbl" x="362" y="114">I<tspan class="sb" dy="3">CA</tspan></text><text class="lbl yt" x="264" y="84" text-anchor="middle">Z<tspan class="sb" dy="3">Δ</tspan></text></svg>
+    <figcaption><span lang="ar">Figure 12.14: مصدر Y وحمل Δ. ما فيه محايد بينهم.</span><span lang="en">Figure 12.14: a Y source and a Δ load. There is no neutral between them.</span></figcaption>
+  </figure>
+
+  <h3><span lang="ar">الفكرة قبل المعادلات</span><span lang="en">The idea before the equations</span></h3>
+  <p><span lang="ar">طالع الرسم: الفرع $\mathbf{Z}_\Delta$ اللي بين $A$ و $B$ موصول <b>بين خطين</b>. يعني الجهد عليه هو جهد الخط نفسه (بدون معاوقة خط). وهذا اللي حسبناه في المحاضرة 12:</span><span lang="en">Look at the drawing: the $\mathbf{Z}_\Delta$ branch between $A$ and $B$ is connected <b>between two lines</b>. So the voltage across it is the line voltage itself (with no line impedance). And we already found that in lecture 12:</span></p>
+  <div class="m">\[\begin{gathered}\mathbf{V}_{AB} = \mathbf{V}_{ab} = \sqrt{3}\,V_p\angle 30^\circ \\ \mathbf{V}_{BC} = \sqrt{3}\,V_p\angle{-90^\circ} \\ \mathbf{V}_{CA} = \sqrt{3}\,V_p\angle{-150^\circ}\end{gathered}\]</div>
+
+  <h3><span lang="ar">تيارات الطور</span><span lang="en">The phase currents</span></h3>
+  <p><span lang="ar">قانون أوم على كل فرع (المعادلة 12.21):</span><span lang="en">Ohm's law on each branch (equation 12.21):</span></p>
+  <div class="m">\[\begin{gathered}\X{\mathbf{I}_{AB}} = \frac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta} \quad \Y{\mathbf{I}_{BC}} = \frac{\mathbf{V}_{BC}}{\mathbf{Z}_\Delta} \\ \Z{\mathbf{I}_{CA}} = \frac{\mathbf{V}_{CA}}{\mathbf{Z}_\Delta}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{I}_{AB}$<br>$I_p$</div><div class="sym-c"><div class="sym-n"><b>تيار الطور (في الدلتا)</b><i>Phase current (in a delta)</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{I}_{AB} = \dfrac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta} \\ I_p = |\mathbf{I}_{AB}| = |\mathbf{I}_{BC}| = |\mathbf{I}_{CA}|\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 13</span><span lang="en">New in lecture 13</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التيار اللي يمشي داخل كل فرع من فروع المثلث، مو في الخط.</span><span lang="en">The current flowing inside each branch of the triangle, not in the line.</span></p></div></div>
+  <p><span lang="ar">نفس المقدار وبينها $120^\circ$، فتكفي وحدة: $\mathbf{I}_{BC} = \mathbf{I}_{AB}\angle{-120^\circ}$ و $\mathbf{I}_{CA} = \mathbf{I}_{AB}\angle{+120^\circ}$.</span><span lang="en">Same size and $120^\circ$ apart, so one is enough: $\mathbf{I}_{BC} = \mathbf{I}_{AB}\angle{-120^\circ}$ and $\mathbf{I}_{CA} = \mathbf{I}_{AB}\angle{+120^\circ}$.</span></p>
+
+  <h3><span lang="ar">تيارات الخط: من وين جا $\sqrt{3}$ و $-30^\circ$؟</span><span lang="en">The line currents: where do $\sqrt{3}$ and $-30^\circ$ come from?</span></h3>
+  <p><span lang="ar">KCL عند العقدة $A$: يدخل $\mathbf{I}_a$ ويطلع $\mathbf{I}_{AB}$، ويدخل $\mathbf{I}_{CA}$. فـ:</span><span lang="en">KCL at node $A$: $\mathbf{I}_a$ comes in, $\mathbf{I}_{AB}$ goes out, and $\mathbf{I}_{CA}$ comes in. So:</span></p>
+  <div class="m">\[\begin{gathered}\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA} \\ = \mathbf{I}_{AB}(1 - 1\angle{-240^\circ}) \\ = \mathbf{I}_{AB}(1 + 0.5 - j0.866) \\ = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\sqrt{3}$</div><div class="sym-c"><div class="sym-n"><b>تيار الخط في الدلتا</b><i>Line current of a delta</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ} \\ I_L = \sqrt{3}\,I_p\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 13</span><span lang="en">New in lecture 13</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">كل خط يتفرع لفرعين من المثلث، فتياره فرق تيارين: أكبر بـ $\sqrt{3}$ ومتأخر $30^\circ$.</span><span lang="en">Each line splits into two branches of the triangle, so its current is the difference of two currents: $\sqrt{3}$ bigger and $30^\circ$ behind.</span></p></div></div>
+  <figure class="fig">
+    <svg viewBox="0 0 300 240" role="img" aria-label="مخطط فيزور: تيار الخط Ia يساوي IAB ناقص ICA، طوله جذر 3 مرات تيار الطور، ومتأخر عنه 30 درجة" style="max-width:340px"><path class="ax" d="M30 120H290"/><path class="sk pa"  d="M120 120L195.2 92.6M188.6 98.8L195.2 92.6L186.2 92.2"/><text class="lbl ta" x="204.9" y="85.3">I<tspan class="sb" dy="3">AB</tspan></text><path class="sk pc"  d="M120 120L58.7 68.6M67.3 71.2L58.7 68.6L62.8 76.6"/><text class="lbl tc" x="44.9" y="61" text-anchor="middle">I<tspan class="sb" dy="3">CA</tspan></text><path class="sk pb"  d="M120 120L106.1 198.8M104.1 190L106.1 198.8L111 191.2"/><text class="lbl tb" x="103" y="220.5" text-anchor="middle">I<tspan class="sb" dy="3">BC</tspan></text><path class="sk pc dash"  d="M120 120L181.3 171.4M172.7 168.8L181.3 171.4L177.2 163.4"/><text class="lbl tc" x="186" y="194.4" text-anchor="middle">−I<tspan class="sb" dy="3">CA</tspan></text><path class="sk pc dash" d="M195.2 92.6L256.5 144.1"/><path class="sk a"  d="M120 120L256.5 144.1M247.7 146.1L256.5 144.1L248.9 139.2"/><text class="lbl at" x="272.5" y="148.1" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><path class="arc" d="M167 102.9A50 50 0 0 1 169.2 128.7"/><text class="tick" x="178" y="122">30°</text></svg>
+    <figcaption><span lang="ar">Figure 12.15: $\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA}$ أطول بـ $\sqrt{3}$ ومتأخر $30^\circ$.</span><span lang="en">Figure 12.15: $\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA}$ is $\sqrt{3}$ longer and $30^\circ$ behind.</span></figcaption>
+  </figure>
+  <details class="think"><summary><span lang="ar">🤔 فكّر قبل تكمل: وين شفنا $\sqrt{3}$ و $30^\circ$ قبل؟</span><span lang="en">🤔 Think before you go on: where have we seen $\sqrt{3}$ and $30^\circ$ before?</span></summary>
+    <p><span lang="ar">في النجمة كانت في <b>الجهد</b>: $\mathbf{V}_{ab} = \mathbf{V}_{an}\sqrt{3}\angle{+30^\circ}$ (طرح جهدين). في الدلتا صارت في <b>التيار</b>: $\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$ (طرح تيارين). نفس الرياضيات، بس الإشارة معكوسة.</span><span lang="en">In the wye they were in the <b>voltage</b>: $\mathbf{V}_{ab} = \mathbf{V}_{an}\sqrt{3}\angle{+30^\circ}$ (subtracting two voltages). In the delta they're in the <b>current</b>: $\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$ (subtracting two currents). Same math, with the sign flipped.</span></p>
+  </details>
+
+  <h3><span lang="ar">طريقة ثانية: حوّل الحمل لنجمة</span><span lang="en">A second route: turn the load into a wye</span></h3>
+  <p><span lang="ar">من المحاضرة 12: $\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$. لو حوّلنا الحمل، صار النظام Y-Y ونحل طور واحد (Figure 12.16):</span><span lang="en">From lecture 12: $\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$. If we convert the load, the system becomes Y-Y and we solve one phase (Figure 12.16):</span></p>
+  <div class="m">\[\X{\mathbf{I}_a} = \frac{\mathbf{V}_{an}}{\mathbf{Z}_\Delta/3}\]</div>
+  <p><span lang="ar">وبعدها لو تبغى تيار الطور، ارجع: $\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$ (تيار الطور متقدم على تيار الخط $30^\circ$).</span><span lang="en">And if you then want the phase current, go back: $\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$ (the phase current leads the line current by $30^\circ$).</span></p>
+</section>
+
+<!-- ================= 03 دلتا-دلتا ================= -->
+<section class="card" id="dd" data-num="03" data-nav="دلتا-دلتا|Delta-delta">
+  <h2><span lang="ar">دلتا-دلتا المتزن (Δ-Δ)</span><span lang="en">Balanced delta-delta (Δ-Δ)</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.5 · المصدر والحمل الاثنين دلتا</span><span lang="en">Section 12.5 · both the source and the load are delta</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 385 200" role="img" aria-label="مصدر دلتا يغذي حمل دلتا: كل مصدر بين خطين وكل معاوقة بين خطين" style="max-width:440px"><path class="wire" d="M70 50V66M70 94V110V126M70 154V170"/><path class="wire" d="M30 50V96M30 124V170H110M30 50H110M70 110H110"/><circle class="wire" cx="70" cy="80" r="14"/><text class="lbl" x="70" y="78" text-anchor="middle">+</text><text class="lbl" x="70" y="91" text-anchor="middle">−</text><circle class="wire" cx="70" cy="140" r="14"/><text class="lbl" x="70" y="138" text-anchor="middle">+</text><text class="lbl" x="70" y="151" text-anchor="middle">−</text><circle class="wire" cx="30" cy="110" r="14"/><text class="lbl" x="30" y="108" text-anchor="middle">−</text><text class="lbl" x="30" y="121" text-anchor="middle">+</text><circle class="nd" cx="70" cy="50" r="3.2"/><circle class="nd" cx="70" cy="110" r="3.2"/><circle class="nd" cx="70" cy="170" r="3.2"/><text class="lbl ta" x="88" y="84">V<tspan class="sb" dy="3">ab</tspan></text><text class="lbl tb" x="88" y="144">V<tspan class="sb" dy="3">bc</tspan></text><text class="lbl tc" x="12" y="92" text-anchor="middle">V<tspan class="sb" dy="3">ca</tspan></text><text class="lbl" x="106" y="43">a</text><path class="wire" d="M110 50H290"/><text class="lbl" x="278" y="43">A</text><path class="sk e2"  d="M214 50L240 50M233.6 52.7L240 50L233.6 47.3"/><text class="lbl" x="227" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><text class="lbl" x="106" y="103">b</text><path class="wire" d="M110 110H290"/><text class="lbl" x="278" y="103">B</text><path class="sk e2"  d="M214 110L240 110M233.6 112.7L240 110L233.6 107.3"/><text class="lbl" x="227" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><text class="lbl" x="106" y="163">c</text><path class="wire" d="M110 170H290"/><text class="lbl" x="278" y="163">C</text><path class="sk e2"  d="M214 170L240 170M233.6 172.7L240 170L233.6 167.3"/><text class="lbl" x="227" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><path class="wire" d="M290 50H340V92M340 128V170H290M290 50V62M290 98V122M290 158V170"/><rect class="lbox" x="282" y="62" width="16" height="36" rx="3"/><rect class="lbox" x="282" y="122" width="16" height="36" rx="3"/><rect class="lbox" x="332" y="92" width="16" height="36" rx="3"/><circle class="nd" cx="290" cy="50" r="3.2"/><circle class="nd" cx="290" cy="110" r="3.2"/><circle class="nd" cx="290" cy="170" r="3.2"/><path class="sk e2"  d="M312 66L312 92M309.3 85.6L312 92L314.7 85.6"/><text class="lbl" x="318" y="84">I<tspan class="sb" dy="3">AB</tspan></text><path class="sk e2"  d="M312 126L312 152M309.3 145.6L312 152L314.7 145.6"/><text class="lbl" x="318" y="144">I<tspan class="sb" dy="3">BC</tspan></text><path class="sk e2"  d="M356 124L356 98M358.7 104.4L356 98L353.3 104.4"/><text class="lbl" x="362" y="114">I<tspan class="sb" dy="3">CA</tspan></text><text class="lbl yt" x="264" y="84" text-anchor="middle">Z<tspan class="sb" dy="3">Δ</tspan></text></svg>
+    <figcaption><span lang="ar">Figure 12.17: مصدر Δ وحمل Δ. كل مصدر بين خطين.</span><span lang="en">Figure 12.17: a Δ source and a Δ load. Each source sits between two lines.</span></figcaption>
+  </figure>
+  <p><span lang="ar">المصدر الدلتا كل مصدر فيه موصول بين خطين، فجهد طوره <b>هو</b> جهد الخط. لتتابع abc (المعادلة 12.29):</span><span lang="en">In a delta source each source sits between two lines, so its phase voltage <b>is</b> the line voltage. For the abc sequence (equation 12.29):</span></p>
+  <div class="m">\[\begin{gathered}\X{\mathbf{V}_{ab}} = V_p\angle 0^\circ \\ \Y{\mathbf{V}_{bc}} = V_p\angle{-120^\circ} \\ \Z{\mathbf{V}_{ca}} = V_p\angle{+120^\circ}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{V}_{ab}$</div><div class="sym-c"><div class="sym-n"><b>جهد طور المصدر الدلتا</b><i>Phase voltage of a delta source</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{V}_{ab} = V_p\angle 0^\circ \\ V_L = V_p\ \text{(Δ)}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)</span><span lang="en">volt (V)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 13</span><span lang="en">New in lecture 13</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">في الدلتا كل مصدر موصول بين خطين، فجهد طوره هو نفسه جهد الخط.</span><span lang="en">In a delta each source sits between two lines, so its phase voltage is the line voltage itself.</span></p></div></div>
+  <p><span lang="ar">وبدون معاوقة خط، كل فرع من الحمل عليه جهد المصدر اللي مقابله: $\mathbf{V}_{AB} = \mathbf{V}_{ab}$. والباقي نفس Y-Δ بالضبط:</span><span lang="en">And with no line impedance, each load branch has the matching source voltage across it: $\mathbf{V}_{AB} = \mathbf{V}_{ab}$. The rest is exactly like Y-Δ:</span></p>
+  <div class="m">\[\begin{gathered}\X{\mathbf{I}_{AB}} = \frac{\mathbf{V}_{ab}}{\mathbf{Z}_\Delta} \\ \X{\mathbf{I}_a} = \mathbf{I}_{AB} - \mathbf{I}_{CA} = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}\end{gathered}\]</div>
+  <div class="callout key"><span lang="ar"><strong>🔑 القاعدة:</strong> أي حمل دلتا (مهما كان المصدر): $I_L = \sqrt{3}I_p$، وتيار الخط متأخر $30^\circ$ عن تيار الطور.</span><span lang="en"><strong>🔑 The rule:</strong> any delta load (whatever the source): $I_L = \sqrt{3}I_p$, and the line current lags the phase current by $30^\circ$.</span></div>
+  <div class="callout warn"><span lang="ar"><strong>⚠️ لو فيه معاوقة خط:</strong> جهد الحمل ما عاد يساوي جهد المصدر، والتحليل المباشر يصعب. الأسهل تحوّل المصدر والحمل الاثنين لنجمة (القسم الجاي) وتحل طور واحد، وتجمع معاوقة الخط مع $\mathbf{Z}_\Delta/3$.</span><span lang="en"><strong>⚠️ If there is a line impedance:</strong> the load voltage no longer equals the source voltage, and the direct analysis gets hard. It's easier to turn both the source and the load into wyes (next section), solve one phase, and add the line impedance to $\mathbf{Z}_\Delta/3$.</span></div>
+</section>
+
+<!-- ================= 04 دلتا-نجمة ================= -->
+<section class="card" id="dy" data-num="04" data-nav="دلتا-نجمة|Delta-wye">
+  <h2><span lang="ar">دلتا-نجمة المتزن (Δ-Y)</span><span lang="en">Balanced delta-wye (Δ-Y)</span></h2>
+  <p class="sub"><span lang="ar">القسم 12.6 · مصدر دلتا يغذي حمل نجمة</span><span lang="en">Section 12.6 · a delta source feeding a wye load</span></p>
+  <figure class="fig">
+    <svg viewBox="0 0 385 200" role="img" aria-label="مصدر دلتا يغذي حمل نجمة: ثلاث معاوقات ZY تلتقي في N" style="max-width:440px"><path class="wire" d="M70 50V66M70 94V110V126M70 154V170"/><path class="wire" d="M30 50V96M30 124V170H110M30 50H110M70 110H110"/><circle class="wire" cx="70" cy="80" r="14"/><text class="lbl" x="70" y="78" text-anchor="middle">+</text><text class="lbl" x="70" y="91" text-anchor="middle">−</text><circle class="wire" cx="70" cy="140" r="14"/><text class="lbl" x="70" y="138" text-anchor="middle">+</text><text class="lbl" x="70" y="151" text-anchor="middle">−</text><circle class="wire" cx="30" cy="110" r="14"/><text class="lbl" x="30" y="108" text-anchor="middle">−</text><text class="lbl" x="30" y="121" text-anchor="middle">+</text><circle class="nd" cx="70" cy="50" r="3.2"/><circle class="nd" cx="70" cy="110" r="3.2"/><circle class="nd" cx="70" cy="170" r="3.2"/><text class="lbl ta" x="88" y="84">V<tspan class="sb" dy="3">ab</tspan></text><text class="lbl tb" x="88" y="144">V<tspan class="sb" dy="3">bc</tspan></text><text class="lbl tc" x="12" y="92" text-anchor="middle">V<tspan class="sb" dy="3">ca</tspan></text><text class="lbl" x="106" y="43">a</text><path class="wire" d="M110 50H290"/><text class="lbl" x="278" y="43">A</text><path class="sk e2"  d="M214 50L240 50M233.6 52.7L240 50L233.6 47.3"/><text class="lbl" x="227" y="66" text-anchor="middle">I<tspan class="sb" dy="3">a</tspan></text><text class="lbl" x="106" y="103">b</text><path class="wire" d="M110 110H290"/><text class="lbl" x="278" y="103">B</text><path class="sk e2"  d="M214 110L240 110M233.6 112.7L240 110L233.6 107.3"/><text class="lbl" x="227" y="126" text-anchor="middle">I<tspan class="sb" dy="3">b</tspan></text><text class="lbl" x="106" y="163">c</text><path class="wire" d="M110 170H290"/><text class="lbl" x="278" y="163">C</text><path class="sk e2"  d="M214 170L240 170M233.6 172.7L240 170L233.6 167.3"/><text class="lbl" x="227" y="186" text-anchor="middle">I<tspan class="sb" dy="3">c</tspan></text><path class="wire" d="M290 50H300M336 50H355V170H336M300 170H290M290 110H300M336 110H355"/><rect class="lbox" x="300" y="42" width="36" height="16" rx="3"/><rect class="lbox" x="300" y="102" width="36" height="16" rx="3"/><rect class="lbox" x="300" y="162" width="36" height="16" rx="3"/><circle class="nd" cx="355" cy="110" r="3.2"/><text class="lbl yt" x="318" y="36" text-anchor="middle">Z<tspan class="sb" dy="3">Y</tspan></text><text class="lbl" x="364" y="114">N</text></svg>
+    <figcaption><span lang="ar">Figure 12.18: مصدر Δ وحمل Y.</span><span lang="en">Figure 12.18: a Δ source and a Y load.</span></figcaption>
+  </figure>
+  <p><span lang="ar">المشكلة: الحمل نجمة، وعشان نحل طور واحد نحتاج $\mathbf{V}_{an}$. بس المصدر دلتا وما فيه $n$! الحل: نتخيل نجمة <b>مكافئة</b> تعطي نفس جهود الخط. في النجمة جهد الخط متقدم $30^\circ$ وأكبر بـ $\sqrt{3}$، فنعكسها:</span><span lang="en">The problem: the load is a wye, and to solve one phase we need $\mathbf{V}_{an}$. But the source is a delta with no $n$! The fix: imagine an <b>equivalent</b> wye that gives the same line voltages. In a wye the line voltage leads by $30^\circ$ and is $\sqrt{3}$ bigger, so we reverse that:</span></p>
+  <div class="m">\[\X{\mathbf{V}_{an}} = \frac{V_p}{\sqrt{3}}\angle{-30^\circ}\]</div>
+  <div class="sym"><div class="sym-s">$\mathbf{V}_{an}$</div><div class="sym-c"><div class="sym-n"><b>جهد الطور المكافئ</b><i>Equivalent wye phase voltage</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{V}_{an} = \dfrac{\mathbf{V}_{ab}}{\sqrt{3}}\angle{-30^\circ}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">فولت (V)</span><span lang="en">volt (V)</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 13</span><span lang="en">New in lecture 13</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">نحوّل المصدر الدلتا لنجمة وهمية تعطي نفس جهود الخط، عشان نستخدم حل الطور الواحد.</span><span lang="en">We turn the delta source into an imaginary wye that gives the same line voltages, so we can use the one-phase solution.</span></p></div></div>
+  <figure class="fig">
+    <svg viewBox="0 0 240 150" role="img" aria-label="مخطط فيزور: جهد الطور المكافئ Van أصغر من Vab بجذر 3 ومتأخر عنه 30 درجة" style="max-width:280px"><path class="ax" d="M50 95H230"/><path class="sk a"  d="M70 95L190 95M181.7 98.5L190 95L181.7 91.5"/><text class="lbl at" x="186" y="115" text-anchor="middle">V<tspan class="sb" dy="3">ab</tspan></text><path class="sk pa"  d="M70 95L130 129.6M121.1 128.5L130 129.6L124.6 122.5"/><text class="lbl ta" x="145.6" y="144.6" text-anchor="middle">V<tspan class="sb" dy="3">an</tspan></text><path class="arc" d="M110 95A40 40 0 0 1 104.6 115"/><text class="tick" x="116" y="111">30°</text><text class="lbl at" x="198" y="79">÷√3</text></svg>
+    <figcaption><span lang="ar">Figure 12.19 (فكرتها): جهد الطور المكافئ أصغر بـ $\sqrt{3}$ ومتأخر $30^\circ$ عن جهد الخط.</span><span lang="en">Figure 12.19 (its idea): the equivalent phase voltage is $\sqrt{3}$ smaller and $30^\circ$ behind the line voltage.</span></figcaption>
+  </figure>
+  <p><span lang="ar">وبعدها نفس Y-Y (المعادلة 12.39):</span><span lang="en">Then it's just like Y-Y (equation 12.39):</span></p>
+  <div class="m">\[\X{\mathbf{I}_a} = \frac{V_p/\sqrt{3}\ \angle{-30^\circ}}{\mathbf{Z}_Y}\]</div>
+  <p><span lang="ar">والحمل نجمة، فتيار الخط هو تيار الطور. الكتاب يطلع نفس النتيجة من KVL على الحلقة $aANBba$ (المعادلات 12.35 إلى 12.37): $\mathbf{Z}_Y(\mathbf{I}_a - \mathbf{I}_b) = \mathbf{V}_{ab}$ و $\mathbf{I}_a - \mathbf{I}_b = \mathbf{I}_a\sqrt{3}\angle 30^\circ$.</span><span lang="en">And the load is a wye, so the line current is the phase current. The textbook gets the same result from KVL on loop $aANBba$ (equations 12.35 to 12.37): $\mathbf{Z}_Y(\mathbf{I}_a - \mathbf{I}_b) = \mathbf{V}_{ab}$ and $\mathbf{I}_a - \mathbf{I}_b = \mathbf{I}_a\sqrt{3}\angle 30^\circ$.</span></p>
+  <div class="callout"><span lang="ar"><strong>💡 لو المصدر الدلتا فيه معاوقة داخلية:</strong> الكتاب يقول النجمة المكافئة معاوقتها $\mathbf{Z}_s/3$ لكل طور، مثل تحويل الحمل.</span><span lang="en"><strong>💡 If the delta source has an internal impedance:</strong> the textbook says the equivalent wye has $\mathbf{Z}_s/3$ per phase, just like converting the load.</span></div>
+</section>
+
+<!-- ================= 05 الملخص ================= -->
+<section class="card" id="table" data-num="05" data-nav="الجدول|Summary table">
+  <h2><span lang="ar">ملخص التوصيلات الأربعة</span><span lang="en">Summary of the four connections</span></h2>
+  <p class="sub"><span lang="ar">الجدول 12.1 · تتابع abc، و $\mathbf{V}_{an}$ أو $\mathbf{V}_{ab}$ عند $0^\circ$</span><span lang="en">Table 12.1 · abc sequence, with $\mathbf{V}_{an}$ or $\mathbf{V}_{ab}$ at $0^\circ$</span></p>
+  <p><span lang="ar">الكتاب ينصح: <b>لا تحفظ الجدول</b>، افهم من وين يجي. كله من شي واحد: في النجمة $\sqrt{3}$ في الجهد، وفي الدلتا $\sqrt{3}$ في التيار.</span><span lang="en">The textbook advises: <b>don't memorize the table</b>, understand where it comes from. It all comes from one thing: in a wye the $\sqrt{3}$ is in the voltage, and in a delta the $\sqrt{3}$ is in the current.</span></p>
+  <div class="grid-2 sum4">
+    <div class="tile"><div class="t-top">Y-Y</div><div class="t-desc"><div class="m">\[\begin{gathered}\mathbf{V}_{ab} = \sqrt{3}V_p\angle 30^\circ \\ \mathbf{I}_a = \mathbf{V}_{an}/\mathbf{Z}_Y \\ I_L = I_p\end{gathered}\]</div></div></div>
+    <div class="tile"><div class="t-top">Y-Δ</div><div class="t-desc"><div class="m">\[\begin{gathered}\mathbf{V}_{AB} = \mathbf{V}_{ab} = \sqrt{3}V_p\angle 30^\circ \\ \mathbf{I}_{AB} = \mathbf{V}_{AB}/\mathbf{Z}_\Delta \\ \mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}\end{gathered}\]</div></div></div>
+    <div class="tile"><div class="t-top">Δ-Δ</div><div class="t-desc"><div class="m">\[\begin{gathered}\mathbf{V}_{ab} = V_p\angle 0^\circ = \mathbf{V}_{AB} \\ \mathbf{I}_{AB} = \mathbf{V}_{ab}/\mathbf{Z}_\Delta \\ \mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}\end{gathered}\]</div></div></div>
+    <div class="tile"><div class="t-top">Δ-Y</div><div class="t-desc"><div class="m">\[\begin{gathered}\mathbf{V}_{ab} = V_p\angle 0^\circ \\ \mathbf{I}_a = \frac{V_p\angle{-30^\circ}}{\sqrt{3}\,\mathbf{Z}_Y} \\ I_L = I_p\end{gathered}\]</div></div></div>
+  </div>
+  <p><span lang="ar">والباقي في كل خانة: $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ و $\mathbf{I}_c = \mathbf{I}_a\angle{+120^\circ}$، ونفس الشي للجهود وتيارات الطور.</span><span lang="en">And the rest in every box: $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ and $\mathbf{I}_c = \mathbf{I}_a\angle{+120^\circ}$, and the same for the voltages and phase currents.</span></p>
+</section>
+
+<!-- ================= لوحة القوانين ================= -->
+<section class="card" id="board" data-num="🌳" data-nav="🌳 لوحة القوانين|🌳 Formulas">
+  <h2><span lang="ar">لوحة القوانين</span><span lang="en">Formula board</span></h2>
+  <p class="sub"><span lang="ar">ابدأ من فوق: وش جاك في المسألة؟ وانزل مع الخطوط لين الناتج</span><span lang="en">Start at the top: what does the problem give you? Follow the lines down to the result</span></p>
+  <p><span lang="ar">كل بطاقة قانون أو خطوة. اضغط على أي بطاقة عشان تشوف متى تستخدمها ومثال سريع. والأزرار فوق كل شجرة تضيّء لك مسار الحل كامل.</span><span lang="en">Each card is a formula or a step. Tap any card to see when to use it and a quick example. The buttons above each tree light up the whole solution path.</span></p>
+  <div class="fb-legend">
+    <span><span lang="ar"><i class="ask"></i>نوع المسألة</span><span lang="en"><i class="ask"></i>Problem type</span></span><span><span lang="ar"><i></i>قانون من هذا الدرس</span><span lang="en"><i></i>Formula from this lesson</span></span><span><span lang="ar"><i class="prev"></i>قانون من درس سابق</span><span lang="en"><i class="prev"></i>Formula from an earlier lesson</span></span><span><span lang="ar"><i class="trick"></i>حيلة أو تجهيز</span><span lang="en"><i class="trick"></i>Trick or prep step</span></span><span><span lang="ar"><i class="out"></i>الناتج</span><span lang="en"><i class="out"></i>Result</span></span>
+  </div>
+
+  <!-- ===== الشجرة 1 ===== -->
+  <div class="fboard" id="board1">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 1: حمل دلتا (Y-Δ أو Δ-Δ)</span><span lang="en">Tree 1: a delta load (Y-Δ or Δ-Δ)</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r1 g1 vl ip sh il o1"><span lang="ar">مسار: Y-Δ</span><span lang="en">Path: Y-Δ</span></button>
+      <button class="btn small" type="button" data-path="r1 g2 vab ip sh il o1"><span lang="ar">مسار: Δ-Δ</span><span lang="en">Path: Δ-Δ</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r1"><span class="fb-k"><span lang="ar">إذا جاك: حمل دلتا متزن، و«أوجد تيارات الطور والخط»</span><span lang="en">If you get: a balanced delta load, and “find the phase and line currents”</span></span></button>
+      <button type="button" class="fb-node ask c1" data-id="g1" data-from="r1"><span class="fb-k"><span lang="ar">المصدر نجمة: معطيك $\mathbf{V}_{an}$</span><span lang="en">Wye source: $\mathbf{V}_{an}$ given</span></span></button>
+      <button type="button" class="fb-node ask c2" data-id="g2" data-from="r1"><span class="fb-k"><span lang="ar">المصدر دلتا: معطيك $\mathbf{V}_{ab}$</span><span lang="en">Delta source: $\mathbf{V}_{ab}$ given</span></span></button>
+      <button type="button" class="fb-node prev c1" data-id="vl" data-from="g1"><span class="fb-k"><span lang="ar">جهد الفرع = جهد الخط</span><span lang="en">Branch voltage = line voltage</span></span><span class="fb-f">$\begin{gathered}\mathbf{V}_{AB} = \sqrt{3}\,\mathbf{V}_{an} \\ \angle{+30^\circ}\end{gathered}$</span><span class="fb-b"><span lang="ar">المحاضرة 12</span><span lang="en">Lecture 12</span></span></button>
+      <button type="button" class="fb-node trick c2" data-id="vab" data-from="g2"><span class="fb-k"><span lang="ar">جهد الفرع = جهد المصدر</span><span lang="en">Branch voltage = source voltage</span></span><span class="fb-f">$\mathbf{V}_{AB} = \mathbf{V}_{ab}$</span></button>
+      <button type="button" class="fb-node c12" data-id="ip" data-from="vl vab"><span class="fb-k"><span lang="ar">تيار الطور</span><span lang="en">Phase current</span></span><span class="fb-f">$\mathbf{I}_{AB} = \dfrac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta}$</span></button>
+      <button type="button" class="fb-node trick c12" data-id="sh" data-from="ip"><span class="fb-k"><span lang="ar">باقي تيارات الطور بالإزاحة</span><span lang="en">The other phase currents by shifting</span></span><span class="fb-f">$\mathbf{I}_{BC} = \mathbf{I}_{AB}\angle{-120^\circ},\ \mathbf{I}_{CA} = \mathbf{I}_{AB}\angle{+120^\circ}$</span></button>
+      <button type="button" class="fb-node c12" data-id="il" data-from="sh"><span class="fb-k"><span lang="ar">تيار الخط</span><span lang="en">Line current</span></span><span class="fb-f">$\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o1" data-from="il"><span class="fb-k"><span lang="ar">الناتج: $\mathbf{I}_{AB}, \mathbf{I}_{BC}, \mathbf{I}_{CA}$ و $\mathbf{I}_a, \mathbf{I}_b, \mathbf{I}_c$</span><span lang="en">Result: $\mathbf{I}_{AB}, \mathbf{I}_{BC}, \mathbf{I}_{CA}$ and $\mathbf{I}_a, \mathbf{I}_b, \mathbf{I}_c$</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r1" hidden><h4><span lang="ar">كيف تعرف إن المسألة من هذا النوع؟</span><span lang="en">How do you know the problem is this type?</span></h4><dl>
+      <dt><span lang="ar">الكلمات المفتاحية</span><span lang="en">Keywords</span></dt><dd><span lang="ar"><span class="ltr">Δ-connected load</span> و <span class="ltr">phase currents</span> و <span class="ltr">line currents</span>.</span><span lang="en"><span class="ltr">Δ-connected load</span>, <span class="ltr">phase currents</span> and <span class="ltr">line currents</span>.</span></dd>
+      <dt><span lang="ar">أول شي تسويه</span><span lang="en">First thing to do</span></dt><dd><span lang="ar">طلّع جهد الخط $\mathbf{V}_{AB}$، لأنه هو اللي على الفرع. لو فيه معاوقة خط، روح للشجرة 2 بدالها.</span><span lang="en">Get the line voltage $\mathbf{V}_{AB}$, because that's what sits across the branch. If there is a line impedance, use tree 2 instead.</span></dd></dl></div>
+    <div class="fb-info" data-for="g1" hidden><h4><span lang="ar">المصدر نجمة</span><span lang="en">Wye source</span></h4><dl>
+      <dt><span lang="ar">كيف تعرفه؟</span><span lang="en">How do you spot it?</span></dt><dd><span lang="ar">مكتوب <span class="ltr">Y-connected source</span> أو معطيك $\mathbf{V}_{an}$ (خط-محايد).</span><span lang="en">It says <span class="ltr">Y-connected source</span>, or gives you $\mathbf{V}_{an}$ (line-to-neutral).</span></dd></dl></div>
+    <div class="fb-info" data-for="g2" hidden><h4><span lang="ar">المصدر دلتا</span><span lang="en">Delta source</span></h4><dl>
+      <dt><span lang="ar">كيف تعرفه؟</span><span lang="en">How do you spot it?</span></dt><dd><span lang="ar">مكتوب <span class="ltr">Δ-connected source</span> أو معطيك $\mathbf{V}_{ab}$. في الدلتا جهد الطور = جهد الخط.</span><span lang="en">It says <span class="ltr">Δ-connected source</span>, or gives you $\mathbf{V}_{ab}$. In a delta, phase voltage = line voltage.</span></dd></dl></div>
+    <div class="fb-info" data-for="vl" hidden><h4>$\mathbf{V}_{AB} = \sqrt{3}\,\mathbf{V}_{an}\angle 30^\circ$</h4><dl>
+      <dt><span lang="ar">ليش؟</span><span lang="en">Why?</span></dt><dd><span lang="ar">الفرع بين خطين، وبدون معاوقة خط جهده هو جهد خط المصدر.</span><span lang="en">The branch sits between two lines, and with no line impedance its voltage is the source's line voltage.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$\mathbf{V}_{an} = 100\angle 10^\circ$: $\mathbf{V}_{AB} = 173.2\angle 40^\circ\ \text{V}$.</span><span lang="en">$\mathbf{V}_{an} = 100\angle 10^\circ$: $\mathbf{V}_{AB} = 173.2\angle 40^\circ\ \text{V}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تقسم $\mathbf{V}_{an}$ على $\mathbf{Z}_\Delta$ مباشرة. الفرع ما عليه جهد طور.</span><span lang="en">Dividing $\mathbf{V}_{an}$ by $\mathbf{Z}_\Delta$ directly. The branch doesn't have a phase voltage across it.</span></dd></dl></div>
+    <div class="fb-info" data-for="vab" hidden><h4>$\mathbf{V}_{AB} = \mathbf{V}_{ab}$</h4><dl>
+      <dt><span lang="ar">ليش؟</span><span lang="en">Why?</span></dt><dd><span lang="ar">مصدر الدلتا وفرع الدلتا الاثنين بين نفس الخطين. بدون معاوقة خط، نفس الجهد.</span><span lang="en">The delta source and the delta branch both sit between the same two lines. With no line impedance, same voltage.</span></dd></dl></div>
+    <div class="fb-info" data-for="ip" hidden><h4>$\mathbf{I}_{AB} = \mathbf{V}_{AB}/\mathbf{Z}_\Delta$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{330\angle 0^\circ}{25\angle{-36.87^\circ}} = 13.2\angle 36.87^\circ\ \text{A}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تقسم على $\mathbf{Z}_\Delta/3$ هنا. القسمة على 3 بس لما تحول لنجمة.</span><span lang="en">Dividing by $\mathbf{Z}_\Delta/3$ here. The divide-by-3 is only for converting to a wye.</span></dd></dl></div>
+    <div class="fb-info" data-for="sh" hidden><h4><span lang="ar">الإزاحة</span><span lang="en">The shift</span></h4><dl>
+      <dt><span lang="ar">abc</span><span lang="en">abc</span></dt><dd><span lang="ar">نفس ترتيب جهود الخط: $AB$ ثم $BC$ ثم $CA$، كل واحد متأخر $120^\circ$.</span><span lang="en">Same order as the line voltages: $AB$, then $BC$, then $CA$, each $120^\circ$ behind.</span></dd></dl></div>
+    <div class="fb-info" data-for="il" hidden><h4>$\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$</h4><dl>
+      <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">KCL عند $A$: $\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA}$.</span><span lang="en">KCL at $A$: $\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA}$.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$(13.2\angle 36.87^\circ)(\sqrt{3}\angle{-30^\circ}) = 22.86\angle 6.87^\circ\ \text{A}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تحط $+30^\circ$ (هذي للجهد في النجمة)، أو تنسى $\sqrt{3}$ وتقول $I_L = I_p$.</span><span lang="en">Using $+30^\circ$ (that's for the wye voltage), or forgetting $\sqrt{3}$ and saying $I_L = I_p$.</span></dd></dl></div>
+    <div class="fb-info" data-for="o1" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">$|\mathbf{I}_a| / |\mathbf{I}_{AB}| = 1.732$، و $\mathbf{I}_a$ متأخر $30^\circ$ عن $\mathbf{I}_{AB}$.</span><span lang="en">$|\mathbf{I}_a| / |\mathbf{I}_{AB}| = 1.732$, and $\mathbf{I}_a$ is $30^\circ$ behind $\mathbf{I}_{AB}$.</span></dd></dl></div>
+  </div>
+
+  <!-- ===== الشجرة 2 ===== -->
+  <div class="fboard" id="board2">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 2: حوّل كل شي لنجمة (Δ-Y، والطريق المختصر لأي توصيل)</span><span lang="en">Tree 2: turn everything into a wye (Δ-Y, and the shortcut for any connection)</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r2 eq ia sh2 o2"><span lang="ar">مسار: Δ-Y</span><span lang="en">Path: Δ-Y</span></button>
+      <button class="btn small" type="button" data-path="r2 zy ia sh2 o2"><span lang="ar">مسار: Y-Δ مختصر</span><span lang="en">Path: Y-Δ shortcut</span></button>
+      <button class="btn small" type="button" data-path="r2 eq zy ia sh2 o2"><span lang="ar">مسار: Δ-Δ مختصر</span><span lang="en">Path: Δ-Δ shortcut</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r2"><span class="fb-k"><span lang="ar">إذا جاك: حمل نجمة على مصدر دلتا، أو أي توصيل فيه معاوقة خط، أو تبغى تيارات الخط بسرعة</span><span lang="en">If you get: a wye load on a delta source, any connection with a line impedance, or you want the line currents fast</span></span></button>
+      <button type="button" class="fb-node trick c1" data-id="eq" data-from="r2"><span class="fb-k"><span lang="ar">مصدر Δ ← نجمة مكافئة</span><span lang="en">Δ source → equivalent wye</span></span><span class="fb-f">$\mathbf{V}_{an} = \dfrac{\mathbf{V}_{ab}}{\sqrt{3}}\angle{-30^\circ}$</span></button>
+      <button type="button" class="fb-node prev c2" data-id="zy" data-from="r2 eq"><span class="fb-k"><span lang="ar">حمل Δ ← نجمة</span><span lang="en">Δ load → wye</span></span><span class="fb-f">$\mathbf{Z}_Y = \dfrac{\mathbf{Z}_\Delta}{3}$</span><span class="fb-b"><span lang="ar">المحاضرة 12</span><span lang="en">Lecture 12</span></span></button>
+      <button type="button" class="fb-node prev c12" data-id="ia" data-from="eq zy"><span class="fb-k"><span lang="ar">حل طور $a$ (Y-Y)</span><span lang="en">Solve phase $a$ (Y-Y)</span></span><span class="fb-f">$\mathbf{I}_a = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_\ell + \mathbf{Z}_Y}$</span><span class="fb-b"><span lang="ar">المحاضرة 12</span><span lang="en">Lecture 12</span></span></button>
+      <button type="button" class="fb-node trick c12" data-id="sh2" data-from="ia"><span class="fb-k"><span lang="ar">الباقي بالإزاحة</span><span lang="en">The rest by shifting</span></span><span class="fb-f">$\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ},\ \mathbf{I}_c = \mathbf{I}_a\angle{+120^\circ}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o2" data-from="sh2"><span class="fb-k"><span lang="ar">الناتج: تيارات الخط. ولو الحمل Δ: $\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$</span><span lang="en">Result: the line currents. And if the load is Δ: $\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r2" hidden><h4><span lang="ar">متى تختار هذي الشجرة؟</span><span lang="en">When do you pick this tree?</span></h4><dl>
+      <dt><span lang="ar">لازم</span><span lang="en">Must</span></dt><dd><span lang="ar">لما الحمل نجمة والمصدر دلتا (ما فيه $n$)، أو لما فيه معاوقة خط.</span><span lang="en">When the load is a wye and the source a delta (no $n$), or when there is a line impedance.</span></dd>
+      <dt><span lang="ar">اختياري</span><span lang="en">Optional</span></dt><dd><span lang="ar">لأي توصيل ثاني لو المطلوب تيارات الخط بس. هذي "الطريقة 2" في المثال 12.3.</span><span lang="en">For any other connection if only the line currents are asked. This is “method 2” in Example 12.3.</span></dd></dl></div>
+    <div class="fb-info" data-for="eq" hidden><h4>$\mathbf{V}_{an} = \dfrac{\mathbf{V}_{ab}}{\sqrt{3}}\angle{-30^\circ}$</h4><dl>
+      <dt><span lang="ar">ليش $-30^\circ$؟</span><span lang="en">Why $-30^\circ$?</span></dt><dd><span lang="ar">في النجمة $\mathbf{V}_{ab}$ متقدم $30^\circ$ على $\mathbf{V}_{an}$، فـ $\mathbf{V}_{an}$ متأخر $30^\circ$.</span><span lang="en">In a wye $\mathbf{V}_{ab}$ leads $\mathbf{V}_{an}$ by $30^\circ$, so $\mathbf{V}_{an}$ lags by $30^\circ$.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$\mathbf{V}_{ab} = 210\angle 0^\circ$: $\mathbf{V}_{an} = 121.2\angle{-30^\circ}\ \text{V}$.</span><span lang="en">$\mathbf{V}_{ab} = 210\angle 0^\circ$: $\mathbf{V}_{an} = 121.2\angle{-30^\circ}\ \text{V}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى $-30^\circ$، فتطلع كل زوايا التيارات غلط بـ $30^\circ$.</span><span lang="en">Forgetting the $-30^\circ$, so every current angle comes out $30^\circ$ off.</span></dd></dl></div>
+    <div class="fb-info" data-for="zy" hidden><h4>$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{8.944\angle 26.57^\circ}{3} = 2.981\angle 26.57^\circ\ \Omega$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تضرب في 3 بدل ما تقسم. النجمة هي الأصغر.</span><span lang="en">Multiplying by 3 instead of dividing. The wye is the smaller one.</span></dd></dl></div>
+    <div class="fb-info" data-for="ia" hidden><h4>$\mathbf{I}_a = \mathbf{V}_{an}/(\mathbf{Z}_\ell + \mathbf{Z}_Y)$</h4><dl>
+      <dt><span lang="ar">الرموز</span><span lang="en">Symbols</span></dt><dd><span lang="ar">$\mathbf{Z}_\ell$ معاوقة الخط (صفر لو ما انعطت).</span><span lang="en">$\mathbf{Z}_\ell$ is the line impedance (zero if not given).</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{121.2\angle{-30^\circ}}{47.17\angle 32^\circ} = 2.57\angle{-62^\circ}\ \text{A}$</dd></dl></div>
+    <div class="fb-info" data-for="sh2" hidden><h4><span lang="ar">الإزاحة</span><span lang="en">The shift</span></h4><dl>
+      <dt><span lang="ar">تذكّر</span><span lang="en">Remember</span></dt><dd><span lang="ar">abc: $-120^\circ$ ثم $+120^\circ$. لو acb اعكسها.</span><span lang="en">abc: $-120^\circ$ then $+120^\circ$. Reverse them for acb.</span></dd></dl></div>
+    <div class="fb-info" data-for="o2" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">لو الحمل الأصلي Δ</span><span lang="en">If the original load is Δ</span></dt><dd><span lang="ar">تيار الطور الحقيقي: $\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$، مو تيار النجمة الوهمية.</span><span lang="en">The real phase current is $\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$, not the imaginary wye's current.</span></dd></dl></div>
+  </div>
+</section>
+
+<!-- ================= المختبر ================= -->
+<section class="card" id="lab" data-num="06" data-nav="المختبر|Lab">
+  <h2><span lang="ar">جرّب بنفسك: نفس المعاوقة، نجمة ولا دلتا؟</span><span lang="en">Try it yourself: the same impedance, wye or delta?</span></h2>
+  <p class="sub"><span lang="ar">نفس جهد الخط ونفس معاوقة الفرع، وشوف وش يصير للتيارات</span><span lang="en">The same line voltage and the same branch impedance; watch what happens to the currents</span></p>
+  <div class="cn-lab">
+    <p class="lab-note"><span lang="ar">المرجع $\mathbf{V}_{AB}$ عند $0^\circ$ (تتابع abc). بدون معاوقة خط، نوع المصدر ما يفرق: الحمل يشوف جهود الخط بس.</span><span lang="en">The reference is $\mathbf{V}_{AB}$ at $0^\circ$ (abc sequence). With no line impedance the source type doesn't matter: the load only sees the line voltages.</span></p>
+    <div class="lab-controls">
+      <div class="seg" id="cnT"><button type="button" class="on" data-t="D"><span lang="ar">حمل دلتا</span><span lang="en">Delta load</span></button><button type="button" data-t="Y"><span lang="ar">حمل نجمة</span><span lang="en">Wye load</span></button></div>
+      <div class="field"><label><span lang="ar">$V_L$ (V)</span><span lang="en">$V_L$ (V)</span></label><input type="range" dir="ltr" id="cnV" min="100" max="480" step="10" value="330"><span class="rv" id="cnVv"></span></div>
+      <div class="field"><label><span lang="ar">$|\mathbf{Z}|$ (Ω)</span><span lang="en">$|\mathbf{Z}|$ (Ω)</span></label><input type="range" dir="ltr" id="cnZ" min="5" max="50" step="1" value="25"><span class="rv" id="cnZv"></span></div>
+      <div class="field"><label><span lang="ar">$\theta$ (°)</span><span lang="en">$\theta$ (°)</span></label><input type="range" dir="ltr" id="cnA" min="-60" max="60" step="1" value="-37"><span class="rv" id="cnAv"></span></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 360 300" role="img" aria-label="مخطط فيزور تيارات الحمل وتيار الخط، يتغير مع اختيارك"><path class="ax" d="M20 150H340M180 15V285"/><g id="cnG"></g></svg>
+      <figcaption><span lang="ar">دلتا: الملونة تيارات الطور، والنحاسي $\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA}$. نجمة: الملونة تيارات الخط نفسها.</span><span lang="en">Delta: the colored arrows are the phase currents, and the copper one is $\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA}$. Wye: the colored arrows are the line currents themselves.</span></figcaption>
+    </figure>
+    <div class="ml-read">
+      <div><span class="k"><span lang="ar">جهد الفرع</span><span lang="en">Branch voltage</span></span><span class="v" id="cnVp"></span></div>
+      <div><span class="k"><span lang="ar">تيار الطور $I_p$</span><span lang="en">Phase current $I_p$</span></span><span class="v" id="cnIp"></span></div>
+      <div class="hl"><span class="k"><span lang="ar">تيار الخط $\mathbf{I}_a$</span><span lang="en">Line current $\mathbf{I}_a$</span></span><span class="v" id="cnIa"></span></div>
+      <div><span class="k">$I_L / I_p$</span><span class="v" id="cnR"></span></div>
+      <div><span class="k"><span lang="ar">لو قلبناه للثاني</span><span lang="en">If we switched it</span></span><span class="v" id="cnO"></span></div>
+      <div><span class="k"><span lang="ar">النسبة دلتا ÷ نجمة</span><span lang="en">Ratio delta ÷ wye</span></span><span class="v" id="cnK"></span></div>
+    </div>
+    <p class="cn-say" id="cnSay"></p>
+  </div>
+  <div class="callout key"><span lang="ar"><strong>🔑 جرّب:</strong> بدّل بين دلتا ونجمة بنفس $|\mathbf{Z}|$. تيار الخط في الدلتا دايمًا <b>3 أضعاف</b> النجمة. ليش؟ لأن الدلتا تكافئ نجمة معاوقتها $\mathbf{Z}/3$. وهذي فكرة تشغيل المواتير "نجمة-دلتا": تبدأ نجمة عشان تيار البداية يكون أقل.</span><span lang="en"><strong>🔑 Try it:</strong> switch between delta and wye with the same $|\mathbf{Z}|$. The delta's line current is always <b>3 times</b> the wye's. Why? Because a delta is equivalent to a wye of impedance $\mathbf{Z}/3$. That's the idea behind “star-delta” motor starting: start in wye so the starting current is lower.</span></div>
+</section>
+
+<!-- ================= الأمثلة ================= -->
+<section class="card" id="ex1" data-nav="مثال 1|Ex 1">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 1</span></span><span lang="en"><span class="ex-badge">Example 1</span></span><h2><span lang="ar">نجمة-دلتا بطريقتين</span><span lang="en">Wye-delta in two ways</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.3</span><span class="tag">Y-Δ</span></div>
+  <p><span lang="ar">مصدر نجمة متزن تتابعه abc و $\mathbf{V}_{an} = 100\angle 10^\circ\ \text{V}$، موصول على حمل دلتا متزن $8 + j4\ \Omega$ لكل طور. احسب تيارات الطور وتيارات الخط.</span><span lang="en">A balanced abc-sequence Y-connected source with $\mathbf{V}_{an} = 100\angle 10^\circ\ \text{V}$ is connected to a Δ-connected balanced load of $8 + j4\ \Omega$ per phase. Calculate the phase and line currents.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 g1 vl ip sh il o1">الشجرة 1، فرع المصدر نجمة</a>، ثم نتأكد بـ <a class="fb-go" href="#board2" data-path="r2 zy ia sh2 o2">الشجرة 2</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 g1 vl ip sh il o1">tree 1, wye-source branch</a>, then we check with <a class="fb-go" href="#board2" data-path="r2 zy ia sh2 o2">tree 2</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">حمل دلتا والمطلوب تيارات الطور والخط، فالشجرة 1. الفرع عليه جهد الخط، فأول شي نطلع $\mathbf{V}_{AB}$.</span><span lang="en">A delta load, and both phase and line currents are asked, so tree 1. The branch has the line voltage across it, so first we find $\mathbf{V}_{AB}$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">معاوقة الفرع</span><span lang="en">Branch impedance</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_\Delta = 8 + j4 \\ = 8.944\angle 26.57^\circ\ \Omega\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">جهد الخط</span><span lang="en">Line voltage</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{V}_{AB} = \mathbf{V}_{an}\sqrt{3}\angle 30^\circ \\ = 100\sqrt{3}\angle(10^\circ + 30^\circ) \\ = 173.2\angle 40^\circ\ \text{V}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيارات الطور</span><span lang="en">Phase currents</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_{AB}} = \frac{173.2\angle 40^\circ}{8.944\angle 26.57^\circ} \\ = 19.36\angle 13.43^\circ\ \text{A} \\ \Y{\mathbf{I}_{BC}} = 19.36\angle{-106.57^\circ}\ \text{A} \\ \Z{\mathbf{I}_{CA}} = 19.36\angle 133.43^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيارات الخط</span><span lang="en">Line currents</span></h4>
+      <p class="why"><span lang="ar">قبل ما تقرأ: كم لازم تطلع النسبة بين تيار الخط وتيار الطور؟ وكم الفرق بالزاوية؟</span><span lang="en">Before you read on: what ratio should the line current have to the phase current? And what angle difference?</span></p>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ} \\ = \sqrt{3}(19.36)\angle(13.43^\circ - 30^\circ) \\ = 33.53\angle{-16.57^\circ}\ \text{A} \\ \Y{\mathbf{I}_b} = 33.53\angle{-136.57^\circ}\ \text{A} \\ \Z{\mathbf{I}_c} = 33.53\angle 103.43^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الطريقة 2 للتأكد: طور واحد</span><span lang="en">Method 2 as a check: one phase</span></h4>
+      <p class="why"><span lang="ar">نحوّل الحمل لنجمة: $\mathbf{Z}_\Delta/3 = 2.981\angle 26.57^\circ$.</span><span lang="en">We convert the load to a wye: $\mathbf{Z}_\Delta/3 = 2.981\angle 26.57^\circ$.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{I}_a = \frac{100\angle 10^\circ}{2.981\angle 26.57^\circ} \\ = 33.54\angle{-16.57^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{I}_{AB} = 19.36\angle 13.43^\circ\ \text{A}$</span> <span>$\mathbf{I}_a = 33.53\angle{-16.57^\circ}\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">$33.53/19.36 = 1.732$ ✓ والفرق $30^\circ$ ✓ والطريقتين نفس الجواب (الفرق 0.01 تقريب).</span><span lang="en">$33.53/19.36 = 1.732$ ✓ the gap is $30^\circ$ ✓ and both methods agree (0.01 is rounding).</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex2" data-nav="مثال 2|Ex 2">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 2</span></span><span lang="en"><span class="ex-badge">Example 2</span></span><h2><span lang="ar">دلتا-دلتا</span><span lang="en">Delta-delta</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.4</span><span class="tag">Δ-Δ</span></div>
+  <p><span lang="ar">حمل دلتا متزن معاوقته $20 - j15\ \Omega$ موصول على مولد دلتا تتابعه موجب و $\mathbf{V}_{ab} = 330\angle 0^\circ\ \text{V}$. احسب تيارات الطور للحمل وتيارات الخط.</span><span lang="en">A balanced Δ-connected load with impedance $20 - j15\ \Omega$ is connected to a Δ-connected, positive-sequence generator with $\mathbf{V}_{ab} = 330\angle 0^\circ\ \text{V}$. Calculate the phase currents of the load and the line currents.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 g2 vab ip sh il o1">الشجرة 1، فرع المصدر دلتا</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 g2 vab ip sh il o1">tree 1, delta-source branch</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">المصدر دلتا، فـ $\mathbf{V}_{ab}$ هو جهد الخط مباشرة. وما فيه معاوقة خط، فـ $\mathbf{V}_{AB} = \mathbf{V}_{ab}$.</span><span lang="en">The source is a delta, so $\mathbf{V}_{ab}$ is directly the line voltage. And there's no line impedance, so $\mathbf{V}_{AB} = \mathbf{V}_{ab}$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">معاوقة الفرع</span><span lang="en">Branch impedance</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_\Delta = 20 - j15 \\ = 25\angle{-36.87^\circ}\ \Omega\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيارات الطور</span><span lang="en">Phase currents</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_{AB}} = \frac{330\angle 0^\circ}{25\angle{-36.87^\circ}} \\ = 13.2\angle 36.87^\circ\ \text{A} \\ \Y{\mathbf{I}_{BC}} = 13.2\angle{-83.13^\circ}\ \text{A} \\ \Z{\mathbf{I}_{CA}} = 13.2\angle 156.87^\circ\ \text{A}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">الحمل سعوي (زاوية سالبة)، فالتيار متقدم على الجهد ✓</span><span lang="en">The load is capacitive (negative angle), so the current leads the voltage ✓</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيارات الخط</span><span lang="en">Line currents</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = (13.2\angle 36.87^\circ) \\ \times(\sqrt{3}\angle{-30^\circ}) \\ = 22.86\angle 6.87^\circ\ \text{A} \\ \Y{\mathbf{I}_b} = 22.86\angle{-113.13^\circ}\ \text{A} \\ \Z{\mathbf{I}_c} = 22.86\angle 126.87^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{I}_{AB} = 13.2\angle 36.87^\circ\ \text{A}$</span> <span>$\mathbf{I}_a = 22.86\angle 6.87^\circ\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">$13.2 \times 1.732 = 22.86$ ✓</span><span lang="en">$13.2 \times 1.732 = 22.86$ ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex3" data-nav="مثال 3|Ex 3">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">مثال 3</span></span><span lang="en"><span class="ex-badge">Example 3</span></span><h2><span lang="ar">دلتا-نجمة</span><span lang="en">Delta-wye</span></h2></div>
+  <div class="tags"><span class="tag">Example 12.5</span><span class="tag">Δ-Y</span></div>
+  <p><span lang="ar">حمل نجمة متزن معاوقة طوره $40 + j25\ \Omega$، يغذيه مصدر دلتا متزن تتابعه موجب وجهد خطه $210\ \text{V}$. احسب تيارات الطور، وخذ $\mathbf{V}_{ab}$ مرجع.</span><span lang="en">A balanced Y-connected load with a phase impedance of $40 + j25\ \Omega$ is supplied by a balanced, positive-sequence Δ-connected source with a line voltage of $210\ \text{V}$. Calculate the phase currents. Use $\mathbf{V}_{ab}$ as reference.</span></p>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 eq ia sh2 o2">الشجرة 2، مصدر Δ إلى نجمة مكافئة</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 eq ia sh2 o2">tree 2, Δ source to an equivalent wye</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">الحمل نجمة والمصدر دلتا. نحتاج $\mathbf{V}_{an}$ لحل طور واحد، فنحوّل المصدر لنجمة مكافئة.</span><span lang="en">The load is a wye and the source a delta. We need $\mathbf{V}_{an}$ to solve one phase, so we turn the source into an equivalent wye.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">المعاوقة والمرجع</span><span lang="en">Impedance and reference</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_Y = 40 + j25 \\ = 47.17\angle 32^\circ\ \Omega \\ \mathbf{V}_{ab} = 210\angle 0^\circ\ \text{V}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">النجمة المكافئة</span><span lang="en">The equivalent wye</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{an}} = \frac{210}{\sqrt{3}}\angle{-30^\circ} \\ = 121.2\angle{-30^\circ}\ \text{V}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">تيار الطور $a$</span><span lang="en">Phase $a$ current</span></h4>
+      <div class="m">\[\begin{gathered}\X{\mathbf{I}_a} = \frac{121.2\angle{-30^\circ}}{47.17\angle 32^\circ} \\ = 2.57\angle{-62^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الباقي بالإزاحة</span><span lang="en">The rest by shifting</span></h4>
+      <div class="m">\[\begin{gathered}\Y{\mathbf{I}_b} = 2.57\angle{-182^\circ} \\ = 2.57\angle 178^\circ\ \text{A} \\ \Z{\mathbf{I}_c} = 2.57\angle 58^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{I}_a = 2.57\angle{-62^\circ}\ \text{A}$</span> <span>$\mathbf{I}_b = 2.57\angle 178^\circ$</span> <span>$\mathbf{I}_c = 2.57\angle 58^\circ$</span></div>
+      <p class="sanity"><span lang="ar">الحمل نجمة، فتيارات الخط هي نفسها تيارات الطور ✓ (الكتاب كتب $\mathbf{I}_b$ عند $-178^\circ$، والصحيح $-182^\circ = 178^\circ$.)</span><span lang="en">The load is a wye, so the line currents are the phase currents ✓ (The textbook writes $\mathbf{I}_b$ at $-178^\circ$; the correct value is $-182^\circ = 178^\circ$.)</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= التمارين ================= -->
+<section class="card" id="practice" data-num="✏️" data-nav="✏️ تمارين|✏️ Practice">
+  <h2><span lang="ar">دورك: تمارين</span><span lang="en">Your turn: practice</span></h2>
+  <p class="sub"><span lang="ar">اكتب الرقم بس. وقبل ما تحل، حدد مسارك في لوحة القوانين.</span><span lang="en">Type just the number. Before you solve, pick your path on the formula board.</span></p>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين أ</span><span lang="en">Exercise A</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">حمل دلتا متزن تيار طوره $10\ \text{A}$. كم تيار الخط بالأمبير؟</span><span lang="en">A balanced delta load has a phase current of $10\ \text{A}$. What is the line current in amperes?</span></p>
+    <div class="check" data-answer="17.32"></div>
+    <details class="hint"><p><span lang="ar">في الدلتا $I_L = \sqrt{3}I_p$.</span><span lang="en">In a delta $I_L = \sqrt{3}I_p$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[I_L = \sqrt{3}(10)\]</div><div class="result">$I_L = 17.32\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ب</span><span lang="en">Exercise B</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">مصدر نجمة abc و $\mathbf{V}_{an} = 120\angle 0^\circ\ \text{V}$، على حمل دلتا $\mathbf{Z}_\Delta = 12 + j9\ \Omega$. كم مقدار تيار الطور $|\mathbf{I}_{AB}|$ بالأمبير؟</span><span lang="en">An abc wye source with $\mathbf{V}_{an} = 120\angle 0^\circ\ \text{V}$ feeds a delta load $\mathbf{Z}_\Delta = 12 + j9\ \Omega$. What is the phase current size $|\mathbf{I}_{AB}|$ in amperes?</span></p>
+    <div class="check" data-answer="13.856"></div>
+    <details class="hint"><p><span lang="ar">$|\mathbf{V}_{AB}| = 120\sqrt{3} = 207.8$ و $|\mathbf{Z}_\Delta| = 15$.</span><span lang="en">$|\mathbf{V}_{AB}| = 120\sqrt{3} = 207.8$ and $|\mathbf{Z}_\Delta| = 15$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\mathbf{I}_{AB} = \frac{207.8\angle 30^\circ}{15\angle 36.87^\circ} \\ = 13.86\angle{-6.87^\circ}\ \text{A}\end{gathered}\]</div><div class="result">$|\mathbf{I}_{AB}| = 13.86\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ج</span><span lang="en">Exercise C</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">كمّل تمرين ب. كم زاوية تيار الخط $\mathbf{I}_a$ بالدرجات؟</span><span lang="en">Continue Exercise B. What is the angle of the line current $\mathbf{I}_a$ in degrees?</span></p>
+    <div class="check" data-answer="-36.87"></div>
+    <details class="hint"><p><span lang="ar">تيار الخط متأخر $30^\circ$ عن تيار الطور.</span><span lang="en">The line current lags the phase current by $30^\circ$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\mathbf{I}_a = 13.86\sqrt{3} \\ \angle(-6.87^\circ - 30^\circ) \\ = 24\angle{-36.87^\circ}\ \text{A}\end{gathered}\]</div><div class="result">$-36.87^\circ$</div><p class="sanity"><span lang="ar">بالطريقة 2: $\mathbf{Z}_\Delta/3 = 5\angle 36.87^\circ$ و $120/5 = 24$ ✓</span><span lang="en">With method 2: $\mathbf{Z}_\Delta/3 = 5\angle 36.87^\circ$ and $120/5 = 24$ ✓</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين د</span><span lang="en">Exercise D</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">مصدر دلتا $\mathbf{V}_{ab} = 400\angle 0^\circ\ \text{V}$ (abc) يغذي حمل نجمة $\mathbf{Z}_Y = 20\angle 30^\circ\ \Omega$. كم مقدار تيار الخط بالأمبير؟</span><span lang="en">A delta source $\mathbf{V}_{ab} = 400\angle 0^\circ\ \text{V}$ (abc) feeds a wye load $\mathbf{Z}_Y = 20\angle 30^\circ\ \Omega$. What is the line current size in amperes?</span></p>
+    <div class="check" data-answer="11.547"></div>
+    <details class="hint"><p><span lang="ar">النجمة المكافئة: $V_p = 400/\sqrt{3}$.</span><span lang="en">The equivalent wye: $V_p = 400/\sqrt{3}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}|\mathbf{V}_{an}| = \frac{400}{\sqrt{3}} = 230.9\ \text{V} \\ |\mathbf{I}_a| = \frac{230.9}{20}\end{gathered}\]</div><div class="result">$I_L = 11.55\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين هـ</span><span lang="en">Exercise E</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">كمّل تمرين د. كم زاوية $\mathbf{I}_a$ بالدرجات؟</span><span lang="en">Continue Exercise D. What is the angle of $\mathbf{I}_a$ in degrees?</span></p>
+    <div class="check" data-answer="-60"></div>
+    <details class="hint"><p><span lang="ar">$\mathbf{V}_{an}$ عند $-30^\circ$، والمعاوقة $30^\circ$.</span><span lang="en">$\mathbf{V}_{an}$ is at $-30^\circ$, and the impedance at $30^\circ$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[-30^\circ - 30^\circ\]</div><div class="result">$\mathbf{I}_a = 11.55\angle{-60^\circ}\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين و</span><span lang="en">Exercise F</span></b><span class="lvl"><span lang="ar">صعب</span><span lang="en">Hard</span></span></div>
+    <p><span lang="ar">نظام Δ-Δ: $\mathbf{V}_{ab} = 240\angle 0^\circ\ \text{V}$ (abc)، معاوقة كل خط $1 + j1\ \Omega$، والحمل $\mathbf{Z}_\Delta = 27 + j24\ \Omega$. كم مقدار تيار الخط بالأمبير؟</span><span lang="en">A Δ-Δ system: $\mathbf{V}_{ab} = 240\angle 0^\circ\ \text{V}$ (abc), each line has $1 + j1\ \Omega$, and the load is $\mathbf{Z}_\Delta = 27 + j24\ \Omega$. What is the line current size in amperes?</span></p>
+    <div class="check" data-answer="10.30"></div>
+    <details class="hint"><p><span lang="ar">فيه معاوقة خط، فالشجرة 2: حوّل المصدر والحمل لنجمة، واجمع الخط مع $\mathbf{Z}_\Delta/3$.</span><span lang="en">There's a line impedance, so tree 2: turn the source and load into wyes, and add the line to $\mathbf{Z}_\Delta/3$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}|\mathbf{V}_{an}| = \frac{240}{\sqrt{3}} = 138.6\ \text{V} \\ \mathbf{Z} = (1 + j1) + (9 + j8) \\ = 10 + j9 \\ = 13.45\angle 41.99^\circ\ \Omega \\ |\mathbf{I}_a| = \frac{138.6}{13.45}\end{gathered}\]</div><div class="result">$I_L = 10.30\ \text{A}$</div><p class="sanity"><span lang="ar">لو نسيت الخط: $138.6/12.04 = 11.51$ A، أكبر. الخط يقلل التيار ✓</span><span lang="en">If you forgot the line: $138.6/12.04 = 11.51$ A, larger. The line reduces the current ✓</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2><span lang="ar">الأخطاء اللي تضيّع الدرجات</span><span lang="en">Mistakes that cost you marks</span></h2>
+  <div class="mk"><div class="mk-title"><span lang="ar">تقسم جهد الطور على $\mathbf{Z}_\Delta$</span><span lang="en">Dividing the phase voltage by $\mathbf{Z}_\Delta$</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_{AB} = \dfrac{\mathbf{V}_{an}}{\mathbf{Z}_\Delta}$</div><div class="yes"><span lang="ar">$\mathbf{I}_{AB} = \dfrac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta}$: فرع الدلتا عليه جهد خط</span><span lang="en">$\mathbf{I}_{AB} = \dfrac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta}$: a delta branch has a line voltage</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">$I_L = I_p$ في الدلتا</span><span lang="en">$I_L = I_p$ in a delta</span></div>
+    <div class="pair"><div class="no"><span lang="ar">تيار الخط = تيار الطور</span><span lang="en">Line current = phase current</span></div><div class="yes"><span lang="ar">في الدلتا $I_L = \sqrt{3}I_p$ (في النجمة بس $I_L = I_p$)</span><span lang="en">In a delta $I_L = \sqrt{3}I_p$ (only in a wye $I_L = I_p$)</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">إشارة الـ $30^\circ$ في التيار</span><span lang="en">The sign of the $30^\circ$ for current</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{+30^\circ}$</div><div class="yes"><span lang="ar">$\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$: تيار الخط متأخر</span><span lang="en">$\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$: the line current lags</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تقلب تحويل المعاوقة</span><span lang="en">Flipping the impedance conversion</span></div>
+    <div class="pair"><div class="no">$\mathbf{Z}_Y = 3\mathbf{Z}_\Delta$</div><div class="yes">$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تعامل جهد المصدر الدلتا كجهد طور نجمة</span><span lang="en">Treating a delta source voltage as a wye phase voltage</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_a = \dfrac{\mathbf{V}_{ab}}{\mathbf{Z}_Y}$</div><div class="yes">$\mathbf{I}_a = \dfrac{\mathbf{V}_{ab}/\sqrt{3}\ \angle{-30^\circ}}{\mathbf{Z}_Y}$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تحل الدلتا مباشرة وفيه معاوقة خط</span><span lang="en">Solving the delta directly with a line impedance</span></div>
+    <div class="pair"><div class="no">$\mathbf{V}_{AB} = \mathbf{V}_{ab}$</div><div class="yes"><span lang="ar">الخط ياخذ جزء من الجهد. حوّل لنجمة واجمع $\mathbf{Z}_\ell + \mathbf{Z}_\Delta/3$</span><span lang="en">The line takes part of the voltage. Convert to a wye and add $\mathbf{Z}_\ell + \mathbf{Z}_\Delta/3$</span></div></div></div>
+</section>
+
+<!-- ================= الاختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p><span lang="ar">فرع الحمل الدلتا عليه:</span><span lang="en">A delta load branch has across it:</span></p>
+      <button><span lang="ar">جهد الطور للمصدر النجمة</span><span lang="en">The wye source's phase voltage</span></button><button><span lang="ar">جهد الخط</span><span lang="en">The line voltage</span></button><button><span lang="ar">صفر</span><span lang="en">Zero</span></button><button><span lang="ar">ثلث جهد الخط</span><span lang="en">A third of the line voltage</span></button>
+      <p class="q-why"><span lang="ar">الفرع موصول بين خطين.</span><span lang="en">The branch is connected between two lines.</span></p></div>
+    <div class="q" data-answer="4"><p><span lang="ar">في الحمل الدلتا المتزن، تيار الخط:</span><span lang="en">In a balanced delta load, the line current:</span></p>
+      <button><span lang="ar">يساوي تيار الطور</span><span lang="en">Equals the phase current</span></button><button><span lang="ar">$\sqrt{3}$ مرة ومتقدم $30^\circ$</span><span lang="en">$\sqrt{3}$ times and leads by $30^\circ$</span></button><button><span lang="ar">ثلاث مرات</span><span lang="en">Three times</span></button><button><span lang="ar">$\sqrt{3}$ مرة ومتأخر $30^\circ$</span><span lang="en">$\sqrt{3}$ times and lags by $30^\circ$</span></button>
+      <p class="q-why">$\mathbf{I}_a = \mathbf{I}_{AB}\sqrt{3}\angle{-30^\circ}$.</p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">في المصدر الدلتا، جهد الطور:</span><span lang="en">In a delta source, the phase voltage:</span></p>
+      <button><span lang="ar">يساوي جهد الخط</span><span lang="en">Equals the line voltage</span></button><button><span lang="ar">أصغر بـ $\sqrt{3}$</span><span lang="en">Is $\sqrt{3}$ smaller</span></button><button><span lang="ar">أكبر بـ $\sqrt{3}$</span><span lang="en">Is $\sqrt{3}$ bigger</span></button><button><span lang="ar">صفر</span><span lang="en">Zero</span></button>
+      <p class="q-why"><span lang="ar">كل مصدر بين خطين.</span><span lang="en">Each source sits between two lines.</span></p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">مصدر دلتا $\mathbf{V}_{ab} = 380\angle 0^\circ$. جهد طور النجمة المكافئة:</span><span lang="en">A delta source $\mathbf{V}_{ab} = 380\angle 0^\circ$. The equivalent wye phase voltage:</span></p>
+      <button>$380\angle 0^\circ$</button><button>$219.4\angle 30^\circ$</button><button>$219.4\angle{-30^\circ}$</button><button>$658\angle{-30^\circ}$</button>
+      <p class="q-why">$380/\sqrt{3} = 219.4$<span lang="ar"> ومتأخر $30^\circ$.</span><span lang="en"> and $30^\circ$ behind.</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">نفس $|\mathbf{Z}|$ ونفس جهد الخط. تيار الخط في الدلتا مقارنة بالنجمة:</span><span lang="en">The same $|\mathbf{Z}|$ and the same line voltage. The delta's line current compared with the wye's:</span></p>
+      <button><span lang="ar">نفسه</span><span lang="en">The same</span></button><button><span lang="ar">3 أضعاف</span><span lang="en">3 times</span></button><button><span lang="ar">$\sqrt{3}$ مرة</span><span lang="en">$\sqrt{3}$ times</span></button><button><span lang="ar">الثلث</span><span lang="en">A third</span></button>
+      <p class="q-why"><span lang="ar">الدلتا تكافئ نجمة معاوقتها $\mathbf{Z}/3$، فالتيار 3 أضعاف.</span><span lang="en">The delta is equivalent to a wye of $\mathbf{Z}/3$, so the current is 3 times.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">نظام Δ-Δ فيه معاوقة خط. أسهل طريقة:</span><span lang="en">A Δ-Δ system with a line impedance. The easiest way:</span></p>
+      <button><span lang="ar">حوّل المصدر والحمل لنجمة وحل طور واحد</span><span lang="en">Turn the source and load into wyes and solve one phase</span></button><button><span lang="ar">$\mathbf{V}_{AB} = \mathbf{V}_{ab}$ مباشرة</span><span lang="en">$\mathbf{V}_{AB} = \mathbf{V}_{ab}$ directly</span></button><button><span lang="ar">تتجاهل معاوقة الخط</span><span lang="en">Ignore the line impedance</span></button><button><span lang="ar">تضرب الحمل في 3</span><span lang="en">Multiply the load by 3</span></button>
+      <p class="q-why"><span lang="ar">بعد التحويل كل شي على التوالي في طور واحد: $\mathbf{Z}_\ell + \mathbf{Z}_\Delta/3$.</span><span lang="en">After converting, everything is in series in one phase: $\mathbf{Z}_\ell + \mathbf{Z}_\Delta/3$.</span></p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">$\mathbf{I}_a = 30\angle{-50^\circ}\ \text{A}$ لحمل دلتا. تيار الطور $\mathbf{I}_{AB}$:</span><span lang="en">$\mathbf{I}_a = 30\angle{-50^\circ}\ \text{A}$ for a delta load. The phase current $\mathbf{I}_{AB}$:</span></p>
+      <button>$51.96\angle{-20^\circ}$</button><button>$17.32\angle{-80^\circ}$</button><button>$17.32\angle{-20^\circ}$</button><button>$30\angle{-50^\circ}$</button>
+      <p class="q-why">$\mathbf{I}_{AB} = \dfrac{\mathbf{I}_a}{\sqrt{3}}\angle{+30^\circ}$.</p></div>
+  </div>
+</section>
+
+</main>
+<a class="fb-fab" href="#board"><span lang="ar">🌳 القوانين</span><span lang="en">🌳 Formulas</span></a>
+<script>
+/* مختبر: نفس المعاوقة نجمة ولا دلتا */
+(function () {
+  const $ = id => document.getElementById(id);
+  const CX = 180, CY = 150, NS = 'http://www.w3.org/2000/svg';
+  let T = 'D';
+  const r3 = Math.sqrt(3);
+  const fmt = (m, d) => { d = ((d + 540) % 360) - 180; return m.toFixed(2) + '∠' + d.toFixed(1) + '°'; };
+  function arr(g, ang, len, cls, lab, dash) {
+    const t = ang * Math.PI / 180, x = CX + len * Math.cos(t), y = CY - len * Math.sin(t);
+    const a = Math.atan2(y - CY, x - CX), h = 10;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', 'sk ' + cls + (dash ? ' dash' : ''));
+    p.setAttribute('d', `M${CX} ${CY}L${x.toFixed(1)} ${y.toFixed(1)}M${(x - h * Math.cos(a - .4)).toFixed(1)} ${(y - h * Math.sin(a - .4)).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x - h * Math.cos(a + .4)).toFixed(1)} ${(y - h * Math.sin(a + .4)).toFixed(1)}`);
+    g.appendChild(p);
+    if (lab) {
+      const tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('class', 'lbl ' + (cls === 'a' ? 'at' : cls.replace(/^p/, 't')));
+      tx.setAttribute('x', (CX + (len + 18) * Math.cos(t)).toFixed(1)); tx.setAttribute('y', (CY - (len + 18) * Math.sin(t) + 5).toFixed(1));
+      tx.setAttribute('text-anchor', 'middle'); tx.textContent = lab; g.appendChild(tx);
+    }
+  }
+  function draw() {
+    const V = +$('cnV').value, Z = +$('cnZ').value, th = +$('cnA').value;
+    $('cnVv').textContent = V; $('cnZv').textContent = Z; $('cnAv').textContent = th;
+    let Ip, ipAng, Ia, iaAng, Vbr;
+    if (T === 'D') { Vbr = V; Ip = V / Z; ipAng = -th; Ia = Ip * r3; iaAng = ipAng - 30; }
+    else { Vbr = V / r3; Ip = V / r3 / Z; ipAng = -30 - th; Ia = Ip; iaAng = ipAng; }
+    const IaOther = T === 'D' ? V / r3 / Z : V * r3 / Z;
+    const g = $('cnG'); g.innerHTML = '';
+    const sc = 95 / Math.max(Ia, 1e-9);
+    if (T === 'D') {
+      const L = Ip * sc, aa = ipAng;
+      arr(g, aa, L, 'pa', 'IAB'); arr(g, aa - 120, L, 'pb', 'IBC'); arr(g, aa + 120, L, 'pc', 'ICA');
+      arr(g, aa - 60, L, 'pc', '', true);
+      arr(g, iaAng, Ia * sc, 'a', 'Ia');
+    } else {
+      const L = Ia * sc;
+      arr(g, iaAng, L, 'pa', 'Ia'); arr(g, iaAng - 120, L, 'pb', 'Ib'); arr(g, iaAng + 120, L, 'pc', 'Ic');
+    }
+    arr(g, 0, 60, 'e3', 'VAB');
+    $('cnVp').textContent = Vbr.toFixed(1) + ' V';
+    $('cnIp').textContent = Ip.toFixed(2) + ' A';
+    $('cnIa').textContent = fmt(Ia, iaAng) + ' A';
+    $('cnR').textContent = (Ia / Ip).toFixed(3);
+    $('cnO').innerHTML = (T === 'D' ? Lec.L('نجمة: ', 'Wye: ') : Lec.L('دلتا: ', 'Delta: ')) + IaOther.toFixed(2) + ' A';
+    $('cnK').textContent = '3.00';
+    $('cnSay').innerHTML = T === 'D'
+      ? Lec.L('دلتا: الفرع عليه جهد الخط كامل، وتيار الخط √3 تيار الطور ومتأخر 30°.', 'Delta: the branch gets the full line voltage, and the line current is √3 times the phase current, 30° behind.')
+      : Lec.L('نجمة: الفرع عليه جهد الخط ÷ √3، وتيار الخط هو تيار الطور.', 'Wye: the branch gets the line voltage ÷ √3, and the line current is the phase current.');
+  }
+  $('cnT').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    $('cnT').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); T = b.dataset.t; draw();
+  }));
+  ['cnV', 'cnZ', 'cnA'].forEach(id => $(id).addEventListener('input', draw));
+  draw();
+})();
+</script>
+<script src="board.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
