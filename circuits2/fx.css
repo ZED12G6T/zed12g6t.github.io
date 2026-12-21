@@ -1,0 +1,91 @@
+/* fx.css — الشكل الحديث لصفحات تحليل الدوائر 2 (يشتغل مع fx.js)
+   كله زخرفة: ما يغيّر المحتوى ولا الترتيب، ويحترم إعداد "تقليل الحركة" في الجهاز. */
+
+/* ---------- الخلفية: توهج نحاسي خفيف + شبكة نقاط مثل ورق الرسم الهندسي ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 420px at 88% -80px, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
+    radial-gradient(700px 520px at -10% 38%, color-mix(in srgb, var(--cx) 7%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1.3px) 0 0 / 22px 22px;
+}
+
+/* ---------- الشاشة المتحركة أعلى المحاضرة ---------- */
+.fx-banner {
+  position: relative; height: 210px; margin: 2px 0 14px; border-radius: 22px; overflow: hidden;
+  background: #0b0d10; isolation: isolate;
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 30px 60px -36px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.fx-banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fx-banner::after {               /* لمعة زجاج الشاشة */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), transparent 38%);
+}
+@media (min-width: 700px) { .fx-banner { height: 260px; } }
+
+/* ---------- العناوين: تدرّج من لون النص إلى النحاسي ---------- */
+.hero h1 > span:first-child > span[lang],
+.card h2 > span[lang] {
+  background: linear-gradient(270deg, var(--ink) 35%, color-mix(in srgb, var(--accent) 85%, var(--ink)));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- البطاقات: حافة متدرجة وخط ضوء فوق ---------- */
+.card {
+  position: relative; border-radius: 22px; border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 50%, transparent), var(--line) 32%, var(--line) 72%, color-mix(in srgb, var(--cx) 28%, transparent)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 40px 70px -50px rgba(0,0,0,.75);
+}
+.card::before {
+  content: ""; position: absolute; top: -1px; inset-inline: 22%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .85;
+}
+.sec-num {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 18px -6px var(--accent);
+}
+.tldr {
+  border-radius: 20px; border-inline-start-width: 1px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: inset -3px 0 0 var(--accent), 0 24px 50px -36px rgba(0,0,0,.8);
+}
+.tile { border-radius: 16px; transition: transform .25s, border-color .25s; }
+.tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
+/* ---------- الأزرار ---------- */
+.btn.primary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 80%, #000));
+  box-shadow: 0 8px 22px -10px var(--accent), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+/* ---------- الرسومات: توهج للمنحنيات الملونة في الوضع الليلي (الفلتر يضيفه fx.js) ---------- */
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .fig .sk { filter: url(#fx-glow); } }
+html[data-theme="dark"] .fig .sk { filter: url(#fx-glow); }
+
+/* الشحنات على الأسلاك: نقاط تروح وترجع (تيار متردد) */
+.fx-flow { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: .1 12; pointer-events: none; opacity: 0; }
+
+/* ---------- المعمل: شاشة راسم إشارة ---------- */
+#lab .fig {
+  border-radius: 18px; padding: 10px; border: 1px solid var(--line);
+  background:
+    radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--cx) 10%, transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface-2);
+}
+#lab .fig svg { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cx) 35%, transparent)); }
+
+/* قبل ما يطلع العنصر وانت تنزل */
+.fx-rv { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-rv { opacity: 1 !important; transform: none !important; }
+  .tile { transition: none; }
+}
