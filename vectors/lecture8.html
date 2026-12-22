@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="../lecture.css?v=20261222">
 <script src="../lecture.js?v=20261222"></script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="warp">
   <p class="eyebrow"><span lang="ar">المحاضرة 8 · Vector Calculus</span><span lang="en">LECTURE 8 · VECTOR CALCULUS</span></p>
   <h1><span><span lang="ar">تغيير المتغيرات في التكاملات المتعددة</span><span lang="en">Change of Variables in Multiple Integrals</span></span> <span class="h1-math ltr">$dA = |J|\,du\,dv$</span></h1>
   <p class="lead">
@@ -23,7 +25,7 @@
     <span lang="en">Sometimes an integral is hard not because of the arithmetic, but because the function or the region is "tilted" against the $x$ and $y$ axes. The fix: dress it in new variables that make it simple. But every tiny square changes size along the way, and that change is the Jacobian $|J|$.</span>
   </p>
   <div class="xyz-bar">
-    <span class="x">x, y</span><span class="z">u, v · r, θ</span><span class="y">|J|</span>
+    <span class="x">x, y</span><span class="z">u, v · r, θ</span><span class="y"><bdi dir="ltr">|J|</bdi></span>
     <small><span lang="ar">← الأزرق = المتغيرات القديمة، البرتقالي = الجديدة، والأخضر = سعر التحويل بينهم</span><span lang="en">← blue = the old variables, orange = the new ones, green = the exchange rate between them</span></small>
   </div>
   <div class="tldr">

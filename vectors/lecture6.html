@@ -18,13 +18,15 @@
   /* القراءات تحت الرسم عشان ما تغطي اللوحتين */
   .slicelab .readout { position: static; border: 0; border-top: 1px solid var(--line); border-radius: 0; display: flex; flex-wrap: wrap; gap: 0 22px; min-width: 0; }
 </style>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="region">
   <p class="eyebrow">المحاضرة 6 · Vector Calculus</p>
   <h1><span>التكامل الثنائي فوق منطقة غير مستطيلة</span> <span class="h1-math ltr">Type I · Type II</span></h1>
   <p class="lead">التكامل الثنائي يحسب الحجم تحت السطح $z = f(x,y)$ فوق منطقة $R$ حدودها منحنيات. نقسّم المنطقة شرائح: إما رأسية ($dy\,dx$) أو أفقية ($dx\,dy$).</p>

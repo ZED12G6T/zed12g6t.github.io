@@ -1,0 +1,60 @@
+/* =====================================================================
+   fx.css — المشاهد المتحركة لصفحات المتجهات (مع fx.js)
+   غبار المجرّة في رأس المحاضرة، الجبل (3)، ليش قرين (11)، رسم فورير (12)، القلم الضوئي على الحلول.
+   المشاهد نفسها "شاشة ليلية" ثابتة في الثيم الفاتح والداكن. لو غيّرت الملف زد رقم ?v= في الصفحات.
+   ===================================================================== */
+.fx, .dust { --n1: #0a0b16; --n2: #0d0f20; --i1: #eef0ff; --i2: #b4b8d6; --gold: #ffd27a; --ln: rgba(255,255,255,.14); color: var(--i1); color-scheme: dark; }
+.fx canvas, .dust canvas { display: block; width: 100%; }
+
+/* ---------- غبار المجرّة ---------- */
+.dust { position: relative; overflow: hidden; border-radius: 24px; margin: 0 0 20px; margin-inline: calc((100% - min(1120px, 100vw - 28px)) / 2);
+  background: radial-gradient(80% 90% at 30% 45%, #1a1e44, var(--n1) 72%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: 430px; box-shadow: 0 30px 70px -45px #0a0b16; }
+html[dir="ltr"] .dust { background: radial-gradient(80% 90% at 70% 45%, #1a1e44, var(--n1) 72%); }
+.dust canvas { position: absolute; inset: 0; height: 100%; touch-action: pan-y; cursor: grab; }
+.dust .d-txt { position: relative; pointer-events: none; align-self: center; padding: 30px 34px; }
+.dust .d-slot { position: relative; pointer-events: none; min-height: 300px; display: flex; align-items: flex-end; justify-content: center; }
+.dust .eyebrow { color: #a9b6ff; }
+.hero .dust h1 { color: var(--i1); font-size: clamp(2.2rem, 5.4vw, 3.5rem); margin-bottom: 0; }
+.hero .dust h1 .ltr:not(.h1-math) { font-size: .52em; color: var(--i2); }
+.hero .dust h1 .h1-math { color: var(--i2); font-size: .5em; }
+.dust .d-cap { margin: 0 14px 14px; padding: 4px 16px; border-radius: 99px; background: rgba(10,11,22,.72); border: 1px solid var(--ln); color: var(--i1); font-size: .95rem; line-height: 1.7; text-align: center; }
+@media (max-width: 760px) {
+  .dust { grid-template-columns: minmax(0, 1fr); border-radius: 20px; }
+  .dust .d-txt { padding: 20px 20px 0; }
+  .dust .d-slot { min-height: min(86vw, 380px); }
+  .dust, html[dir="ltr"] .dust { background: radial-gradient(100% 60% at 50% 66%, #1a1e44, var(--n1) 75%); }
+}
+
+/* ---------- الشاشة الليلية المشتركة ---------- */
+.fx { position: relative; margin-top: 16px; border-radius: 20px; overflow: hidden; background: var(--n2); border: 1px solid var(--line-2); }
+.fx .f-cap { min-height: 4.1em; padding: 14px 18px 4px; color: var(--i1); }
+.fx .f-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--ln); }
+.fx .f-bar label { flex: 1 1 220px; display: flex; gap: 12px; align-items: center; }
+.fx .f-bar label b { flex: none; min-width: 2em; text-align: center; color: var(--gold); }
+.fx .f-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--gold); }
+.fx button { min-height: 44px; padding: 6px 18px; border-radius: 99px; cursor: pointer; color: var(--i1); background: rgba(255,255,255,.09); border: 1px solid var(--ln); transition: background .2s, color .2s; }
+.fx button:hover { background: rgba(255,255,255,.18); }
+.fx button[aria-pressed="true"] { background: var(--i1); color: var(--n1); }
+.fx .f-read { position: absolute; top: 12px; inset-inline-start: 16px; pointer-events: none; line-height: 1.6; }
+.fx .f-read b { display: block; font-size: 1.35rem; direction: ltr; text-align: start; }
+html[dir="rtl"] .fx .f-read b { text-align: right; }
+.fx .c-hill { height: min(96vw, 500px); touch-action: pan-y; cursor: crosshair; }
+.fx .c-green { height: min(80vw, 480px); }
+.fx .c-epi { height: min(88vw, 480px); touch-action: none; cursor: crosshair; }
+
+/* ---------- القلم الضوئي ---------- */
+mjx-container.fx-src { position: relative; }
+mjx-container.fx-src > mjx-math, mjx-container.fx-src > mjx-assistive-mml { visibility: hidden; }
+.fx-pen { position: absolute; pointer-events: none; overflow: visible; }
+.fx-pen svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fx-pen g { fill: currentColor; stroke: currentColor; }
+.fx-pen path { stroke-width: 28; fill-opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-ink .5s cubic-bezier(.4,0,.3,1) var(--d) forwards; }
+.fx-pen rect, .fx-pen text { opacity: 0; animation: fx-show .25s var(--d) forwards; }
+@keyframes fx-ink { 60% { stroke-dashoffset: 0; fill-opacity: 0; stroke-width: 28; } 100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; } }
+@keyframes fx-show { to { opacity: 1; } }
+.fx-nib { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #ffb52e, 0 0 14px 5px #ffb52e, 0 0 40px 12px rgba(255,181,46,.4); transition: transform .07s linear; }
+.step.fx-done .result { animation: fx-win 1.3s ease-out; }
+@keyframes fx-win { 25% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 25%, transparent), 0 0 34px color-mix(in srgb, var(--good) 45%, transparent); } }
+
+@media print { .dust canvas, .d-slot, .fx, .fx-pen { display: none !important; } .dust { background: none; box-shadow: none; min-height: 0; color: #000; } .hero .dust h1, .hero .dust h1 .h1-math, .dust .eyebrow { color: #000; } }

@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="../lecture.css?v=20261222">
 <script src="../lecture.js?v=20261222"></script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="green">
   <p class="eyebrow"><span lang="ar">المحاضرة 11 · Vector Calculus</span><span lang="en">LECTURE 11 · VECTOR CALCULUS</span></p>
   <h1><span><span lang="ar">نظرية قرين <span class="ltr">Green's Theorem</span></span><span lang="en">Green's Theorem</span></span> <span class="h1-math ltr">$\displaystyle\oint_C \mathbf f\cdot d\mathbf r = \iint_R \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,dA$</span></h1>
   <p class="lead"><span lang="ar">في <a href="lecture10.html">المحاضرة 10</a> حسبنا $\int_C P\,dx + Q\,dy$ قطعة قطعة بدلالة $t$. إذا كان المنحنى <b>مقفول</b>، نظرية قرين تخليك تبدّل التكامل الخطي كله بتكامل ثنائي واحد على المنطقة اللي داخله، مثل <a href="lecture6.html">المحاضرة 6</a>.</span><span lang="en">In <a href="lecture10.html">lecture 10</a> we computed $\int_C P\,dx + Q\,dy$ piece by piece in terms of $t$. If the curve is <b>closed</b>, Green's theorem lets you replace the whole line integral with one double integral over the region inside it, just like <a href="lecture6.html">lecture 6</a>.</span></p>
@@ -57,6 +59,13 @@
     <li data-c="g" data-label="∂Q/∂x"><span lang="ar">اشتق $Q$ بالنسبة لـ $x$. انتبه: <b>$Q$ أول</b> دايماً.</span><span lang="en">Differentiate $Q$ with respect to $x$. <b>$Q$ comes first</b>, always.</span></li>
     <li data-c="p" data-label="∂P/∂y"><span lang="ar">اشتق $P$ بالنسبة لـ $y$ واطرحه. لو عكست الترتيب تنقلب الإشارة.</span><span lang="en">Differentiate $P$ with respect to $y$ and subtract. Swap them and the sign flips.</span></li>
   </ol>
+</section>
+
+<!-- ================= 🌀 ليش قرين صحيحة (fx.js) ================= -->
+<section class="card" id="why-green" data-num="🌀" data-nav="🌀 ليش؟|🌀 Why?">
+  <h2><span lang="ar">ليش نظرية قرين صحيحة؟</span><span lang="en">Why is Green's theorem true?</span></h2>
+  <p class="sub"><span lang="ar">شوفها قبل ما تقرأ النص: وش يصير بين كل مربعين جارين</span><span lang="en">See it before reading the statement: what happens between two neighbouring squares</span></p>
+  <div class="fx" data-fx="green"></div>
 </section>
 
 <!-- ================= النظرية ================= -->

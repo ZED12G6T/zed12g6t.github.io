@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="../lecture.css?v=20261222">
 <script src="../lecture.js?v=20261222"></script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="waves">
   <p class="eyebrow"><span lang="ar">المحاضرة 12 · الفصل 4 · Vector Calculus</span><span lang="en">LECTURE 12 · CHAPTER 4 · VECTOR CALCULUS</span></p>
   <h1><span><span lang="ar">متسلسلة فورير <span class="ltr">Fourier Series</span></span><span lang="en">Fourier Series</span></span> <span class="h1-math ltr">$f(x) = a_0 + \sum (a_n\cos nx + b_n\sin nx)$</span></h1>
   <p class="lead"><span lang="ar">أي دالة تعيد نفسها كل $2\pi$ نقدر نكتبها كمجموع من $\sin$ و $\cos$ بس. شغلنا كله نلقى الأرقام اللي قدامها: $a_0$ و $a_n$ و $b_n$، وكل واحد له تكامل جاهز.</span><span lang="en">Any function that repeats itself every $2\pi$ can be written as a sum of only $\sin$ and $\cos$. Our whole job is to find the numbers in front of them: $a_0$, $a_n$ and $b_n$, and each one has a ready-made integral.</span></p>
@@ -154,6 +156,13 @@
     <div class="tile"><div class="t-name">$\cos(-n\pi)$</div><div class="t-math">$= \cos n\pi$</div><div class="t-desc"><span lang="ar">لأن $\cos$ زوجية.</span><span lang="en">Because $\cos$ is even.</span></div></div>
   </div>
   <div class="callout warn"><strong><span lang="ar">⚠ ملاحظة:</span><span lang="en">⚠ Note:</span></strong> <span lang="ar">المثال 3 تحت مو من السبورة، حطيته عشان تشوف القوانين خطوة بخطوة. المثالين 4 و 5 هم <b>EX1</b> و <b>EX2</b> اللي حلهم الدكتور في آخر درس.</span><span lang="en">Example 3 below is not from the board; it is added so you can see the formulas step by step. Examples 4 and 5 are <b>EX1</b> and <b>EX2</b> that the professor solved in the last lesson.</span></div>
+</section>
+
+<!-- ================= ✍ ارسم مع فورير (fx.js) ================= -->
+<section class="card" id="sketch" data-num="✍" data-nav="✍ ارسم|✍ Draw">
+  <h2><span lang="ar">ارسم، وفورير يعيد رسمتك</span><span lang="en">Draw something and Fourier redraws it</span></h2>
+  <p class="sub"><span lang="ar">ارسم أي شكل بإصبعك داخل المربع. كل دائرة تدور هي حد من المتسلسلة ($\cos$ مع $\sin$ بنفس التردد)، وكل ما زدت الدوائر قربت من رسمتك.</span><span lang="en">Draw any shape in the box. Each spinning circle is one term of the series (a $\cos$ with a $\sin$ of the same frequency); add circles and it gets closer to your drawing.</span></p>
+  <div class="fx" data-fx="epi"></div>
 </section>
 
 <!-- ================= فورير للدالة الزوجية والفردية ================= -->

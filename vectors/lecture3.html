@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="../lecture.css?v=20261222">
 <script src="../lecture.js?v=20261222"></script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="hill">
   <p class="eyebrow"><span lang="ar">المحاضرة 3 · Vector Calculus</span><span lang="en">LECTURE 3 · VECTOR CALCULUS</span></p>
   <h1><span><span lang="ar">الانحدار والمشتقة الاتجاهية</span><span lang="en">Gradient and Directional Derivative</span></span> <span class="h1-math ltr">$\nabla f$</span></h1>
   <p class="lead">
@@ -23,7 +25,7 @@
     <span lang="en">The gradient $\nabla f$ turns a scalar function (a number at each point) into a vector that points where the function increases fastest, and it is always perpendicular to the level surface $f = c$. From it we get the derivative in any direction we like, and the normal vector to any surface.</span>
   </p>
   <div class="xyz-bar">
-    <span class="x">f</span><span class="y">∇f</span><span class="z">a</span>
+    <span class="x">f</span><span class="y"><bdi dir="ltr">∇f</bdi></span><span class="z">a</span>
     <small><span lang="ar">← الأزرق = الدالة القياسية، الأخضر = متجه الانحدار، البرتقالي = الاتجاه المطلوب</span><span lang="en">← blue = the scalar function, green = the gradient vector, orange = the chosen direction</span></small>
   </div>
   <div class="tldr">
@@ -39,7 +41,7 @@
 <!-- ================= فيديو ================= -->
 <section class="card" id="video" data-num="🎬" data-nav="🎬 فيديو|🎬 Video">
   <h2><span lang="ar">شاهد شرح المحاضرة</span><span lang="en">Watch the lecture explained</span></h2>
-  <p class="sub"><span lang="ar">فيديو يشرح التدرج والمشتقة الاتجاهية خطوة بخطوة مع شجرة القوانين، ويحل الأمثلة بالتفصيل. أوقفه عند كل سؤال وحاول قبل أن تكمل</span><span lang="en">A step-by-step video (in Arabic) on the gradient and the directional derivative, with the formula tree and the examples solved in full. Pause at each question and try first</span></p>
+  <p class="sub"><span lang="ar">فيديو يشرح الانحدار والمشتقة الاتجاهية خطوة بخطوة مع شجرة القوانين، ويحل الأمثلة بالتفصيل. أوقفه عند كل سؤال وحاول قبل أن تكمل</span><span lang="en">A step-by-step video (in Arabic) on the gradient and the directional derivative, with the formula tree and the examples solved in full. Pause at each question and try first</span></p>
   <div class="video-wrap">
     <video controls playsinline preload="metadata" poster="videos/lecture3-poster.jpg">
       <source src="videos/lecture3.mp4" type="video/mp4">
@@ -55,7 +57,7 @@
   <div class="talk-eq">\[ \class{tk t1 vx}{D_{\mathbf a} f} = \class{tk t2 vy}{\nabla f} \cdot \class{tk t3 vz}{\frac{\mathbf a}{|\mathbf a|}} \]</div>
   <ol class="talk-key">
     <li data-c="x" data-label="D_a f"><span lang="ar">معدل تغير $f$ لو مشيت باتجاه $\mathbf a$. رقم مو متجه.</span><span lang="en">How fast $f$ changes if you move in the direction of $\mathbf a$. A number, not a vector.</span></li>
-    <li data-c="y" data-label="∇f"><span lang="ar">التدرج: $(f_x,\,f_y,\,f_z)$. اشتق جزئياً بالنسبة لكل متغير، وعوّض النقطة.</span><span lang="en">The gradient $(f_x,\,f_y,\,f_z)$: partial derivative in each variable, then plug in the point.</span></li>
+    <li data-c="y" data-label="∇f"><span lang="ar">الانحدار: $(f_x,\,f_y,\,f_z)$. اشتق جزئياً بالنسبة لكل متغير، وعوّض النقطة.</span><span lang="en">The gradient $(f_x,\,f_y,\,f_z)$: partial derivative in each variable, then plug in the point.</span></li>
     <li data-c="z" data-label="a/|a|"><span lang="ar">حوّل الاتجاه لمتجه وحدة: اقسم على طوله. لا تنسى هذي الخطوة.</span><span lang="en">Turn the direction into a unit vector: divide by its length. Don't skip this.</span></li>
   </ol>
 </section>
@@ -84,6 +86,13 @@
     <figcaption><span lang="ar">$\nabla f$ عمودي على منحنى المستوى $f = c$، ويأشر على اتجاه أقصى زيادة للدالة</span><span lang="en">$\nabla f$ is perpendicular to the level curve $f = c$ and points in the direction of fastest increase</span></figcaption>
   </figure>
   <div class="callout key"><strong>🔑 <span lang="ar">الترتيب:</span><span lang="en">The order:</span></strong> <span lang="ar">اشتق جزئياً (الباقي ثوابت) ← اكتب المتجه العام ← عوّض النقطة آخر شي.</span><span lang="en">Take partial derivatives (others held constant) → write the general vector → plug in the point last.</span></div>
+</section>
+
+<!-- ================= 🏔️ الجبل (fx.js) ================= -->
+<section class="card" id="climb" data-num="🏔️" data-nav="🏔️ الجبل|🏔️ Climb">
+  <h2><span lang="ar">اطلع الجبل مع $\nabla f$</span><span lang="en">Climb the hill along $\nabla f$</span></h2>
+  <p class="sub"><span lang="ar">المس أي مكان على الجبل وتنزل نقطة ضوء تمشي مع الانحدار: أسرع طريق لفوق، ودايماً عمودي على خطوط المستوى. اسحب عشان تلف الجبل.</span><span lang="en">Tap anywhere on the hill and a dot of light follows the gradient: the steepest way up, always perpendicular to the level curves. Drag to turn the hill.</span></p>
+  <div class="fx" data-fx="hill"></div>
 </section>
 
 <!-- ================= 02 المشتقة الاتجاهية ================= -->

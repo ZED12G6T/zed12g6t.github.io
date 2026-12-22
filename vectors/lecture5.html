@@ -15,13 +15,15 @@
   .stage canvas.flat { cursor: default; }
   .lab-controls[hidden] { display: none; }
 </style>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="columns">
   <p class="eyebrow">المحاضرة 5 · Vector Calculus</p>
   <h1><span>التكامل الثنائي فوق منطقة مستطيلة</span> <span class="h1-math ltr">$\iint_R f(x,y)\,dA$</span></h1>
   <p class="lead">فوق منطقة مستطيلة $R = [a,b] \times [c,d]$ نقسّمها لشبكة من خلايا صغيرة $dA$، ونجمع $f(x,y)\,dA$ على كل الشبكة. والجمع بأي ترتيب (صفوف أو أعمدة) يعطي نفس الحجم.</p>

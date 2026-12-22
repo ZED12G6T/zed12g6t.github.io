@@ -23,13 +23,15 @@
   .vf-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .82rem; color: var(--ink-2); }
   .vf-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
 </style>
+<link rel="stylesheet" href="fx.css?v=1">
+<script defer src="fx.js?v=1"></script>
 <link rel="stylesheet" href="../fonts.css">
 </head>
 <body>
 <main class="wrap">
 
 <!-- ================= البطل ================= -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-dust="vortex">
   <p class="eyebrow"><span lang="ar">المحاضرة 4 · Vector Calculus</span><span lang="en">LECTURE 4 · VECTOR CALCULUS</span></p>
   <h1><span><span lang="ar">التباعد والدوران للمجال المتجه</span><span lang="en">Divergence and Curl of a Vector Field</span></span> <span class="h1-math ltr">$\nabla\cdot\mathbf{V},\ \nabla\times\mathbf{V}$</span></h1>
   <p class="lead">
@@ -37,7 +39,7 @@
     <span lang="en">Divergence $(\nabla\cdot\mathbf{V})$ measures how much the field spreads out of a point (a source) or gathers into it (a sink), and curl $(\nabla\times\mathbf{V})$ measures how much the field swirls around it. The first is a number, the second a vector.</span>
   </p>
   <div class="xyz-bar">
-    <span class="x">∇f</span><span class="y">∇·V</span><span class="z">∇×V</span>
+    <span class="x"><bdi dir="ltr">∇f</bdi></span><span class="y"><bdi dir="ltr">∇·V</bdi></span><span class="z"><bdi dir="ltr">∇×V</bdi></span>
     <small><span lang="ar">← الأزرق = الانحدار (من المحاضرة 3)، الأخضر = التباعد (قياسي)، البرتقالي = الدوران (متجه)</span><span lang="en">← blue = gradient (from Lecture 3), green = divergence (a scalar), orange = curl (a vector)</span></small>
   </div>
   <div class="tldr">
