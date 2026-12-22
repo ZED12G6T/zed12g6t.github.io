@@ -245,19 +245,64 @@
   function cards() {
     $$('.cards').forEach(box => {
       box.classList.add('flash-grid');
-      $$('.flash', box).forEach(c => {
+      const all = $$('.flash', box), N = all.length;
+      all.forEach((c, i) => {
         const [f, b] = [...c.children];
         c.tabIndex = 0; c.setAttribute('role', 'button');
-        c.innerHTML = `<div class="flash-in"><div class="face front"><div>${f ? f.innerHTML : ''}</div><span class="hint">${L('اضغط ↻', 'tap ↻')}</span></div><div class="face back"><div>${b ? b.innerHTML : ''}</div></div></div>`;
+        c.innerHTML = `<div class="flash-in"><div class="face front"><span class="fnum">${i + 1} / ${N}</span><div>${f ? f.innerHTML : ''}</div><span class="hint">${L('المس للجواب ↻', 'tap ↻')}</span></div><div class="face back"><div>${b ? b.innerHTML : ''}</div><div class="fk"><button type="button" data-k="1">${L('✓ عرفتها', '✓ Got it')}</button><button type="button" data-k="0">${L('↻ أعيدها', '↻ Again')}</button></div></div></div>`;
       });
-      box.insertAdjacentHTML('beforebegin', `<button class="btn small">${L('🔀 خلط', '🔀 Shuffle')}</button>`);
-      box.previousElementSibling.addEventListener('click', () => {
+      box.insertAdjacentHTML('beforebegin', `<div class="flash-bar"><button class="btn small">${L('🔀 خلط', '🔀 Shuffle')}</button><div class="fprog"><span>${L('عرفت', 'Known')} <b>0</b> / ${N}</span><i><i></i></i></div></div>`);
+      const bar = box.previousElementSibling;
+      const count = () => { const k = $$('.flash.known', box).length; bar.querySelector('b').textContent = k; bar.querySelector('i i').style.width = (N ? k / N * 100 : 0) + '%'; bar.classList.toggle('done', k === N); };
+      bar.querySelector('button').addEventListener('click', () => {
         const items = [...box.children];
         for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
         items.forEach(c => { c.classList.remove('flipped'); box.append(c); });
       });
-      box.addEventListener('click', e => { const c = e.target.closest('.flash'); if (c) c.classList.toggle('flipped'); });
-      box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.flash'); if (c) { e.preventDefault(); c.classList.toggle('flipped'); } } });
+      box.addEventListener('click', e => {
+        const k = e.target.closest('.fk button'), c = e.target.closest('.flash');
+        if (!c) return;
+        if (k) { c.classList.toggle('known', k.dataset.k === '1'); c.classList.remove('flipped'); count(); return; }
+        c.classList.toggle('flipped');
+      });
+      box.addEventListener('keydown', e => { if (e.target.closest('.fk')) return; if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.flash'); if (c) { e.preventDefault(); c.classList.toggle('flipped'); } } });
+    });
+  }
+
+  /* ---------- القانون اللي يتكلم ----------
+     <section class="card talk"> ... <div class="talk-eq">\[ \class{tk t1 vx}{..} ... \]</div>
+       <ol class="talk-key"><li data-c="x" data-label="∮ C">شرح الجزء 1</li> ...</ol>
+     كل جزء tN في المعادلة يقابل li رقم N. الألوان: x y z a(البنفسجي) g(الذهبي) p(الوردي) */
+  function talk() {
+    $$('.talk').forEach(box => {
+      const eq = box.querySelector('.talk-eq'), items = $$('.talk-key > li', box);
+      if (!eq || !items.length) return;
+      const col = li => `var(--t${li.dataset.c || 'a'})`;
+      eq.insertAdjacentHTML('afterend', `<div class="talk-chips">${items.map((li, i) => `<button type="button" data-i="${i}" style="--c:${col(li)}"><span class="ltr">${li.dataset.label}</span></button>`).join('')}</div><div class="talk-say" aria-live="polite">${L('المس أي جزء من القانون، أو اضغط ▶ وخلّه يشرح لك جزء جزء.', 'Tap any part of the formula, or press ▶ for a guided tour.')}</div><button type="button" class="btn small talk-play">${L('▶ اشرح لي القانون', '▶ Explain it to me')}</button>`);
+      const chips = box.querySelector('.talk-chips'), say = box.querySelector('.talk-say'), play = box.querySelector('.talk-play');
+      let timer = null;
+      const pick = i => {
+        box.classList.add('act');
+        $$('.tk.on', eq).forEach(e => e.classList.remove('on'));
+        $$('.t' + (i + 1), eq).forEach(e => e.classList.add('on'));
+        $$('button', chips).forEach((b, j) => b.classList.toggle('on', j === i));
+        say.style.setProperty('--c', col(items[i]));
+        say.innerHTML = `<b class="ltr">${items[i].dataset.label}</b><div>${items[i].innerHTML}</div>`;
+        say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
+      };
+      const stop = () => { clearInterval(timer); timer = null; play.classList.remove('on'); };
+      play.addEventListener('click', () => {
+        if (timer) { stop(); return; }
+        let i = 0; pick(0); play.classList.add('on');
+        timer = setInterval(() => { if (++i >= items.length) { stop(); box.classList.remove('act'); $$('.on', eq).forEach(e => e.classList.remove('on')); $$('button', chips).forEach(b => b.classList.remove('on')); return; } pick(i); }, 4200);
+      });
+      chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop(); pick(+b.dataset.i); } });
+      eq.addEventListener('click', e => {
+        for (let el = e.target; el && el !== eq; el = el.parentElement) {
+          const m = [...el.classList].map(c => /^t(\d+)$/.exec(c)).find(Boolean);
+          if (m && items[m[1] - 1]) { stop(); pick(m[1] - 1); return; }
+        }
+      });
     });
   }
 
@@ -566,7 +611,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     titleAr = document.title;
     root.dataset.titleAr = titleAr;   // track.js يحفظ العنوان العربي حتى لو الصفحة بالإنجليزي
-    const steps = [chrome, sectionHeads, steppers, checks, quiz, cards, lab, maplab, ftree];
+    const steps = [chrome, sectionHeads, steppers, checks, quiz, cards, talk, lab, maplab, ftree];
     steps.forEach(f => { try { f(); } catch (e) { console.error('lecture.js:', f.name, e); } });
     paintTheme();
     applyLang(isEn() ? 'en' : 'ar');
