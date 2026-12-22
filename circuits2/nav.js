@@ -34,3 +34,16 @@ function renderNavigation() {
 }
 
 document.addEventListener("DOMContentLoaded", renderNavigation);
+
+/* إصلاح الجوال: كل ما تغيّر القسم الحالي، lecture.js يوسّط زره في شريط الأقسام بـ scrollIntoView.
+   في كروم الجوال هذا الأمر يحرك الصفحة نفسها بعد، فلو كنت تنزل بسرعة يرجعك لفوق شوي.
+   هنا نخلي التوسيط يحرك شريط الأقسام بس، والصفحة ما تنلمس. */
+(function () {
+  const orig = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (opt) {
+    const bar = this.closest && this.closest('#pills .pills-in, #pills');
+    if (!bar || !opt || typeof opt !== 'object' || opt.inline !== 'center') return orig.apply(this, arguments);
+    const r = this.getBoundingClientRect(), s = bar.getBoundingClientRect();
+    bar.scrollBy({ left: (r.left + r.width / 2) - (s.left + s.width / 2), behavior: opt.behavior === 'smooth' ? 'smooth' : 'auto' });
+  };
+})();

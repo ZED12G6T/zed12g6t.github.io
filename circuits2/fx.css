@@ -82,8 +82,8 @@ html[data-theme="dark"] .fig .sk { filter: url(#fx-glow); }
 }
 #lab .fig svg { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cx) 35%, transparent)); }
 
-/* قبل ما يطلع العنصر وانت تنزل */
-.fx-rv { opacity: 0; }
+/* قبل ما يطلع العنصر وانت تنزل. overflow-anchor: ما نخلي المتصفح يثبّت الصفحة على عنصر لسا يتحرك */
+.fx-rv { opacity: 0; overflow-anchor: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-rv { opacity: 1 !important; transform: none !important; }
