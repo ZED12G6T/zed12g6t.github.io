@@ -27,12 +27,15 @@
     return () => { show(true); glide(st, d.a, d.b, 3600, set, () => show(false)); };
   }
   function strip(svg, d) {
-    const p = svg.querySelector('.st'), tag = svg.querySelector('.st-l'), lo = fn(d.lo), hi = fn(d.hi), st = { run: 0 }, base = tag && tag.getAttribute('transform'); let cur = d.at;
+    const p = svg.querySelector('.st'), tag = svg.querySelector('.st-l'), lo = fn(d.lo), hi = fn(d.hi), st = { run: 0 }, base = tag && tag.getAttribute('transform'), flat = d.ax === 'y'; let cur = d.at;
+    // طرف الشريحة مقصوص من المنحنى نفسه، فتركب عليه بالضبط مهما كان ميله
+    const edge = (f, v) => Array.from({ length: 9 }, (_, i) => { const s = v + (i / 8 - .5) * d.w / Math.abs(flat ? d.uy : d.ux); return flat ? [d.ox + f(s) * d.ux, d.oy - s * d.uy] : [d.ox + s * d.ux, d.oy - f(s) * d.uy]; });
     const set = v => {
-      cur = v = Math.max(d.a, Math.min(d.b, v)); const h = d.w / 2;
-      if (d.ax === 'y') { const y = d.oy - v * d.uy; p.setAttribute('d', `M${d.ox + lo(v) * d.ux} ${y - h}H${d.ox + hi(v) * d.ux}v${d.w}H${d.ox + lo(v) * d.ux}Z`); if (tag) tag.setAttribute('transform', `translate(0 ${(d.at - v) * d.uy}) ${base}`); }
-      else { const x = d.ox + v * d.ux; p.setAttribute('d', `M${x - h} ${d.oy - lo(v) * d.uy}V${d.oy - hi(v) * d.uy}h${d.w}V${d.oy - lo(v) * d.uy}Z`); if (tag) tag.setAttribute('transform', `translate(${(v - d.at) * d.ux} 0) ${base}`); }
+      cur = v = Math.max(d.a, Math.min(d.b, v));
+      p.setAttribute('d', 'M' + [...edge(lo, v), ...edge(hi, v).reverse()].map(q => q.map(n => +n.toFixed(2)).join(' ')).join('L') + 'Z');
+      if (tag) tag.setAttribute('transform', `translate(${flat ? 0 : (v - d.at) * d.ux} ${flat ? (d.at - v) * d.uy : 0}) ${base}`);
     };
+    set(d.at);
     const mv = e => { st.run++; const q = at(svg, e); set(d.ax === 'y' ? (d.oy - q.y) / d.uy : (q.x - d.ox) / d.ux); };
     svg.addEventListener('pointermove', mv); svg.addEventListener('pointerdown', mv);
     svg.addEventListener('pointerleave', () => glide(st, cur, d.at, 500, set));
