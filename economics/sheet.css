@@ -1,0 +1,143 @@
+/* =====================================================================
+   sheet.css — ورقة الحل: تحسين هادي فوق course.css
+   يتحمّل بعد course.css في الصفحات اللي توسّعت حلولها. ما يغيّر الألوان الأساسية ولا الخط.
+   ===================================================================== */
+
+/* ---------- الحل سطر بسطر ----------
+   <div class="work"> <div class="w-row"><span class="w-l">الطرف الأيسر</span><span class="w-r">قطع المعادلة</span><span class="w-n">وش سوينا</span></div> … </div>
+   --l عرض الطرف الأيسر، عشان علامات = تجي تحت بعض. و .out سطر الناتج. */
+.work { --l: 3.6em; direction: ltr; margin: 10px 0 16px; padding: 6px 0 6px 14px; border-inline-start: 2px solid color-mix(in srgb, var(--accent) 38%, transparent); }
+.w-row { display: grid; grid-template-columns: var(--l) minmax(0, 1fr); align-items: baseline; column-gap: 8px; padding: 5px 0; }
+.work.noted .w-row { grid-template-columns: var(--l) minmax(0, 1fr) 8.6em; }
+.w-l { text-align: end; white-space: nowrap; }
+.w-r { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; min-width: 0; }
+.w-r > span { white-space: nowrap; }
+.w-n { grid-column: 3; direction: rtl; text-align: start; font-size: .86rem; color: var(--ink-2); }
+.work.noted .w-row + .w-row { border-top: 1px dashed var(--line); }
+/* الناتج مثل آخر سطر في دفتر الحسابات: خط فوقه وخطين تحته */
+.w-row.out .w-r > span:first-child { padding: 3px 10px 4px 2px; border-top: 1.5px solid var(--good); border-bottom: 4px double var(--good); font-size: 1.12em; }
+.work.noted .w-row.out { border-top: 0; padding-top: 7px; }
+.work.list .w-row { padding: 3px 0; }
+.works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 4px 22px; }
+.works .work { margin: 6px 0 12px; }
+
+/* العامل ومن وين جا رقمه */
+.facs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.facs h5 { flex: 0 0 100%; margin: 0; }
+.facs .m { margin: 0; padding: 9px 14px; max-width: 100%; }
+.step h5 { font: 600 .9rem var(--f-head); color: var(--accent); margin: 10px 0 2px; }
+
+/* ---------- قبل ما نحل: أربع أسئلة قصيرة بدل الصندوق الثقيل ---------- */
+.callout.plan { background: none; border: 0; border-block: 1px solid var(--line-2); border-radius: 0; padding: 14px 0 16px; margin: 18px 0; }
+.callout.plan .recipe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 10px 0 0; }
+.callout.plan .recipe li { padding-inline-start: 30px; min-height: 0; }
+.callout.plan .recipe li::before { width: 22px; height: auto; top: .1em; background: none; color: var(--accent); font-size: 1.15rem; place-items: start; }
+.recipe li::before { background: var(--accent-soft); color: var(--accent); }
+
+/* أربع أسئلة الفكرة: 2 × 2 بدون صناديق داخل الصندوق */
+.idea4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin: 16px 0; }
+.idea4 > div { border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; padding: 10px 0 0; }
+
+/* بطاقات الرموز: لون هادي بدل العمود الملوّن الكامل */
+.sym { border-color: var(--line); }
+.sym-s { background: var(--sym-soft); color: var(--sym-c); }
+
+/* ---------- الجواب ---------- */
+.result .r-val { direction: rtl; font-size: 1.18rem; }   /* الجملة عربي، فتنقرأ من اليمين */
+.result .nb { white-space: nowrap; }
+.m.trio { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 34px; }
+.sanity::before { content: none; }
+.rank { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 12px 0; font-size: .92rem; }
+.rank-t { color: var(--ink-2); }
+.rank ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; counter-reset: k; }
+.rank li { counter-increment: k; display: flex; gap: 7px; align-items: baseline; color: var(--ink-2); }
+.rank li::before { content: counter(k) '.'; color: var(--ink-3); }
+.rank li b { font-weight: 600; color: var(--ink); }
+.rank li.win span { color: var(--good); font-weight: 700; border-bottom: 3px double var(--good); }
+
+/* سلم المقارنة: كل بديل يتحدى الفايز اللي قبله */
+.ladder { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ladder li { display: grid; gap: 1px; padding: 9px 2px 0; border-top: 3px solid var(--good); }
+.ladder li.no { border-top-color: var(--bad); }
+.ladder li:nth-child(2) { margin-top: -8px; } .ladder li:nth-child(4) { margin-top: -20px; }
+.ladder li { align-self: start; }
+.ladder span { font-weight: 700; justify-self: start; font-size: 1.05rem; }
+.ladder .no span { color: var(--bad); }
+.ladder .win span { color: var(--good); }
+.ladder small { color: var(--ink-2); font-size: .82rem; line-height: 1.5; }
+.ladder { padding-top: 20px; }
+
+/* ---------- الرسمات ---------- */
+.fig-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 24px; margin: 14px 0; }
+.fig-pair .fig { margin: 0; }
+.fig-pair .fig svg.cfd text { font-size: 17px; }
+.fig-pair .fig svg.cfd text.tick { font-size: 14px; }
+
+/* MARR يتحرك */
+.marr-lab { margin: 12px 0 4px; }
+.marr-lab svg { display: block; width: 100%; height: auto; direction: ltr; touch-action: pan-y; cursor: ew-resize; overflow: visible; }
+.marr-lab .grid { stroke: var(--line); stroke-width: 1; }
+.marr-lab .zero { stroke: var(--ink-3); stroke-width: 1.4; }
+.marr-lab .good { fill: var(--good); opacity: .13; }
+.marr-lab .bad { fill: var(--bad); opacity: .11; }
+.marr-lab .curve { stroke: var(--accent); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.marr-lab .at { stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.marr-lab .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.marr-lab text { font-size: 14px; fill: var(--ink-2); }
+.marr-lab text.ar { direction: rtl; }
+.marr-lab text.b { fill: var(--ink); font-weight: 700; font-size: 15px; }
+.marr-lab input { display: block; accent-color: var(--accent); direction: ltr; height: 28px; width: calc(100% - var(--x0) - var(--x1) + 16px); margin: 4px calc(var(--x1) - 8px) 10px calc(var(--x0) - 8px); }   /* على قد محور الرسمة */
+.marr-out { display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 4px 26px; align-items: baseline; margin: 0; }
+.marr-out div { display: grid; }
+.marr-out dt { font-size: .82rem; color: var(--ink-2); }
+.marr-out dd { margin: 0; justify-self: start; font-weight: 700; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+.marr-out .neg { color: var(--bad); }
+.marr-out .say { justify-self: end; align-self: center; font-weight: 700; color: var(--good); font-size: 1.1rem; }
+.marr-out .say.none { color: var(--bad); }
+
+/* ---------- تبويب الشرح والقوانين والاختبار: بلون المادة وفي سطر الشريط العلوي ---------- */
+.mode-tabs { --laws: var(--accent); --laws-soft: transparent; --laws-ink: var(--surface); }
+.topbar .mode-tabs { margin: 0; box-shadow: none; padding: 3px; }
+.topbar .mode-tabs > * { padding: 4px 14px; font-size: .92rem; }
+.mode-tabs a { color: var(--ink-2); }
+
+/* ---------- فهرس جانبي في الشاشات العريضة بدل الشريط المزحوم ---------- */
+.side { display: none; }
+.open-all { margin-top: 14px; }
+@media (min-width: 1160px) {
+  body { padding-inline-start: 226px; }
+  .pills { display: none; }
+  .open-all { display: none; }
+  .side { display: flex; flex-direction: column; position: fixed; z-index: 40; top: 0; bottom: 0; inset-inline-start: max(14px, calc(50vw - 566px)); width: 212px; padding: 22px 0 18px; }
+  .side ol { list-style: none; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: thin; border-inline-start: 2px solid var(--line-2); }
+  .side a { display: block; padding: 5px 14px; margin-inline-start: -2px; border-inline-start: 2px solid transparent; color: var(--ink-2); text-decoration: none; font-size: .9rem; line-height: 1.5; }
+  .side li.ex a { padding-inline-start: 26px; font-size: .84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .side li.sec a { font-weight: 600; color: var(--ink); }
+  .side li.sec:not(:first-child) { margin-top: 7px; }
+  .side a:hover { color: var(--accent); }
+  .side a.on { color: var(--accent); border-inline-start-color: var(--accent); font-weight: 600; }
+  .side .btn { margin: 14px 0 0; align-self: flex-start; }
+}
+@media (min-width: 1500px) { body { padding-inline-start: 0; } .side { inset-inline-start: calc(50vw - 700px); width: 226px; } }
+.side a:focus-visible, .marr-lab input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- الجوال ---------- */
+@media (max-width: 760px) {
+  .topbar .mode-tabs { order: 3; margin-inline: auto; }
+  .callout.plan .recipe, .idea4 { grid-template-columns: minmax(0, 1fr); }
+  .idea4 { gap: 12px; }
+  .work { padding-inline-start: 10px; --l: 3.3em; }
+  .step { padding-inline-start: 0; }                    /* نوسّع مكان المعادلات: رقم الخطوة يجي جنب عنوانها */
+  .step::before { display: none; }
+  .step h4 { padding-inline-start: 42px; min-height: 34px; }
+  .step.final .step-n { display: none; }
+  .result .r-val { font-size: 1.12rem; }
+  .work.noted .w-row { grid-template-columns: var(--l) minmax(0, 1fr); }
+  .w-n { grid-column: 1 / -1; grid-row: 1; font-size: .82rem; }
+  .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; gap: 16px 14px; }
+  .ladder li:nth-child(n) { margin-top: 0; }
+  .marr-out { grid-template-columns: repeat(2, 1fr); }
+  .marr-out .say { grid-column: 1 / -1; justify-self: start; }
+  .fig-pair .fig svg.cfd text { font-size: 20px; } .fig-pair .fig svg.cfd text.tick { font-size: 17px; }
+}
+@media print { .side, .open-all, .marr-lab { display: none !important; } body { padding: 0 !important; } .work { break-inside: avoid; } }
