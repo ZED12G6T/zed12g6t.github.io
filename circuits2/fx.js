@@ -289,6 +289,31 @@
     /* المحاضرة 15: أطوار غير متزنة، ومجموعها يطلع تيار في المحايد */
     ub: { hud: 'I_n = I_a + I_b + I_c \u2260 0', legend: [['I', 'a', A], ['I', 'b', B], ['I', 'c', C], ['I', 'n', WH]], draw(c, W, H, t) {
       phasorWaves(c, W, H, t, [1, .62, .84], [0, -105, 140], true);
+    } },
+
+    /* المحاضرة 16: التردد يمسح يمين ويسار، والقمة تلمع عند الرنين، وجهد الملف والمكثف يلغون بعض */
+    res: { hud: '\u03C9\u2080 = 1/\u221A(LC)', legend: [['V', 'L', A], ['V', 'C', B], ['V', 'R', C], ['I', '', CU]], draw(c, W, H, t) {
+      const Q = 5, u = 1 + .48 * Math.sin(t / 2100), hOf = (q, x) => 1 / Math.sqrt(1 + q * q * Math.pow(x - 1 / x, 2));
+      // يسار: منحنى الرنين
+      const x0 = 18, x1 = W * .62, y0 = H - 34, gh = H * .6, X = x => x0 + (x1 - x0) * (x - .4) / 1.2, h = hOf(Q, u);
+      c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 1; seg(c, x0, y0, x1, y0); c.stroke();
+      const plot = q => { c.beginPath(); for (let x = .4; x <= 1.6; x += .008) { const y = y0 - gh * hOf(q, x); x === .4 ? c.moveTo(X(x), y) : c.lineTo(X(x), y); } };
+      plot(1.6); glow(c, CU, 1.2, .35); plot(14); glow(c, CU, 1.2, .35);
+      const b = 1 / (2 * Q), r = Math.sqrt(1 + b * b);
+      c.save(); c.beginPath(); c.moveTo(X(r - b), y0); for (let x = r - b; x <= r + b; x += .008) c.lineTo(X(x), y0 - gh * hOf(Q, x)); c.lineTo(X(r + b), y0); c.closePath(); c.globalAlpha = .2; c.fillStyle = CU; c.fill(); c.restore();
+      plot(Q); glow(c, CU, 2.6);
+      dash(c, [3, 5]); c.strokeStyle = 'rgba(255,255,255,.35)'; seg(c, x0, y0 - gh * Math.SQRT1_2, X(r + b), y0 - gh * Math.SQRT1_2); c.stroke(); seg(c, X(1), y0, X(1), y0 - gh); c.stroke(); dash(c);
+      label(c, '0.707', '', x0 + 2, y0 - gh * Math.SQRT1_2 - 5, 'rgba(255,255,255,.55)', 9);
+      const near = clamp(1 - Math.abs(u - 1) / .09);
+      if (near > 0) { halo(c, X(1), y0 - gh, 60, .4 * near); label(c, '\u03C9', '0', X(1), y0 - gh - 9, WH, 12, 'center'); }
+      spark(c, X(u), y0 - gh * h, near > .3 ? WH : CU, 9 + 9 * near);
+      // يمين: الفيزورات، V_L فوق و V_C تحت، والفرق بينهم يروح عند الرنين
+      const ox = W * .74, oy = H * .5, k = H * .3, L = k * h * u * 1.05, K = k * h / u * 1.05, R = Math.min(W - ox - 24, k * 1.3) * h;
+      c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1; dash(c, [2, 5]); seg(c, ox, oy, W - 14, oy); c.stroke(); dash(c);
+      arrow(c, ox, oy, ox, oy - L, A); arrow(c, ox, oy, ox, oy + K, B); arrow(c, ox, oy, ox + R, oy, C);
+      const net = (L - K) * 2.2;
+      if (Math.abs(net) > 3) { c.save(); c.globalAlpha = .8; dash(c, [3, 3]); c.restore(); arrow(c, ox + R, oy, ox + R, oy - net, WH, 1.6, .7); dash(c); }
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(ox, oy, 3, 0, TAU); c.fill();
     } }
   };
 

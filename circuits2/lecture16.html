@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-fx="res" data-topic="&lt;span lang=&quot;ar&quot;&gt;تحليل دوائر كهربائية 2&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;Circuit Analysis 2&lt;/span&gt;" data-title-en="Lecture 16 - Series and Parallel Resonance">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة 16 - رنين التوالي والتوازي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css">
+<link rel="stylesheet" href="course.css">
+<script src="../lecture.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  /* رسومات الرنين: خاص بهذي الصفحة. الملف أزرق، المكثف أخضر، المقاومة برتقالي */
+  .grid-2 > .tile { min-width: 0; }
+  .fig .wire { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig :is(.eR, .eL, .eC) { stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .eR { stroke: var(--cz); } .fig .eL { stroke: var(--cx); } .fig .eC { stroke: var(--cy); }
+  .fig .nd { fill: var(--ink-2); }
+  .fig tspan.sb { font-size: 9px; }
+  .fig .pL { --c: var(--cx); } .fig .pC { --c: var(--cy); } .fig .pR { --c: var(--cz); }
+  .fig text.tL { fill: var(--cx); } .fig text.tC { fill: var(--cy); } .fig text.tR { fill: var(--cz); }
+  .fig text.at { fill: var(--accent); }
+  .fig .zL { fill: color-mix(in srgb, var(--cx) 7%, transparent); } .fig .zC { fill: color-mix(in srgb, var(--cy) 7%, transparent); }
+  .result .r-val > span:not([lang]) { display: inline-block; margin: 2px 26px 2px 0; }
+  .rz-lab .lab-note { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+  .rz-lab .fig text { font-size: 15px; }
+  .rz-lab .fig tspan.sb { font-size: 11px; }
+  .rz-lab .fig .cv { stroke: var(--accent); stroke-width: 3.4; fill: none; stroke-linejoin: round; }
+  .rz-lab .fig .pt { fill: var(--cz); stroke: var(--surface); stroke-width: 2.5; }
+  .rz-lab .rz-say { margin: 10px 0 0; text-align: center; font-weight: 500; color: var(--ink-2); }
+  .rz-lab .lab-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .rz-lab .ml-read { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .rz-lab .ml-read { grid-template-columns: 1fr 1fr; } .field input[type=range] { width: 130px; } }
+</style>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="fx.css">
+<script defer src="fx.js"></script>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">المحاضرة 16 · تحليل دوائر كهربائية 2 · <span class="ltr">Ch 14.5–14.6</span></span><span lang="en">Lecture 16 · Circuit Analysis 2 · <span class="ltr">Ch 14.5–14.6</span></span></p>
+  <h1><span><span lang="ar">رنين التوالي والتوازي</span><span lang="en">Series and parallel resonance</span></span> <span class="h1-math ltr">$\omega_0 = \dfrac{1}{\sqrt{LC}}$</span></h1>
+  <p class="lead"><span lang="ar">فيه تردد واحد يتعادل عنده الملف والمكثف ويلغون بعض، وما يبقى في الدائرة إلا المقاومة. هذا هو <b>الرنين</b>. اليوم نفهمه في التوالي والتوازي، ونحل عليه واجب الفصل 14 كامل.</span><span lang="en">There is one frequency at which the inductor and the capacitor balance and cancel each other, leaving only the resistor. That is <b>resonance</b>. Today we understand it in series and in parallel, and solve the whole Chapter 14 homework.</span></p>
+  <div class="xyz-bar">
+    <span class="x"><span lang="ar">الملف $L$</span><span lang="en">Inductor $L$</span></span><span class="y"><span lang="ar">المكثف $C$</span><span lang="en">Capacitor $C$</span></span><span class="z"><span lang="ar">المقاومة $R$</span><span lang="en">Resistor $R$</span></span>
+    <small><span lang="ar">← نفس الألوان في كل الصفحة</span><span lang="en">← the same colors on the whole page</span></small>
+  </div>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الزبدة في 30 ثانية</span><span lang="en">⚡ The gist in 30 seconds</span></div>
+    <ol>
+      <li><span lang="ar">الرنين: $\X{\omega L} = \Y{1/\omega C}$، ومنه $\omega_0 = 1/\sqrt{LC}$. نفس القانون للتوالي والتوازي.</span><span lang="en">Resonance: $\X{\omega L} = \Y{1/\omega C}$, which gives $\omega_0 = 1/\sqrt{LC}$. The same formula for series and parallel.</span></li>
+      <li><span lang="ar">التوالي عند الرنين: أقل معاوقة، فالتيار <b>أعلى شي</b>. التوازي: أكبر معاوقة، فتيار المصدر <b>أقل شي</b>.</span><span lang="en">Series at resonance: smallest impedance, so the current is <b>highest</b>. Parallel: largest impedance, so the source current is <b>lowest</b>.</span></li>
+      <li><span lang="ar">$B$ عرض القمة، و $Q = \omega_0/B$ حدتها. وعند الحافتين $\omega_1$ و $\omega_2$ القدرة <b>نص</b> القمة.</span><span lang="en">$B$ is the width of the peak and $Q = \omega_0/B$ is its sharpness. At the edges $\omega_1$ and $\omega_2$ the power is <b>half</b> the peak.</span></li>
+    </ol>
+  </div>
+  <p><a class="btn" href="#ex1"><span lang="ar">📄 روح لحل الواجب</span><span lang="en">📄 Go to the homework solution</span></a> <a class="btn" href="#board"><span lang="ar">🌳 لوحة القوانين</span><span lang="en">🌳 Formula board</span></a></p>
+</section>
+
+<!-- ================= 🎬 الفيديو ================= -->
+<section class="card" id="video" data-num="🎬" data-nav="🎬 فيديو|🎬 Video">
+  <h2><span lang="ar">شاهد شرح المحاضرة</span><span lang="en">Watch the lecture explained</span></h2>
+  <p class="sub"><span lang="ar">فيديو مدته قريب من 10 دقايق يشرح الرنين على الدائرة نفسها، ويحل سؤالين الواجب خطوة خطوة</span><span lang="en">A 10-minute video that explains resonance on the circuit itself and solves both homework questions step by step (in Arabic)</span></p>
+  <div class="video-wrap">
+    <video controls playsinline preload="metadata">
+      <source src="videos/lecture16.mp4" type="video/mp4">
+      <span lang="ar">متصفحك ما يدعم تشغيل الفيديو. <a href="videos/lecture16.mp4">نزّله من هنا</a>.</span><span lang="en">Your browser can't play this video. <a href="videos/lecture16.mp4">Download it here</a>.</span>
+    </video>
+  </div>
+</section>
+
+<!-- ================= 01 ليش ================= -->
+<section class="card" id="why" data-num="01" data-nav="ليش؟|Why">
+  <h2><span lang="ar">ليش نحتاج هذا الدرس؟</span><span lang="en">Why do we need this lesson?</span></h2>
+  <p class="sub"><span lang="ar">كيف الراديو يلقط محطة وحدة ويطنش الباقي؟</span><span lang="en">How does a radio pick one station and ignore the rest?</span></p>
+  <div class="grid-2">
+    <div class="tile"><div class="t-top"><span lang="ar">المسألة</span><span lang="en">The problem</span></div><div class="t-desc"><span lang="ar">الهوا فيه مئات المحطات بنفس اللحظة، كل وحدة بتردد. نبغى دائرة <b>تستجيب بقوة لتردد واحد</b> وتضعّف الباقي.</span><span lang="en">The air carries hundreds of stations at once, each at its own frequency. We want a circuit that <b>responds strongly to one frequency</b> and weakens the rest.</span></div></div>
+    <div class="tile"><div class="t-top"><span lang="ar">الفكرة</span><span lang="en">The idea</span></div><div class="t-desc"><span lang="ar">زي المرجيحة: لو تدفها على إيقاعها ترتفع بدفّة خفيفة، ولو تدفها بإيقاع ثاني ما ترتفع. دائرة $RLC$ لها إيقاع خاص فيها اسمه <b>تردد الرنين</b>.</span><span lang="en">Like a swing: push it at its own rhythm and it goes high with a light push; push it at another rhythm and it barely moves. An $RLC$ circuit has its own rhythm, called the <b>resonant frequency</b>.</span></div></div>
+  </div>
+  <h3><span lang="ar">رموز الدرس اللي جاية من قبل</span><span lang="en">Symbols in this lesson from before</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{Z}$</div><div class="sym-c"><div class="sym-n"><b>المعاوقة</b><i>Impedance</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{Z}_R = R \\ \mathbf{Z}_L = j\omega L \quad \mathbf{Z}_C = \dfrac{1}{j\omega C}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 4</span><span lang="en">From lecture 4</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">قد إيش العنصر يعاند التيار. لاحظ إن الملف والمكثف يتغيرون مع $\omega$، والمقاومة لا.</span><span lang="en">How much an element opposes the current. Notice that the inductor and capacitor change with $\omega$, but the resistor does not.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\mathbf{Y}$</div><div class="sym-c"><div class="sym-n"><b>المسامحة</b><i>Admittance</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\mathbf{Y} = \dfrac{1}{\mathbf{Z}}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">سيمنز (S)</span><span lang="en">siemens (S)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 4</span><span lang="en">From lecture 4</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">مقلوب المعاوقة. في التوازي المسامحات تنجمع، فهي أسهل من المعاوقة.</span><span lang="en">The inverse of impedance. In parallel, admittances simply add, so they are easier than impedances.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$P$</div><div class="sym-c"><div class="sym-n"><b>القدرة المتوسطة في المقاومة</b><i>Average power in a resistor</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$P = \tfrac{1}{2}I_m^2R = \dfrac{V_m^2}{2R}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">واط (W)</span><span lang="en">watt (W)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 8</span><span lang="en">From lecture 8</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">النص جاي من إن $I_m$ و $V_m$ قيم عظمى مو فعالة.</span><span lang="en">The half is there because $I_m$ and $V_m$ are peak values, not rms.</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 رنين التوالي ================= -->
+<section class="card" id="series" data-num="02" data-nav="رنين التوالي|Series">
+  <h2><span lang="ar">رنين التوالي</span><span lang="en">Series resonance</span></h2>
+  <p class="sub"><span lang="ar">القسم 14.5: الملف والمكثف يتعاركون، ومتى يتعادلون؟</span><span lang="en">Section 14.5: the inductor and capacitor fight, and when is it a tie?</span></p>
+  <figure class="fig">
+    <svg viewBox="-60 8 400 144" role="img" aria-label="دائرة RLC على التوالي: مصدر 20 sin ωt ثم مقاومة R ثم ملف L ثم مكثف C في حلقة وحدة" style="max-width:440px"><path class="wire" d="M50 76V40H98M146 40H186M234 40H290V86M290 94V140H50V104"/><circle class="wire" cx="50" cy="90" r="14"/><text class="lbl" x="50" y="88" text-anchor="middle">+</text><text class="lbl" x="50" y="101" text-anchor="middle">−</text><text class="lbl" x="30" y="94" text-anchor="end">20 sin ωt</text><path class="eR" d="M98 40L102 33L110 47L118 33L126 47L134 33L142 47L146 40"/><path class="eL" d="M186 40a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0"/><path class="eC" d="M277 86H303M277 94H303"/><text class="lbl tR" x="122" y="24" text-anchor="middle">R</text><text class="lbl tL" x="210" y="24" text-anchor="middle">L</text><text class="lbl tC" x="310" y="94">C</text><path class="sk a"  d="M62 52L86 52M79.6 54.7L86 52L79.6 49.3"/><text class="lbl at" x="74" y="68" text-anchor="middle">I</text></svg>
+    <figcaption><span lang="ar">Figure 14.24 من الواجب: كل العناصر على التوالي، فالتيار واحد فيها كلها.</span><span lang="en">Figure 14.24 from the homework: everything is in series, so one current flows through all of it.</span></figcaption>
+  </figure>
+  <p><span lang="ar">نجمع المعاوقات، لأنها توالي:</span><span lang="en">We add the impedances, because they are in series:</span></p>
+  <div class="m">\[\mathbf{Z} = \Z{R} + j\left(\X{\omega L} - \Y{\frac{1}{\omega C}}\right)\]</div>
+  <p><span lang="ar">انتبه لإشارة الطرح: الملف يسحب لفوق ($+j$) والمكثف يسحب لتحت ($-j$)، فهم <b>ضد بعض</b>. ومع زيادة التردد:</span><span lang="en">Notice the minus sign: the inductor pulls up ($+j$) and the capacitor pulls down ($-j$), so they work <b>against each other</b>. As the frequency goes up:</span></p>
+  <figure class="fig">
+    <svg viewBox="20 8 400 222" role="img" aria-label="ممانعة الملف ωL تكبر مع التردد وممانعة المكثف 1/ωC تصغر، ويتقاطعون عند ω0" style="max-width:460px"><rect class="zC" x="46" y="22" width="165" height="184"/><rect class="zL" x="211" y="22" width="189" height="184"/><path class="ax" d="M46 206H410"/><path class="ax" d="M46 206V16"/><path class="sk pL" d="M46 206L399.1 51.9"/><path class="sk pC" d="M115.3 34.6L118.6 42.4L121.9 49.5L125.2 56L128.5 62L131.8 67.5L135.1 72.7L138.4 77.4L141.7 81.9L145 86L148.3 89.9L151.6 93.5L154.9 96.9L158.2 100.1L161.5 103.1L164.8 106L168.1 108.7L171.4 111.3L174.7 113.7L178 116L181.3 118.2L184.6 120.3L187.9 122.3L191.2 124.2L194.5 126L197.8 127.7L201.1 129.4L204.4 131L207.7 132.5L211 134L214.3 135.4L217.6 136.8L220.9 138.1L224.2 139.3L227.5 140.5L230.8 141.7L234.1 142.8L237.4 143.9L240.7 145L244 146L247.3 147L250.6 147.9L253.9 148.9L257.2 149.8L260.5 150.6L263.8 151.5L267.1 152.3L270.4 153.1L273.7 153.8L277 154.6L280.3 155.3L283.6 156L286.9 156.7L290.2 157.4L293.5 158L296.8 158.6L300.1 159.2L303.4 159.8L306.7 160.4L310 161L313.3 161.6L316.6 162.1L319.9 162.6L323.2 163.1L326.5 163.6L329.8 164.1L333.1 164.6L336.4 165.1L339.7 165.6L343 166L346.3 166.4L349.6 166.9L352.9 167.3L356.2 167.7L359.5 168.1L362.8 168.5L366.1 168.9L369.4 169.3L372.7 169.6L376 170L379.3 170.4L382.6 170.7L385.9 171L389.2 171.4L392.5 171.7L395.8 172L399.1 172.4"/><path class="gl dash" d="M211 206V22"/><circle class="fi a" cx="211" cy="134" r="5"/><text class="lbl at" x="211" y="222" text-anchor="middle">ω<tspan class="sb" dy="3">0</tspan></text><text class="lbl" x="408" y="222" text-anchor="end">ω</text><text class="lbl tL" x="352" y="42" text-anchor="end">ωL</text><text class="lbl tC" x="128" y="40">1/ωC</text><g lang="ar"><text class="lbl tC" x="128" y="196" text-anchor="middle">سعوي</text><text class="lbl tL" x="306" y="196" text-anchor="middle">حثي</text></g><g lang="en"><text class="lbl tC" x="128" y="196" text-anchor="middle">capacitive</text><text class="lbl tL" x="306" y="196" text-anchor="middle">inductive</text></g></svg>
+    <figcaption><span lang="ar">$\X{\omega L}$ تكبر و $\Y{1/\omega C}$ تصغر، فلازم يتقاطعون مرة وحدة. نقطة التقاطع هي $\omega_0$.</span><span lang="en">$\X{\omega L}$ grows and $\Y{1/\omega C}$ shrinks, so they must cross once. The crossing point is $\omega_0$.</span></figcaption>
+  </figure>
+  <h3><span lang="ar">من وين جا القانون؟</span><span lang="en">Where does the formula come from?</span></h3>
+  <p><span lang="ar">من التعادل بس: نساوي الاثنين ونطلّع $\omega$.</span><span lang="en">Just from the tie: set the two equal and solve for $\omega$.</span></p>
+  <div class="m">\[\begin{gathered}\X{\omega_0L} = \Y{\frac{1}{\omega_0C}} \\ \omega_0^2 = \frac{1}{LC} \\ \omega_0 = \frac{1}{\sqrt{LC}}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\omega_0$</div><div class="sym-c"><div class="sym-n"><b>تردد الرنين</b><i>Resonant frequency</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\omega_0 = \dfrac{1}{\sqrt{LC}} \qquad f_0 = \dfrac{\omega_0}{2\pi}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">rad/s، و $f_0$ بالـ Hz</span><span lang="en">rad/s, and $f_0$ in Hz</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 16</span><span lang="en">New in lecture 16</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التردد اللي يتعادل فيه الملف والمكثف ويلغون بعض، فما يبقى إلا المقاومة.</span><span lang="en">The frequency at which the inductor and capacitor balance and cancel each other, leaving only the resistor.</span></p></div></div>
+  <h3><span lang="ar">وش يصير في الدائرة عند الرنين؟</span><span lang="en">What happens in the circuit at resonance?</span></h3>
+  <figure class="fig">
+    <svg viewBox="14 14 470 222" role="img" aria-label="ثلاث حالات للفيزورات: تحت ω0 جهد المكثف أطول، عند ω0 متساويين ويلغون بعض، وفوق ω0 جهد الملف أطول" style="max-width:560px"><path class="gl dash" d="M38 112H152"/><path class="sk pR"  d="M60 112L112 112M104.6 115.1L112 112L104.6 108.9"/><path class="sk pL"  d="M60 112L60 74M63.1 81.4L60 74L56.9 81.4"/><path class="sk pC"  d="M60 112L60 196M56.9 188.6L60 196L63.1 188.6"/><text class="lbl tL" x="52" y="82" text-anchor="end">V<tspan class="sb" dy="3">L</tspan></text><text class="lbl tC" x="52" y="194" text-anchor="end">V<tspan class="sb" dy="3">C</tspan></text><text class="lbl tR" x="110" y="102" text-anchor="middle">V<tspan class="sb" dy="3">R</tspan></text><path class="sk a"  d="M60 112L112 158M104.4 155.5L112 158L108.5 150.8"/><text class="lbl at" x="118" y="170">V<tspan class="sb" dy="3">s</tspan></text><text class="lbl" x="90" y="224" text-anchor="middle">ω < ω<tspan class="sb" dy="3">0</tspan></text><path class="gl dash" d="M188 112H302"/><path class="sk pR"  d="M210 112L288 112M280.6 115.1L288 112L280.6 108.9"/><path class="sk pL"  d="M210 112L210 50M213.1 57.4L210 50L206.9 57.4"/><path class="sk pC"  d="M210 112L210 174M206.9 166.6L210 174L213.1 166.6"/><text class="lbl tL" x="202" y="58" text-anchor="end">V<tspan class="sb" dy="3">L</tspan></text><text class="lbl tC" x="202" y="172" text-anchor="end">V<tspan class="sb" dy="3">C</tspan></text><text class="lbl tR" x="286" y="102" text-anchor="middle">V<tspan class="sb" dy="3">R</tspan></text><text class="lbl at" x="240" y="224" text-anchor="middle">ω = ω<tspan class="sb" dy="3">0</tspan></text><path class="gl dash" d="M338 112H452"/><path class="sk pR"  d="M360 112L412 112M404.6 115.1L412 112L404.6 108.9"/><path class="sk pL"  d="M360 112L360 28M363.1 35.4L360 28L356.9 35.4"/><path class="sk pC"  d="M360 112L360 150M356.9 142.6L360 150L363.1 142.6"/><text class="lbl tL" x="352" y="36" text-anchor="end">V<tspan class="sb" dy="3">L</tspan></text><text class="lbl tC" x="352" y="148" text-anchor="end">V<tspan class="sb" dy="3">C</tspan></text><text class="lbl tR" x="410" y="102" text-anchor="middle">V<tspan class="sb" dy="3">R</tspan></text><path class="sk a"  d="M360 112L412 66M408.5 73.2L412 66L404.4 68.5"/><text class="lbl at" x="418" y="64">V<tspan class="sb" dy="3">s</tspan></text><text class="lbl" x="390" y="224" text-anchor="middle">ω> ω<tspan class="sb" dy="3">0</tspan></text></svg>
+    <figcaption><span lang="ar">التيار مشترك، فهو المرجع. عند $\omega_0$ جهد الملف وجهد المكثف متساويين ومتعاكسين، فيبقى جهد المصدر كله على $\Z{R}$.</span><span lang="en">The current is shared, so it is the reference. At $\omega_0$ the inductor and capacitor voltages are equal and opposite, so the whole source voltage is left on $\Z{R}$.</span></figcaption>
+  </figure>
+  <ol>
+    <li><span lang="ar">المعاوقة تصير $\mathbf{Z} = \Z{R}$ بس، وهذي <b>أصغر</b> قيمة لها.</span><span lang="en">The impedance becomes just $\mathbf{Z} = \Z{R}$, its <b>smallest</b> value.</span></li>
+    <li><span lang="ar">فالتيار <b>أعلى شي</b>: $I_{max} = V_m/\Z{R}$.</span><span lang="en">So the current is <b>highest</b>: $I_{max} = V_m/\Z{R}$.</span></li>
+    <li><span lang="ar">الجهد والتيار مع بعض بنفس الطور، يعني $\text{pf} = 1$.</span><span lang="en">The voltage and current are in phase, so $\text{pf} = 1$.</span></li>
+    <li><span lang="ar">الملف والمكثف مع بعض كأنهم <b>سلك</b> (short)، مع إن كل واحد لحاله عليه جهد كبير.</span><span lang="en">The inductor and capacitor together act like a <b>wire</b> (short), even though each one alone has a large voltage.</span></li>
+  </ol>
+  <details class="think"><summary><span lang="ar">🤔 فكّر: وش يصير لو التردد أقل من $\omega_0$؟ وأعلى منه؟</span><span lang="en">🤔 Think: what if the frequency is below $\omega_0$? And above it?</span></summary>
+    <p><span lang="ar">تحت $\omega_0$ المكثف يغلب، فالدائرة سعوية والتيار <b>متقدم</b>. فوق $\omega_0$ الملف يغلب، فالدائرة حثية والتيار <b>متأخر</b>. وفي الحالتين المعاوقة أكبر من $R$ والتيار أقل.</span><span lang="en">Below $\omega_0$ the capacitor wins, so the circuit is capacitive and the current <b>leads</b>. Above $\omega_0$ the inductor wins, so the circuit is inductive and the current <b>lags</b>. In both cases the impedance is larger than $R$ and the current is smaller.</span></p>
+  </details>
+</section>
+
+<!-- ================= 03 العرض والحدة ================= -->
+<section class="card" id="band" data-num="03" data-nav="العرض والحدة|B and Q">
+  <h2><span lang="ar">شكل القمة: $\omega_1$ و $\omega_2$ و $B$ و $Q$</span><span lang="en">The shape of the peak: $\omega_1$, $\omega_2$, $B$ and $Q$</span></h2>
+  <p class="sub"><span lang="ar">عرفنا وين القمة. الحين نبغى نعرف: هي عريضة ولا ضيقة؟</span><span lang="en">We know where the peak is. Now: is it wide or narrow?</span></p>
+  <p><span lang="ar">سعة التيار عند أي تردد:</span><span lang="en">The current amplitude at any frequency:</span></p>
+  <div class="m">\[|\mathbf{I}| = \frac{V_m}{\sqrt{\Z{R}^2 + \left(\X{\omega L} - \Y{\frac{1}{\omega C}}\right)^2}}\]</div>
+  <figure class="fig">
+    <svg viewBox="-14 4 446 226" role="img" aria-label="منحنى التيار مع التردد: القمة Vm/R عند ω0، وينزل لـ 0.707 منها عند ω1 و ω2، والمسافة بينهم B" style="max-width:500px"><path class="tint a" d="M194.6 206L194.6 92.9L196.2 89.6L197.8 86.3L199.4 82.9L201 79.5L202.6 76.2L204.2 72.8L205.8 69.5L207.4 66.2L209 63.1L210.5 60.1L212.1 57.3L213.7 54.8L215.3 52.5L216.9 50.5L218.5 48.8L220.1 47.5L221.7 46.6L223.3 46.1L224.9 46L226.5 46.3L228.1 47L229.7 48L231.3 49.4L232.9 51.1L234.5 53L236 55.2L237.6 57.6L239.2 60.1L240.8 62.7L242.4 65.4L244 68.2L245.6 71L247.2 73.9L248.8 76.7L250.4 79.5L252 82.3L253.6 85L255.2 87.7L256.8 90.3L258.4 92.9L258.4 206Z"/><path class="ax" d="M46 206H424"/><path class="ax" d="M46 206V20"/><path class="sk a" d="M46 192.9L48.6 192.3L51.1 191.8L53.6 191.2L56.2 190.7L58.8 190.1L61.3 189.5L63.9 189L66.4 188.3L69 187.7L71.5 187.1L74 186.4L76.6 185.8L79.2 185.1L81.7 184.4L84.2 183.7L86.8 182.9L89.3 182.1L91.9 181.3L94.5 180.5L97 179.7L99.6 178.8L102.1 177.9L104.7 177L107.2 176L109.8 175.1L112.3 174L114.9 173L117.4 171.8L119.9 170.7L122.5 169.5L125 168.2L127.6 166.9L130.2 165.6L132.7 164.1L135.2 162.7L137.8 161.1L140.3 159.5L142.9 157.8L145.4 156L148 154.1L150.6 152.1L153.1 150L155.6 147.8L158.2 145.4L160.8 143L163.3 140.4L165.9 137.6L168.4 134.7L171 131.6L173.5 128.3L176.1 124.8L178.6 121.1L181.2 117.2L183.7 113.1L186.2 108.7L188.8 104.1L191.4 99.3L193.9 94.3L196.4 89.1L199 83.8L201.5 78.3L204.1 72.9L206.6 67.7L209.2 62.6L211.7 58L214.3 53.9L216.8 50.5L219.4 48L221.9 46.5L224.5 46L227 46.5L229.6 48L232.2 50.3L234.7 53.3L237.2 57L239.8 61L242.3 65.3L244.9 69.8L247.5 74.3L250 78.8L252.6 83.3L255.1 87.6L257.6 91.7L260.2 95.7L262.8 99.5L265.3 103.2L267.8 106.6L270.4 109.9L272.9 112.9L275.5 115.9L278 118.6L280.6 121.3L283.1 123.7L285.7 126.1L288.2 128.3L290.8 130.4L293.4 132.4L295.9 134.3L298.4 136.1L301 137.8L303.6 139.5L306.1 141L308.7 142.5L311.2 143.9L313.8 145.3L316.3 146.6L318.9 147.8L321.4 149L324 150.1L326.5 151.2L329.1 152.2L331.6 153.2L334.2 154.2L336.7 155.1L339.3 156L341.8 156.9L344.3 157.7L346.9 158.5L349.4 159.3L352 160L354.6 160.7L357.1 161.4L359.6 162.1L362.2 162.8L364.8 163.4L367.3 164L369.9 164.6L372.4 165.2L374.9 165.7L377.5 166.3L380.1 166.8L382.6 167.3L385.2 167.8L387.7 168.3L390.2 168.7L392.8 169.2L395.4 169.6L397.9 170.1L400.5 170.5L403 170.9L405.5 171.3L408.1 171.7L410.6 172.1L413.2 172.4L415.8 172.8L418.3 173.2"/><path class="gl dash" d="M46 46H224.5"/><path class="gl dash" d="M46 92.9H258.4"/><path class="gl dash" d="M224.5 206V46"/><path class="gl dash" d="M194.6 206V92.9M258.4 206V92.9"/><circle class="fi a" cx="194.6" cy="92.9" r="4.5"/><circle class="fi a" cx="224.5" cy="46" r="4.5"/><circle class="fi a" cx="258.4" cy="92.9" r="4.5"/><text class="lbl" x="188.6" y="222" text-anchor="middle">ω<tspan class="sb" dy="3">1</tspan></text><text class="lbl at" x="224.5" y="222" text-anchor="middle">ω<tspan class="sb" dy="3">0</tspan></text><text class="lbl" x="266.4" y="222" text-anchor="middle">ω<tspan class="sb" dy="3">2</tspan></text><text class="lbl" x="424" y="222" text-anchor="end">ω</text><text class="lbl" x="40" y="50" text-anchor="end">V<tspan class="sb" dy="3">m</tspan><tspan dy="-3">/R</tspan></text><text class="lbl" x="40" y="96.9" text-anchor="end">0.707</text><path class="sk pR"  d="M224.5 126.9L196.6 126.9M203.1 124.1L196.6 126.9L203.1 129.6"/><path class="sk pR"  d="M224.5 126.9L256.4 126.9M249.9 129.6L256.4 126.9L249.9 124.1"/><text class="lbl tR" x="224.5" y="144.9" text-anchor="middle">B</text><text class="lbl" x="56" y="18">|I|</text></svg>
+    <figcaption><span lang="ar">القمة عند $\omega_0$، والحافتين $\omega_1$ و $\omega_2$ لما التيار ينزل لـ $0.707$ من القمة.</span><span lang="en">The peak is at $\omega_0$, and the edges $\omega_1$ and $\omega_2$ are where the current drops to $0.707$ of the peak.</span></figcaption>
+  </figure>
+  <h3><span lang="ar">ليش $0.707$ بالذات؟</span><span lang="en">Why exactly $0.707$?</span></h3>
+  <p><span lang="ar">لأن القدرة تتبع <b>مربع</b> التيار. لو نبغى نص القدرة، التيار ينقسم على $\sqrt{2}$:</span><span lang="en">Because power follows the <b>square</b> of the current. To get half the power, the current is divided by $\sqrt{2}$:</span></p>
+  <div class="m">\[\begin{gathered}P(\omega_0) = \tfrac{1}{2}I_{max}^2\Z{R} = \frac{V_m^2}{2\Z{R}} \\ P(\omega_1) = \tfrac{1}{2}\left(\frac{I_{max}}{\sqrt{2}}\right)^2\Z{R} = \frac{V_m^2}{4\Z{R}}\end{gathered}\]</div>
+  <div class="sym"><div class="sym-s">$\omega_1$<br>$\omega_2$</div><div class="sym-c"><div class="sym-n"><b>ترددات نصف القدرة</b><i>Half-power frequencies</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$|\mathbf{I}| = \dfrac{I_{max}}{\sqrt{2}} = 0.707\,I_{max}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">rad/s</span><span lang="en">rad/s</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 16</span><span lang="en">New in lecture 16</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التردد قبل القمة ($\omega_1$) وبعدها ($\omega_2$) اللي تصير عنده القدرة نص أعلى قدرة.</span><span lang="en">The frequencies before the peak ($\omega_1$) and after it ($\omega_2$) where the power is half the maximum power.</span></p></div></div>
+  <h3><span lang="ar">كيف نحسب الحافتين؟</span><span lang="en">How do we compute the edges?</span></h3>
+  <p><span lang="ar">التيار ينقسم على $\sqrt{2}$ يعني المعاوقة تصير $\sqrt{2}R$. وهذا يصير لما الفرق بين الملف والمكثف يساوي $R$ بالضبط:</span><span lang="en">The current divided by $\sqrt{2}$ means the impedance becomes $\sqrt{2}R$. That happens when the difference between the inductor and capacitor equals $R$ exactly:</span></p>
+  <div class="m">\[\X{\omega L} - \Y{\frac{1}{\omega C}} = \pm\Z{R}\]</div>
+  <p><span lang="ar">نحل المعادلة التربيعية فيطلع:</span><span lang="en">Solving the quadratic gives:</span></p>
+  <div class="m">\[\begin{gathered}\omega_1 = -\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \frac{1}{LC}} \\ \omega_2 = +\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \frac{1}{LC}}\end{gathered}\]</div>
+  <p><span lang="ar">الجذر نفسه في الاثنين، فلو طرحناهم يروح ويبقى:</span><span lang="en">The root is the same in both, so subtracting them cancels it and leaves:</span></p>
+  <div class="m">\[B = \omega_2 - \omega_1 = \frac{\Z{R}}{\X{L}}\]</div>
+  <div class="sym"><div class="sym-s">$B$</div><div class="sym-c"><div class="sym-n"><b>عرض النطاق</b><i>Bandwidth</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$B = \omega_2 - \omega_1$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">rad/s</span><span lang="en">rad/s</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 16</span><span lang="en">New in lecture 16</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">عرض القمة: المسافة بين حافتين نصف القدرة. كبير = قمة عريضة، صغير = قمة ضيقة.</span><span lang="en">The width of the peak: the distance between the two half-power edges. Large = wide peak, small = narrow peak.</span></p></div></div>
+  <div class="sym"><div class="sym-s">$Q$</div><div class="sym-c"><div class="sym-n"><b>معامل الجودة</b><i>Quality factor</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$Q = \dfrac{\omega_0}{B}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">بدون وحدة</span><span lang="en">no unit</span></span><span class="sym-tag"><span lang="ar">جديد في المحاضرة 16</span><span lang="en">New in lecture 16</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">حدة القمة: كم مرة تردد الرنين أكبر من عرض النطاق. <b>مو</b> القدرة غير الفعالة $Q$ حقت المحاضرة 10، نفس الحرف بس.</span><span lang="en">The sharpness of the peak: how many times larger the resonant frequency is than the bandwidth. It is <b>not</b> the reactive power $Q$ of lecture 10; they only share the letter.</span></p></div></div>
+  <p><span lang="ar">ولدائرة التوالي بالذات، نعوّض $B = R/L$:</span><span lang="en">And for the series circuit specifically, substitute $B = R/L$:</span></p>
+  <div class="m">\[Q = \frac{\omega_0}{B} = \frac{\X{\omega_0L}}{\Z{R}} = \frac{1}{\omega_0\Y{C}\Z{R}}\]</div>
+  <div class="callout key"><span lang="ar"><strong>🔑 الاختصار الذهبي:</strong> لو $Q \ge 10$ القمة ضيقة ومتماثلة تقريبًا، فما تحتاج الجذر: $\omega_1 \approx \omega_0 - \dfrac{B}{2}$ و $\omega_2 \approx \omega_0 + \dfrac{B}{2}$.</span><span lang="en"><strong>🔑 The golden shortcut:</strong> if $Q \ge 10$ the peak is narrow and nearly symmetric, so you don't need the root: $\omega_1 \approx \omega_0 - \dfrac{B}{2}$ and $\omega_2 \approx \omega_0 + \dfrac{B}{2}$.</span></div>
+  <div class="callout"><span lang="ar"><strong>🤯 معلومة تفتح المخ:</strong> عند الرنين $V_L = V_C = Q\,V_m$. في دائرة الواجب المصدر $20\ \text{V}$ و $Q = 25$، يعني جهد الملف يوصل $500\ \text{V}$ كاملة! بس هي عكس جهد المكثف، فيلغون بعض.</span><span lang="en"><strong>🤯 A mind-opener:</strong> at resonance $V_L = V_C = Q\,V_m$. In the homework circuit the source is $20\ \text{V}$ and $Q = 25$, so the inductor has $500\ \text{V}$ across it! But it is opposite to the capacitor's voltage, so they cancel.</span></div>
+</section>
+
+<!-- ================= 04 رنين التوازي ================= -->
+<section class="card" id="parallel" data-num="04" data-nav="رنين التوازي|Parallel">
+  <h2><span lang="ar">رنين التوازي</span><span lang="en">Parallel resonance</span></h2>
+  <p class="sub"><span lang="ar">القسم 14.6: نفس الفكرة، بس معكوسة</span><span lang="en">Section 14.6: the same idea, flipped</span></p>
+  <figure class="fig">
+    <svg viewBox="-60 6 410 146" role="img" aria-label="دائرة RLC على التوازي: المصدر 10 sin ωt وعليه مقاومة R وملف L ومكثف C كلهم بين نفس العقدتين" style="max-width:440px"><path class="wire" d="M50 76V40H300V86M300 94V140H50V104M140 40V66M140 114V140M220 40V66M220 114V140"/><circle class="wire" cx="50" cy="90" r="14"/><text class="lbl" x="50" y="88" text-anchor="middle">+</text><text class="lbl" x="50" y="101" text-anchor="middle">−</text><text class="lbl" x="30" y="94" text-anchor="end">10 sin ωt</text><path class="eR" d="M140 66L147 70L133 78L147 86L133 94L147 102L133 110L140 114"/><path class="eL" d="M220 66a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12"/><path class="eC" d="M287 86H313M287 94H313"/><circle class="nd" cx="140" cy="40" r="3.2"/><circle class="nd" cx="140" cy="140" r="3.2"/><circle class="nd" cx="220" cy="40" r="3.2"/><circle class="nd" cx="220" cy="140" r="3.2"/><text class="lbl tR" x="156" y="94">R</text><text class="lbl tL" x="236" y="94">L</text><text class="lbl tC" x="320" y="94">C</text><path class="sk a"  d="M76 30L110 30M103.6 32.7L110 30L103.6 27.3"/><text class="lbl at" x="93" y="22" text-anchor="middle">I<tspan class="sb" dy="3">o</tspan></text></svg>
+    <figcaption><span lang="ar">Figure 14.27 من الواجب: كل العناصر على التوازي، فالجهد واحد عليها كلها.</span><span lang="en">Figure 14.27 from the homework: everything is in parallel, so all elements share one voltage.</span></figcaption>
+  </figure>
+  <p><span lang="ar">في التوازي نجمع المسامحات بدل المعاوقات:</span><span lang="en">In parallel we add admittances instead of impedances:</span></p>
+  <div class="m">\[\mathbf{Y} = \Z{\frac{1}{R}} + j\left(\Y{\omega C} - \X{\frac{1}{\omega L}}\right)\]</div>
+  <p><span lang="ar">التعادل هنا $\Y{\omega C} = \X{1/\omega L}$، ولو رتبتها يطلع <b>نفس القانون</b>:</span><span lang="en">The tie here is $\Y{\omega C} = \X{1/\omega L}$, and rearranging it gives the <b>same formula</b>:</span></p>
+  <div class="m">\[\omega_0 = \frac{1}{\sqrt{LC}}\]</div>
+  <h3><span lang="ar">وش يصير عند الرنين؟</span><span lang="en">What happens at resonance?</span></h3>
+  <p><span lang="ar">تيار الملف وتيار المكثف متساويين ومتعاكسين، فالتيار يلف بينهم وما يطلع للمصدر. كأن الملف والمكثف مع بعض <b>فتح</b> (open)، وما يشوف المصدر إلا $\Z{R}$.</span><span lang="en">The inductor and capacitor currents are equal and opposite, so the current circulates between them and never reaches the source. Together they act like an <b>open circuit</b>, and the source sees only $\Z{R}$.</span></p>
+  <figure class="fig">
+    <svg viewBox="18 0 440 216" role="img" aria-label="مقارنة: معاوقة التوالي أصغر شي عند ω0، ومعاوقة التوازي أكبر شي عند ω0، وفي الاثنين تساوي R" style="max-width:560px"><path class="ax" d="M40 170H216"/><path class="ax" d="M40 170V24"/><path class="sk a" d="M52.5 29.7L53.8 34.2L55 38.5L56.2 42.7L57.5 46.7L58.8 50.6L60 54.3L61.2 58L62.5 61.5L63.8 64.9L65 68.2L66.2 71.4L67.5 74.6L68.8 77.6L70 80.5L71.2 83.4L72.5 86.2L73.8 88.9L75 91.6L76.2 94.1L77.5 96.7L78.8 99.1L80 101.5L81.2 103.8L82.5 106.1L83.8 108.3L85 110.5L86.2 112.6L87.5 114.6L88.8 116.6L90 118.6L91.2 120.4L92.5 122.3L93.8 124.1L95 125.8L96.2 127.5L97.5 129.1L98.8 130.7L100 132.2L101.2 133.6L102.5 135L103.8 136.3L105 137.6L106.2 138.8L107.5 139.9L108.8 140.9L110 141.8L111.3 142.7L112.5 143.5L113.8 144.1L115 144.7L116.2 145.2L117.5 145.5L118.8 145.8L120 145.9L121.2 146L122.5 145.9L123.8 145.8L125 145.6L126.3 145.2L127.5 144.8L128.8 144.3L130 143.8L131.2 143.2L132.5 142.5L133.8 141.8L135 141L136.2 140.2L137.5 139.3L138.8 138.4L140 137.5L141.2 136.6L142.5 135.6L143.8 134.7L145 133.7L146.2 132.7L147.5 131.6L148.8 130.6L150 129.6L151.2 128.5L152.5 127.5L153.8 126.4L155 125.4L156.2 124.3L157.5 123.2L158.8 122.1L160 121.1L161.2 120L162.5 118.9L163.8 117.8L165 116.8L166.2 115.7L167.5 114.6L168.7 113.5L170 112.5L171.2 111.4L172.5 110.3L173.7 109.2L175 108.2L176.2 107.1L177.5 106L178.7 105L180 103.9L181.2 102.8L182.5 101.8L183.8 100.7L185 99.7L186.2 98.6L187.5 97.5L188.8 96.5L190 95.5L191.2 94.4L192.5 93.4L193.8 92.3L195 91.3L196.2 90.3L197.5 89.2L198.8 88.2L200 87.2L201.2 86.1L202.5 85.1L203.8 84.1L205 83.1L206.2 82.1L207.5 81L208.8 80"/><path class="gl dash" d="M121.2 170V146"/><circle class="fi pR" cx="121.2" cy="146" r="5"/><text class="lbl tR" x="121.2" y="110" text-anchor="middle">|Z| = R</text><text class="lbl at" x="121.2" y="186" text-anchor="middle">ω<tspan class="sb" dy="3">0</tspan></text><text class="lbl" x="44" y="16" text-anchor="middle">|Z|</text><g lang="ar"><text class="lbl" x="128" y="208" text-anchor="middle">توالي: أقل معاوقة</text></g><g lang="en"><text class="lbl" x="128" y="208" text-anchor="middle">series: smallest |Z|</text></g><path class="ax" d="M260 170H436"/><path class="ax" d="M260 170V24"/><path class="sk a" d="M260 157.5L261.2 157L262.5 156.6L263.8 156.1L265 155.6L266.2 155.1L267.5 154.6L268.8 154.1L270 153.5L271.2 153L272.5 152.4L273.8 151.8L275 151.2L276.2 150.6L277.5 149.9L278.8 149.3L280 148.6L281.2 147.9L282.5 147.2L283.8 146.4L285 145.6L286.2 144.8L287.5 144L288.8 143.1L290 142.2L291.2 141.2L292.5 140.3L293.8 139.2L295 138.2L296.2 137L297.5 135.9L298.8 134.6L300 133.4L301.2 132L302.5 130.6L303.8 129.1L305 127.5L306.2 125.9L307.5 124.1L308.8 122.3L310 120.4L311.2 118.3L312.5 116.1L313.8 113.8L315 111.4L316.2 108.8L317.5 106.1L318.8 103.2L320 100.1L321.2 96.8L322.5 93.4L323.8 89.8L325 86L326.2 82L327.5 77.9L328.8 73.7L330 69.5L331.2 65.2L332.5 61.1L333.8 57.1L335 53.4L336.2 50.2L337.5 47.6L338.8 45.6L340 44.4L341.2 44L342.5 44.4L343.8 45.6L345 47.4L346.2 49.8L347.5 52.6L348.8 55.8L350 59.2L351.2 62.7L352.5 66.3L353.8 69.9L355 73.3L356.2 76.7L357.5 80L358.8 83.2L360 86.2L361.2 89L362.5 91.7L363.8 94.3L365 96.7L366.2 99L367.5 101.2L368.8 103.3L370 105.2L371.2 107.1L372.5 108.8L373.8 110.5L375 112L376.2 113.5L377.5 115L378.8 116.3L380 117.6L381.2 118.8L382.5 120L383.8 121.1L385 122.2L386.2 123.2L387.5 124.2L388.8 125.1L390 126L391.2 126.8L392.5 127.7L393.8 128.5L395 129.2L396.2 129.9L397.5 130.6L398.8 131.3L400 132L401.2 132.6L402.5 133.2L403.8 133.8L405 134.4L406.2 134.9L407.5 135.4L408.8 135.9L410 136.4L411.2 136.9L412.5 137.4L413.8 137.8L415 138.3L416.2 138.7L417.5 139.1L418.8 139.5L420 139.9L421.2 140.3L422.5 140.7L423.8 141L425 141.4L426.2 141.7L427.5 142L428.8 142.4"/><path class="gl dash" d="M341.2 170V44"/><circle class="fi pR" cx="341.2" cy="44" r="5"/><text class="lbl tR" x="353.2" y="44" text-anchor="start">|Z| = R</text><text class="lbl at" x="341.2" y="186" text-anchor="middle">ω<tspan class="sb" dy="3">0</tspan></text><text class="lbl" x="264" y="16" text-anchor="middle">|Z|</text><g lang="ar"><text class="lbl" x="348" y="208" text-anchor="middle">توازي: أكبر معاوقة</text></g><g lang="en"><text class="lbl" x="348" y="208" text-anchor="middle">parallel: largest |Z|</text></g></svg>
+    <figcaption><span lang="ar">نفس $\omega_0$ ونفس $|\mathbf{Z}| = \Z{R}$ عند الرنين، بس وحدة قاع والثانية قمة.</span><span lang="en">The same $\omega_0$ and the same $|\mathbf{Z}| = \Z{R}$ at resonance, but one is a bottom and the other is a peak.</span></figcaption>
+  </figure>
+  <h3><span lang="ar">القوانين: وين تنقلب $R$؟</span><span lang="en">The formulas: where does $R$ flip?</span></h3>
+  <p><span lang="ar">نفس خطوات التوالي بالضبط، بس $R$ تصير $1/R$ والملف والمكثف يتبادلون الأدوار:</span><span lang="en">Exactly the same steps as series, except $R$ becomes $1/R$ and the inductor and capacitor swap roles:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span lang="ar">التوالي</span><span lang="en">Series</span></th><th><span lang="ar">التوازي</span><span lang="en">Parallel</span></th></tr>
+    <tr><td>$\omega_0$</td><td>$\dfrac{1}{\sqrt{LC}}$</td><td>$\dfrac{1}{\sqrt{LC}}$</td></tr>
+    <tr><td>$B$</td><td>$\dfrac{R}{L}$</td><td>$\dfrac{1}{RC}$</td></tr>
+    <tr><td>$Q$</td><td>$\dfrac{\omega_0L}{R}$</td><td>$\dfrac{R}{\omega_0L}$</td></tr>
+    <tr><td>$\omega_{1,2}$</td><td>$\mp\dfrac{B}{2} + \sqrt{\dfrac{B^2}{4} + \omega_0^2}$</td><td><span lang="ar">نفس القانون</span><span lang="en">same formula</span></td></tr>
+    <tr><td>$Q \ge 10$</td><td>$\omega_0 \mp \dfrac{B}{2}$</td><td><span lang="ar">نفس القانون</span><span lang="en">same formula</span></td></tr>
+    <tr><td>$|\mathbf{Z}|$ <span lang="ar">عند $\omega_0$</span><span lang="en">at $\omega_0$</span></td><td><span lang="ar">$R$، أصغر شي</span><span lang="en">$R$, smallest</span></td><td><span lang="ar">$R$، أكبر شي</span><span lang="en">$R$, largest</span></td></tr>
+    <tr><td>$L$ <span lang="ar">مع</span><span lang="en">with</span> $C$</td><td><span lang="ar">كأنهم سلك</span><span lang="en">like a wire</span></td><td><span lang="ar">كأنهم فتح</span><span lang="en">like an open</span></td></tr>
+    <tr><td><span lang="ar">يتضخم</span><span lang="en">Magnified</span></td><td><span lang="ar">الجهد: $V_L = QV_m$</span><span lang="en">voltage: $V_L = QV_m$</span></td><td><span lang="ar">التيار: $I_L = QI_o$</span><span lang="en">current: $I_L = QI_o$</span></td></tr>
+  </table></div>
+  <div class="callout key"><span lang="ar"><strong>🔑 طريقة الحفظ:</strong> احفظ $\omega_0$ و $Q = \omega_0/B$، وهذي ما تتغير. بعدها فرّق بس بين $B$: في التوالي $R/L$، وفي التوازي $1/RC$. الباقي كله يطلع منها.</span><span lang="en"><strong>🔑 How to memorize:</strong> memorize $\omega_0$ and $Q = \omega_0/B$; those never change. Then only distinguish $B$: in series $R/L$, in parallel $1/RC$. Everything else follows.</span></div>
+  <details class="think"><summary><span lang="ar">🤔 فكّر: نبغى قمة أضيق. نكبّر $R$ ولا نصغّرها؟</span><span lang="en">🤔 Think: we want a narrower peak. Increase $R$ or decrease it?</span></summary>
+    <p><span lang="ar">على حسب الدائرة! في <b>التوالي</b> نصغّر $R$ (لأن التيار يمر فيها، وكل ما صغرت قلّ الضياع). في <b>التوازي</b> نكبّر $R$ (عشان ما تسحب تيار من الملف والمكثف). جربها في المختبر.</span><span lang="en">It depends on the circuit! In <b>series</b> we decrease $R$ (the current flows through it, so a smaller one wastes less). In <b>parallel</b> we increase $R$ (so it draws less current away from the inductor and capacitor). Try it in the lab.</span></p>
+  </details>
+</section>
+
+<!-- ================= لوحة القوانين ================= -->
+<section class="card" id="board" data-num="🌳" data-nav="🌳 لوحة القوانين|🌳 Formulas">
+  <h2><span lang="ar">لوحة القوانين</span><span lang="en">Formula board</span></h2>
+  <p class="sub"><span lang="ar">ابدأ من فوق: توالي ولا توازي؟ وانزل مع الخطوط لين الناتج</span><span lang="en">Start at the top: series or parallel? Follow the lines down to the result</span></p>
+  <p><span lang="ar">كل بطاقة قانون أو خطوة. اضغط على أي بطاقة عشان تشوف متى تستخدمها ومثال سريع. والأزرار فوق كل شجرة تضيّء لك مسار الحل كامل.</span><span lang="en">Each card is a formula or a step. Tap any card to see when to use it and a quick example. The buttons above each tree light up the whole solution path.</span></p>
+  <div class="fb-legend">
+    <span><span lang="ar"><i class="ask"></i>نوع المسألة</span><span lang="en"><i class="ask"></i>Problem type</span></span><span><span lang="ar"><i></i>قانون من هذا الدرس</span><span lang="en"><i></i>Formula from this lesson</span></span><span><span lang="ar"><i class="prev"></i>قانون من درس سابق</span><span lang="en"><i class="prev"></i>Formula from an earlier lesson</span></span><span><span lang="ar"><i class="trick"></i>حيلة أو تجهيز</span><span lang="en"><i class="trick"></i>Trick or prep step</span></span><span><span lang="ar"><i class="out"></i>الناتج</span><span lang="en"><i class="out"></i>Result</span></span>
+  </div>
+
+  <div class="fboard" id="board1">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 1: رنين التوالي</span><span lang="en">Tree 1: series resonance</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r1 w0 b q ck ap i o1"><span lang="ar">مسار الواجب: $Q$ كبيرة</span><span lang="en">Homework path: large $Q$</span></button>
+      <button class="btn small" type="button" data-path="r1 w0 b q ck ex i o1"><span lang="ar">مسار: $Q$ صغيرة</span><span lang="en">Path: small $Q$</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r1"><span class="fb-k"><span lang="ar">إذا جاك: $R$ و $L$ و $C$ على <b>التوالي</b>، و«أوجد $\omega_0$ أو $\omega_1$ و $\omega_2$ أو $Q$ أو $B$ أو التيار»</span><span lang="en">If you get: $R$, $L$ and $C$ in <b>series</b>, and “find $\omega_0$, $\omega_1$ and $\omega_2$, $Q$, $B$ or the current”</span></span></button>
+      <button type="button" class="fb-node c12" data-id="w0" data-from="r1"><span class="fb-k"><span lang="ar">تردد الرنين (أول خطوة دايمًا)</span><span lang="en">Resonant frequency (always first)</span></span><span class="fb-f">$\omega_0 = \dfrac{1}{\sqrt{LC}}$</span></button>
+      <button type="button" class="fb-node c1" data-id="b" data-from="w0"><span class="fb-k"><span lang="ar">عرض النطاق</span><span lang="en">Bandwidth</span></span><span class="fb-f">$B = \dfrac{R}{L}$</span></button>
+      <button type="button" class="fb-node c2" data-id="q" data-from="w0"><span class="fb-k"><span lang="ar">معامل الجودة</span><span lang="en">Quality factor</span></span><span class="fb-f">$Q = \dfrac{\omega_0L}{R}$</span></button>
+      <button type="button" class="fb-node trick c12" data-id="ck" data-from="b q"><span class="fb-k"><span lang="ar">شيّك: $Q = \omega_0/B$ يطابق؟ وهل $Q \ge 10$؟</span><span lang="en">Check: does $Q = \omega_0/B$ match? And is $Q \ge 10$?</span></span></button>
+      <button type="button" class="fb-node c1" data-id="ap" data-from="ck"><span class="fb-k"><span lang="ar">إيه، $Q \ge 10$</span><span lang="en">Yes, $Q \ge 10$</span></span><span class="fb-f">$\omega_{1,2} \approx \omega_0 \mp \dfrac{B}{2}$</span></button>
+      <button type="button" class="fb-node c2" data-id="ex" data-from="ck"><span class="fb-k"><span lang="ar">لا، $Q < 10$</span><span lang="en">No, $Q < 10$</span></span><span class="fb-f">$\begin{gathered}\omega_{1,2} = \mp\tfrac{B}{2} \\ + \sqrt{\tfrac{B^2}{4} + \omega_0^2}\end{gathered}$</span></button>
+      <button type="button" class="fb-node c12" data-id="i" data-from="ap ex"><span class="fb-k"><span lang="ar">التيار: القمة، ثم الحافتين</span><span lang="en">The current: the peak, then the edges</span></span><span class="fb-f">$\begin{gathered}I(\omega_0) = \dfrac{V_m}{R} \\ I(\omega_{1,2}) = \dfrac{V_m}{\sqrt{2}R}\end{gathered}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o1" data-from="i"><span class="fb-k"><span lang="ar">الناتج: $\omega$ و $B$ بـ rad/s، و $Q$ بدون وحدة، و $I$ بـ A</span><span lang="en">Result: $\omega$ and $B$ in rad/s, $Q$ with no unit, $I$ in A</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r1" hidden><h4><span lang="ar">كيف تعرف إنها توالي؟</span><span lang="en">How do you know it's series?</span></h4><dl>
+      <dt><span lang="ar">العلامة</span><span lang="en">The sign</span></dt><dd><span lang="ar">حلقة وحدة، ونفس التيار يمر في $R$ ثم $L$ ثم $C$. وغالبًا يسألك عن <b>التيار</b>.</span><span lang="en">One loop, and the same current goes through $R$, then $L$, then $C$. They usually ask about the <b>current</b>.</span></dd></dl></div>
+    <div class="fb-info" data-for="w0" hidden><h4>$\omega_0 = 1/\sqrt{LC}$</h4><dl>
+      <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">أول خطوة في أي سؤال رنين. $R$ ما تدخل فيه.</span><span lang="en">The first step in any resonance question. $R$ is not in it.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$L = 1\ \text{mH}$ و $C = 0.4\ \mu\text{F}$: $\omega_0 = 50\ \text{krad/s}$.</span><span lang="en">$L = 1\ \text{mH}$ and $C = 0.4\ \mu\text{F}$: $\omega_0 = 50\ \text{krad/s}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تنسى تحويل mH و μF، أو تعطي الجواب بالـ Hz وهو rad/s.</span><span lang="en">Forgetting to convert mH and μF, or giving the answer in Hz when it is rad/s.</span></dd></dl></div>
+    <div class="fb-info" data-for="b" hidden><h4>$B = R/L$</h4><dl>
+      <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">طرحنا $\omega_1$ من $\omega_2$ فراح الجذر.</span><span lang="en">We subtracted $\omega_1$ from $\omega_2$ and the root canceled.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{2}{10^{-3}} = 2\ \text{krad/s}$</dd></dl></div>
+    <div class="fb-info" data-for="q" hidden><h4>$Q = \omega_0L/R$</h4><dl>
+      <dt><span lang="ar">معناه</span><span lang="en">Meaning</span></dt><dd><span lang="ar">كم مرة ممانعة الملف أكبر من المقاومة عند الرنين.</span><span lang="en">How many times larger the inductor's reactance is than the resistance at resonance.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{(50\times 10^3)(10^{-3})}{2} = 25$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تستخدم قانون التوازي $R/\omega_0L$ فيطلع $0.04$. لو طلع $Q$ صغير جدًا، شك إنك قلبته.</span><span lang="en">Using the parallel formula $R/\omega_0L$ and getting $0.04$. If $Q$ comes out tiny, suspect that you flipped it.</span></dd></dl></div>
+    <div class="fb-info" data-for="ck" hidden><h4><span lang="ar">شيكة تاخذ 5 ثواني</span><span lang="en">A 5-second check</span></h4><dl>
+      <dt><span lang="ar">كيف؟</span><span lang="en">How?</span></dt><dd><span lang="ar">اقسم $\omega_0$ على $B$، لازم يطلع نفس $Q$: $50/2 = 25$ ✓</span><span lang="en">Divide $\omega_0$ by $B$; it must give the same $Q$: $50/2 = 25$ ✓</span></dd></dl></div>
+    <div class="fb-info" data-for="ap" hidden><h4>$\omega_{1,2} \approx \omega_0 \mp B/2$</h4><dl>
+      <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">لما $Q \ge 10$. القمة متماثلة تقريبًا، فنص العرض يمين ونصه يسار.</span><span lang="en">When $Q \ge 10$. The peak is nearly symmetric, so half the width is on each side.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$50 \mp 1$، يعني $49$ و $51\ \text{krad/s}$.</span><span lang="en">$50 \mp 1$, so $49$ and $51\ \text{krad/s}$.</span></dd></dl></div>
+    <div class="fb-info" data-for="ex" hidden><h4><span lang="ar">القانون الدقيق</span><span lang="en">The exact formula</span></h4><dl>
+      <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">لما $Q < 10$، أو لو طلب الدكتور الجواب الدقيق. وهو نفس قانون الكتاب، لأن $B/2 = R/2L$.</span><span lang="en">When $Q < 10$, or when the exact answer is asked. It is the textbook's formula, because $B/2 = R/2L$.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$\omega_0 = 1000$ و $B = 400$: $\omega_1 = 819.8$ و $\omega_2 = 1219.8$.</span><span lang="en">$\omega_0 = 1000$ and $B = 400$: $\omega_1 = 819.8$ and $\omega_2 = 1219.8$.</span></dd></dl></div>
+    <div class="fb-info" data-for="i" hidden><h4><span lang="ar">التيار</span><span lang="en">The current</span></h4><dl>
+      <dt><span lang="ar">ليش؟</span><span lang="en">Why?</span></dt><dd><span lang="ar">عند $\omega_0$ ما يبقى إلا $R$. وعند الحافتين المعاوقة $\sqrt{2}R$، فالتيار ينقسم على $\sqrt{2}$.</span><span lang="en">At $\omega_0$ only $R$ is left. At the edges the impedance is $\sqrt{2}R$, so the current is divided by $\sqrt{2}$.</span></dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تقسم التيار على 2. اللي ينقسم على 2 هو <b>القدرة</b>.</span><span lang="en">Dividing the current by 2. It's the <b>power</b> that is divided by 2.</span></dd></dl></div>
+    <div class="fb-info" data-for="o1" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">$\omega_1 < \omega_0 < \omega_2$، والفرق بين الحافتين يساوي $B$.</span><span lang="en">$\omega_1 < \omega_0 < \omega_2$, and the difference between the edges equals $B$.</span></dd></dl></div>
+  </div>
+
+  <div class="fboard" id="board2">
+    <svg class="fb-lines" aria-hidden="true"></svg>
+    <h3><span lang="ar">الشجرة 2: رنين التوازي</span><span lang="en">Tree 2: parallel resonance</span></h3>
+    <div class="fb-paths">
+      <button class="btn small" type="button" data-path="r2 w0 b q ck ap p o2"><span lang="ar">مسار الواجب: $Q$ كبيرة</span><span lang="en">Homework path: large $Q$</span></button>
+      <button class="btn small" type="button" data-path="r2 w0 b q ck ex p o2"><span lang="ar">مسار: $Q$ صغيرة</span><span lang="en">Path: small $Q$</span></button>
+    </div>
+    <div class="fb-grid">
+      <button type="button" class="fb-node ask c12" data-id="r2"><span class="fb-k"><span lang="ar">إذا جاك: $R$ و $L$ و $C$ على <b>التوازي</b>، و«أوجد $\omega_0$ أو $Q$ أو $B$ أو $\omega_1$ و $\omega_2$ أو القدرة»</span><span lang="en">If you get: $R$, $L$ and $C$ in <b>parallel</b>, and “find $\omega_0$, $Q$, $B$, $\omega_1$ and $\omega_2$ or the power”</span></span></button>
+      <button type="button" class="fb-node c12" data-id="w0" data-from="r2"><span class="fb-k"><span lang="ar">نفس قانون التوالي</span><span lang="en">Same as series</span></span><span class="fb-f">$\omega_0 = \dfrac{1}{\sqrt{LC}}$</span></button>
+      <button type="button" class="fb-node c1" data-id="q" data-from="w0"><span class="fb-k"><span lang="ar">معامل الجودة (مقلوب التوالي)</span><span lang="en">Quality factor (series flipped)</span></span><span class="fb-f">$Q = \dfrac{R}{\omega_0L}$</span></button>
+      <button type="button" class="fb-node c2" data-id="b" data-from="w0"><span class="fb-k"><span lang="ar">عرض النطاق</span><span lang="en">Bandwidth</span></span><span class="fb-f">$B = \dfrac{1}{RC}$</span></button>
+      <button type="button" class="fb-node trick c12" data-id="ck" data-from="b q"><span class="fb-k"><span lang="ar">شيّك: $Q = \omega_0/B$ يطابق؟ وهل $Q \ge 10$؟</span><span lang="en">Check: does $Q = \omega_0/B$ match? And is $Q \ge 10$?</span></span></button>
+      <button type="button" class="fb-node c1" data-id="ap" data-from="ck"><span class="fb-k"><span lang="ar">إيه، $Q \ge 10$</span><span lang="en">Yes, $Q \ge 10$</span></span><span class="fb-f">$\omega_{1,2} \approx \omega_0 \mp \dfrac{B}{2}$</span></button>
+      <button type="button" class="fb-node c2" data-id="ex" data-from="ck"><span class="fb-k"><span lang="ar">لا، $Q < 10$</span><span lang="en">No, $Q < 10$</span></span><span class="fb-f">$\begin{gathered}\omega_{1,2} = \mp\tfrac{B}{2} \\ + \sqrt{\tfrac{B^2}{4} + \omega_0^2}\end{gathered}$</span></button>
+      <button type="button" class="fb-node c12" data-id="p" data-from="ap ex"><span class="fb-k"><span lang="ar">القدرة: كاملة عند القمة، ونصها عند الحافتين</span><span lang="en">Power: full at the peak, half at the edges</span></span><span class="fb-f">$\begin{gathered}P(\omega_0) = \dfrac{V_m^2}{2R} \\ P(\omega_{1,2}) = \dfrac{V_m^2}{4R}\end{gathered}$</span></button>
+      <button type="button" class="fb-node out c12" data-id="o2" data-from="p"><span class="fb-k"><span lang="ar">الناتج: $\omega$ و $B$ بـ rad/s، و $P$ بـ W</span><span lang="en">Result: $\omega$ and $B$ in rad/s, $P$ in W</span></span></button>
+    </div>
+    <p class="fb-hint"><span lang="ar">👆 اضغط على أي بطاقة</span><span lang="en">👆 Tap any card</span></p>
+
+    <div class="fb-info" data-for="r2" hidden><h4><span lang="ar">كيف تعرف إنها توازي؟</span><span lang="en">How do you know it's parallel?</span></h4><dl>
+      <dt><span lang="ar">العلامة</span><span lang="en">The sign</span></dt><dd><span lang="ar">كل عنصر طرفينه على نفس العقدتين (فوق وتحت)، فالجهد مشترك.</span><span lang="en">Each element has its two ends on the same two nodes (top and bottom), so the voltage is shared.</span></dd></dl></div>
+    <div class="fb-info" data-for="w0" hidden><h4>$\omega_0 = 1/\sqrt{LC}$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd><span lang="ar">$L = 0.2\ \text{mH}$ و $C = 8\ \mu\text{F}$: $\omega_0 = 25\ \text{krad/s}$.</span><span lang="en">$L = 0.2\ \text{mH}$ and $C = 8\ \mu\text{F}$: $\omega_0 = 25\ \text{krad/s}$.</span></dd></dl></div>
+    <div class="fb-info" data-for="q" hidden><h4>$Q = R/\omega_0L = \omega_0RC$</h4><dl>
+      <dt><span lang="ar">كيف أحفظه؟</span><span lang="en">How do I remember it?</span></dt><dd><span lang="ar">$R$ فوق في التوازي وتحت في التوالي. في التوازي المقاومة الكبيرة شي زين.</span><span lang="en">$R$ is on top in parallel and at the bottom in series. In parallel, a large resistance is a good thing.</span></dd>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{8000}{(25\times 10^3)(0.2\times 10^{-3})} = 1600$</dd></dl></div>
+    <div class="fb-info" data-for="b" hidden><h4>$B = 1/RC$</h4><dl>
+      <dt><span lang="ar">مثال سريع</span><span lang="en">Quick example</span></dt><dd>$\dfrac{1}{(8000)(8\times 10^{-6})} = 15.625\ \text{rad/s}$</dd>
+      <dt><span lang="ar">الخطأ الشائع</span><span lang="en">Common mistake</span></dt><dd><span lang="ar">تستخدم $R/L$ حقت التوالي.</span><span lang="en">Using the series $R/L$.</span></dd></dl></div>
+    <div class="fb-info" data-for="ck" hidden><h4><span lang="ar">شيكة سريعة</span><span lang="en">A quick check</span></h4><dl>
+      <dt><span lang="ar">مثال</span><span lang="en">Example</span></dt><dd>$\dfrac{25{,}000}{15.625} = 1600$ ✓</dd></dl></div>
+    <div class="fb-info" data-for="ap" hidden><h4>$\omega_{1,2} \approx \omega_0 \mp B/2$</h4><dl>
+      <dt><span lang="ar">متى؟</span><span lang="en">When?</span></dt><dd><span lang="ar">$Q \ge 10$. وكل ما كبرت $Q$ صار التقريب أدق.</span><span lang="en">$Q \ge 10$. The larger $Q$ is, the more accurate it gets.</span></dd></dl></div>
+    <div class="fb-info" data-for="ex" hidden><h4><span lang="ar">القانون الدقيق</span><span lang="en">The exact formula</span></h4><dl>
+      <dt><span lang="ar">ملاحظة</span><span lang="en">Note</span></dt><dd><span lang="ar">هنا $B/2 = 1/2RC$، وهو اللي تشوفه في الكتاب.</span><span lang="en">Here $B/2 = 1/2RC$, which is what the textbook shows.</span></dd></dl></div>
+    <div class="fb-info" data-for="p" hidden><h4><span lang="ar">القدرة</span><span lang="en">Power</span></h4><dl>
+      <dt><span lang="ar">من وين؟</span><span lang="en">From where?</span></dt><dd><span lang="ar">عند الرنين كل تيار المصدر يمر في $R$. والحافتين اسمهم «نصف القدرة»، فاقسم على 2 وخلاص.</span><span lang="en">At resonance all the source current goes through $R$. The edges are called “half-power”, so just divide by 2.</span></dd></dl></div>
+    <div class="fb-info" data-for="o2" hidden><h4><span lang="ar">الناتج</span><span lang="en">Result</span></h4><dl>
+      <dt><span lang="ar">تأكد</span><span lang="en">Check</span></dt><dd><span lang="ar">$\omega_2 - \omega_1 = B$، و $P(\omega_1) = P(\omega_2)$.</span><span lang="en">$\omega_2 - \omega_1 = B$, and $P(\omega_1) = P(\omega_2)$.</span></dd></dl></div>
+  </div>
+</section>
+
+<!-- ================= 05 المختبر ================= -->
+<section class="card" id="lab" data-num="05" data-nav="المختبر|Lab">
+  <h2><span lang="ar">جرّب بنفسك: حرّك القمة</span><span lang="en">Try it yourself: move the peak</span></h2>
+  <p class="sub"><span lang="ar">$L$ و $C$ يحركون مكان القمة، و $R$ تغيّر عرضها</span><span lang="en">$L$ and $C$ move the peak, and $R$ changes its width</span></p>
+  <div class="rz-lab">
+    <p class="lab-note" id="rzNote"></p>
+    <div class="seg" id="rzM"><button type="button" class="on" data-m="s"><span lang="ar">توالي</span><span lang="en">Series</span></button><button type="button" data-m="p"><span lang="ar">توازي</span><span lang="en">Parallel</span></button></div>
+    <div class="lab-controls">
+      <div class="field"><label>$R$ (Ω)</label><input type="range" dir="ltr" id="rzR" min="0" max="100" step="1" value="50"><span class="rv" id="rzRv"></span></div>
+      <div class="field"><label>$L$ (mH)</label><input type="range" dir="ltr" id="rzL" min="3" max="10" step="0.5" value="5"><span class="rv" id="rzLv"></span></div>
+      <div class="field"><label>$C$ (μF)</label><input type="range" dir="ltr" id="rzC" min="1.5" max="5" step="0.1" value="2"><span class="rv" id="rzCv"></span></div>
+      <div class="field"><label><span lang="ar">تردد المصدر</span><span lang="en">Source frequency</span> $\omega$ (krad/s)</label><input type="range" dir="ltr" id="rzW" min="2" max="18" step="0.1" value="7"><span class="rv" id="rzWv"></span></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 600 270" role="img" aria-label="منحنى الرنين مع التردد"><g id="rzG"></g></svg>
+      <figcaption><span lang="ar">المحور العمودي نسبة من القمة، والأفقي التردد $\omega$ بـ krad/s. الخط المتقطع $0.707$.</span><span lang="en">The vertical axis is a fraction of the peak, and the horizontal one is the frequency $\omega$ in krad/s. The dashed line is $0.707$.</span></figcaption>
+    </figure>
+    <div class="ml-read">
+      <div class="hl"><span class="k">$\omega_0$</span><span class="v" id="rz0"></span></div>
+      <div><span class="k">$B$</span><span class="v" id="rzB"></span></div>
+      <div><span class="k">$Q$</span><span class="v" id="rzQ"></span></div>
+      <div><span class="k">$\omega_1$</span><span class="v" id="rz1"></span></div>
+      <div><span class="k">$\omega_2$</span><span class="v" id="rz2"></span></div>
+      <div><span class="k"><span lang="ar">$|\mathbf{Z}|$ عند ترددك</span><span lang="en">$|\mathbf{Z}|$ at your $\omega$</span></span><span class="v" id="rzZ"></span></div>
+    </div>
+    <p class="rz-say" id="rzSay"></p>
+  </div>
+  <div class="callout key"><span lang="ar"><strong>🔑 جرّب:</strong> حرّك تردد المصدر لين توصل القمة، وشوف $|\mathbf{Z}|$ كيف تصير تساوي $R$. بعدها نزّل $R$ في التوالي وشوف القمة تضيق، وسوّ نفس الشي في التوازي وشوفها توسع.</span><span lang="en"><strong>🔑 Try it:</strong> move the source frequency until you hit the peak, and watch $|\mathbf{Z}|$ become equal to $R$. Then lower $R$ in series and watch the peak get narrower, and do the same in parallel and watch it get wider.</span></div>
+</section>
+
+<!-- ================= الأمثلة = الواجب ================= -->
+<section class="card" id="ex1" data-num="📄" data-nav="الواجب 1|HW 1">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">الواجب 1</span></span><span lang="en"><span class="ex-badge">Homework 1</span></span><h2><span lang="ar">رنين التوالي</span><span lang="en">Series resonance</span></h2></div>
+  <div class="tags"><span class="tag">Example 14.7</span><span class="tag">Figure 14.24</span></div>
+  <p><span lang="ar">دائرة توالي فيها $R = 2\ \Omega$ و $L = 1\ \text{mH}$ و $C = 0.4\ \mu\text{F}$، والمصدر $v(t) = 20\sin(\omega t)\ \text{V}$. (أ) أوجد تردد الرنين وترددات نصف القدرة. (ب) احسب معامل الجودة وعرض النطاق. (ج) أوجد سعة التيار عند $\omega_0$ و $\omega_1$ و $\omega_2$.</span><span lang="en">A series circuit has $R = 2\ \Omega$, $L = 1\ \text{mH}$, $C = 0.4\ \mu\text{F}$, and the source is $v(t) = 20\sin(\omega t)\ \text{V}$. (a) Find the resonant frequency and the half-power frequencies. (b) Calculate the quality factor and bandwidth. (c) Determine the amplitude of the current at $\omega_0$, $\omega_1$ and $\omega_2$.</span></p>
+  <figure class="fig">
+    <svg viewBox="-60 8 400 144" role="img" aria-label="دائرة RLC على التوالي: مصدر 20 sin ωt ثم مقاومة R ثم ملف L ثم مكثف C في حلقة وحدة" style="max-width:440px"><path class="wire" d="M50 76V40H98M146 40H186M234 40H290V86M290 94V140H50V104"/><circle class="wire" cx="50" cy="90" r="14"/><text class="lbl" x="50" y="88" text-anchor="middle">+</text><text class="lbl" x="50" y="101" text-anchor="middle">−</text><text class="lbl" x="30" y="94" text-anchor="end">20 sin ωt</text><path class="eR" d="M98 40L102 33L110 47L118 33L126 47L134 33L142 47L146 40"/><path class="eL" d="M186 40a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0"/><path class="eC" d="M277 86H303M277 94H303"/><text class="lbl tR" x="122" y="24" text-anchor="middle">R</text><text class="lbl tL" x="210" y="24" text-anchor="middle">L</text><text class="lbl tC" x="310" y="94">C</text><path class="sk a"  d="M62 52L86 52M79.6 54.7L86 52L79.6 49.3"/><text class="lbl at" x="74" y="68" text-anchor="middle">I</text></svg>
+  </figure>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board1" data-path="r1 w0 b q ck ap i o1">$\omega_0$، ثم $B$ و $Q$، ثم الحافتين، ثم التيار</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board1" data-path="r1 w0 b q ck ap i o1">$\omega_0$, then $B$ and $Q$, then the edges, then the current</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">توالي، و $V_m = 20\ \text{V}$ (الرقم اللي قبل الـ sin). حوّل الوحدات أول: $L = 10^{-3}\ \text{H}$ و $C = 0.4\times 10^{-6}\ \text{F}$.</span><span lang="en">Series, and $V_m = 20\ \text{V}$ (the number before the sine). Convert units first: $L = 10^{-3}\ \text{H}$ and $C = 0.4\times 10^{-6}\ \text{F}$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) تردد الرنين</span><span lang="en">(a) Resonant frequency</span></h4>
+      <p class="why"><span lang="ar">التردد اللي يتعادل فيه $L$ و $C$. ولاحظ إن $R$ ما لها دخل.</span><span lang="en">The frequency where $L$ and $C$ balance. Notice that $R$ plays no part.</span></p>
+      <div class="m">\[\begin{gathered}\omega_0 = \frac{1}{\sqrt{LC}} \\ = \frac{1}{\sqrt{(10^{-3})(0.4\times 10^{-6})}} \\ = 50\ \text{krad/s}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ب) عرض النطاق</span><span lang="en">(b) Bandwidth</span></h4>
+      <p class="why"><span lang="ar">نقدّم فقرة (ب) لأن الحافتين تصير أسهل لو عرفنا $B$ و $Q$.</span><span lang="en">We do part (b) first, because the edges get easier once we know $B$ and $Q$.</span></p>
+      <div class="m">\[B = \frac{\Z{R}}{\X{L}} = \frac{2}{10^{-3}} = 2\ \text{krad/s}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ب) معامل الجودة</span><span lang="en">(b) Quality factor</span></h4>
+      <div class="m">\[Q = \frac{\omega_0}{B} = \frac{50}{2} = 25\]</div>
+      <p class="why"><span lang="ar">شيك بالقانون الثاني: $\dfrac{\omega_0L}{R} = \dfrac{(50\times 10^3)(10^{-3})}{2} = 25$ ✓</span><span lang="en">Check with the other formula: $\dfrac{\omega_0L}{R} = \dfrac{(50\times 10^3)(10^{-3})}{2} = 25$ ✓</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) ترددات نصف القدرة</span><span lang="en">(a) Half-power frequencies</span></h4>
+      <p class="why"><span lang="ar">$Q = 25$ وهي أكبر من 10، فنستخدم الاختصار: نص العرض يسار ونصه يمين.</span><span lang="en">$Q = 25$ is above 10, so we use the shortcut: half the width to the left and half to the right.</span></p>
+      <div class="m">\[\begin{gathered}\omega_1 = \omega_0 - \frac{B}{2} = 50 - 1 \\ = 49\ \text{krad/s} \\ \omega_2 = \omega_0 + \frac{B}{2} = 50 + 1 \\ = 51\ \text{krad/s}\end{gathered}\]</div>
+      <details class="think"><summary><span lang="ar">لو طلب الدكتور القانون الدقيق</span><span lang="en">If the exact formula is asked</span></summary>
+        <div class="m">\[\begin{gathered}\omega_{1,2} = \mp 10^3 \\ + \sqrt{(10^3)^2 + (50\times 10^3)^2} \\ = 50.01 \mp 1 \\ \omega_1 = 49.01\ \text{krad/s} \\ \omega_2 = 51.01\ \text{krad/s}\end{gathered}\]</div>
+        <p><span lang="ar">الفرق $0.02\%$ بس، فالاختصار ممتاز.</span><span lang="en">A difference of only $0.02\%$, so the shortcut is excellent.</span></p>
+      </details>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) التيار عند $\omega_0$</span><span lang="en">(c) The current at $\omega_0$</span></h4>
+      <p class="why"><span lang="ar">قبل ما تقرأ: وش بقى في الدائرة عند الرنين؟ $R$ بس.</span><span lang="en">Before you read on: what is left in the circuit at resonance? Only $R$.</span></p>
+      <div class="m">\[I = \frac{V_m}{\Z{R}} = \frac{20}{2} = 10\ \text{A}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) التيار عند $\omega_1$ و $\omega_2$</span><span lang="en">(c) The current at $\omega_1$ and $\omega_2$</span></h4>
+      <p class="why"><span lang="ar">نص القدرة يعني التيار على $\sqrt{2}$، ونفس الجواب للحافتين.</span><span lang="en">Half the power means the current over $\sqrt{2}$, and the same answer at both edges.</span></p>
+      <div class="m">\[I = \frac{V_m}{\sqrt{2}\Z{R}} = \frac{10}{\sqrt{2}} = 7.071\ \text{A}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\omega_0 = 50\ \text{krad/s}$</span> <span>$\omega_1 = 49$</span> <span>$\omega_2 = 51\ \text{krad/s}$</span> <span>$Q = 25$</span> <span>$B = 2\ \text{krad/s}$</span> <span>$I(\omega_0) = 10\ \text{A}$</span> <span>$I(\omega_{1,2}) = 7.071\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">$\omega_2 - \omega_1 = 51 - 49 = 2 = B$ ✓</span><span lang="en">$\omega_2 - \omega_1 = 51 - 49 = 2 = B$ ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="ex2" data-num="📄" data-nav="الواجب 2|HW 2">
+  <div class="ex-head"><span lang="ar"><span class="ex-badge">الواجب 2</span></span><span lang="en"><span class="ex-badge">Homework 2</span></span><h2><span lang="ar">رنين التوازي</span><span lang="en">Parallel resonance</span></h2></div>
+  <div class="tags"><span class="tag">Example 14.8</span><span class="tag">Figure 14.27</span></div>
+  <p><span lang="ar">دائرة توازي فيها $R = 8\ \text{k}\Omega$ و $L = 0.2\ \text{mH}$ و $C = 8\ \mu\text{F}$، والمصدر $v(t) = 10\sin(\omega t)\ \text{V}$. (أ) احسب $\omega_0$ و $Q$ و $B$. (ب) أوجد $\omega_1$ و $\omega_2$. (ج) أوجد القدرة المستهلكة عند $\omega_0$ و $\omega_1$ و $\omega_2$.</span><span lang="en">A parallel circuit has $R = 8\ \text{k}\Omega$, $L = 0.2\ \text{mH}$, $C = 8\ \mu\text{F}$, and the source is $v(t) = 10\sin(\omega t)\ \text{V}$. (a) Calculate $\omega_0$, $Q$ and $B$. (b) Find $\omega_1$ and $\omega_2$. (c) Determine the power dissipated at $\omega_0$, $\omega_1$ and $\omega_2$.</span></p>
+  <figure class="fig">
+    <svg viewBox="-60 6 410 146" role="img" aria-label="دائرة RLC على التوازي: المصدر 10 sin ωt وعليه مقاومة R وملف L ومكثف C كلهم بين نفس العقدتين" style="max-width:440px"><path class="wire" d="M50 76V40H300V86M300 94V140H50V104M140 40V66M140 114V140M220 40V66M220 114V140"/><circle class="wire" cx="50" cy="90" r="14"/><text class="lbl" x="50" y="88" text-anchor="middle">+</text><text class="lbl" x="50" y="101" text-anchor="middle">−</text><text class="lbl" x="30" y="94" text-anchor="end">10 sin ωt</text><path class="eR" d="M140 66L147 70L133 78L147 86L133 94L147 102L133 110L140 114"/><path class="eL" d="M220 66a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12"/><path class="eC" d="M287 86H313M287 94H313"/><circle class="nd" cx="140" cy="40" r="3.2"/><circle class="nd" cx="140" cy="140" r="3.2"/><circle class="nd" cx="220" cy="40" r="3.2"/><circle class="nd" cx="220" cy="140" r="3.2"/><text class="lbl tR" x="156" y="94">R</text><text class="lbl tL" x="236" y="94">L</text><text class="lbl tC" x="320" y="94">C</text><path class="sk a"  d="M76 30L110 30M103.6 32.7L110 30L103.6 27.3"/><text class="lbl at" x="93" y="22" text-anchor="middle">I<tspan class="sb" dy="3">o</tspan></text></svg>
+  </figure>
+  <p class="fb-used"><span lang="ar">🌳 المسار في لوحة القوانين: <a class="fb-go" href="#board2" data-path="r2 w0 b q ck ap p o2">$\omega_0$، ثم $Q$ و $B$، ثم الحافتين، ثم القدرة</a></span><span lang="en">🌳 Path on the formula board: <a class="fb-go" href="#board2" data-path="r2 w0 b q ck ap p o2">$\omega_0$, then $Q$ and $B$, then the edges, then the power</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">كل العناصر بين نفس العقدتين، فهي توازي: $B = 1/RC$ و $Q = R/\omega_0L$. والوحدات: $R = 8000\ \Omega$ و $L = 0.2\times 10^{-3}\ \text{H}$ و $C = 8\times 10^{-6}\ \text{F}$.</span><span lang="en">Everything is between the same two nodes, so it is parallel: $B = 1/RC$ and $Q = R/\omega_0L$. Units: $R = 8000\ \Omega$, $L = 0.2\times 10^{-3}\ \text{H}$ and $C = 8\times 10^{-6}\ \text{F}$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) تردد الرنين</span><span lang="en">(a) Resonant frequency</span></h4>
+      <div class="m">\[\begin{gathered}\omega_0 = \frac{1}{\sqrt{LC}} \\ = \frac{1}{\sqrt{(0.2\times 10^{-3})(8\times 10^{-6})}} \\ = 25\ \text{krad/s}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) معامل الجودة</span><span lang="en">(a) Quality factor</span></h4>
+      <p class="why"><span lang="ar">توازي، فـ $R$ <b>فوق</b>.</span><span lang="en">Parallel, so $R$ goes <b>on top</b>.</span></p>
+      <div class="m">\[\begin{gathered}Q = \frac{\Z{R}}{\X{\omega_0L}} \\ = \frac{8000}{(25\times 10^3)(0.2\times 10^{-3})} \\ = \frac{8000}{5} = 1600\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(أ) عرض النطاق</span><span lang="en">(a) Bandwidth</span></h4>
+      <div class="m">\[\begin{gathered}B = \frac{\omega_0}{Q} = \frac{25{,}000}{1600} \\ = 15.625\ \text{rad/s}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">شيك: $\dfrac{1}{RC} = \dfrac{1}{(8000)(8\times 10^{-6})} = 15.625$ ✓</span><span lang="en">Check: $\dfrac{1}{RC} = \dfrac{1}{(8000)(8\times 10^{-6})} = 15.625$ ✓</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ب) الحافتين</span><span lang="en">(b) The edges</span></h4>
+      <p class="why"><span lang="ar">$Q = 1600$ كبيرة جدًا، فالاختصار شبه دقيق. و $B/2 = 7.8125$.</span><span lang="en">$Q = 1600$ is huge, so the shortcut is almost exact. And $B/2 = 7.8125$.</span></p>
+      <div class="m">\[\begin{gathered}\omega_1 = 25{,}000 - 7.8125 \\ = 24{,}992\ \text{rad/s} \\ \omega_2 = 25{,}000 + 7.8125 \\ = 25{,}008\ \text{rad/s}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) القدرة عند $\omega_0$</span><span lang="en">(c) The power at $\omega_0$</span></h4>
+      <p class="why"><span lang="ar">عند الرنين الملف والمكثف كأنهم فتح، فكل تيار المصدر يمر في $R$:</span><span lang="en">At resonance the inductor and capacitor act like an open circuit, so all the source current goes through $R$:</span></p>
+      <div class="m">\[\begin{gathered}I_o = \frac{V_m}{\Z{R}} = \frac{10}{8000} = 1.25\ \text{mA} \\ P = \tfrac{1}{2}I_o^2\Z{R} \\ = \tfrac{1}{2}(1.25\times 10^{-3})^2(8000) \\ = 6.25\ \text{mW}\end{gathered}\]</div>
+      <p class="why"><span lang="ar">أو مباشرة: $\dfrac{V_m^2}{2R} = \dfrac{100}{16{,}000} = 6.25\ \text{mW}$ ✓</span><span lang="en">Or directly: $\dfrac{V_m^2}{2R} = \dfrac{100}{16{,}000} = 6.25\ \text{mW}$ ✓</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">(ج) القدرة عند $\omega_1$ و $\omega_2$</span><span lang="en">(c) The power at $\omega_1$ and $\omega_2$</span></h4>
+      <p class="why"><span lang="ar">اسمهم ترددات <b>نصف</b> القدرة، فنقسم على 2:</span><span lang="en">They are called the <b>half</b>-power frequencies, so divide by 2:</span></p>
+      <div class="m">\[\begin{gathered}P = \frac{V_m^2}{4\Z{R}} = \frac{6.25}{2} \\ = 3.125\ \text{mW}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\omega_0 = 25\ \text{krad/s}$</span> <span>$Q = 1600$</span> <span>$B = 15.625\ \text{rad/s}$</span> <span>$\omega_1 = 24{,}992$</span> <span>$\omega_2 = 25{,}008\ \text{rad/s}$</span> <span>$P(\omega_0) = 6.25\ \text{mW}$</span> <span>$P(\omega_{1,2}) = 3.125\ \text{mW}$</span></div>
+      <p class="sanity"><span lang="ar">$\omega_2 - \omega_1 \approx 15.6 = B$ ✓</span><span lang="en">$\omega_2 - \omega_1 \approx 15.6 = B$ ✓</span></p>
+    </li>
+  </ol>
+  <details class="think"><summary><span lang="ar">🔍 ملاحظة لو دققت: ليش القدرة نزلت للنص والمصدر جهده ثابت؟</span><span lang="en">🔍 If you look closely: why did the power halve when the source voltage is fixed?</span></summary>
+    <p><span lang="ar">سؤال ذكي. في الرسمة المصدر <b>مصدر جهد</b> موصول مباشرة على $R$، فلو طبقتها حرفيًا جهد $R$ دايمًا $10\ \text{V}$ وقدرتها ما تتغير مع التردد. اللي يتغير هو تيار المصدر: أقل شي $1.25\ \text{mA}$ عند $\omega_0$، ويصير $1.768\ \text{mA}$ عند الحافتين.</span><span lang="en">A smart question. In the figure the source is a <b>voltage source</b> connected directly across $R$, so taken literally the voltage on $R$ is always $10\ \text{V}$ and its power does not change with frequency. What changes is the source current: lowest, $1.25\ \text{mA}$, at $\omega_0$, and $1.768\ \text{mA}$ at the edges.</span></p>
+    <p><span lang="ar">تعريف «نصف القدرة» في التوازي مبني على دائرة يغذيها <b>مصدر تيار</b> ثابت: وقتها الجهد أعلى شي عند الرنين وينزل لـ $0.707$ عند الحافتين، فالقدرة تنزل للنص. الكتاب يستخدم هذا التعريف، فالجواب المطلوب في الواجب هو $3.125\ \text{mW}$.</span><span lang="en">The definition of “half-power” in parallel is based on a circuit driven by a constant <b>current source</b>: then the voltage is highest at resonance and drops to $0.707$ at the edges, so the power halves. The textbook uses this definition, so the expected homework answer is $3.125\ \text{mW}$.</span></p>
+  </details>
+</section>
+
+<!-- ================= التمارين ================= -->
+<section class="card" id="practice" data-num="✏️" data-nav="✏️ تمارين|✏️ Practice">
+  <h2><span lang="ar">دورك: تمارين</span><span lang="en">Your turn: practice</span></h2>
+  <p class="sub"><span lang="ar">تمارين إضافية بأرقام جديدة. اكتب الرقم بس، وقبل ما تحل اسأل نفسك: توالي ولا توازي؟</span><span lang="en">Extra exercises with new numbers. Type just the number, and before you solve ask yourself: series or parallel?</span></p>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين أ</span><span lang="en">Exercise A</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">دائرة <b>توالي</b>: $R = 10\ \Omega$ و $L = 5\ \text{mH}$ و $C = 2\ \mu\text{F}$. كم $\omega_0$ بـ krad/s؟</span><span lang="en">A <b>series</b> circuit: $R = 10\ \Omega$, $L = 5\ \text{mH}$ and $C = 2\ \mu\text{F}$. What is $\omega_0$ in krad/s?</span></p>
+    <div class="check" data-answer="10"></div>
+    <details class="hint"><p>$\omega_0 = \dfrac{1}{\sqrt{LC}}$</p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}LC = (0.005)(2\times 10^{-6}) \\ = 10^{-8} \\ \omega_0 = \frac{1}{\sqrt{10^{-8}}} = 10^4\end{gathered}\]</div><div class="result">$\omega_0 = 10\ \text{krad/s}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ب</span><span lang="en">Exercise B</span></b><span class="lvl"><span lang="ar">سهل</span><span lang="en">Easy</span></span></div>
+    <p><span lang="ar">نفس دائرة تمرين أ. كم $Q$؟</span><span lang="en">The same circuit as Exercise A. What is $Q$?</span></p>
+    <div class="check" data-answer="5"></div>
+    <details class="hint"><p><span lang="ar">توالي: $Q = \dfrac{\omega_0L}{R}$.</span><span lang="en">Series: $Q = \dfrac{\omega_0L}{R}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\omega_0L = (10^4)(5\times 10^{-3}) \\ = 50\ \Omega \\ Q = \frac{50}{10}\end{gathered}\]</div><div class="result">$Q = 5$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين ج</span><span lang="en">Exercise C</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">نفس الدائرة ومصدرها $50\sin(\omega t)\ \text{V}$. كم سعة التيار عند $\omega_1$ بالأمبير؟</span><span lang="en">The same circuit with a $50\sin(\omega t)\ \text{V}$ source. What is the current amplitude at $\omega_1$ in amperes?</span></p>
+    <div class="check" data-answer="3.5355"></div>
+    <details class="hint"><p><span lang="ar">القمة $V_m/R$، وعند الحافة على $\sqrt{2}$.</span><span lang="en">The peak is $V_m/R$, and at the edge divide by $\sqrt{2}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[I = \frac{50}{\sqrt{2}(10)} = \frac{5}{\sqrt{2}}\]</div><div class="result">$I = 3.536\ \text{A}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين د</span><span lang="en">Exercise D</span></b><span class="lvl"><span lang="ar">صعب</span><span lang="en">Hard</span></span></div>
+    <p><span lang="ar">نفس الدائرة. كم $\omega_2$ بـ rad/s؟ (انتبه: وش قيمة $Q$؟)</span><span lang="en">The same circuit. What is $\omega_2$ in rad/s? (Careful: what is $Q$?)</span></p>
+    <div class="check" data-answer="11049.9"></div>
+    <details class="hint"><p><span lang="ar">$Q = 5$ أقل من 10، فلازم القانون الدقيق. و $B = R/L = 2000$.</span><span lang="en">$Q = 5$ is below 10, so you need the exact formula. And $B = R/L = 2000$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\omega_2 = \frac{B}{2} + \sqrt{\frac{B^2}{4} + \omega_0^2} \\ = 10^3 + \sqrt{10^6 + 10^8}\end{gathered}\]</div><div class="result">$\omega_2 = 11{,}050\ \text{rad/s}$</div><p class="sanity"><span lang="ar">الاختصار يعطي $11{,}000$، والفرق صار واضح لأن $Q$ صغيرة.</span><span lang="en">The shortcut gives $11{,}000$; the difference is noticeable because $Q$ is small.</span></p></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين هـ</span><span lang="en">Exercise E</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">دائرة <b>توازي</b>: $R = 2\ \text{k}\Omega$ و $L = 10\ \text{mH}$ و $C = 1\ \mu\text{F}$. كم $B$ بـ rad/s؟</span><span lang="en">A <b>parallel</b> circuit: $R = 2\ \text{k}\Omega$, $L = 10\ \text{mH}$ and $C = 1\ \mu\text{F}$. What is $B$ in rad/s?</span></p>
+    <div class="check" data-answer="500"></div>
+    <details class="hint"><p><span lang="ar">توازي: $B = \dfrac{1}{RC}$.</span><span lang="en">Parallel: $B = \dfrac{1}{RC}$.</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[B = \frac{1}{(2000)(10^{-6})}\]</div><div class="result">$B = 500\ \text{rad/s}$</div></li>
+    </ol>
+  </div>
+
+  <div class="prob">
+    <div class="prob-top"><b><span lang="ar">تمرين و</span><span lang="en">Exercise F</span></b><span class="lvl"><span lang="ar">وسط</span><span lang="en">Medium</span></span></div>
+    <p><span lang="ar">نفس دائرة تمرين هـ. كم $\omega_1$ بـ rad/s؟</span><span lang="en">The same circuit as Exercise E. What is $\omega_1$ in rad/s?</span></p>
+    <div class="check" data-answer="9750"></div>
+    <details class="hint"><p><span lang="ar">أول $\omega_0$، بعدها $Q = \omega_0/B$، وقرر: اختصار ولا دقيق؟</span><span lang="en">First $\omega_0$, then $Q = \omega_0/B$, and decide: shortcut or exact?</span></p></details>
+    <ol class="solve" data-start="solution">
+      <li class="step final"><div class="m">\[\begin{gathered}\omega_0 = \frac{1}{\sqrt{10^{-8}}} = 10^4 \\ Q = \frac{10^4}{500} = 20 \\ \omega_1 \approx 10{,}000 - 250\end{gathered}\]</div><div class="result">$\omega_1 = 9750\ \text{rad/s}$</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2><span lang="ar">الأخطاء اللي تضيّع الدرجات</span><span lang="en">Mistakes that cost you marks</span></h2>
+  <div class="mk"><div class="mk-title"><span lang="ar">تخلط بين توالي وتوازي</span><span lang="en">Mixing up series and parallel</span></div>
+    <div class="pair"><div class="no"><span lang="ar">توازي و $B = \dfrac{R}{L}$</span><span lang="en">Parallel with $B = \dfrac{R}{L}$</span></div><div class="yes"><span lang="ar">توازي: $B = \dfrac{1}{RC}$ و $Q = \dfrac{R}{\omega_0L}$</span><span lang="en">Parallel: $B = \dfrac{1}{RC}$ and $Q = \dfrac{R}{\omega_0L}$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تقسم التيار على 2</span><span lang="en">Dividing the current by 2</span></div>
+    <div class="pair"><div class="no">$I(\omega_1) = \dfrac{10}{2} = 5\ \text{A}$</div><div class="yes"><span lang="ar">القدرة على 2، والتيار على $\sqrt{2}$: $7.071\ \text{A}$</span><span lang="en">Power over 2, current over $\sqrt{2}$: $7.071\ \text{A}$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى تحويل الوحدات</span><span lang="en">Forgetting to convert units</span></div>
+    <div class="pair"><div class="no">$\omega_0 = \dfrac{1}{\sqrt{1 \times 0.4}}$</div><div class="yes">$\omega_0 = \dfrac{1}{\sqrt{10^{-3}\times 0.4\times 10^{-6}}}$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تستخدم الاختصار و $Q$ صغيرة</span><span lang="en">Using the shortcut with a small $Q$</span></div>
+    <div class="pair"><div class="no"><span lang="ar">$Q = 5$ و $\omega_1 = \omega_0 - \dfrac{B}{2}$</span><span lang="en">$Q = 5$ with $\omega_1 = \omega_0 - \dfrac{B}{2}$</span></div><div class="yes"><span lang="ar">الاختصار بس لما $Q \ge 10$</span><span lang="en">The shortcut only when $Q \ge 10$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تخلط rad/s مع Hz</span><span lang="en">Mixing up rad/s and Hz</span></div>
+    <div class="pair"><div class="no">$f_0 = 50\ \text{kHz}$</div><div class="yes">$f_0 = \dfrac{50{,}000}{2\pi} = 7.96\ \text{kHz}$</div></div></div>
+</section>
+
+<!-- ================= الاختبار ================= -->
+<section class="card" id="quiz" data-num="📝" data-nav="📝 اختبار|📝 Quiz">
+  <h2><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p><span lang="ar">عند الرنين في دائرة التوالي، المعاوقة:</span><span lang="en">At resonance in a series circuit, the impedance is:</span></p>
+      <button><span lang="ar">أكبر شي</span><span lang="en">Largest</span></button><button><span lang="ar">أصغر شي وتساوي $R$</span><span lang="en">Smallest, equal to $R$</span></button><button><span lang="ar">صفر</span><span lang="en">Zero</span></button><button><span lang="ar">تساوي $\omega_0L$</span><span lang="en">Equal to $\omega_0L$</span></button>
+      <p class="q-why"><span lang="ar">الملف والمكثف يلغون بعض، فما يبقى إلا $R$.</span><span lang="en">The inductor and capacitor cancel, so only $R$ is left.</span></p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">لو ضاعفنا $R$ بس، $\omega_0$:</span><span lang="en">If we double only $R$, $\omega_0$:</span></p>
+      <button><span lang="ar">تتضاعف</span><span lang="en">Doubles</span></button><button><span lang="ar">تنقسم على 2</span><span lang="en">Halves</span></button><button><span lang="ar">ما تتغير</span><span lang="en">Doesn't change</span></button><button><span lang="ar">تتضاعف 4 مرات</span><span lang="en">Quadruples</span></button>
+      <p class="q-why"><span lang="ar">$\omega_0 = 1/\sqrt{LC}$ ما فيها $R$. اللي يتغير $B$ و $Q$.</span><span lang="en">$\omega_0 = 1/\sqrt{LC}$ has no $R$. What changes is $B$ and $Q$.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">عند $\omega_1$ و $\omega_2$ التيار في التوالي يساوي:</span><span lang="en">At $\omega_1$ and $\omega_2$ the series current equals:</span></p>
+      <button>$0.707\,I_{max}$</button><button>$0.5\,I_{max}$</button><button>$I_{max}$</button><button>$0.25\,I_{max}$</button>
+      <p class="q-why"><span lang="ar">القدرة نص، والتيار على $\sqrt{2}$.</span><span lang="en">The power is half, and the current is over $\sqrt{2}$.</span></p></div>
+    <div class="q" data-answer="4"><p><span lang="ar">دائرة توازي نبغى قمتها أضيق. نسوي إيش؟</span><span lang="en">We want a narrower peak in a parallel circuit. What do we do?</span></p>
+      <button><span lang="ar">نصغّر $R$</span><span lang="en">Decrease $R$</span></button><button><span lang="ar">نشيل $R$ ونحط سلك</span><span lang="en">Replace $R$ with a wire</span></button><button><span lang="ar">نزيد جهد المصدر</span><span lang="en">Raise the source voltage</span></button><button><span lang="ar">نكبّر $R$</span><span lang="en">Increase $R$</span></button>
+      <p class="q-why"><span lang="ar">$B = 1/RC$، فكل ما كبرت $R$ صغر العرض.</span><span lang="en">$B = 1/RC$, so a larger $R$ gives a smaller width.</span></p></div>
+    <div class="q" data-answer="2"><p><span lang="ar">$\omega_0 = 1000$ و $Q = 50$. عرض النطاق $B$:</span><span lang="en">$\omega_0 = 1000$ and $Q = 50$. The bandwidth $B$:</span></p>
+      <button>50,000 rad/s</button><button>20 rad/s</button><button>0.05 rad/s</button><button>950 rad/s</button>
+      <p class="q-why">$B = \omega_0/Q = 1000/50 = 20\ \text{rad/s}$</p></div>
+    <div class="q" data-answer="3"><p><span lang="ar">عند الرنين في التوازي، الملف والمكثف مع بعض كأنهم:</span><span lang="en">At parallel resonance, the inductor and capacitor together act like:</span></p>
+      <button><span lang="ar">سلك (short)</span><span lang="en">A wire (short)</span></button><button><span lang="ar">مقاومة $R$</span><span lang="en">A resistor $R$</span></button><button><span lang="ar">فتح (open)</span><span lang="en">An open circuit</span></button><button><span lang="ar">مصدر جهد</span><span lang="en">A voltage source</span></button>
+      <p class="q-why"><span lang="ar">تياراتهم متعاكسة وتلف بينهم، فما يسحبون من المصدر شي. في التوالي العكس: كأنهم سلك.</span><span lang="en">Their currents are opposite and circulate between them, so they draw nothing from the source. In series it's the reverse: they act like a wire.</span></p></div>
+    <div class="q" data-answer="1"><p><span lang="ar">تردد المصدر أقل من $\omega_0$ في دائرة توالي. الدائرة:</span><span lang="en">The source frequency is below $\omega_0$ in a series circuit. The circuit is:</span></p>
+      <button><span lang="ar">سعوية، والتيار متقدم</span><span lang="en">Capacitive, current leads</span></button><button><span lang="ar">حثية، والتيار متأخر</span><span lang="en">Inductive, current lags</span></button><button><span lang="ar">مقاومة بس</span><span lang="en">Purely resistive</span></button><button><span lang="ar">مفتوحة</span><span lang="en">Open</span></button>
+      <p class="q-why"><span lang="ar">تحت $\omega_0$ يكون $1/\omega C$ أكبر، فالمكثف هو الغالب.</span><span lang="en">Below $\omega_0$, $1/\omega C$ is larger, so the capacitor wins.</span></p></div>
+  </div>
+</section>
+
+</main>
+<a class="fb-fab" href="#board"><span lang="ar">🌳 القوانين</span><span lang="en">🌳 Formulas</span></a>
+<script>
+/* مختبر الرنين: منحنى التيار (توالي) أو الجهد (توازي) كنسبة من القمة */
+(function () {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg', X0 = 52, X1 = 585, Y0 = 226, YT = 30, WMAX = 20;
+  let M = 's';
+  const X = w => X0 + (X1 - X0) * w / WMAX, Y = v => Y0 - (Y0 - YT) * v;
+  function el(g, tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.innerHTML = txt; g.appendChild(e); return e; }
+  const sb = (a, s) => a + '<tspan class="sb" dy="4">' + s + '</tspan>';
+  // R بمقياس لوغاريتمي: توالي 2 إلى 50، توازي 50 إلى 1250 (عشان Q من 1 إلى 25 مع القيم الأساسية)
+  const Rval = () => { const p = +$('rzR').value / 100, r = M === 's' ? 2 * Math.pow(25, p) : 50 * Math.pow(25, p); return r < 10 ? Math.round(r * 10) / 10 : r < 100 ? Math.round(r) : Math.round(r / 5) * 5; };
+  const n = (v, d) => v.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+  function draw() {
+    const R = Rval(), L = +$('rzL').value * 1e-3, C = +$('rzC').value * 1e-6, w = +$('rzW').value;
+    const w0 = 1 / Math.sqrt(L * C) / 1e3, B = (M === 's' ? R / L : 1 / (R * C)) / 1e3, Q = w0 / B;
+    const s = Math.sqrt(B * B / 4 + w0 * w0), w1 = s - B / 2, w2 = s + B / 2;
+    const h = u => 1 / Math.sqrt(1 + Q * Q * Math.pow(u / w0 - w0 / u, 2));
+    $('rzRv').textContent = R; $('rzLv').textContent = (+$('rzL').value).toFixed(1); $('rzCv').textContent = (+$('rzC').value).toFixed(1); $('rzWv').textContent = w.toFixed(1);
+    const g = $('rzG'); g.innerHTML = '';
+    let d = ''; const b1 = Math.max(.05, w1), b2 = Math.min(WMAX, w2);
+    for (let i = 0; i <= 80; i++) { const u = b1 + (b2 - b1) * i / 80; d += 'L' + X(u).toFixed(1) + ' ' + Y(h(u)).toFixed(1); }
+    el(g, 'path', { class: 'tint a', d: 'M' + X(b1).toFixed(1) + ' ' + Y0 + d + 'L' + X(b2).toFixed(1) + ' ' + Y0 + 'Z' });
+    el(g, 'path', { class: 'ax', d: `M${X0} ${YT - 10}V${Y0}H${X1 + 6}` });
+    for (let k = 5; k <= 20; k += 5) { el(g, 'path', { class: 'ax', d: `M${X(k)} ${Y0}v5` }); el(g, 'text', { class: 'tick', x: X(k), y: Y0 + 20, 'text-anchor': 'middle' }, k); }
+    el(g, 'path', { class: 'gl dash', d: `M${X0} ${Y(Math.SQRT1_2)}H${X1}` });
+    el(g, 'text', { class: 'tick', x: X0 - 6, y: Y(1) + 5, 'text-anchor': 'end' }, '1'); el(g, 'text', { class: 'tick', x: X0 - 6, y: Y(Math.SQRT1_2) + 5, 'text-anchor': 'end' }, '0.707');
+    d = ''; const us = []; for (let i = 1; i <= 400; i++) us.push(i * WMAX / 400); for (let i = -20; i <= 20; i++) us.push(w0 + i * B / 14);
+    us.filter(u => u > 0.04 && u <= WMAX).sort((a, b) => a - b).forEach((u, i) => { d += (i ? 'L' : 'M') + X(u).toFixed(1) + ' ' + Y(h(u)).toFixed(1); });
+    el(g, 'path', { class: 'cv', d });
+    el(g, 'path', { class: 'gl dash', d: `M${X(w0)} ${Y0}V${Y(1)}` });
+    el(g, 'text', { class: 'lbl at', x: X(w0), y: YT - 10, 'text-anchor': 'middle' }, sb('ω', '0'));
+    if (w1 > .3) el(g, 'circle', { class: 'fi a', cx: X(w1), cy: Y(Math.SQRT1_2), r: 4.5 });
+    if (w2 < WMAX) el(g, 'circle', { class: 'fi a', cx: X(w2), cy: Y(Math.SQRT1_2), r: 4.5 });
+    el(g, 'path', { class: 'sk pR dash', d: `M${X(w)} ${Y0}V${Y(h(w))}` });
+    el(g, 'circle', { class: 'pt', cx: X(w), cy: Y(h(w)), r: 8 });
+    const Z = M === 's' ? R / h(w) : R * h(w);
+    $('rz0').textContent = n(w0, 2) + ' krad/s'; $('rzB').textContent = n(B, 2) + ' krad/s'; $('rzQ').textContent = n(Q, 1);
+    $('rz1').textContent = n(w1, 2) + ' krad/s'; $('rz2').textContent = n(w2, 2) + ' krad/s'; $('rzZ').textContent = (Z < 100 ? n(Z, 1) : n(Z, 0)) + ' Ω';
+    $('rzNote').innerHTML = M === 's' ? Lec.L('المنحنى سعة <b>التيار</b> في دائرة التوالي.', 'The curve is the <b>current</b> amplitude in the series circuit.')
+      : Lec.L('المنحنى سعة <b>الجهد</b> على دائرة التوازي لما يغذيها مصدر تيار ثابت.', 'The curve is the <b>voltage</b> amplitude across the parallel circuit when a constant current source drives it.');
+    const pc = Math.round(h(w) * 100), near = Math.abs(w - w0) < Math.max(.06, B * .06);
+    const capSide = (M === 's') === (w < w0);
+    $('rzSay').innerHTML = near ? Lec.L('🎯 رنين! الملف والمكثف لغوا بعض، والمعاوقة تساوي <bdi dir="ltr">R</bdi> بس.', '🎯 Resonance! The inductor and capacitor canceled, and the impedance is just R.')
+      : (capSide ? Lec.L('المكثف هو الغالب (سعوي)، والاستجابة ' + pc + '% من القمة.', 'The capacitor wins (capacitive), and the response is ' + pc + '% of the peak.')
+        : Lec.L('الملف هو الغالب (حثي)، والاستجابة ' + pc + '% من القمة.', 'The inductor wins (inductive), and the response is ' + pc + '% of the peak.'));
+  }
+  ['rzR', 'rzL', 'rzC', 'rzW'].forEach(i => $(i).addEventListener('input', draw));
+  $('rzM').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    $('rzM').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); M = b.dataset.m; draw();
+  }));
+  draw();
+})();
+</script>
+<script src="board.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
