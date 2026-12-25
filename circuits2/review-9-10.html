@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-ar-only data-topic="تحليل دوائر كهربائية 2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة 9 و10 - قوانين القدرة موصولة</title>
+<meta name="description" content="مراجعة تفاعلية لقوانين المحاضرتين 9 و10: اختر المطلوب ويضيء لك الطريق له.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css?v=20261222">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="wiring.css">
+<script src="../lecture.js?v=20261222"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<section class="hero" id="top">
+  <p class="eyebrow">مراجعة المحاضرتين 9 و10 · تحليل دوائر كهربائية 2</p>
+  <h1>قوانين المحاضرتين 9 و10 موصولة</h1>
+  <p class="lead">كل مربع فيه قانون واحد، والسلك يوصله باللي يحتاجه. اختر المطلوب في مسألتك، ويضيء لك الطريق من المعطيات إلى الجواب.</p>
+</section>
+
+<section class="card" id="maxp" data-num="9" data-nav="9 · أقصى قدرة">
+  <h2>أقصى قدرة للحمل</h2>
+  <p class="sub">المحاضرة 9. الحمل مجهول وأنت تختاره عشان ياخذ أكبر قدرة</p>
+  <div class="wm" data-map="maxp"></div>
+</section>
+
+<section class="card" id="rms" data-num="9" data-nav="9 · القيمة الفعالة">
+  <h2>القيمة الفعالة (rms)</h2>
+  <p class="sub">المحاضرة 9. شكل الموجة هو اللي يحدد القانون</p>
+  <div class="wm" data-map="rms"></div>
+</section>
+
+<section class="card" id="vi" data-num="10" data-nav="10 · معطيك V و I">
+  <h2>القدرة إذا معطيك الجهد والتيار</h2>
+  <p class="sub">المحاضرة 10. المسألة تعطيك $v(t)$ و $i(t)$</p>
+  <div class="wm" data-map="vi"></div>
+</section>
+
+<section class="card" id="zz" data-num="10" data-nav="10 · معطيك Z">
+  <h2>القدرة إذا معطيك المعاوقة</h2>
+  <p class="sub">المحاضرة 10. المسألة تعطيك $\mathbf{Z} = R + jX$ وجهد المصدر</p>
+  <div class="wm" data-map="zz"></div>
+</section>
+
+<section class="card" id="spf" data-num="10" data-nav="10 · معطيك S و pf">
+  <h2>القدرة إذا معطيك S ومعامل القدرة</h2>
+  <p class="sub">المحاضرة 10. المسألة تقول: حمل ياخذ كذا kVA بمعامل قدرة كذا</p>
+  <div class="wm" data-map="spf"></div>
+</section>
+
+<section class="card" id="more" data-num="📖" data-nav="📖 الشرح">
+  <h2>تبي الشرح الكامل؟</h2>
+  <p><a class="btn" href="lecture9.html">المحاضرة 9</a> <a class="btn" href="lecture10.html">المحاضرة 10</a></p>
+</section>
+
+</main>
+<script>
+const T = String.raw;
+window.WIRING = {
+  maxp: {
+    cols: 4,
+    given: T`$\mathbf{V}_{Th} = 20\angle 0^\circ\ \text{V}$ و $\mathbf{Z}_{Th} = 5 + j12\ \Omega$`,
+    ask: [
+      [T`$\mathbf{Z}_L$`, 'zl'], [T`$P_{\max}$ مع $\mathbf{Z}_L$`, 'pm'], [T`$R_L$`, 'rl'], [T`$P_{\max}$ مع $R_L$`, 'pr'],
+    ],
+    boxes: [
+      ['z', 1, 'A', 0, 'معاوقة ثيفنن', T`\mathbf{Z}_{Th} = R_{Th} + jX_{Th}`, 'شيل الحمل، وطفّي المصادر (مصدر الجهد يصير سلك، ومصدر التيار يصير فتحة)، واحسب المعاوقة من مكان الحمل.', T`\mathbf{Z}_{Th} = 5 + j12\ \Omega`],
+      ['v', 1, 'B', 1, 'جهد ثيفنن', T`\mathbf{V}_{Th} = \mathbf{V}_{oc}`, 'رجّع المصادر وخل مكان الحمل مفتوح، واحسب الجهد بين الطرفين.', T`\mathbf{V}_{Th} = 20\angle 0^\circ\ \text{V}`],
+      ['zl', 2, 'A', 2, 'معاوقة الحمل', T`\mathbf{Z}_L = R_{Th} - jX_{Th}`, 'المرافق: نفس الرقم، واقلب إشارة الجزء اللي معه j.', T`\mathbf{Z}_L = 5 - j12\ \Omega`, T`إذا طلب $\mathbf{Z}_L$`],
+      ['rl', 2, 'B', 2, 'مقاومة الحمل', T`R_L = |\mathbf{Z}_{Th}|`, T`المقدار: $\sqrt{R_{Th}^2 + X_{Th}^2}$. لا تاخذ $R_{Th}$ لحالها.`, T`R_L = \sqrt{5^2 + 12^2} = 13\ \Omega`, T`إذا طلب $R_L$`],
+      ['pm', 3, 'A', 2, 'أقصى قدرة متوسطة', T`P_{\max} = \dfrac{|\mathbf{V}_{Th}|^2}{8R_{Th}}`, T`تحت $R_{Th}$ بس، مو المقدار. وما يمشي إذا الحمل مقاومة بس.`, T`P_{\max} = \dfrac{20^2}{8(5)} = 10\ \text{W}`, T`مع $\mathbf{Z}_L$`],
+      ['i', 3, 'B', 3, 'تيار الحمل', T`\mathbf{I} = \dfrac{\mathbf{V}_{Th}}{\mathbf{Z}_{Th} + R_L}`, T`اجمع $R_L$ على الجزء الحقيقي، وبعدها خذ مقدار التيار.`, T`|\mathbf{I}| = \dfrac{20}{|18 + j12|} = 0.924\ \text{A}`],
+      ['pr', 4, 'B', 2, 'أقصى قدرة متوسطة', T`P = \tfrac{1}{2}|\mathbf{I}|^2 R_L`, 'النص موجود لأن التيار هنا قيمة عظمى. لو التيار rms احذف النص.', T`P = \tfrac{1}{2}(0.924)^2(13) = 5.56\ \text{W}`, T`مع $R_L$`],
+    ],
+    en: { z: 'Thevenin impedance', v: 'Thevenin voltage', zl: 'Load impedance', rl: 'Load resistance', pm: 'Maximum average power', i: 'Load current', pr: 'Maximum average power' },
+    wires: [
+      ['z', 'zl', []], ['z', 'rl', [[1, 7]]],
+      ['z', 'pm', [[1, 7], ['m', -6], [2, 8]], 0, .28], ['z', 'i', [[1, 7], ['m', -6], [2, 8]], 0, -.12],
+      ['v', 'pm', [[1, -7], ['m', 6], [2, -3]], 0, .1], ['v', 'i', [[1, -7], ['m', 6], [2, -3]], 0, -.32],
+      ['zl', 'pm', [], -.25, -.25],
+      ['rl', 'i', [], .25, .25], ['rl', 'pr', [[2, -13], ['b', 10], [3, 6]], .25, .28],
+      ['i', 'pr', []],
+    ],
+  },
+  rms: {
+    cols: 3,
+    given: T`موجة جيبية قمتها $10\ \text{A}$. وموجة ثانية: $6\ \text{A}$ لمدة ثانية ثم $-3\ \text{A}$ لمدة ثانيتين ($T = 3$). والمقاومة $R = 2\ \Omega$`,
+    ask: [
+      ['rms لموجة جيبية', 'rs'], ['rms لأي موجة ثانية', 'ro'],
+      ['القدرة والموجة جيبية', 'p', ['s', 'rs', 'p']], ['القدرة والموجة ثانية', 'p', ['o', 'ro', 'p']],
+    ],
+    boxes: [
+      ['s', 1, 'A', 0, T`موجة $\sin$ أو $\cos$ كاملة`, T`I_m`, 'خذ القمة من المعادلة أو من الرسمة. لو نص الموجة مقصوص فهي مو جيبية كاملة.', T`I_m = 10\ \text{A}`],
+      ['o', 1, 'B', 1, 'أي موجة ثانية', T`T`, 'حدد الدورة: كم ثانية لين يتكرر الشكل. واكتب معادلة كل جزء.', T`T = 1 + 2 = 3\ \text{s}`],
+      ['rs', 2, 'A', 2, 'القيمة الفعالة', T`I_{rms} = \dfrac{I_m}{\sqrt{2}}`, 'للموجة الجيبية الكاملة بس. والجهد نفس الشي.', T`I_{rms} = \dfrac{10}{\sqrt{2}} = 7.07\ \text{A}`, 'إذا الموجة جيبية'],
+      ['ro', 2, 'B', 2, 'القيمة الفعالة', T`I_{rms} = \sqrt{\tfrac{1}{T}\int_0^T i^2 dt}`, 'ربّع، ثم خذ المتوسط، ثم الجذر. الجزء الثابت تكامله سهل: مربعه ضرب مدته. واقسم على الدورة كاملة.', T`\sqrt{\dfrac{6^2(1) + (-3)^2(2)}{3}} = 4.24\ \text{A}`, 'إذا موجة ثانية'],
+      ['p', 3, 'M', 3, 'القدرة المتوسطة', T`P = I_{rms}^2 R = \dfrac{V_{rms}^2}{R}`, 'بدون نص، لأن القيمة صارت rms. السطر الأول للموجة الجيبية، والثاني للموجة الثانية.', T`\begin{gathered}P = (7.07)^2(2) = 100\ \text{W} \\ P = (4.24)^2(2) = 36\ \text{W}\end{gathered}`],
+    ],
+    en: { s: 'Sinusoid, peak value', o: 'Periodic wave, period T', rs: 'Effective (rms) value', ro: 'Effective (rms) value', p: 'Average power' },
+    wires: [['s', 'rs', []], ['o', 'ro', []], ['rs', 'p', [[2]], 0, -.25], ['ro', 'p', [[2]], 0, .25]],
+  },
+  vi: {
+    cols: 5,
+    given: T`$v = 100\cos(\omega t + 20^\circ)\ \text{V}$ و $i = 2\cos(\omega t - 10^\circ)\ \text{A}$`,
+    ask: [[T`$|\mathbf{S}|$`, 's'], [T`$P$`, 'p'], [T`$Q$`, 'q'], [T`$\mathbf{S}$ المركبة`, 'sc'], ['pf', 'pf'], [T`$\mathbf{Z}$`, 'z']],
+    boxes: [
+      ['v', 1, 'A', 1, 'الجهد الفعال', T`V_{rms} = \dfrac{V_m}{\sqrt{2}}`, T`الزاوية $\theta_v$ تبقى مثل ما هي. لو مكتوب rms في المسألة لا تقسم.`, T`V_{rms} = \dfrac{100}{\sqrt{2}} = 70.71\ \text{V}`],
+      ['i', 1, 'B', 0, 'التيار الفعال', T`I_{rms} = \dfrac{I_m}{\sqrt{2}}`, T`نفس الشي، والزاوية $\theta_i$ تبقى.`, T`I_{rms} = \dfrac{2}{\sqrt{2}} = 1.414\ \text{A}`],
+      ['s', 2, 'A', 2, 'القدرة الظاهرية', T`|\mathbf{S}| = V_{rms} I_{rms}`, 'ضرب المقادير بس، والوحدة VA.', T`|\mathbf{S}| = 70.71(1.414) = 100\ \text{VA}`],
+      ['t', 2, 'B', 3, 'زاوية معامل القدرة', T`\theta = \theta_v - \theta_i`, 'الجهد ناقص التيار. لازم الموجتين نفس النوع، كلها cos.', T`\theta = 20^\circ - (-10^\circ) = 30^\circ`],
+      ['p', 3, 'A', 0, 'القدرة المتوسطة (الحقيقية)', T`P = |\mathbf{S}|\cos\theta`, 'الوحدة W.', T`P = 100\cos 30^\circ = 86.6\ \text{W}`],
+      ['q', 3, 'B', 1, 'القدرة غير الفعالة', T`Q = |\mathbf{S}|\sin\theta`, 'الوحدة VAR. موجب يعني ملف، وسالب يعني مكثف.', T`Q = 100\sin 30^\circ = 50\ \text{VAR}`],
+      ['sc', 4, 'A', 2, 'القدرة المركبة', T`\mathbf{S} = P + jQ`, T`هي نفسها $|\mathbf{S}|\angle\theta$.`, T`\mathbf{S} = 86.6 + j50\ \text{VA}`],
+      ['pf', 4, 'B', 3, 'معامل القدرة', T`\text{pf} = \cos\theta`, T`$\theta$ موجبة: متأخر (lagging). سالبة: متقدم (leading).`, T`\text{pf} = \cos 30^\circ = 0.866\ \text{lagging}`],
+      ['z', 5, 'M', 2, 'معاوقة الحمل', T`\mathbf{Z} = \dfrac{V_{rms}}{I_{rms}}\angle\theta`, T`حوّلها إلى $R + jX$ إذا طلب قيم العناصر.`, T`\mathbf{Z} = \dfrac{70.71}{1.414}\angle\theta = 50\angle 30^\circ\ \Omega`],
+    ],
+    en: { v: 'rms voltage', i: 'rms current', s: 'Apparent power', t: 'Power factor angle', p: 'Average (real) power', q: 'Reactive power', sc: 'Complex power', pf: 'Power factor', z: 'Load impedance' },
+    wires: [
+      ['v', 's', []], ['v', 'z', [[1, 9], ['a', -9], [4, 4]], 0, -.3],
+      ['i', 's', [[1, -4]], 0, .25], ['i', 'z', [[1, -4], ['b', 9], [4, 4]], 0, .3],
+      ['v', 't', [[1, 9]], 0, -.2], ['i', 't', [], .2, .2],
+      ['s', 'p', []], ['s', 'q', [[2, 8]], 0, -.2],
+      ['t', 'p', [[2, -6]], .1, .25], ['t', 'q', [], .1, .1],
+      ['t', 'pf', [[2, -6], ['m', 0], [3, 8]], .1, -.2], ['t', 'z', [[2, -6], ['m', 0]], .1, 0],
+      ['p', 'sc', []], ['q', 'sc', [[3, -6]], 0, .25],
+    ],
+  },
+  zz: {
+    cols: 4,
+    given: T`$\mathbf{Z} = 3 + j4\ \Omega$ و $V_{rms} = 100\ \text{V}$`,
+    ask: [['pf', 'pf'], [T`$I_{rms}$`, 'i'], [T`$P$`, 'p'], [T`$Q$`, 'q'], [T`$\mathbf{S}$`, 'sc']],
+    boxes: [
+      ['z', 1, 'A', 0, 'مقدار المعاوقة', T`|\mathbf{Z}| = \sqrt{R^2 + X^2}`, T`لو الدائرة فيها أكثر من عنصر، اجمعها لمعاوقة وحدة $R + jX$ أول.`, T`|\mathbf{Z}| = \sqrt{3^2 + 4^2} = 5\ \Omega`],
+      ['v', 1, 'B', 1, 'جهد المصدر', T`V_{rms}`, T`معطى. لو عطاك القيمة العظمى اقسمها على $\sqrt{2}$.`, T`V_{rms} = 100\ \text{V}`],
+      ['pf', 2, 'A', 3, 'معامل القدرة', T`\text{pf} = \dfrac{R}{|\mathbf{Z}|}`, T`$X$ موجبة (ملف): متأخر. سالبة (مكثف): متقدم.`, T`\text{pf} = \dfrac{3}{5} = 0.6\ \text{lagging}`],
+      ['i', 2, 'B', 2, 'التيار', T`I_{rms} = \dfrac{V_{rms}}{|\mathbf{Z}|}`, 'المقدار يكفي، ما نحتاج الزاوية.', T`I_{rms} = \dfrac{100}{5} = 20\ \text{A}`],
+      ['p', 3, 'A', 0, 'القدرة المتوسطة (الحقيقية)', T`P = I_{rms}^2 R`, 'المقاومة هي اللي تاخذ القدرة الحقيقية.', T`P = 20^2(3) = 1200\ \text{W}`],
+      ['q', 3, 'B', 1, 'القدرة غير الفعالة', T`Q = I_{rms}^2 X`, T`خذ $X$ بإشارتها.`, T`Q = 20^2(4) = 1600\ \text{VAR}`],
+      ['sc', 4, 'M', 3, 'القدرة المركبة', T`\mathbf{S} = P + jQ`, T`والظاهرية هي المقدار: $|\mathbf{S}| = \sqrt{P^2 + Q^2}$.`, T`\begin{gathered}\mathbf{S} = 1200 + j1600\ \text{VA} \\ |\mathbf{S}| = 2000\ \text{VA}\end{gathered}`],
+    ],
+    en: { z: 'Impedance magnitude', v: 'Source rms voltage', pf: 'Power factor', i: 'rms current', p: 'Average (real) power', q: 'Reactive power', sc: 'Complex power' },
+    wires: [
+      ['z', 'pf', []], ['z', 'i', [[1]], 0, -.2], ['v', 'i', [], .1, .1],
+      ['i', 'p', [[2]], .1, .2], ['i', 'q', [], .1, .1],
+      ['p', 'sc', [[3]], 0, -.25], ['q', 'sc', [[3]], 0, .25],
+    ],
+  },
+  spf: {
+    cols: 4,
+    given: T`حمل ياخذ $10\ \text{kVA}$ بمعامل قدرة $0.8$ متأخر، والمصدر $200\ \text{V rms}$`,
+    ask: [[T`$P$`, 'p'], [T`$Q$`, 'q'], [T`$\mathbf{S}$ المركبة`, 'sc'], [T`$I_{rms}$`, 'i'], [T`$I_m$`, 'im'], [T`$\mathbf{Z}$`, 'z']],
+    boxes: [
+      ['s', 1, 'A', 2, 'القدرة الظاهرية', T`|\mathbf{S}|`, 'معطاة، والوحدة VA أو kVA.', T`|\mathbf{S}| = 10\ \text{kVA} = 10000\ \text{VA}`],
+      ['t', 1, 'B', 3, 'زاوية معامل القدرة', T`\theta = \cos^{-1}(\text{pf})`, 'متأخر (lagging): الزاوية موجبة. متقدم (leading): خلها سالبة.', T`\theta = \cos^{-1}(0.8) = 36.87^\circ`],
+      ['p', 2, 'A', 0, 'القدرة المتوسطة (الحقيقية)', T`P = |\mathbf{S}|\cos\theta`, T`يعني $|\mathbf{S}|$ ضرب pf على طول.`, T`P = 10(0.8) = 8\ \text{kW}`],
+      ['q', 2, 'B', 1, 'القدرة غير الفعالة', T`Q = |\mathbf{S}|\sin\theta`, 'متأخر: موجبة. متقدم: سالبة.', T`Q = 10(0.6) = 6\ \text{kVAR}`],
+      ['sc', 3, 'A', 2, 'القدرة المركبة', T`\mathbf{S} = P + jQ`, T`لو متقدم تصير $P - j|Q|$.`, T`\mathbf{S} = 8 + j6\ \text{kVA}`],
+      ['i', 3, 'B', 0, 'التيار الفعال', T`I_{rms} = \dfrac{|\mathbf{S}|}{V_{rms}}`, 'جهد المصدر معطى. وانتبه حوّل kVA إلى VA أول.', T`I_{rms} = \dfrac{10000}{200} = 50\ \text{A}`],
+      ['im', 4, 'A', 1, 'القيمة العظمى للتيار', T`I_m = \sqrt{2}\,I_{rms}`, 'بس إذا طلب peak current.', T`I_m = \sqrt{2}(50) = 70.71\ \text{A}`],
+      ['z', 4, 'B', 3, 'معاوقة الحمل', T`\mathbf{Z} = \dfrac{V_{rms}}{I_{rms}}\angle\theta`, T`زاوية المعاوقة هي نفسها $\theta$.`, T`\mathbf{Z} = \dfrac{200}{50}\angle\theta = 4\angle 36.87^\circ\ \Omega`],
+    ],
+    en: { s: 'Apparent power', t: 'Power factor angle', p: 'Average (real) power', q: 'Reactive power', sc: 'Complex power', i: 'rms current', im: 'Peak current', z: 'Load impedance' },
+    wires: [
+      ['s', 'p', []], ['s', 'q', [[1, 8]], 0, -.2], ['s', 'i', [[1, 8], ['m', 0], [2, 8]], 0, -.2],
+      ['t', 'p', [[1, -6]], .1, .25], ['t', 'q', [], .1, .1], ['t', 'z', [[1, -6], ['b', 9], [3, -8]], .1, .3],
+      ['p', 'sc', []], ['q', 'sc', [[2, -6]], 0, .25],
+      ['i', 'im', [[3, 6]], 0, .2], ['i', 'z', []],
+    ],
+  },
+};
+</script>
+<script src="wiring.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

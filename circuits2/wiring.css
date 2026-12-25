@@ -1,0 +1,61 @@
+/* مخطط التوصيل: مربعات القوانين موصولة بأسلاك — يشتغل مع wiring.js */
+.wm { --n0: #a3522f; --n1: #2563a8; --n2: #1f7a55; --n3: #7a4bab; --lit: var(--accent); margin: 14px 0 6px; }
+html:root[data-theme="dark"] .wm { --n0: #e0987c; --n1: #7db1f0; --n2: #6cc79c; --n3: #c09be8; }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]) .wm { --n0: #e0987c; --n1: #7db1f0; --n2: #6cc79c; --n3: #c09be8; } }
+
+.wm-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.wm-ask > b { font-weight: 600; }
+.wm-ask button { font: inherit; line-height: 1.5; min-height: 40px; padding: 4px 14px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); cursor: pointer; }
+.wm-ask button:hover { border-color: var(--accent); }
+.wm-ask button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.wm-ask button mjx-container { color: inherit; }
+
+.wm-board { position: relative; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background-color: var(--surface-2);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.2px); background-size: 18px 18px; }
+.wm-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wm-svg path { fill: none; stroke-linejoin: round; stroke-linecap: round; transition: opacity .2s; }
+.wm-svg .halo { stroke: var(--surface-2); stroke-width: 7; }
+.wm-svg .w { stroke-width: 2.4; }
+.wm-svg .flow { stroke: var(--surface-2); stroke-width: 1.6; stroke-dasharray: 3 11; animation: wm-flow .9s linear infinite; }
+.wm-svg .w.off, .wm-svg circle.off { opacity: .16; }
+.wm-svg .w.on { stroke-width: 4; }
+@keyframes wm-flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .wm-svg .flow { animation: none; } }
+
+.wm-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 46px 30px; }
+.wm-box { position: relative; min-width: 0; margin: 0; padding: 10px 6px 9px; font: inherit; line-height: 1.45; color: var(--ink); text-align: center; background: var(--surface); border: 1.5px solid var(--line-2); border-bottom: 4px solid var(--c); border-radius: 8px; cursor: pointer; transition: opacity .2s, box-shadow .15s; display: flex; flex-direction: column; justify-content: center; }
+.wm-box .k { display: block; font-size: .98rem; color: var(--ink); }
+.wm-box .f { display: block; font-size: .92rem; margin-top: 3px; direction: ltr; }
+.wm-box .f mjx-container { margin: 0 !important; }
+.wm-box .t { align-self: center; margin-bottom: 4px; padding: 0 8px; border-radius: 6px; font-size: .76rem; background: var(--accent); color: var(--surface); }
+.wm-box .t mjx-container { color: inherit; }
+.wm-box .no { position: absolute; top: -12px; inset-inline-start: -8px; width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; font-size: .82rem; background: var(--accent); color: var(--surface); }
+.wm-box .no[hidden] { display: none; }
+.wm-box:hover, .wm-box:focus-visible { border-color: var(--c); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.wm-box.off { opacity: .3; }
+.wm-box.goal { background: var(--accent-soft); border-color: var(--accent); }
+.wm.wide .wm-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto auto; gap: 58px 46px; }
+.wm.wide .wm-box { border-bottom-width: 1.5px; border-inline-end: 4px solid var(--c); }
+
+.wm-steps { margin-top: 14px; }
+.wm-steps[hidden] { display: none; }
+.wm-given { margin: 0 0 8px; color: var(--ink-2); }
+.wm-steps ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.wm-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 10px 12px; }
+.wm-steps li[hidden] { display: none; }
+.wm-steps li + li { border-top: 1px solid var(--line); }
+.wm-steps .sn { width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; font-size: .82rem; background: var(--accent-soft); color: var(--accent); }
+.wm-steps .sd b { display: block; font-weight: 600; }
+.wm-steps .sd small { display: block; font-size: .88rem; line-height: 1.6; color: var(--ink-2); }
+.wm-steps .ex { direction: ltr; text-align: center; font-size: .95rem; }
+.wm-hint { margin: 10px 0 0; font-size: .88rem; color: var(--ink-3); text-align: center; }
+@media (max-width: 560px) {
+  .wm-board { padding: 16px 12px; margin-inline: -8px; }
+  .wm-grid { column-gap: 26px; }
+  .wm-box .k { font-size: .86rem; } .wm-box .f { font-size: .8rem; }
+  .wm-steps li { grid-template-columns: 26px minmax(0, 1fr); }
+  .wm-steps .ex { grid-column: 2; text-align: start; }
+}
+.wm .en-name { display: block; direction: ltr; font: 500 .8rem/1.4 'IBM Plex Sans Arabic', system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.wm-steps .en-name { text-align: right; color: var(--accent); }
+@media (max-width: 560px) { .wm-box .en-name { font-size: .72rem; } }
