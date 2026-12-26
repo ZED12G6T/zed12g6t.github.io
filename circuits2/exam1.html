@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="&lt;span lang=&quot;ar&quot;&gt;تحليل دوائر كهربائية 2&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;Circuit Analysis 2&lt;/span&gt;" data-title-en="Exam solution - Series RC, Mesh analysis, Maximum power and RMS">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل الاختبار - دائرة RC والحلقات وأقصى قدرة والقيمة الفعالة</title>
+<meta name="description" content="حل اختبار تحليل الدوائر 2 خطوة بخطوة: دائرة RC على التوالي، تحليل الحلقات مع مصدر تيار، أقصى قدرة لحمل مقاومة، والقيمة الفعالة لموجة دورية.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css?v=20261222">
+<link rel="stylesheet" href="course.css">
+<script src="../lecture.js?v=20261222"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  /* رسومات الاختبار: خاص بهذي الصفحة. المقاومة برتقالي، الملف أزرق، المكثف أخضر، تيارات الحلقات بنفسجي، المطلوب نحاسي */
+  .fig .wire { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig :is(.eR, .eL, .eC) { stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .eR { stroke: var(--cz); } .fig .eL { stroke: var(--cx); } .fig .eC { stroke: var(--cy); }
+  .fig .eR.load { stroke: var(--accent); stroke-width: 3; }
+  .fig .dot { fill: var(--ink-2); }
+  .fig .lbox { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 2; }
+  .fig tspan.sb { font-size: 9px; }
+  .fig text.tL { fill: var(--cx); } .fig text.tC { fill: var(--cy); } .fig text.tR, .fig text.zt { fill: var(--cz); }
+  .fig text.at { fill: var(--accent); } .fig text.e1t { fill: var(--e1); }
+  .fig .guide { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+  .fig .band { fill: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .qbox { margin: 12px 0; padding: 12px 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line-2); }
+  .qbox p { margin: 0 0 8px; }
+  .qbox ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .marks { display: inline-block; font: 600 .76rem var(--f-mono); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 99px; padding: 0 8px; margin-inline-start: 6px; white-space: nowrap; }
+  .part { margin: 22px 0 6px; }
+  .result .r-val > span:not([lang]) { display: inline-block; margin: 2px 0; margin-inline-end: 18px; }
+  .ans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .ans > div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .ans b { display: block; color: var(--accent); font-size: .85rem; margin-bottom: 4px; }
+  @media (max-width: 560px) { .ans { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow"><span lang="ar">حل اختبار · تحليل دوائر كهربائية 2 · 3 أسئلة · 20 درجة</span><span lang="en">Exam solution · Circuit Analysis 2 · 3 questions · 20 marks</span></p>
+  <h1><span lang="ar">حل الاختبار خطوة بخطوة</span><span lang="en">The exam, solved step by step</span></h1>
+  <p class="lead"><span lang="ar">ثلاث أسئلة: دائرة RC على التوالي، تحليل الحلقات مع مصدر تيار، وأقصى قدرة مع القيمة الفعالة. كل خطوة معها "ليش سوينا كذا"، وكل جواب تأكدنا منه بطريقة ثانية.</span><span lang="en">Three questions: a series RC circuit, mesh analysis with a current source, and maximum power with the rms value. Every step comes with "why we did this", and every answer was checked a second way.</span></p>
+  <div class="tldr">
+    <div class="tldr-title"><span lang="ar">⚡ الأجوبة النهائية</span><span lang="en">⚡ Final answers</span></div>
+    <div class="ans">
+      <div><b><span lang="ar">س1 (أ)</span><span lang="en">Q1 (a)</span></b>$\mathbf{Z} = 9 - j5\ \Omega$<br>$\mathbf{I} = 1.748\angle 54.05^\circ\ \text{A}$</div>
+      <div><b><span lang="ar">س1 (ب)</span><span lang="en">Q1 (b)</span></b>$i = 1.748\cos(8t + 54.05^\circ)\ \text{A}$<br>$v_C = 8.742\cos(8t - 35.95^\circ)\ \text{V}$</div>
+      <div><b><span lang="ar">س2 (أ)</span><span lang="en">Q2 (a)</span></b>$\mathbf{I}_1 = 6\angle 0^\circ\ \text{A}$<br>$(9 + j8)\mathbf{I}_2 + j4\mathbf{I}_3 = j72$<br>$j4\mathbf{I}_2 + (5 - j7)\mathbf{I}_3$<br>$= -12 - j38.78$</div>
+      <div><b><span lang="ar">س2 (ب)</span><span lang="en">Q2 (b)</span></b>$\mathbf{I}_o = 5.553\angle 148.89^\circ\ \text{A}$</div>
+      <div><b><span lang="ar">س3 (أ)</span><span lang="en">Q3 (a)</span></b>$R_L = 22.60\ \Omega$<br>$P_{\max} = 37.78\ \text{W}$</div>
+      <div><b><span lang="ar">س3 (ب)</span><span lang="en">Q3 (b)</span></b>$I_{rms} = \sqrt{42} = 6.481\ \text{A}$<br>$P = 168\ \text{W}$</div>
+    </div>
+  </div>
+  <div class="callout key"><span lang="ar"><strong>💡 قبل ما تبدأ:</strong> الاختبار يقول إن كل مقادير الفيزورات قيم عظمى <span class="ltr">(Peak)</span>. يعني القدرة من فيزور فيها نص: $P = \tfrac{1}{2}|\mathbf{I}|^2R$. أما لو حسبت القيمة الفعالة بنفسك (السؤال 3ب) فما فيه نص.</span><span lang="en"><strong>💡 Before you start:</strong> the exam says all phasor magnitudes are peak values. So power from a phasor has a half: $P = \tfrac{1}{2}|\mathbf{I}|^2R$. But when you compute the rms value yourself (question 3b) there is no half.</span></div>
+</section>
+
+<!-- ================= السؤال 1 ================= -->
+<section class="card" id="q1" data-num="1" data-nav="س1 · RC|Q1 · RC">
+  <h2><span lang="ar">دائرة RC على التوالي</span><span lang="en">Series RC circuit</span></h2>
+  <p class="sub"><span lang="ar">5 درجات · من المحاضرتين 2 و 4</span><span lang="en">5 marks · from lectures 2 and 4</span></p>
+  <div class="qbox">
+    <p><span lang="ar">مصدر $v_s(t) = 18\cos(8t + 25^\circ)$ V يغذي مقاومة $9\ \Omega$ ومكثف $25\ \text{mF}$ على التوالي. التيار يطلع من الطرف الموجب للمصدر، وجهد المكثف نأخذه باصطلاح الإشارة السالب <span class="ltr">(Passive sign convention)</span>: التيار يدخل المكثف من طرفه الموجب.</span><span lang="en">A source $v_s(t) = 18\cos(8t + 25^\circ)$ V drives a $9\ \Omega$ resistor and a $25\ \text{mF}$ capacitor in series. The current leaves the positive source terminal. Use the passive sign convention for the capacitor.</span></p>
+    <ol>
+      <li><span lang="ar"><b>(أ)</b></span><span lang="en"><b>(a)</b></span> <span lang="ar">أوجد معاوقة التوالي وفيزور التيار.</span><span lang="en">Find the series impedance and the current phasor.</span> <span class="marks">2</span></li>
+      <li><span lang="ar"><b>(ب)</b></span><span lang="en"><b>(b)</b></span> <span lang="ar">أوجد التيار $i(t)$ وجهد المكثف $v_C(t)$ في الزمن.</span><span lang="en">Find the time-domain current $i(t)$ and capacitor voltage $v_C(t)$.</span> <span class="marks">3</span></li>
+    </ol>
+  </div>
+  <figure class="fig">
+    <svg viewBox="-60 8 390 158" role="img" aria-label="مصدر جهد 18 بزاوية 25 درجة، الموجب فوق، ومنه مقاومة 9 أوم ثم مكثف 25 ملي فاراد على التوالي في حلقة وحدة. التيار i يطلع من الطرف الموجب ويلف مع عقارب الساعة، وجهد المكثف موجب من فوق" style="max-width:420px"><path class="wire" d="M50 81V40H100M150 40H250V91M250 99V150H50V109"/><circle class="wire" cx="50" cy="95" r="14"/><text class="lbl" x="50" y="93" text-anchor="middle">+</text><text class="lbl" x="50" y="106" text-anchor="middle">−</text><text class="lbl" x="30" y="99" text-anchor="end">18∠25° V</text><path class="eR" d="M100 40L104.2 33L112.5 47L120.8 33L129.2 47L137.5 33L145.8 47L150 40"/><text class="lbl tR" x="125" y="24" text-anchor="middle">9 Ω</text><path class="eC" d="M237 91H263M237 99H263"/><text class="lbl tC" x="270" y="99">25 mF</text><text class="lbl tC" x="238" y="80" text-anchor="middle">+</text><text class="lbl tC" x="238" y="120" text-anchor="middle">−</text><text class="lbl tC" x="214" y="104" text-anchor="middle">v<tspan class="sb" dy="3">C</tspan></text><path class="sk a"  d="M68 56L96 56M89.6 58.7L96 56L89.6 53.3"/><text class="lbl at" x="82" y="74" text-anchor="middle">i</text></svg>
+    <figcaption><span lang="ar">الدائرة: التيار $i$ يطلع من (+) المصدر ويدخل المكثف من طرفه (+).</span><span lang="en">The circuit: the current $i$ leaves the source's (+) and enters the capacitor at its (+).</span></figcaption>
+  </figure>
+  <h3><span lang="ar">رموز السؤال اللي جاية من المحاضرات</span><span lang="en">Symbols in this question from the lectures</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{Z}$</div><div class="sym-c"><div class="sym-n"><b>المعاوقة</b><i>Impedance</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{Z}_R = R \\ \mathbf{Z}_C = \dfrac{1}{j\omega C} = \dfrac{-j}{\omega C}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 4</span><span lang="en">From lecture 4</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">قد إيش العنصر يعاند التيار. معاوقة المكثف تخيلية وسالبة دايمًا، وفي التوالي المعاوقات تنجمع.</span><span lang="en">How much an element opposes the current. A capacitor\'s impedance is always negative imaginary, and in series impedances add.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\mathbf{I}$</div><div class="sym-c"><div class="sym-n"><b>فيزور التيار</b><i>Current phasor</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}i(t) = I_m\cos(\omega t + \phi) \\ \mathbf{I} = I_m\angle\phi\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 2</span><span lang="en">From lecture 2</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">رقم مركب يحمل مقدار الموجة وزاويتها بس. الـ $\omega$ تنشال في الحل وترجع لما نرجع للزمن.</span><span lang="en">A complex number that carries only the wave\'s size and angle. $\omega$ is dropped while solving and comes back when we return to time.</span></p></div></div>
+  </div>
+
+  <p class="fb-used"><span lang="ar">📚 ترجع له: <a href="lecture2.html">المحاضرة 2 (الفيزورات)</a> و <a href="lecture4.html">المحاضرة 4 (المعاوقة)</a></span><span lang="en">📚 Review: <a href="lecture2.html">Lecture 2 (phasors)</a> and <a href="lecture4.html">Lecture 4 (impedance)</a></span></p>
+
+  <h3 class="part"><span lang="ar">(أ) المعاوقة وفيزور التيار</span><span lang="en">(a) Impedance and current phasor</span></h3>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">من داخل الـ cos نقرأ: المقدار $V_m = 18$، والتردد الزاوي $\omega = 8$ rad/s، والزاوية <span class="ltr">25°</span>. الطريق: نحوّل للفيزور، نجمع المعاوقات لأنها توالي، ثم قانون أوم.</span><span lang="en">From inside the cos we read: amplitude $V_m = 18$, angular frequency $\omega = 8$ rad/s, and angle 25°. The plan: convert to phasors, add the impedances because they are in series, then Ohm's law.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">حوّل المصدر لفيزور</span><span lang="en">Turn the source into a phasor</span></h4>
+      <p class="why"><span lang="ar">المصدر مكتوب cos أصلًا، فناخذ المقدار والزاوية مباشرة.</span><span lang="en">The source is already a cos, so we take the amplitude and the angle directly.</span></p>
+      <div class="m">\[\mathbf{V}_s = 18\angle 25^\circ\ \text{V}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">معاوقة المكثف</span><span lang="en">The capacitor's impedance</span></h4>
+      <details class="think"><summary><span lang="ar">🤔 فكّر: نضرب 8 في $2\pi$ ولا لا؟</span><span lang="en">🤔 Think: do we multiply 8 by $2\pi$ or not?</span></summary>
+        <p><span lang="ar">لا. الرقم اللي جنب $t$ داخل الـ cos هو $\omega$ نفسها بالـ rad/s. الـ $2\pi$ تدخل بس لو أعطاك $f$ بالهيرتز.</span><span lang="en">No. The number next to $t$ inside the cos is $\omega$ itself in rad/s. The $2\pi$ only comes in if you are given $f$ in hertz.</span></p></details>
+      <p class="why"><span lang="ar">حوّل الملي فاراد: $25\ \text{mF} = 0.025\ \text{F}$.</span><span lang="en">Convert the millifarads: $25\ \text{mF} = 0.025\ \text{F}$.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_C = \frac{1}{j\omega C} = \frac{1}{j(8)(0.025)} \\ = \frac{1}{j0.2} = -j5\ \Omega\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اجمع على التوالي</span><span lang="en">Add in series</span></h4>
+      <p class="why"><span lang="ar">التوالي يعني نفس التيار يمر في الاثنين، فالمعاوقات تنجمع.</span><span lang="en">Series means the same current flows through both, so the impedances add.</span></p>
+      <div class="m">\[\Z{\mathbf{Z}} = \mathbf{Z}_R + \mathbf{Z}_C = 9 - j5\ \Omega\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">حوّلها للقطبي</span><span lang="en">Convert it to polar</span></h4>
+      <p class="why"><span lang="ar">بنقسم عليها بعد شوي، والقسمة أسهل بالقطبي. الجزء التخيلي سالب، فالزاوية سالبة.</span><span lang="en">We are about to divide by it, and division is easier in polar. The imaginary part is negative, so the angle is negative.</span></p>
+      <div class="m">\[\begin{gathered}|\mathbf{Z}| = \sqrt{9^2 + 5^2} = \sqrt{106} = 10.296 \\ \theta = -\tan^{-1}\frac{5}{9} = -29.05^\circ\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">قانون أوم</span><span lang="en">Ohm's law</span></h4>
+      <p class="why"><span lang="ar">في القسمة القطبية: نقسم المقادير ونطرح الزوايا. طرح زاوية سالبة يعني نجمعها.</span><span lang="en">In polar division: divide the magnitudes and subtract the angles. Subtracting a negative angle means adding it.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{I} = \frac{\mathbf{V}_s}{\mathbf{Z}} = \frac{18\angle 25^\circ}{10.296\angle{-29.05^\circ}} \\ = \Z{1.748\angle 54.05^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{Z} = 9 - j5\ \Omega$</span> <span>$\mathbf{I} = 1.748\angle 54.05^\circ\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">زاوية التيار <span class="ltr">(54.05°)</span> أكبر من زاوية المصدر <span class="ltr">(25°)</span>، يعني التيار سابق الجهد. هذا اللي نتوقعه من دائرة سعوية ✓</span><span lang="en">The current's angle (54.05°) is larger than the source's (25°), so the current leads the voltage. That is what we expect from a capacitive circuit ✓</span></p>
+    </li>
+  </ol>
+
+  <h3 class="part"><span lang="ar">(ب) التيار وجهد المكثف في الزمن</span><span lang="en">(b) Current and capacitor voltage in time</span></h3>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">عندنا $\mathbf{I}$ من (أ). نحتاج $\mathbf{V}_C$، ثم نرجع الاثنين للزمن بنفس $\omega = 8$.</span><span lang="en">We have $\mathbf{I}$ from (a). We need $\mathbf{V}_C$, then we return both to time with the same $\omega = 8$.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">رجّع التيار للزمن</span><span lang="en">Return the current to time</span></h4>
+      <p class="why"><span lang="ar">المقدار يصير السعة، والزاوية تصير الطور، و $\omega$ ترجع جنب $t$.</span><span lang="en">The magnitude becomes the amplitude, the angle becomes the phase, and $\omega$ goes back next to $t$.</span></p>
+      <div class="m">\[\Z{i(t)} = 1.748\cos(8t + 54.05^\circ)\ \text{A}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">جهد المكثف بالفيزور</span><span lang="en">Capacitor voltage as a phasor</span></h4>
+      <details class="think"><summary><span lang="ar">🤔 فكّر: فيه إشارة سالب قدام $\mathbf{I}\mathbf{Z}_C$؟</span><span lang="en">🤔 Think: is there a minus sign in front of $\mathbf{I}\mathbf{Z}_C$?</span></summary>
+        <p><span lang="ar">لا. التيار يدخل المكثف من طرفه الموجب، وهذا بالضبط اصطلاح الإشارة السالب، فالقانون $\mathbf{V} = \mathbf{I}\mathbf{Z}$ بدون أي سالب.</span><span lang="en">No. The current enters the capacitor at its positive terminal, which is exactly the passive sign convention, so the law is $\mathbf{V} = \mathbf{I}\mathbf{Z}$ with no minus.</span></p></details>
+      <p class="why"><span lang="ar">نكتب $-j5$ بالقطبي: $5\angle{-90^\circ}$، ثم نضرب: المقادير تنضرب والزوايا تنجمع.</span><span lang="en">Write $-j5$ in polar: $5\angle{-90^\circ}$, then multiply: magnitudes multiply and angles add.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{V}_C = \mathbf{I}\,\mathbf{Z}_C = (1.748\angle 54.05^\circ)(5\angle{-90^\circ}) \\ = 8.742\angle{-35.95^\circ}\ \text{V}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">رجّعه للزمن</span><span lang="en">Return it to time</span></h4>
+      <div class="m">\[\Z{v_C(t)} = 8.742\cos(8t - 35.95^\circ)\ \text{V}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$i(t) =$</span> <span>$1.748\cos(8t + 54.05^\circ)\ \text{A}$</span> <span>$v_C(t) =$</span> <span>$8.742\cos(8t - 35.95^\circ)\ \text{V}$</span></div>
+      <p class="sanity"><span lang="ar">تأكدنا بكيرشوف: جهد المقاومة $\mathbf{V}_R = 9\mathbf{I} = 15.73\angle 54.05^\circ$، و $\mathbf{V}_R + \mathbf{V}_C$ يطلع بالضبط $18\angle 25^\circ$ ✓. وجهد المكثف متأخر عن تياره <span class="ltr">90°</span> مثل ما لازم ✓</span><span lang="en">Checked with Kirchhoff: the resistor voltage $\mathbf{V}_R = 9\mathbf{I} = 15.73\angle 54.05^\circ$, and $\mathbf{V}_R + \mathbf{V}_C$ comes out exactly $18\angle 25^\circ$ ✓. And the capacitor voltage lags its current by 90°, as it must ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= السؤال 2 ================= -->
+<section class="card" id="q2" data-num="2" data-nav="س2 · الحلقات|Q2 · Mesh">
+  <h2><span lang="ar">تحليل الحلقات</span><span lang="en">Mesh analysis</span></h2>
+  <p class="sub"><span lang="ar">7 درجات · من المحاضرة 6</span><span lang="en">7 marks · from lecture 6</span></p>
+  <div class="qbox">
+    <ol>
+      <li><span lang="ar"><b>(أ)</b></span><span lang="en"><b>(a)</b></span> <span lang="ar">عرّف تيارات حلقات مع عقارب الساعة، واكتب معادلات الحلقات المستقلة ومعها قيد مصدر التيار.</span><span lang="en">Define clockwise mesh currents and write the independent mesh equations, including the current-source constraint.</span> <span class="marks">4</span></li>
+      <li><span lang="ar"><b>(ب)</b></span><span lang="en"><b>(b)</b></span> <span lang="ar">أوجد تيار الخرج $\mathbf{I}_o$ بالصيغة القطبية، بنفس الاتجاه المرسوم.</span><span lang="en">Find the value of the output current $\mathbf{I}_o$ in polar form, using the direction shown.</span> <span class="marks">3</span></li>
+    </ol>
+  </div>
+  <figure class="fig">
+    <svg viewBox="-30 10 452 204" role="img" aria-label="دائرة فيها ثلاث نوافذ. يسار فوق: مصدر تيار 6 بزاوية صفر سهمه لفوق، وتحته مقاومة 9 أوم. ملف j12 أوم أفقي في النص يوصل للعمود الأوسط. العمود الأوسط فيه مكثف سالب j3 أوم فوق ومكثف سالب j4 أوم تحت. فوق يمين مقاومة 5 أوم، ويمين مصدر جهد 24 بزاوية 60 الموجب فوق، والتيار I_o لفوق. ومرسوم تيارات الحلقات I1 و I2 و I3 مع عقارب الساعة" style="max-width:470px"><path class="wire" d="M60 66V40H240M290 40H330V106M330 134V200H60V185M60 135V94"/><path class="wire" d="M60 120H105M153 120H200M200 40V76M200 84V156M200 164V200"/><circle class="wire" cx="60" cy="80" r="14"/><path class="wire"  d="M60 89L60 71M62.3 76.5L60 71L57.7 76.5"/><text class="lbl" x="40" y="84" text-anchor="end">6∠0° A</text><path class="eR" d="M60 135L67 139.2L53 147.5L67 155.8L53 164.2L67 172.5L53 180.8L60 185"/><text class="lbl tR" x="44" y="164" text-anchor="end">9 Ω</text><path class="eL" d="M105 120a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0"/><text class="lbl tL" x="129" y="106" text-anchor="middle">j12 Ω</text><path class="eC" d="M187 76H213M187 84H213"/><text class="lbl tC" x="218" y="84">−j3 Ω</text><path class="eC" d="M187 156H213M187 164H213"/><text class="lbl tC" x="218" y="164">−j4 Ω</text><path class="eR" d="M240 40L244.2 33L252.5 47L260.8 33L269.2 47L277.5 33L285.8 47L290 40"/><text class="lbl tR" x="265" y="24" text-anchor="middle">5 Ω</text><circle class="wire" cx="330" cy="120" r="14"/><text class="lbl" x="330" y="118" text-anchor="middle">+</text><text class="lbl" x="330" y="131" text-anchor="middle">−</text><text class="lbl" x="352" y="124">24∠60° V</text><path class="sk a"  d="M352 94L352 62M354.7 68.4L352 62L349.3 68.4"/><text class="lbl at" x="360" y="82">I<tspan class="sb" dy="3">o</tspan></text><circle class="dot" cx="200" cy="40" r="3"/><circle class="dot" cx="60" cy="120" r="3"/><circle class="dot" cx="200" cy="120" r="3"/><circle class="dot" cx="200" cy="200" r="3"/><path class="sk e1" d="M120.8 81.2A13 13 0 1 1 139.2 81.2M145.9 79.1L139.2 81.2L141.2 74.5"/><text class="lbl e1t" x="130" y="76" text-anchor="middle">I<tspan class="sb" dy="3">1</tspan></text><path class="sk e1" d="M120.8 169.2A13 13 0 1 1 139.2 169.2M145.9 167.1L139.2 169.2L141.2 162.5"/><text class="lbl e1t" x="130" y="164" text-anchor="middle">I<tspan class="sb" dy="3">2</tspan></text><path class="sk e1" d="M258.8 133.2A13 13 0 1 1 277.2 133.2M283.9 131.1L277.2 133.2L279.2 126.5"/><text class="lbl e1t" x="268" y="128" text-anchor="middle">I<tspan class="sb" dy="3">3</tspan></text></svg>
+    <figcaption><span lang="ar">الدائرة ومعها تيارات الحلقات اللي اخترناها (بنفسجي، مع عقارب الساعة). $\mathbf{I}_o$ مرسوم لفوق في فرع مصدر الجهد.</span><span lang="en">The circuit with the mesh currents we chose (purple, clockwise). $\mathbf{I}_o$ points up in the voltage-source branch.</span></figcaption>
+  </figure>
+  <h3><span lang="ar">رموز السؤال اللي جاية من المحاضرات</span><span lang="en">Symbols in this question from the lectures</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{I}_1$<br>$\mathbf{I}_2$<br>$\mathbf{I}_3$</div><div class="sym-c"><div class="sym-n"><b>تيارات الحلقات</b><i>Mesh currents</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\textstyle\sum \mathbf{V} = 0$ <span lang="ar">حول كل حلقة (KVL)</span><span lang="en">around each mesh (KVL)</span></span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 6</span><span lang="en">From lecture 6</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">تيار نتخيله يلف داخل نافذة وحدة من الدائرة. العنصر المشترك بين حلقتين يمر فيه الفرق بين تياريهم.</span><span lang="en">A current we imagine circulating inside one window of the circuit. An element shared by two meshes carries the difference of their currents.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$\Delta$</div><div class="sym-c"><div class="sym-n"><b>المحدد (قاعدة كرامر)</b><i>Determinant (Cramer's rule)</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\Delta = ad - bc \\ \mathbf{I}_3 = \dfrac{\Delta_3}{\Delta}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">حسب المصفوفة</span><span lang="en">depends on the matrix</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 6</span><span lang="en">From lecture 6</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">نحسب محدد المصفوفة، ثم نبدّل عمود المجهول بالطرف الأيمن ونحسب محدده. القسمة تعطينا المجهول.</span><span lang="en">We find the matrix determinant, then replace the unknown\'s column with the right-hand side and find its determinant. Dividing gives the unknown.</span></p></div></div>
+  </div>
+
+  <p class="fb-used"><span lang="ar">📚 ترجع له: <a href="lecture6.html">المحاضرة 6 (العقد والحلقات وكرامر)</a></span><span lang="en">📚 Review: <a href="lecture6.html">Lecture 6 (nodal, mesh and Cramer)</a></span></p>
+
+  <h3 class="part"><span lang="ar">(أ) تيارات الحلقات والمعادلات</span><span lang="en">(a) Mesh currents and equations</span></h3>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ الدائرة</span><span lang="en">Read the circuit</span></h4>
+      <p class="why"><span lang="ar">فيه 3 نوافذ، يعني 3 تيارات حلقات. مصدر التيار موجود في الحلقة 1 بس (على حدها الخارجي)، فما نحتاج حلقة فائقة <span class="ltr">(Supermesh)</span>: هو يعطينا $\mathbf{I}_1$ جاهز، ونكتب KVL للحلقتين 2 و 3 بس.</span><span lang="en">There are 3 windows, so 3 mesh currents. The current source is in mesh 1 only (on its outer edge), so no supermesh is needed: it gives us $\mathbf{I}_1$ directly, and we write KVL for meshes 2 and 3 only.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">عرّف التيارات</span><span lang="en">Define the currents</span></h4>
+      <p class="why"><span lang="ar">كل تيار مع عقارب الساعة، مثل ما طلب السؤال:</span><span lang="en">Each current is clockwise, as the question asks:</span></p>
+      <ul>
+        <li><span lang="ar">$\mathbf{I}_1$: الحلقة فوق يسار، فيها مصدر التيار و $j12$ و $-j3$.</span><span lang="en">$\mathbf{I}_1$: the top-left mesh, with the current source, $j12$ and $-j3$.</span></li>
+        <li><span lang="ar">$\mathbf{I}_2$: الحلقة تحت يسار، فيها $9\ \Omega$ و $j12$ و $-j4$.</span><span lang="en">$\mathbf{I}_2$: the bottom-left mesh, with $9\ \Omega$, $j12$ and $-j4$.</span></li>
+        <li><span lang="ar">$\mathbf{I}_3$: الحلقة اليمين، فيها $-j3$ و $-j4$ و $5\ \Omega$ ومصدر الجهد.</span><span lang="en">$\mathbf{I}_3$: the right mesh, with $-j3$, $-j4$, $5\ \Omega$ and the voltage source.</span></li>
+      </ul>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">قيد مصدر التيار</span><span lang="en">The current-source constraint</span></h4>
+      <details class="think"><summary><span lang="ar">🤔 فكّر: $\mathbf{I}_1 = +6$ ولا $-6$؟</span><span lang="en">🤔 Think: is $\mathbf{I}_1 = +6$ or $-6$?</span></summary>
+        <p><span lang="ar">سهم المصدر لفوق. و $\mathbf{I}_1$ مع عقارب الساعة يطلع لفوق في الضلع اليسار. نفس الاتجاه، فالإشارة موجبة.</span><span lang="en">The source arrow points up. And a clockwise $\mathbf{I}_1$ goes up on the left side. Same direction, so the sign is positive.</span></p></details>
+      <p class="why"><span lang="ar">ما نكتب KVL للحلقة 1، لأن الجهد على مصدر التيار مجهول. القيد هو معادلتها.</span><span lang="en">We don't write KVL for mesh 1, because the voltage across the current source is unknown. The constraint is its equation.</span></p>
+      <div class="m">\[\X{\mathbf{I}_1 = 6\angle 0^\circ = 6\ \text{A}}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">KVL للحلقة 2</span><span lang="en">KVL for mesh 2</span></h4>
+      <p class="why"><span lang="ar">نلف مع $\mathbf{I}_2$ ونجمع الهبوط. $j12$ مشترك مع الحلقة 1 فيمر فيه $(\mathbf{I}_2 - \mathbf{I}_1)$، و $-j4$ مشترك مع الحلقة 3 فيمر فيه $(\mathbf{I}_2 - \mathbf{I}_3)$.</span><span lang="en">Go around with $\mathbf{I}_2$ and add the drops. $j12$ is shared with mesh 1, so it carries $(\mathbf{I}_2 - \mathbf{I}_1)$, and $-j4$ is shared with mesh 3, so it carries $(\mathbf{I}_2 - \mathbf{I}_3)$.</span></p>
+      <div class="m">\[\begin{gathered}9\mathbf{I}_2 + j12(\mathbf{I}_2 - \mathbf{I}_1) \\ - j4(\mathbf{I}_2 - \mathbf{I}_3) = 0\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">رتّبها</span><span lang="en">Tidy it up</span></h4>
+      <p class="why"><span lang="ar">نجمع معاملات $\mathbf{I}_2$: $9 + j12 - j4 = 9 + j8$. ونعوّض $\mathbf{I}_1 = 6$ وننقله يمين: $j12(6) = j72$.</span><span lang="en">Collect the $\mathbf{I}_2$ terms: $9 + j12 - j4 = 9 + j8$. Substitute $\mathbf{I}_1 = 6$ and move it right: $j12(6) = j72$.</span></p>
+      <div class="m">\[\X{(9 + j8)\mathbf{I}_2 + j4\mathbf{I}_3 = j72}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">KVL للحلقة 3</span><span lang="en">KVL for mesh 3</span></h4>
+      <details class="think"><summary><span lang="ar">🤔 فكّر: المصدر $24\angle 60^\circ$ يدخل بموجب ولا سالب؟</span><span lang="en">🤔 Think: does the $24\angle 60^\circ$ source enter as plus or minus?</span></summary>
+        <p><span lang="ar">$\mathbf{I}_3$ مع عقارب الساعة ينزل في الضلع اليمين، فيدخل المصدر من طرفه (+) ويطلع من (−). هذا هبوط جهد، فيدخل بموجب.</span><span lang="en">A clockwise $\mathbf{I}_3$ goes down on the right side, so it enters the source at (+) and leaves at (−). That is a voltage drop, so it enters with a plus.</span></p></details>
+      <p class="why"><span lang="ar">$-j3$ مشترك مع الحلقة 1، و $-j4$ مشترك مع الحلقة 2.</span><span lang="en">$-j3$ is shared with mesh 1, and $-j4$ is shared with mesh 2.</span></p>
+      <div class="m">\[\begin{gathered}5\mathbf{I}_3 + 24\angle 60^\circ - j3(\mathbf{I}_3 - \mathbf{I}_1) \\ - j4(\mathbf{I}_3 - \mathbf{I}_2) = 0\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">رتّبها</span><span lang="en">Tidy it up</span></h4>
+      <p class="why"><span lang="ar">معامل $\mathbf{I}_3$: $5 - j3 - j4 = 5 - j7$. وننقل الثوابت يمين: $-j3(6) = -j18$، والمصدر بالمستطيلي $24\angle 60^\circ = 12 + j20.78$.</span><span lang="en">The $\mathbf{I}_3$ coefficient: $5 - j3 - j4 = 5 - j7$. Move the constants right: $-j3(6) = -j18$, and the source in rectangular form $24\angle 60^\circ = 12 + j20.78$.</span></p>
+      <div class="m">\[\begin{gathered}j4\mathbf{I}_2 + (5 - j7)\mathbf{I}_3 \\ = -j18 - (12 + j20.78) \\ = \X{-12 - j38.78}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result" data-label="المعادلات|Equations"><span>$\mathbf{I}_1 = 6\angle 0^\circ\ \text{A}$</span> <span>$(9 + j8)\mathbf{I}_2 + j4\mathbf{I}_3 = j72$</span> <span>$j4\mathbf{I}_2 + (5 - j7)\mathbf{I}_3$</span> <span>$= -12 - j38.78$</span></div>
+      <p class="sanity"><span lang="ar">فحص سريع: القطر = مجموع معاوقات كل حلقة ($9 + j8$ و $5 - j7$)، وخارج القطر = سالب المعاوقة المشتركة: $-(-j4) = +j4$ في المعادلتين. المصفوفة متماثلة ✓</span><span lang="en">Quick check: the diagonal = the sum of each mesh's impedances ($9 + j8$ and $5 - j7$), and off the diagonal = minus the shared impedance: $-(-j4) = +j4$ in both equations. The matrix is symmetric ✓</span></p>
+    </li>
+  </ol>
+
+  <h3 class="part"><span lang="ar">(ب) تيار الخرج $\mathbf{I}_o$</span><span lang="en">(b) The output current $\mathbf{I}_o$</span></h3>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المطلوب</span><span lang="en">Read what is asked</span></h4>
+      <p class="why"><span lang="ar">فرع مصدر الجهد يمر فيه $\mathbf{I}_3$ بس، و $\mathbf{I}_3$ ينزل فيه لتحت، و $\mathbf{I}_o$ مرسوم لفوق. يعني $\mathbf{I}_o = -\mathbf{I}_3$، ونحتاج $\mathbf{I}_3$ بس، فكرامر أسرع طريق.</span><span lang="en">Only $\mathbf{I}_3$ flows in the voltage-source branch, and $\mathbf{I}_3$ goes down there, while $\mathbf{I}_o$ is drawn upward. So $\mathbf{I}_o = -\mathbf{I}_3$, and we only need $\mathbf{I}_3$, so Cramer is the fastest route.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اكتبها مصفوفة</span><span lang="en">Write it as a matrix</span></h4>
+      <div class="m">\[\begin{gathered}\begin{bmatrix} 9 + j8 & j4 \\ j4 & 5 - j7 \end{bmatrix}\begin{bmatrix} \mathbf{I}_2 \\ \mathbf{I}_3 \end{bmatrix} \\ = \begin{bmatrix} j72 \\ -12 - j38.78 \end{bmatrix}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">المحدد الرئيسي $\Delta$</span><span lang="en">The main determinant $\Delta$</span></h4>
+      <p class="why"><span lang="ar">قطر ناقص قطر. انتبه: $(j4)(j4) = j^2 16 = -16$، فطرحه يصير $+16$.</span><span lang="en">Diagonal minus diagonal. Careful: $(j4)(j4) = j^2 16 = -16$, so subtracting it gives $+16$.</span></p>
+      <div class="m">\[\begin{gathered}\Delta = (9 + j8)(5 - j7) - (j4)(j4) \\ = (101 - j23) + 16 \\ = 117 - j23 = 119.24\angle{-11.12^\circ}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">محدد المجهول $\Delta_3$</span><span lang="en">The unknown's determinant $\Delta_3$</span></h4>
+      <p class="why"><span lang="ar">نبدّل العمود الثاني (عمود $\mathbf{I}_3$) بالطرف الأيمن.</span><span lang="en">Replace the second column (the $\mathbf{I}_3$ column) with the right-hand side.</span></p>
+      <div class="m">\[\begin{gathered}\Delta_3 = \begin{vmatrix} 9 + j8 & j72 \\ j4 & -12 - j38.78 \end{vmatrix} \\ = (9 + j8)(-12 - j38.78) - (j4)(j72) \\ = (202.28 - j445.06) + 288 \\ = 490.28 - j445.06 \\ = 662.16\angle{-42.23^\circ}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اقسم</span><span lang="en">Divide</span></h4>
+      <div class="m">\[\begin{gathered}\mathbf{I}_3 = \frac{\Delta_3}{\Delta} = \frac{662.16\angle{-42.23^\circ}}{119.24\angle{-11.12^\circ}} \\ = 5.553\angle{-31.11^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اقلب الاتجاه</span><span lang="en">Flip the direction</span></h4>
+      <p class="why"><span lang="ar">السالب في القطبي يعني نزيد <span class="ltr">180°</span> على الزاوية، والمقدار ما يتغير.</span><span lang="en">A minus sign in polar means adding 180° to the angle; the magnitude doesn't change.</span></p>
+      <div class="m">\[\begin{gathered}\Z{\mathbf{I}_o} = -\mathbf{I}_3 = 5.553\angle(-31.11^\circ + 180^\circ) \\ = \Z{5.553\angle 148.89^\circ}\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$\mathbf{I}_o = 5.553\angle 148.89^\circ\ \text{A}$</span></div>
+      <p class="sanity"><span lang="ar">حلّينا نفس الدائرة بطريقة العقد (جهود العقد) وطلع $\mathbf{I}_o = 5.553\angle 148.89^\circ$ نفسه ✓. ولو تبغى $\mathbf{I}_2$: يطلع $4.502\angle 60.59^\circ$ A.</span><span lang="en">We solved the same circuit with nodal analysis (node voltages) and got the same $\mathbf{I}_o = 5.553\angle 148.89^\circ$ ✓. If you want $\mathbf{I}_2$: it comes out $4.502\angle 60.59^\circ$ A.</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= السؤال 3 أ ================= -->
+<section class="card" id="q3a" data-num="3a" data-nav="س3أ · أقصى قدرة|Q3a · Max power">
+  <h2><span lang="ar">أقصى قدرة لحمل مقاومة</span><span lang="en">Maximum power to a resistive load</span></h2>
+  <p class="sub"><span lang="ar">السؤال 3 (أ) · 5 درجات · من المحاضرتين 7 و 9</span><span lang="en">Question 3 (a) · 5 marks · from lectures 7 and 9</span></p>
+  <div class="qbox">
+    <p><span lang="ar">في الدائرة تحت، أوجد مقاومة الحمل $R_L$ (مقاومة بس) اللي تاخذ أكبر قدرة متوسطة، واحسب هذي القدرة.</span><span lang="en">For the circuit below, find the purely resistive load $R_L$ that absorbs the maximum average power. Calculate that maximum power.</span> <span class="marks">5</span></p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="-74 6 448 168" role="img" aria-label="مصدر جهد 120 بزاوية 25، بعده مقاومة 30 أوم ومكثف سالب j24 أوم على التوالي، ثم ملف j18 أوم نازل للأرض، وعلى التوازي معه الحمل R_L في أقصى اليمين" style="max-width:470px"><path class="wire" d="M50 86V40H90M140 40H201M209 40H330V72M330 128V160H50V114M260 40V76M260 124V160"/><circle class="wire" cx="50" cy="100" r="14"/><text class="lbl" x="50" y="98" text-anchor="middle">+</text><text class="lbl" x="50" y="111" text-anchor="middle">−</text><text class="lbl" x="30" y="104" text-anchor="end">120∠25° V</text><path class="eR" d="M90 40L94.2 33L102.5 47L110.8 33L119.2 47L127.5 33L135.8 47L140 40"/><text class="lbl tR" x="115" y="24" text-anchor="middle">30 Ω</text><path class="eC" d="M201 27V53M209 27V53"/><text class="lbl tC" x="205" y="20" text-anchor="middle">−j24 Ω</text><path class="eL" d="M260 76a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12"/><text class="lbl tL" x="274" y="104">j18 Ω</text><path class="eR load" d="M330 72L337 76.7L323 86L337 95.3L323 104.7L337 114L323 123.3L330 128"/><text class="lbl at" x="346" y="104">R<tspan class="sb" dy="3">L</tspan></text><circle class="dot" cx="260" cy="40" r="3"/><circle class="dot" cx="260" cy="160" r="3"/></svg>
+    <figcaption><span lang="ar">الحمل $R_L$ (نحاسي) على التوازي مع الملف $j18$.</span><span lang="en">The load $R_L$ (copper) is in parallel with the $j18$ inductor.</span></figcaption>
+  </figure>
+  <h3><span lang="ar">رموز السؤال اللي جاية من المحاضرات</span><span lang="en">Symbols in this question from the lectures</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$\mathbf{Z}_{Th}$<br>$\mathbf{V}_{Th}$</div><div class="sym-c"><div class="sym-n"><b>مكافئ ثيفنن</b><i>Thevenin equivalent</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}\mathbf{V}_{Th} = \mathbf{V}_{oc} \\ \mathbf{Z}_{Th} = \mathbf{Z}_{in}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">Ω و V</span><span lang="en">Ω and V</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 7</span><span lang="en">From lecture 7</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">نختصر كل الدائرة اللي ورا الحمل في مصدر ومعاوقة على التوالي. $\mathbf{V}_{oc}$: جهد الطرفين وهم مفتوحين. $\mathbf{Z}_{in}$: المعاوقة اللي تشوفها من الطرفين والمصادر مطفية.</span><span lang="en">We shrink the whole circuit behind the load into a source and an impedance in series. $\mathbf{V}_{oc}$: the terminal voltage with the terminals open. $\mathbf{Z}_{in}$: the impedance seen from the terminals with the sources turned off.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$R_L$</div><div class="sym-c"><div class="sym-n"><b>مقاومة الحمل لأقصى قدرة</b><i>Load resistance for maximum power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$\begin{gathered}R_L = |\mathbf{Z}_{Th}| \\ = \sqrt{R_{Th}^2 + X_{Th}^2}\end{gathered}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أوم (Ω)</span><span lang="en">ohm (Ω)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 9</span><span lang="en">From lecture 9</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">لما الحمل مقاومة بس (ما نقدر نعطيه مفاعلة) أفضل قيمة له مقدار معاوقة ثيفنن.</span><span lang="en">When the load is resistance only (we can\'t give it reactance), its best value is the magnitude of the Thevenin impedance.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$P$</div><div class="sym-c"><div class="sym-n"><b>القدرة المتوسطة</b><i>Average power</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$P = \tfrac{1}{2}|\mathbf{I}|^2R$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">واط (W)</span><span lang="en">watt (W)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 8</span><span lang="en">From lecture 8</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">النص موجود لأن مقادير الاختبار قيم عظمى (peak) مو فعالة.</span><span lang="en">The half is there because the exam\'s magnitudes are peak values, not rms.</span></p></div></div>
+  </div>
+
+  <p class="fb-used"><span lang="ar">📚 ترجع له: <a href="lecture7.html">المحاضرة 7 (ثيفنن)</a> و <a href="lecture9.html">المحاضرة 9 (أقصى قدرة)</a></span><span lang="en">📚 Review: <a href="lecture7.html">Lecture 7 (Thevenin)</a> and <a href="lecture9.html">Lecture 9 (maximum power)</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">الحمل مقاومة بس، فما ناخذ المرافق. الشرط هنا $R_L = |\mathbf{Z}_{Th}|$. نحتاج ثيفنن عند طرفي $R_L$، ثم التيار، ثم القدرة.</span><span lang="en">The load is resistance only, so we don't take the conjugate. The condition here is $R_L = |\mathbf{Z}_{Th}|$. We need Thevenin at the terminals of $R_L$, then the current, then the power.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">جهّز لحساب $\mathbf{Z}_{Th}$</span><span lang="en">Set up for $\mathbf{Z}_{Th}$</span></h4>
+      <p class="why"><span lang="ar">نشيل $R_L$ ونطفّي مصدر الجهد (يصير سلك). لو وقفت مكان $R_L$ وطالعت في الدائرة: الفرع $(30 - j24)$ على التوازي مع $j18$.</span><span lang="en">Remove $R_L$ and turn off the voltage source (it becomes a wire). Standing at $R_L$ and looking into the circuit: the branch $(30 - j24)$ is in parallel with $j18$.</span></p>
+      <div class="m">\[\begin{gathered}\mathbf{Z}_{Th} = (30 - j24) \parallel j18 \\ = \frac{(30 - j24)(j18)}{30 - j24 + j18} = \frac{432 + j540}{30 - j6}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اقسم</span><span lang="en">Divide</span></h4>
+      <p class="why"><span lang="ar">نضرب فوق وتحت في مرافق المقام $(30 + j6)$ عشان يصير المقام حقيقي: $30^2 + 6^2 = 936$.</span><span lang="en">Multiply top and bottom by the denominator's conjugate $(30 + j6)$ so the denominator becomes real: $30^2 + 6^2 = 936$.</span></p>
+      <div class="m">\[\begin{gathered}\X{\mathbf{Z}_{Th}} = \frac{9720 + j18792}{936} \\ = 10.38 + j20.08\ \Omega \\ = 22.60\angle 62.65^\circ\ \Omega\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">احسب $\mathbf{V}_{Th}$</span><span lang="en">Find $\mathbf{V}_{Th}$</span></h4>
+      <p class="why"><span lang="ar">نرجّع المصدر ونخلي الطرفين مفتوحين. $\mathbf{V}_{Th}$ هو جهد الملف $j18$، ونطلعه بمجزئ الجهد <span class="ltr">(Voltage divider)</span>.</span><span lang="en">Turn the source back on and leave the terminals open. $\mathbf{V}_{Th}$ is the voltage across the $j18$ inductor, which we get with a voltage divider.</span></p>
+      <div class="m">\[\begin{gathered}\X{\mathbf{V}_{Th}} = \frac{j18}{30 - j6}(120\angle 25^\circ) \\ = \frac{18\angle 90^\circ}{30.59\angle{-11.31^\circ}}(120\angle 25^\circ) \\ = 70.60\angle 126.31^\circ\ \text{V}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اختر الحمل</span><span lang="en">Choose the load</span></h4>
+      <details class="think"><summary><span lang="ar">🤔 فكّر: ليش مو $R_L = R_{Th} = 10.38$؟</span><span lang="en">🤔 Think: why not $R_L = R_{Th} = 10.38$?</span></summary>
+        <p><span lang="ar">لأن المفاعلة $X_{Th} = 20.08$ ما تنلغي (الحمل ما عنده مفاعلة يلغيها بها). لما تبقى المفاعلة، أفضل مقاومة تطلع المقدار كامل $|\mathbf{Z}_{Th}|$.</span><span lang="en">Because the reactance $X_{Th} = 20.08$ is not cancelled (the load has no reactance to cancel it). When the reactance stays, the best resistance is the full magnitude $|\mathbf{Z}_{Th}|$.</span></p></details>
+      <div class="m">\[\begin{gathered}\Y{R_L} = |\mathbf{Z}_{Th}| = \sqrt{10.38^2 + 20.08^2} \\ = \Y{22.60\ \Omega}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">احسب التيار</span><span lang="en">Find the current</span></h4>
+      <p class="why"><span lang="ar">صارت الدائرة: $\mathbf{V}_{Th}$ و $\mathbf{Z}_{Th}$ و $R_L$ في حلقة وحدة.</span><span lang="en">The circuit is now $\mathbf{V}_{Th}$, $\mathbf{Z}_{Th}$ and $R_L$ in one loop.</span></p>
+      <figure class="fig"><svg viewBox="-74 8 360 146" role="img" aria-label="مكافئ ثيفنن: مصدر V_Th بقيمة 70.60 بزاوية 126.31، ومعه Z_Th تساوي 10.38 زائد j20.08 على التوالي، ثم الحمل R_L يساوي 22.60 أوم. التيار I يلف في الحلقة" style="max-width:380px"><path class="wire" d="M50 76V40H90M150 40H210V66M210 114V140H50V104"/><circle class="wire" cx="50" cy="90" r="14"/><text class="lbl" x="50" y="88" text-anchor="middle">+</text><text class="lbl" x="50" y="101" text-anchor="middle">−</text><text class="lbl" x="30" y="86" text-anchor="end">V<tspan class="sb" dy="3">Th</tspan></text><text class="lbl tick" x="30" y="104" text-anchor="end">70.60∠126.31°</text><rect class="lbox" x="90" y="31" width="60" height="18" rx="3"/><text class="lbl" x="120" y="24" text-anchor="middle">Z<tspan class="sb" dy="3">Th</tspan></text><text class="lbl tick" x="120" y="64" text-anchor="middle">10.38 + j20.08</text><path class="eR load" d="M210 66L217 70L203 78L217 86L203 94L217 102L203 110L210 114"/><text class="lbl at" x="226" y="94">R<tspan class="sb" dy="3">L</tspan></text><text class="lbl tick" x="226" y="110">22.60 Ω</text><path class="sk a"  d="M160 54L188 54M181.6 56.7L188 54L181.6 51.3"/><text class="lbl at" x="174" y="72" text-anchor="middle">I</text></svg></figure>
+      <div class="m">\[\begin{gathered}\mathbf{I} = \frac{\mathbf{V}_{Th}}{\mathbf{Z}_{Th} + R_L} = \frac{70.60\angle 126.31^\circ}{32.99 + j20.08} \\ = \frac{70.60\angle 126.31^\circ}{38.62\angle 31.33^\circ} = 1.828\angle 94.98^\circ\ \text{A}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">احسب القدرة</span><span lang="en">Find the power</span></h4>
+      <p class="why"><span lang="ar">الفيزور قيمة عظمى، فالقدرة فيها نص. والزاوية ما تدخل، ناخذ المقدار بس.</span><span lang="en">The phasor is a peak value, so the power has a half. The angle doesn't enter; we only take the magnitude.</span></p>
+      <div class="m">\[\begin{gathered}\Z{P_{\max}} = \tfrac{1}{2}|\mathbf{I}|^2R_L = \tfrac{1}{2}(1.828)^2(22.60) \\ = \Z{37.78\ \text{W}}\end{gathered}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$R_L = 22.60\ \Omega$</span> <span>$P_{\max} = 37.78\ \text{W}$</span></div>
+      <p class="sanity"><span lang="ar">لو كان مسموح للحمل يكون مرافق $\mathbf{Z}_{Th}^*$ كانت القدرة $\dfrac{|\mathbf{V}_{Th}|^2}{8R_{Th}} = 60$ W. الحمل المقاومة أخذ أقل <span class="ltr">(37.78 &lt; 60)</span>، وهذا منطقي لأنه ما يقدر يلغي المفاعلة ✓</span><span lang="en">If the load could be the conjugate $\mathbf{Z}_{Th}^*$, the power would be $\dfrac{|\mathbf{V}_{Th}|^2}{8R_{Th}} = 60$ W. The resistive load got less (37.78 &lt; 60), which makes sense because it can't cancel the reactance ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= السؤال 3 ب ================= -->
+<section class="card" id="q3b" data-num="3b" data-nav="س3ب · القيمة الفعالة|Q3b · rms">
+  <h2><span lang="ar">القيمة الفعالة لموجة دورية</span><span lang="en">The rms value of a periodic wave</span></h2>
+  <p class="sub"><span lang="ar">السؤال 3 (ب) · 3 درجات · من المحاضرة 9</span><span lang="en">Question 3 (b) · 3 marks · from lecture 9</span></p>
+  <div class="qbox">
+    <p><span lang="ar">التيار الدوري المرسوم يمر في مقاومة $4\ \Omega$. استخدم تعريف القيمة الفعالة <span class="ltr">(RMS)</span> عشان تلقى التيار الفعال والقدرة المتوسطة اللي تاخذها المقاومة.</span><span lang="en">The periodic current shown flows through a $4\ \Omega$ resistor. Use the RMS definition to find the RMS current and the average power absorbed by the resistor.</span> <span class="marks">3</span></p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 6 420 162" role="img" aria-label="موجة تيار دورية: من صفر إلى 3 ثواني يطلع خط مستقيم من صفر إلى 12 أمبير، ومن 3 إلى 6 ثابت عند سالب 6 أمبير، ثم يتكرر من 6 إلى 12. الدورة 6 ثواني مظللة" style="max-width:440px"><rect class="band" x="50" y="20" width="156" height="110" rx="6"/><path class="ax" d="M50 90H384M50 16V140"/><path class="ax"  d="M380 90L386 90M380.5 92.3L386 90L380.5 87.7"/><path class="ax"  d="M50 20L50 14M52.3 19.5L50 14L47.7 19.5"/><path class="guide" d="M50 30H128M128 30V120M206 120V90M284 30V120M362 120V90"/><path class="sk z" d="M50 90L128 30M128 120H206M206 90L284 30M284 120H362"/><text class="tick" x="132" y="104" text-anchor="start">3</text><text class="tick" x="210" y="104" text-anchor="start">6</text><text class="tick" x="288" y="104" text-anchor="start">9</text><text class="tick" x="366" y="104" text-anchor="start">12</text><text class="tick" x="44" y="34" text-anchor="end">12</text><text class="tick" x="44" y="94" text-anchor="end">0</text><text class="tick" x="44" y="124" text-anchor="end">−6</text><text class="lbl" x="58" y="22">i(t) (A)</text><text class="lbl" x="388" y="94">t (s)</text><text class="lbl zt" x="91.6" y="48" text-anchor="end">i = 4t</text><text class="lbl zt" x="167" y="113" text-anchor="middle">i = −6</text><path class="sk a"  d="M128 147L50 147M55.5 144.7L50 147L55.5 149.3"/><path class="sk a"  d="M128 147L206 147M200.5 149.3L206 147L200.5 144.7"/><text class="lbl at" x="128" y="162" text-anchor="middle">T = 6 s</text></svg>
+    <figcaption><span lang="ar">دورة وحدة مظللة: خط طالع من 0 إلى 12 خلال 3 ثواني، ثم ثابت عند $-6$ لين الثانية 6. (في صورة الورقة الخط الثاني يبان أعلى بسبب ميلان التصوير، وهو نفس الشكل يتكرر.)</span><span lang="en">One period is shaded: a ramp from 0 to 12 over 3 seconds, then flat at $-6$ until second 6. (In the photo of the paper the second ramp looks higher because of the camera angle; it is the same shape repeating.)</span></figcaption>
+  </figure>
+  <h3><span lang="ar">رموز السؤال اللي جاية من المحاضرات</span><span lang="en">Symbols in this question from the lectures</span></h3>
+  <div class="sym-grid">
+    <div class="sym prev"><div class="sym-s">$I_{rms}$</div><div class="sym-c"><div class="sym-n"><b>القيمة الفعالة</b><i>Effective (rms) value</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$I_{rms} = \sqrt{\dfrac{1}{T}\displaystyle\int_0^T i^2\,dt}$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">أمبير (A)</span><span lang="en">ampere (A)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 9</span><span lang="en">From lecture 9</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">التيار الثابت اللي يعطي نفس الحرارة في المقاومة. ربّع، خذ المتوسط على دورة، ثم الجذر.</span><span lang="en">The steady current that gives the same heat in a resistor. Square, average over one period, then take the root.</span></p></div></div>
+    <div class="sym prev"><div class="sym-s">$P$</div><div class="sym-c"><div class="sym-n"><b>القدرة بالقيمة الفعالة</b><i>Power from the rms value</i></div><div class="sym-f"><span class="sym-k"><span lang="ar">القانون</span><span lang="en">Formula</span></span><span class="sym-fv">$P = I_{rms}^2R$</span></div><div class="sym-chips"><span><b><span lang="ar">الوحدة:</span><span lang="en">Unit:</span></b> <span lang="ar">واط (W)</span><span lang="en">watt (W)</span></span><span class="sym-tag"><span lang="ar">من المحاضرة 9</span><span lang="en">From lecture 9</span></span></div><p class="sym-m"><span class="sym-k"><span lang="ar">يعني</span><span lang="en">What it means</span></span><span lang="ar">بدون نص، لأن القيمة الفعالة فيها المتوسط جاهز.</span><span lang="en">No half here, because the rms value already has the averaging built in.</span></p></div></div>
+  </div>
+
+  <p class="fb-used"><span lang="ar">📚 ترجع له: <a href="lecture9.html">المحاضرة 9 (القيمة الفعالة)</a></span><span lang="en">📚 Review: <a href="lecture9.html">Lecture 9 (rms value)</a></span></p>
+  <ol class="solve">
+    <li class="step read">
+      <h4><span lang="ar">اقرأ المسألة</span><span lang="en">Read the problem</span></h4>
+      <p class="why"><span lang="ar">الموجة مو جيبية، فممنوع الاختصار $I_m/\sqrt{2}$. نستخدم التعريف: ربّع، خذ المتوسط على دورة، ثم الجذر.</span><span lang="en">The wave is not a sinusoid, so the shortcut $I_m/\sqrt{2}$ is not allowed. We use the definition: square, average over one period, then take the root.</span></p>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">حدد الدورة</span><span lang="en">Find the period</span></h4>
+      <details class="think"><summary><span lang="ar">🤔 فكّر: الدورة 3 ولا 6 ولا 12؟</span><span lang="en">🤔 Think: is the period 3, 6 or 12?</span></summary>
+        <p><span lang="ar">الدورة أقصر مدة يرجع بعدها الشكل كامل. من 0 إلى 6 فيه خط طالع وجزء ثابت، وعند 6 يبدأ نفس الشي من جديد. فالدورة 6.</span><span lang="en">The period is the shortest time after which the whole shape repeats. From 0 to 6 there is a ramp and a flat part, and at 6 the same thing starts again. So the period is 6.</span></p></details>
+      <div class="m">\[T = 6\ \text{s}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اكتب معادلة كل جزء</span><span lang="en">Write each piece</span></h4>
+      <p class="why"><span lang="ar">الخط الطالع ميله $\dfrac{12}{3} = 4$ ويبدأ من الصفر. والجزء الثاني ثابت.</span><span lang="en">The ramp's slope is $\dfrac{12}{3} = 4$ and it starts from zero. The second piece is constant.</span></p>
+      <div class="m">\[i(t) = \begin{cases} 4t, & 0 &lt; t &lt; 3 \\ -6, & 3 &lt; t &lt; 6 \end{cases}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">اكتب التعريف</span><span lang="en">Write the definition</span></h4>
+      <div class="m">\[\begin{gathered}I_{rms}^2 = \frac{1}{T}\int_0^T i^2\,dt \\ = \frac{1}{6}\left[\int_0^3 (4t)^2\,dt + \int_3^6 (-6)^2\,dt\right]\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الجزء الأول</span><span lang="en">The first piece</span></h4>
+      <div class="m">\[\int_0^3 16t^2\,dt = \frac{16t^3}{3}\Big|_0^3 = \frac{16(27)}{3} = 144\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">الجزء الثاني</span><span lang="en">The second piece</span></h4>
+      <p class="why"><span lang="ar">التربيع يشيل السالب: $(-6)^2 = +36$. فالجزء السالب يزيد الحرارة، ما ينقصها.</span><span lang="en">Squaring removes the minus: $(-6)^2 = +36$. So the negative part adds heat; it doesn't subtract it.</span></p>
+      <div class="m">\[\int_3^6 36\,dt = 36(6 - 3) = 108\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">المتوسط ثم الجذر</span><span lang="en">Average, then the root</span></h4>
+      <div class="m">\[\begin{gathered}I_{rms}^2 = \frac{144 + 108}{6} = \frac{252}{6} = 42 \\ \Z{I_{rms}} = \sqrt{42} = \Z{6.481\ \text{A}}\end{gathered}\]</div>
+    </li>
+    <li class="step">
+      <h4><span lang="ar">القدرة</span><span lang="en">The power</span></h4>
+      <p class="why"><span lang="ar">مع القيمة الفعالة ما فيه نص، لأن المتوسط محسوب جاهز داخلها.</span><span lang="en">With the rms value there is no half, because the averaging is already built into it.</span></p>
+      <div class="m">\[\Z{P} = I_{rms}^2R = 42(4) = \Z{168\ \text{W}}\]</div>
+    </li>
+    <li class="step final">
+      <div class="result"><span>$I_{rms} = \sqrt{42} = 6.481\ \text{A}$</span> <span>$P = 168\ \text{W}$</span></div>
+      <p class="sanity"><span lang="ar">طريقة ثانية: الخط الطالع لوحده قيمته الفعالة $\dfrac{12}{\sqrt{3}}$ (مربعها 48)، والثابت مربعه 36. كل واحد ياخذ نص الدورة، فالمتوسط $\dfrac{48 + 36}{2} = 42$ ✓</span><span lang="en">Another way: the ramp alone has rms value $\dfrac{12}{\sqrt{3}}$ (its square is 48), and the constant's square is 36. Each takes half the period, so the average is $\dfrac{48 + 36}{2} = 42$ ✓</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= الأخطاء ================= -->
+<section class="card mistakes" id="mistakes" data-num="⚠️" data-nav="⚠️ أخطاء|⚠️ Mistakes">
+  <h2><span lang="ar">الأخطاء اللي تضيّع الدرجات في هذا الاختبار</span><span lang="en">Mistakes that cost marks in this exam</span></h2>
+  <div class="mk"><div class="mk-title"><span lang="ar">تضرب $\omega$ في $2\pi$</span><span lang="en">Multiplying $\omega$ by $2\pi$</span></div>
+    <div class="pair"><div class="no">$\mathbf{Z}_C = \dfrac{1}{j(2\pi \cdot 8)(0.025)}$</div><div class="yes"><span lang="ar">الرقم 8 هو $\omega$ جاهز: $\mathbf{Z}_C = -j5\ \Omega$</span><span lang="en">8 is already $\omega$: $\mathbf{Z}_C = -j5\ \Omega$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى الملي في المكثف</span><span lang="en">Forgetting the milli in the capacitor</span></div>
+    <div class="pair"><div class="no">$C = 25\ \text{F}$</div><div class="yes">$C = 25\ \text{mF} = 0.025\ \text{F}$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تكتب KVL للحلقة اللي فيها مصدر التيار</span><span lang="en">Writing KVL for the mesh with the current source</span></div>
+    <div class="pair"><div class="no"><span lang="ar">KVL للحلقة 1 بدون جهد المصدر</span><span lang="en">KVL for mesh 1 without the source's voltage</span></div><div class="yes"><span lang="ar">معادلتها القيد بس: $\mathbf{I}_1 = 6\angle 0^\circ$</span><span lang="en">Its equation is just the constraint: $\mathbf{I}_1 = 6\angle 0^\circ$</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تنسى اتجاه $\mathbf{I}_o$</span><span lang="en">Ignoring the direction of $\mathbf{I}_o$</span></div>
+    <div class="pair"><div class="no">$\mathbf{I}_o = \mathbf{I}_3 = 5.553\angle{-31.11^\circ}$</div><div class="yes">$\mathbf{I}_o = -\mathbf{I}_3 = 5.553\angle 148.89^\circ$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تاخذ $R_L = R_{Th}$</span><span lang="en">Taking $R_L = R_{Th}$</span></div>
+    <div class="pair"><div class="no">$R_L = 10.38\ \Omega$</div><div class="yes">$R_L = |\mathbf{Z}_{Th}| = 22.60\ \Omega$</div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تستخدم قانون $P_{\max}$ الجاهز مع حمل مقاومة</span><span lang="en">Using the ready $P_{\max}$ formula with a resistive load</span></div>
+    <div class="pair"><div class="no">$\dfrac{|\mathbf{V}_{Th}|^2}{8R_{Th}} = 60\ \text{W}$</div><div class="yes"><span lang="ar">احسب التيار ثم $\tfrac{1}{2}|\mathbf{I}|^2R_L = 37.78$ W</span><span lang="en">Find the current, then $\tfrac{1}{2}|\mathbf{I}|^2R_L = 37.78$ W</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تقسم على $\sqrt{2}$ مع موجة مو جيبية</span><span lang="en">Dividing by $\sqrt{2}$ for a non-sinusoid</span></div>
+    <div class="pair"><div class="no">$I_{rms} = 12/\sqrt{2} = 8.49\ \text{A}$</div><div class="yes"><span lang="ar">التعريف بالتكامل: $\sqrt{42} = 6.481$ A</span><span lang="en">The integral definition: $\sqrt{42} = 6.481$ A</span></div></div></div>
+  <div class="mk"><div class="mk-title"><span lang="ar">تحط نص مع القيمة الفعالة</span><span lang="en">Adding a half with the rms value</span></div>
+    <div class="pair"><div class="no">$P = \tfrac{1}{2}I_{rms}^2R = 84\ \text{W}$</div><div class="yes">$P = I_{rms}^2R = 168\ \text{W}$</div></div></div>
+</section>
+</main>
+<script src="nav.js"></script>
+</body>
+</html>
