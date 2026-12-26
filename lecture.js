@@ -167,7 +167,7 @@
     try { emOnly = localStorage.getItem('em-only') === '1'; } catch (e) {}
     const pills = secs.map(s => `<a href="#${s.id}">${pipe(s.dataset.nav)}</a>`).join('');
     main.insertAdjacentHTML('beforebegin', `
-<div id="progress" aria-hidden="true"><i></i><b></b></div>
+<div id="progress" aria-hidden="true"><i></i></div>
 <header class="topbar">
   <div class="brand"><a href="${emOnly ? '../em/' : '../'}" style="color:inherit;text-decoration:none">${L('ملخصات المحاضرات ·', 'Lecture summaries ·')}</a> <b>${root.dataset.topic || ''}</b></div>
   <div class="tb-actions">
@@ -196,26 +196,17 @@
     sectionBar(main);
   }
 
-  /* ---------- خط التقدم فوق: سائل ----------
-     عجلة الماوس تقفز بالصفحة قفزات، فالخط ما يتبعها مباشرة: نابض يسحبه لمكانه بنعومة ويرتد شوي،
-     وعند راسه قطرة تنتفخ وتتمدد مع السرعة، وترجع تلم لما يوقف. */
+  /* ---------- خط التقدم فوق ----------
+     عجلة الماوس تقفز بالصفحة قفزات، فالخط ما يتبعها مباشرة: نابض يسحبه لمكانه بنعومة. */
   function progressLine(main) {
-    const line = document.querySelector('#progress i'), drop = document.querySelector('#progress b');
-    let goal = 0, x = 0, v = 0, fat = 0, fv = 0, last = 0, raf = 0;   // x و goal بالبكسل، و fat انتفاخ القطرة من 0 إلى 1
-    const draw = () => {
-      const w = root.clientWidth, len = Math.max(0, Math.min(w, x)), f = Math.max(0, fat), at = root.dir === 'rtl' ? w - len : len;
-      line.style.transform = `scaleX(${len / w})`;
-      drop.style.transform = `translateX(${at}px) scale(${(.22 + f * 1.1) * Math.min(1, len / 12)}, ${.4 + f * .75})`;
-    };
+    const line = document.querySelector('#progress i');
+    let goal = 0, x = 0, v = 0, last = 0, raf = 0;   // x و goal بالبكسل
+    const draw = () => { const w = root.clientWidth; line.style.transform = `scaleX(${Math.max(0, Math.min(1, x / w))})`; };
     const step = now => {
       let dt = Math.min(.05, (now - last) / 1000); last = now;
-      for (; dt > 0; dt -= .004) {
-        const h = Math.min(dt, .004);
-        v += ((goal - x) * 110 - v * 12.5) * h; x += v * h;
-        fv += ((Math.min(1, Math.abs(v) / 260) - fat) * 190 - fv * 13) * h; fat += fv * h;
-      }
-      const still = Math.abs(goal - x) < .1 && Math.abs(v) < 1 && Math.abs(fat) < .01 && Math.abs(fv) < .05;
-      if (still) { x = goal; v = fat = fv = 0; }
+      for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((goal - x) * 110 - v * 12.5) * h; x += v * h; }
+      const still = Math.abs(goal - x) < .1 && Math.abs(v) < 1;
+      if (still) { x = goal; v = 0; }
       draw(); raf = still ? 0 : requestAnimationFrame(step);
     };
     const aim = () => {
@@ -224,7 +215,7 @@
       else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
     };
     addEventListener('scroll', aim, { passive: true }); addEventListener('resize', aim);
-    new ResizeObserver(aim).observe(main); hooks.lang.push(aim);
+    new ResizeObserver(aim).observe(main);
   }
 
   /* ---------- شريط الأقسام: التحديد (.pill-on) ينزلق لحاله للقسم اللي وصلت له ----------
