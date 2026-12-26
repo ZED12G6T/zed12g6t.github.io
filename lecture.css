@@ -68,8 +68,12 @@ b.vx, b.vy, b.vz { font-family: var(--f-mono); }
 mjx-container { direction: ltr; unicode-bidi: isolate; }
 mjx-container[display="true"] { margin: .35em 0 !important; }
 
-#progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; }
-#progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cx), var(--cy), var(--cz)); }
+#progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; pointer-events: none; --tip: var(--cz); }
+html[dir="rtl"] #progress { --tip: var(--cx); }
+#progress i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--cx), var(--cy), var(--cz)); }
+html[dir="rtl"] #progress i { transform-origin: right; }
+/* قطرة راس الخط: نص بيضاوي معلق من فوق، وحجمها من lecture.js (progressLine) */
+#progress b { position: absolute; top: 0; left: -22px; width: 44px; height: 9px; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: var(--tip); transform: scale(0); transform-origin: 50% 0; }
 
 /* ================= الشريط العلوي ================= */
 .topbar { max-width: 900px; margin: 0 auto; padding: 14px 16px 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
