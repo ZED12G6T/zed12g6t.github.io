@@ -6,6 +6,8 @@
   function tabs() {
     const t = $('.mode-tabs'), acts = $('.topbar .tb-actions');
     if (t && acts) acts.before(t);
+    // الشريط مخفي هنا في الشاشة العريضة (الفهرس الجانبي بداله)، فزر الوضع يرجع لفوق
+    const sw = $('.bar-acts'); if (sw && acts) acts.prepend(sw);
   }
 
   // زر واحد يفتح ويقفل كل الحلول (نفس زر آخر الصفحة)، فوق وفي الفهرس
