@@ -35,8 +35,27 @@
       macros: { X: ['\\class{vx}{#1}', 1], Y: ['\\class{vy}{#1}', 1], Z: ['\\class{vz}{#1}', 1] }
     },
     chtml: { scale: 1.02 },
-    startup: { pageReady: () => ready.then(() => window.MathJax.startup.defaultPageReady()) }
+    startup: {
+      ready() {
+        MathJax.startup.defaultReady();
+        MathJax.startup.input[0].preFilters.add(({ math }) => { math.math = airRows(math.math); });
+      },
+      pageReady: () => ready.then(() => window.MathJax.startup.defaultPageReady())
+    }
   };
+  // الحل اللي على أكثر من سطر: السطر اللي فيه كسر ياخذ 6pt زيادة فوقه وتحته، عشان المقام ما يلصق في البسط اللي تحته
+  function airRows(tex) {
+    return tex.replace(/(\\begin\{(gathered|aligned)\})([\s\S]*?)(\\end\{\2\})/g, (all, open, env, body, close) => {
+      if (/\\begin\{/.test(body)) return all;   // مصفوفة أو حالات جوّا المعادلة: نتركها
+      const parts = body.split(/(\\\\(?:\[[^\]]*\])?)/), tall = s => /\\[dt]?frac/.test(s || '');
+      for (let i = 1; i < parts.length; i += 2) {
+        if (!tall(parts[i - 1]) && !tall(parts[i + 1])) continue;
+        const gap = parts[i].match(/\[([\d.]+)pt\]/);
+        if (gap || parts[i] === '\\\\') parts[i] = `\\\\[${6 + (gap ? +gap[1] : 0)}pt]`;
+      }
+      return open + parts.join('') + close;
+    });
+  }
 
   /* ---------- أدوات ---------- */
   const L = (ar, en) => `<span lang="ar">${ar}</span><span lang="en">${en}</span>`;
@@ -45,7 +64,32 @@
   const isEn = () => root.lang === 'en';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
-  const typeset = els => (window.MathJax && MathJax.typesetPromise) ? MathJax.typesetPromise(els).catch(() => {}) : null;
+  const typeset = els => {
+    if (!window.MathJax || !MathJax.typesetPromise) return null;
+    (els || []).forEach(glueMath);
+    return MathJax.typesetPromise(els).catch(() => {});
+  };
+
+  /* ---------- المعادلة ووحدتها قطعة وحدة ----------
+     في السطر العربي «$P = 5$ W» تطلع W قبل المعادلة، و«$a$ $= b$» تنقلب. نلفها بـ <bdi dir="ltr"> فتبقى مرتبة. */
+  const MATH = String.raw`\$(?:\\[\s\S]|[^$\\])+\$`;
+  const RUN = new RegExp(String.raw`\\[\s\S]|((?:\bpf\s*)?${MATH}(?:\s*${MATH})*(?:\s?[A-Za-zΩ°%]{1,4}(?:\/[A-Za-z]{1,2})?(?![A-Za-z]))?)`, 'g');
+  function glueMath(box) {
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) {
+      const t = walk.currentNode, up = t.parentElement;
+      if (t.data.includes('$') && !up.closest('bdi, .m, script, style, textarea, code, svg, mjx-container') && up.closest('[lang]').lang === 'ar') nodes.push(t);
+    }
+    nodes.forEach(t => {
+      const out = document.createDocumentFragment(); let at = 0;
+      for (const m of t.data.matchAll(RUN)) {
+        if (!m[1] || new RegExp(`^${MATH}$`).test(m[1])) continue;   // معادلة لحالها ما تحتاج
+        const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = m[1];
+        out.append(t.data.slice(at, m.index), b); at = m.index + m[1].length;
+      }
+      if (at) { out.append(t.data.slice(at)); t.replaceWith(out); }
+    });
+  }
   const hooks = { theme: [], lang: [] };
   window.Lec = { L, T, isEn, onTheme: f => hooks.theme.push(f), onLang: f => hooks.lang.push(f) };
 
@@ -53,12 +97,35 @@
   function theme() {
     return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
-  function paintTheme() { const b = document.getElementById('theme-btn'); if (b) b.textContent = theme() === 'dark' ? '☀' : '☾'; }
-  function toggleTheme() {
-    const next = theme() === 'dark' ? 'light' : 'dark';
-    root.classList.add('theme-switch'); root.setAttribute('data-theme', next); void root.offsetHeight; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switch')));
+  function paintTheme() {   // شكل الزر (شمس/قمر) يتبع data-now، ولونه وحركته في lecture.css
+    const b = document.getElementById('theme-btn'); if (!b) return;
+    const dark = theme() === 'dark';
+    b.dataset.now = dark ? 'dark' : 'light';
+    b.setAttribute('aria-label', dark ? 'الوضع الفاتح / Light mode' : 'الوضع الغامق / Dark mode');
+  }
+  function setTheme(next) {
+    root.classList.add('theme-switch'); root.setAttribute('data-theme', next); void root.offsetHeight;
+    // الزر يتحرك بعد ما يرجع الانتقال، لأن theme-switch يوقف كل الانتقالات
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.remove('theme-switch'); paintTheme(); }));
     try { localStorage.setItem('lec-theme', next); } catch (e) {}
-    paintTheme(); hooks.theme.forEach(f => f());
+    hooks.theme.forEach(f => f());
+  }
+  // الوضع الجديد ينفتح دائرة من الزر نفسه
+  function toggleTheme() {
+    const next = theme() === 'dark' ? 'light' : 'dark', b = document.getElementById('theme-btn').getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = swap('theme', () => setTheme(next));
+    if (vt) vt.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  }
+
+  /* ---------- تبديل الصفحة بأنميشن (View Transitions). المتصفح القديم أو «تقليل الحركة»: يبدّل على طول ---------- */
+  function swap(kind, change) {
+    if (reduceMotion || !document.startViewTransition) { change(); return null; }
+    root.dataset.vt = kind;
+    const vt = document.startViewTransition(change), done = () => { if (swap.last === vt) delete root.dataset.vt; };
+    swap.last = vt; vt.ready.catch(() => {}); vt.finished.then(done, done);
+    return vt;
   }
 
   /* ---------- اللغة ---------- */
@@ -66,32 +133,54 @@
   function applyLang(l) {
     root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
     try { localStorage.setItem('lec-lang', l); } catch (e) {}
-    const b = document.getElementById('lang-btn'); if (b) b.textContent = l === 'en' ? 'عربي' : 'EN';
+    const b = document.getElementById('lang-btn');
+    if (b) { b.dataset.now = l; b.setAttribute('aria-label', l === 'en' ? 'اقرأ بالعربي' : 'Read in English'); }
     document.title = l === 'en' && root.dataset.titleEn ? root.dataset.titleEn : titleAr;
     const nav = window.renderNav || window.renderNavigation;   // اسم الدالة يختلف بين نسخ nav.js
     if (nav) nav();
     hooks.lang.forEach(f => f());
   }
+  // طول الصفحة يتغير مع اللغة، فنرجّع القسم اللي تقراه لنفس مكانه في الشاشة
+  function toggleLang() {
+    const sec = currentSection(), top = sec && sec.getBoundingClientRect().top;
+    swap('lang', () => {
+      applyLang(isEn() ? 'ar' : 'en');
+      if (sec) scrollBy({ top: sec.getBoundingClientRect().top - top, behavior: 'instant' });
+    });
+  }
+
+  /* ---------- القسم الحالي: آخر قسم وصل ثلث الشاشة، وآخر الصفحة = آخر قسم ---------- */
+  let secs = [];
+  function currentSection() {
+    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 4) return secs[secs.length - 1];
+    let cur = null;
+    for (const s of secs) if (s.offsetHeight && s.getBoundingClientRect().top <= innerHeight * .35) cur = s;
+    return cur;
+  }
 
   /* ---------- الهيكل: الشريط العلوي + الفهرس + التذييل ---------- */
   function chrome() {
     const main = document.querySelector('main') || document.body;
-    const secs = $$('main section[data-nav]');
+    secs = $$('main section[data-nav]');
     const arOnly = root.hasAttribute('data-ar-only');
     let emOnly = false;   // جاي من الرابط المنفصل /em/ : الشعار يرجع له بدل الرئيسية
     try { emOnly = localStorage.getItem('em-only') === '1'; } catch (e) {}
     const pills = secs.map(s => `<a href="#${s.id}">${pipe(s.dataset.nav)}</a>`).join('');
     main.insertAdjacentHTML('beforebegin', `
-<div id="progress"><i></i></div>
+<div id="progress" aria-hidden="true"><i></i></div>
 <header class="topbar">
   <div class="brand"><a href="${emOnly ? '../em/' : '../'}" style="color:inherit;text-decoration:none">${L('ملخصات المحاضرات ·', 'Lecture summaries ·')}</a> <b>${root.dataset.topic || ''}</b></div>
   <div class="tb-actions">
-    ${arOnly ? '' : '<button class="icon-btn" id="lang-btn" title="Language / اللغة">EN</button>'}
-    <button class="icon-btn" id="theme-btn" title="المظهر / Theme">☾</button>
     <select id="lecture-select" aria-label="Lecture" onchange="if (this.value) location.href = this.value"></select>
   </div>
 </header>
-<nav class="pills" aria-label="Sections"><div class="pills-in" id="pills">${pills}</div></nav>`);
+<div class="pills"><div class="pills-bar">
+  <nav class="pills-in" id="pills" aria-label="Sections"><i class="pill-on" aria-hidden="true"></i>${pills}</nav>
+  <div class="bar-acts">
+    ${arOnly ? '' : '<button type="button" class="sw-lang" id="lang-btn" dir="ltr" title="Language / اللغة"><i></i><span>EN</span><span>ع</span></button>'}
+    <button type="button" class="sw-theme" id="theme-btn" title="المظهر / Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="12" cy="12" r="7" fill="#000"/></mask><circle class="disc" cx="12" cy="12" r="8" mask="url(#moon-cut)"/><g class="rays"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
+  </div>
+</div></div>`);
     main.insertAdjacentHTML('afterend', `
 <footer class="foot">
   <button class="btn small" id="toggle-all">${L('📖 إظهار/إخفاء كل الحلول', '📖 Show/hide all solutions')}</button>
@@ -99,28 +188,74 @@
   <span class="ltr">${root.dataset.topic || ''}</span>
 </footer>`);
     const lb = document.getElementById('lang-btn');
-    if (lb) lb.addEventListener('click', () => applyLang(isEn() ? 'ar' : 'en'));
+    if (lb) lb.addEventListener('click', toggleLang);
     document.getElementById('theme-btn').addEventListener('click', toggleTheme);
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { paintTheme(); hooks.theme.forEach(f => f()); });
 
-    // شريط التقدم
-    const bar = document.querySelector('#progress i');
-    addEventListener('scroll', () => {
-      const h = document.documentElement;
-      bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
-    }, { passive: true });
+    progressLine(main);
+    sectionBar(main);
+  }
 
-    // القسم الحالي في الفهرس
-    const links = $$('#pills a');
-    const obs = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => {
-        const on = a.getAttribute('href') === '#' + e.target.id;
-        a.classList.toggle('active', on);
-        if (on) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-      });
-    }), { rootMargin: '-35% 0px -60% 0px' });
-    secs.forEach(s => obs.observe(s));
+  /* ---------- خط التقدم فوق ----------
+     عجلة الماوس تقفز بالصفحة قفزات، فالخط ما يتبعها مباشرة: نابض يسحبه لمكانه بنعومة. */
+  function progressLine(main) {
+    const line = document.querySelector('#progress i');
+    let goal = 0, x = 0, v = 0, last = 0, raf = 0;   // x و goal بالبكسل
+    const draw = () => { const w = root.clientWidth; line.style.transform = `scaleX(${Math.max(0, Math.min(1, x / w))})`; };
+    const step = now => {
+      let dt = Math.min(.05, (now - last) / 1000); last = now;
+      for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((goal - x) * 110 - v * 12.5) * h; x += v * h; }
+      const still = Math.abs(goal - x) < .1 && Math.abs(v) < 1;
+      if (still) { x = goal; v = 0; }
+      draw(); raf = still ? 0 : requestAnimationFrame(step);
+    };
+    const aim = () => {
+      goal = Math.max(0, Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))) * root.clientWidth;
+      if (reduceMotion) { x = goal; draw(); }
+      else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    addEventListener('scroll', aim, { passive: true }); addEventListener('resize', aim);
+    new ResizeObserver(aim).observe(main);
+  }
+
+  /* ---------- شريط الأقسام: التحديد (.pill-on) ينزلق لحاله للقسم اللي وصلت له ----------
+     الطرف اللي قدام أسرع من اللي ورا (--l و --r)، فيتمدد وهو يمشي ثم يلم. */
+  function sectionBar(main) {
+    const box = document.getElementById('pills'), on = box.querySelector('.pill-on'), links = $$('a', box);
+    let cur = null, tick = 0, locked = false, timer = 0;
+    const place = slide => {
+      const a = cur && links[secs.indexOf(cur)];
+      on.classList.toggle('show', !!a); if (!a) return;
+      const left = a.offsetLeft, right = box.clientWidth - left - a.offsetWidth, was = parseFloat(on.style.left);
+      slide = slide && !isNaN(was);
+      on.classList.toggle('snap', !slide);
+      on.style.setProperty('--l', left < was ? '.26s' : '.5s'); on.style.setProperty('--r', left < was ? '.5s' : '.26s');
+      on.style.left = left + 'px'; on.style.right = right + 'px';
+      if (!slide) { void on.offsetWidth; on.classList.remove('snap'); }
+    };
+    const center = smooth => {   // يحرك الشريط بس، والصفحة ما تنلمس
+      const a = links[secs.indexOf(cur)]; if (!a) return;
+      const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollBy({ left: (r.left + r.width / 2) - (b.left + b.width / 2), behavior: smooth && !reduceMotion ? 'smooth' : 'instant' });
+    };
+    const go = s => {
+      if (s === cur) return;
+      const first = !cur; cur = s;
+      links.forEach((a, i) => { const y = secs[i] === cur; a.classList.toggle('active', y); if (y) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      place(!first); center(true);
+    };
+    const mark = () => { tick = 0; if (!locked) go(currentSection()); };
+    const ask = () => { tick = tick || requestAnimationFrame(mark); };
+    const free = () => { locked = false; clearTimeout(timer); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+    new ResizeObserver(ask).observe(main);
+    // ضغطت قسم: التحديد يروح له مباشرة، وما يوقف عند الأقسام اللي تمر عليها الصفحة
+    links.forEach((a, i) => a.addEventListener('click', () => { free(); locked = true; go(secs[i]); timer = setTimeout(free, 'onscrollend' in window ? 3000 : 1200); }));
+    addEventListener('scrollend', () => { if (locked) requestAnimationFrame(free); });
+    ['wheel', 'touchmove'].forEach(e => addEventListener(e, free, { passive: true }));
+    // عرض الأزرار يتغير مع الخط والمعادلات واللغة: نعيد التحديد لمكانه بدون حركة
+    const ro = new ResizeObserver(() => place(false)); links.forEach(a => ro.observe(a)); ro.observe(box);
+    hooks.lang.push(() => { place(false); center(false); });
   }
 
   /* ---------- رأس القسم: <section class="card" data-num="01"><h2>..</h2><p class="sub">..</p> ---------- */
@@ -147,7 +282,9 @@
         $$('.left', s).forEach(p => { p.innerHTML = `${L('باقي:', 'Left:')} <b>${p.innerHTML}</b>`; });
         $$('.result', s).forEach(r => {
           const lab = r.dataset.label ? pipe(r.dataset.label) : L('الجواب', 'Answer');
-          r.innerHTML = `<span class="r-label">${lab}</span><span class="r-val">${r.innerHTML}</span>`;
+          // جواب فيه كلام عربي ينقرأ من اليمين، والمعادلة لحالها تبقى من اليسار
+          const ar = [...r.childNodes].filter(n => n.lang !== 'en').map(n => n.textContent).join(' ').replace(new RegExp(MATH, 'g'), '');
+          r.innerHTML = `<span class="r-label">${lab}</span><span class="r-val${/[\u0621-\u064A]/.test(ar) ? ' say' : ''}">${r.innerHTML}</span>`;
         });
       });
       const start = ol.dataset.start === 'solution' ? L('أبي الحل', 'Show solution') : L('ابدأ الحل ←', 'Start solving →');
@@ -615,6 +752,7 @@
     steps.forEach(f => { try { f(); } catch (e) { console.error('lecture.js:', f.name, e); } });
     paintTheme();
     applyLang(isEn() ? 'en' : 'ar');
+    glueMath(document.body);
     markReady();
   });
 })();

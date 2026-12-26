@@ -68,8 +68,9 @@ b.vx, b.vy, b.vz { font-family: var(--f-mono); }
 mjx-container { direction: ltr; unicode-bidi: isolate; }
 mjx-container[display="true"] { margin: .35em 0 !important; }
 
-#progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; }
-#progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cx), var(--cy), var(--cz)); }
+#progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; pointer-events: none; }
+#progress i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--cx), var(--cy), var(--cz)); }
+html[dir="rtl"] #progress i { transform-origin: right; }
 
 /* ================= الشريط العلوي ================= */
 .topbar { max-width: 900px; margin: 0 auto; padding: 14px 16px 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -90,12 +91,46 @@ mjx-container[display="true"] { margin: .35em 0 !important; }
 }
 #lecture-select:hover { border-color: var(--accent); }
 
-.pills { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.pills-in { max-width: 900px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; }
+.pills { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.pills-bar { max-width: 900px; margin: 0 auto; padding-inline-end: 16px; display: flex; align-items: center; gap: 10px; }
+.pills-in { position: relative; flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px calc(100% - 16px), transparent); }
 .pills-in::-webkit-scrollbar { display: none; }
-.pills a { flex-shrink: 0; font-size: .82rem; font-weight: 500; padding: 4px 12px; border-radius: 999px; color: var(--ink-2); text-decoration: none; border: 1px solid transparent; transition: all .2s; }
+.pills a { position: relative; flex-shrink: 0; font-size: .82rem; font-weight: 500; padding: 4px 12px; border-radius: 999px; color: var(--ink-2); text-decoration: none; border: 1px solid transparent; transition: color .3s; }
 .pills a:hover { color: var(--ink); }
-.pills a.active { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.pills a.active { color: var(--accent); }
+/* التحديد: عنصر واحد ينزلق بين الأقسام (lecture.js: sectionBar يحط left و right والسرعتين) */
+.pill-on { position: absolute; top: 8px; bottom: 8px; border-radius: 999px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); opacity: 0; pointer-events: none; transition: left var(--l, .4s) cubic-bezier(.3, .8, .3, 1), right var(--r, .4s) cubic-bezier(.3, .8, .3, 1), opacity .25s; }
+.pill-on.show { opacity: 1; }
+.pill-on.snap { transition: none; }
+
+/* زر الترجمة وزر الوضع آخر الشريط */
+.bar-acts { flex: none; display: flex; align-items: center; gap: 8px; }
+.sw-lang, .sw-theme { height: 34px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); cursor: pointer; transition: border-color .2s; }
+.sw-lang:hover, .sw-theme:hover { border-color: var(--accent); }
+.sw-lang { position: relative; display: grid; grid-template-columns: 32px 32px; align-items: center; padding: 0 3px; font: 600 .78rem/1 var(--f-mono); }
+.sw-lang i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: 32px; border-radius: 999px; background: var(--accent-soft); transition: transform .42s cubic-bezier(.3, 1.3, .5, 1); }
+.sw-lang[data-now="ar"] i { transform: translateX(100%); }
+.sw-lang span { position: relative; text-align: center; transition: color .3s; }
+.sw-lang span:last-child { font: 600 1rem/1 var(--f-body); }
+.sw-lang[data-now="en"] span:nth-of-type(1), .sw-lang[data-now="ar"] span:nth-of-type(2) { color: var(--accent); }
+.sw-theme { width: 34px; padding: 0; display: grid; place-items: center; }
+.sw-theme svg { width: 20px; height: 20px; overflow: visible; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+.sw-theme .disc { fill: currentColor; transform-origin: 12px 12px; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.sw-theme .cut { transform: translate(5px, -4px); transition: transform .45s cubic-bezier(.3, .8, .3, 1); }
+.sw-theme .rays { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0; transform: scale(.4); transform-origin: 12px 12px; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), opacity .25s; }
+/* في الوضع الغامق الزر شمس (يرجعك للفاتح)، وفي الفاتح قمر */
+.sw-theme[data-now="dark"] svg { transform: rotate(90deg); }
+.sw-theme[data-now="dark"] .disc { transform: scale(.56); }
+.sw-theme[data-now="dark"] .cut { transform: translate(18px, -16px); }
+.sw-theme[data-now="dark"] .rays { opacity: 1; transform: none; }
+@media (pointer: coarse) { .sw-lang, .sw-theme { height: 40px; } .sw-theme { width: 40px; } }
+
+/* تبديل الوضع: الجديد ينفتح دائرة من الزر (lecture.js). تبديل اللغة: القديم يختفي والجديد يطلع */
+html[data-vt="theme"]::view-transition-old(root), html[data-vt="theme"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-vt="lang"]::view-transition-old(root) { animation: vt-out .16s ease-in both; }
+html[data-vt="lang"]::view-transition-new(root) { animation: vt-in .3s .1s ease-out both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
 
 main.wrap { max-width: 900px; margin: 0 auto; padding: 22px 16px 40px; display: flex; flex-direction: column; gap: 22px; }
 section { scroll-margin-top: 64px; }
@@ -204,6 +239,7 @@ html[lang="ar"] .map { justify-content: flex-end; }
 .result { background: var(--good-soft); border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); border-radius: 12px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 6px 0 8px; }
 .result .r-label { font: 600 .95rem var(--f-head); color: var(--good); }
 .result .r-val { font-size: 1.3rem; direction: ltr; }
+html[dir="rtl"] .result .r-val.say { direction: rtl; }
 .sanity { font-size: .88rem; color: var(--ink-2); }
 .sanity::before { content: '🔍 '; }
 
@@ -399,6 +435,7 @@ footer.foot { max-width: 900px; margin: 0 auto; padding: 4px 16px 50px; display:
   .step.shown { animation: none; }
   .flash-in, .face::after, .talk-eq .tk { transition: none; }
   .talk-say.pop { animation: none; }
+  .pill-on, .pills a, .bar-acts * { transition: none; }
 }
 
 @media print {
