@@ -111,7 +111,8 @@ html[dir="rtl"] #progress i { transform-origin: right; }
 .sw-lang i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: 32px; border-radius: 999px; background: var(--accent-soft); transition: transform .42s cubic-bezier(.3, 1.3, .5, 1); }
 .sw-lang[data-now="ar"] i { transform: translateX(100%); }
 .sw-lang span { position: relative; text-align: center; transition: color .3s; }
-.sw-lang span:last-child { font: 600 1rem/1 var(--f-body); }
+.sw-lang span:last-child { font-size: 1rem; }
+#lang-btn span { font-family: 'Naskh Swash', 'IBM Plex Sans Arabic', serif !important; font-weight: 600; }   /* شكل الزر واحد في اللغتين */
 .sw-lang[data-now="en"] span:nth-of-type(1), .sw-lang[data-now="ar"] span:nth-of-type(2) { color: var(--accent); }
 .sw-theme { width: 34px; padding: 0; display: grid; place-items: center; }
 .sw-theme svg { width: 20px; height: 20px; overflow: visible; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
@@ -125,12 +126,18 @@ html[dir="rtl"] #progress i { transform-origin: right; }
 .sw-theme[data-now="dark"] .rays { opacity: 1; transform: none; }
 @media (pointer: coarse) { .sw-lang, .sw-theme { height: 40px; } .sw-theme { width: 40px; } }
 
-/* تبديل الوضع: الجديد ينفتح دائرة من الزر (lecture.js). تبديل اللغة: القديم يختفي والجديد يطلع */
+/* تبديل الوضع: الجديد ينفتح دائرة من الزر (lecture.js) */
 html[data-vt="theme"]::view-transition-old(root), html[data-vt="theme"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html[data-vt="lang"]::view-transition-old(root) { animation: vt-out .16s ease-in both; }
-html[data-vt="lang"]::view-transition-new(root) { animation: vt-in .3s .1s ease-out both; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* تبديل اللغة: خط يرسم حدود كل كلمة، ثم يطلع الكلام مكانه (lecture.js: inkWrite) */
+.ink { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 40; pointer-events: none; direction: ltr; }
+.ink svg { position: absolute; overflow: visible; }
+.ink text { fill: none; stroke: currentColor; stroke-width: .6; stroke-linejoin: round; white-space: pre; stroke-dasharray: var(--len) var(--len); animation: ink-draw .62s var(--d) cubic-bezier(.4, 0, .4, 1) both, ink-off .26s calc(var(--d) + .48s) both; }
+.ink-wait { animation: ink-on .28s calc(var(--d) + .42s) ease-out both !important; }
+ink-w { font-family: inherit !important; }
+@keyframes ink-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes ink-off { to { opacity: 0; } }
+@keyframes ink-on { from { opacity: 0; } }
 
 main.wrap { max-width: 900px; margin: 0 auto; padding: 22px 16px 40px; display: flex; flex-direction: column; gap: 22px; }
 section { scroll-margin-top: 64px; }

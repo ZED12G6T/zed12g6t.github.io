@@ -142,11 +142,95 @@
   }
   // طول الصفحة يتغير مع اللغة، فنرجّع القسم اللي تقراه لنفس مكانه في الشاشة
   function toggleLang() {
+    inkEnd();
     const sec = currentSection(), top = sec && sec.getBoundingClientRect().top;
-    swap('lang', () => {
-      applyLang(isEn() ? 'ar' : 'en');
-      if (sec) scrollBy({ top: sec.getBoundingClientRect().top - top, behavior: 'instant' });
-    });
+    applyLang(isEn() ? 'ar' : 'en');
+    if (sec) scrollBy({ top: sec.getBoundingClientRect().top - top, behavior: 'instant' });
+    if (!reduceMotion) try { inkWrite(); } catch (e) { inkEnd(); console.error('lecture.js: inkWrite', e); }
+  }
+
+  /* ---------- الكلام ينكتب بعد تبديل اللغة ----------
+     نفس فكرة الرسمات: كل كلمة باينة في الشاشة تنرسم حدودها بخط (SVG فوق الصفحة)، ثم يطلع الكلام الأصلي مكانها.
+     السطور تبدأ ورا بعض من فوق، وكل سطر يمشي باتجاه القراءة. الكلمات ملفوفة مؤقتاً بـ <ink-w>، و inkEnd يرجّع النص مثل ما كان. */
+  let inkEnd = () => {};
+  function inkWrite() {
+    const NS = 'http://www.w3.org/2000/svg', rtl = root.dir === 'rtl', H = innerHeight, W = root.clientWidth;
+    const about = new Map();   // عن كل عنصر: وش يقصه، وهل هو ثابت في الشاشة، وعنوانه المتدرج، وهل هو مخفي
+    const info = el => {
+      if (el === root || !el) return { l: 0, r: W, t: 0, b: H };
+      let o = about.get(el); if (o) return o;
+      const up = info(el.parentElement), cs = getComputedStyle(el); o = { ...up };
+      if (cs.opacity === '0' || cs.visibility === 'hidden') o.off = true;
+      if (cs.position === 'fixed' || cs.position === 'sticky') o.pin = true;
+      if (cs.webkitBackgroundClip === 'text') o.grad = o.grad || el;
+      if (cs.overflowX !== 'visible' && cs.display !== 'inline') { const q = el.getBoundingClientRect(); o.l = Math.max(o.l, q.left); o.r = Math.min(o.r, q.right); }
+      about.set(el, o); return o;
+    };
+    const seen = (r, o) => r.width > 0 && r.bottom > o.t && r.top < o.b && r.right > o.l + 2 && r.left < o.r - 2;
+
+    // 1) نقيس كل الكلام والمعادلات الباينة قبل ما نغيّر شي
+    const texts = [], bits = [], range = document.createRange();
+    for (const span of document.querySelectorAll(`body [lang="${root.lang}"]`)) {
+      const box = span.getBoundingClientRect(); if (!box.width || box.bottom < 0 || box.top > H) continue;
+      const walk = document.createTreeWalker(span, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, n =>
+        n.nodeType === 3 ? NodeFilter.FILTER_ACCEPT : n.localName === 'mjx-container' ? NodeFilter.FILTER_ACCEPT
+          : /^(svg|canvas|script|style|select|video)$/i.test(n.localName) || (n.lang && n.lang !== root.lang) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP);
+      while (walk.nextNode()) {
+        const n = walk.currentNode;
+        if (n.nodeType === 1) { const r = n.getBoundingClientRect(), o = info(n.parentElement); if (seen(r, o) && !o.off) bits.push({ el: n, r, o }); continue; }
+        if (n.parentElement.closest('mjx-container') || !n.data.trim()) continue;
+        const o = info(n.parentElement); if (o.off) continue;
+        const words = [];
+        for (const m of n.data.matchAll(/\S+/g)) {
+          range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+          const r = range.getBoundingClientRect(); if (seen(r, o)) words.push({ at: m.index, s: m[0], r, o });
+        }
+        if (words.length) texts.push({ n, words, cs: getComputedStyle(n.parentElement) });
+      }
+    }
+    const all = [...texts.flatMap(t => t.words), ...bits]; if (!all.length) return;
+
+    // 2) وقت كل كلمة: رقم سطرها، ثم مكانها في السطر. الثابت في الشاشة (البار) ما له خط، فيطلع على طول
+    const tops = [...new Set(all.map(w => Math.round((w.r.top + w.r.height / 2) / 14)))].sort((a, b) => a - b), lineOf = new Map(tops.map((t, i) => [t, i]));
+    const perLine = Math.min(45, 600 / tops.length);
+    all.forEach(w => { w.d = w.o.pin ? -320 : lineOf.get(Math.round((w.r.top + w.r.height / 2) / 14)) * perLine + (rtl ? W - w.r.right : w.r.left) / W * 340; });
+
+    // 3) الخطوط: كلمة = <text>، بنفس خط الأصل ومكانه. كل فقرة في SVG لحالها عشان ما تنعاد الشاشة كلها مع كل حركة
+    const layer = document.createElement('div'); layer.className = 'ink'; layer.setAttribute('aria-hidden', 'true');
+    const ctx = document.createElement('canvas').getContext('2d'), rise = new Map(), undo = [];
+    for (const { n, words, cs } of texts) {
+      const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, size = parseFloat(cs.fontSize);
+      if (!rise.has(font)) { ctx.font = font; rise.set(font, ctx.measureText('ع').fontBoundingBoxAscent); }
+      const inked = words.filter(w => !w.o.pin && !/\p{Extended_Pictographic}/u.test(w.s));
+      if (inked.length) {
+        const x0 = Math.min(...inked.map(w => w.r.left)) - 12, y0 = Math.min(...inked.map(w => w.r.top)) - 10;
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('width', Math.max(...inked.map(w => w.r.right)) - x0 + 12); svg.setAttribute('height', Math.max(...inked.map(w => w.r.bottom)) - y0 + 10);
+        svg.style.cssText = `left:${x0 + scrollX}px;top:${y0 + scrollY}px;color:${words[0].o.grad ? 'var(--accent)' : cs.color};--len:${size * 5}px`;
+        for (const w of inked) {
+          const t = document.createElementNS(NS, 'text'), ar = /[\u0600-\u06FF]/.test(w.s);
+          t.setAttribute('x', (ar ? w.r.right : w.r.left) - x0); t.setAttribute('y', w.r.top - y0 + rise.get(font));
+          t.style.cssText = `direction:${ar ? 'rtl' : 'ltr'};font-style:${cs.fontStyle};font-weight:${cs.fontWeight};font-size:${cs.fontSize};letter-spacing:${cs.letterSpacing};--d:${w.d | 0}ms`;
+          t.style.setProperty('font-family', cs.fontFamily, 'important'); t.textContent = w.s; svg.append(t);
+        }
+        layer.append(svg);
+      }
+      // 4) الكلام الأصلي: كل كلمة تنتظر خطها. العنوان المتدرج يطلع كله مرة وحدة، لأن لونه من خلفيته
+      const g = words[0].o.grad;
+      if (g) { if (!undo.some(u => u.g === g)) { g.classList.add('ink-wait'); g.style.setProperty('--d', Math.max(...words.map(w => w.d)) + 'ms'); undo.push({ g, f: () => { g.classList.remove('ink-wait'); g.style.removeProperty('--d'); } }); } continue; }
+      const parts = []; let at = 0;
+      for (const w of words) {
+        if (w.at > at) parts.push(document.createTextNode(n.data.slice(at, w.at)));
+        const b = document.createElement('ink-w'); b.className = 'ink-wait'; b.style.setProperty('--d', (w.d | 0) + 'ms'); b.textContent = w.s; parts.push(b); at = w.at + w.s.length;
+      }
+      if (at < n.data.length) parts.push(document.createTextNode(n.data.slice(at)));
+      n.replaceWith(...parts);
+      undo.push({ f: () => { if (parts[0].parentNode) { parts[0].before(n); parts.forEach(p => p.remove()); } } });
+    }
+    bits.forEach(({ el, d }) => { el.classList.add('ink-wait'); el.style.setProperty('--d', (d - 200 | 0) + 'ms'); undo.push({ f: () => { el.classList.remove('ink-wait'); el.style.removeProperty('--d'); } }); });
+    document.body.append(layer);
+    const timer = setTimeout(() => inkEnd(), Math.max(...all.map(w => w.d)) + 800);
+    inkEnd = () => { clearTimeout(timer); inkEnd = () => {}; undo.forEach(u => u.f()); layer.remove(); };
   }
 
   /* ---------- القسم الحالي: آخر قسم وصل ثلث الشاشة، وآخر الصفحة = آخر قسم ---------- */
