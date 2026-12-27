@@ -18,6 +18,7 @@ const lectures = [
   { name: "المحاضرة 14 · القدرة في النظام المتزن", en: "Lecture 14 · Power in a balanced system", url: "lecture14.html" },
   { name: "المحاضرة 15 · الأنظمة غير المتزنة", en: "Lecture 15 · Unbalanced systems", url: "lecture15.html" },
   { name: "المحاضرة 16 · رنين التوالي والتوازي", en: "Lecture 16 · Series & parallel resonance", url: "lecture16.html" },
+  { name: "🎯 المراجعة الأخيرة · من ثفنن إلى الرنين", en: "🎯 Final review · Thevenin to resonance (Arabic)", url: "final-review.html" },
   { name: "📝 حل الاختبار · RC والحلقات وأقصى قدرة", en: "📝 Exam solution · RC, mesh & max power", url: "exam1.html" }
 ];
 
