@@ -3,7 +3,10 @@ const lectures = [
   { name: "🏠 فهرس المادة", url: "index.html" },
   { name: "ملخص المحاضرة 1 · مقدمة", url: "lecture1.html" },
   { name: "ملخص المحاضرة 2 · أخلاقيات الهندسة", url: "lecture2.html" },
-  { name: "ملخص المحاضرة 3 · ميثاق المهندس 🎯", url: "lecture3.html" }
+  { name: "ملخص المحاضرة 3 · ميثاق المهندس 🎯", url: "lecture3.html" },
+  { name: "ملخص المحاضرة 4 · مواثيق الأخلاقيات", url: "lecture4.html" },
+  { name: "ملخص المحاضرة 5 · القضايا العالمية", url: "lecture5.html" },
+  { name: "ملخص المحاضرة 6 · دراسات الحالة", url: "lecture6.html" }
 ];
 
 function renderNavigation() {

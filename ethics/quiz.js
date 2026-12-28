@@ -181,3 +181,6 @@
     if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
   }
 })();
+
+// تبويب المحاضرة الحالية يبان على الجوال (صاروا ست محاضرات والشريط ينسحب)
+document.querySelectorAll('.lw-tabs').forEach(n => { const t = n.querySelector('.on'); if (t) n.scrollLeft += t.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - t.offsetWidth) / 2; });
