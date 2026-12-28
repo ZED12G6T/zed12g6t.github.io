@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-topic="كتابة التقارير الهندسية" data-title-en="Final Review - Lectures 5 to 9" data-ar-only>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المراجعة الشاملة - كتابة التقارير الهندسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lecture.css?v=20261227">
+<link rel="stylesheet" href="course.css?v=9">
+<script src="../lecture.js?v=20261227"></script>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+/* رؤوس أقلام المراجعة وجدول الساعتين (خاص بهذي الصفحة بس) */
+.pts { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 7px; }
+.pts > li { position: relative; padding-inline-start: 20px; line-height: 1.75; }
+.pts > li::before { content: ''; position: absolute; inset-inline-start: 3px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.rv-t { display: inline-block; font: 600 .78rem var(--f-mono); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 12px; margin-bottom: 6px; }
+.rv-t bdi { direction: ltr; }
+.card h3.rv-h { margin: 14px 0 2px; }
+.rv-plan { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.rv-plan a, .rv-plan .brk { display: grid; grid-template-columns: 104px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.rv-plan a:hover { border-color: var(--accent); }
+.rv-plan .brk { background: none; border-style: dashed; color: var(--ink-2); }
+.rv-plan time { font: 600 .82rem var(--f-mono); direction: ltr; text-align: end; color: var(--accent); }
+.rv-plan small { color: var(--ink-2); font-size: .82rem; white-space: nowrap; }
+@media (max-width: 480px) { .rv-plan a, .rv-plan .brk { grid-template-columns: 88px 1fr auto; padding: 8px 10px; gap: 8px; } .rv-plan time { font-size: .74rem; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= البطل ================= -->
+<section class="hero" id="top">
+  <p class="eyebrow">المراجعة الشاملة · كتابة التقارير الهندسية · <span class="ltr">EENG 1278</span></p>
+  <h1><span>المراجعة الشاملة في ساعتين</span> <span class="ltr" style="font-size:.55em;opacity:.7">Final Review · Lec 5 – 9</span></h1>
+  <p class="lead">رؤوس أقلام المحاضرات 5 إلى 9. اللي تحت <b>⭐ احفظ</b> احفظه بالعدد والترتيب، واللي تحت <b>👀 افهم بس</b> تكفيه قراءة وحدة. التقسيم هذا تقديري من السلايدات.</p>
+</section>
+
+<!-- ================= الخطة ================= -->
+<section class="card" id="plan" data-num="⏱️" data-nav="⏱️ خطة الساعتين|⏱️ 2-hour plan">
+  <h2>خطة الساعتين</h2>
+  <p class="sub">اضغط على أي سطر ويوديك له</p>
+  <ol class="rv-plan"><li><a href="#r5"><time>0:00 – 0:25</time><b>المحاضرة 5: خطوات البحث</b><small>25 د</small></a></li><li><a href="#r6"><time>0:25 – 0:50</time><b>المحاضرة 6: هيكل التقرير</b><small>25 د</small></a></li><li><a href="#r7"><time>0:50 – 1:00</time><b>المحاضرة 7: سمات البحث</b><small>10 د</small></a></li><li><span class="brk"><time>1:00 – 1:10</time><b>☕ استراحة</b><small>10 د</small></span></li><li><a href="#r8"><time>1:10 – 1:25</time><b>المحاضرة 8: المقترح والإلقاء</b><small>15 د</small></a></li><li><a href="#r9"><time>1:25 – 1:35</time><b>المحاضرة 9: الأخلاقيات</b><small>10 د</small></a></li><li><a href="#mix"><time>1:35 – 1:45</time><b>🔀 المتشابهات</b><small>10 د</small></a></li><li><a href="#remember"><time>1:45 – 2:00</time><b>⭐ جاوب من راسك</b><small>15 د</small></a></li></ol>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="card" id="r5" data-num="5" data-nav="5 · خطوات البحث|5 · Steps">
+  <span class="rv-t">⏱️ <bdi>0:00 – 0:25</bdi> · 25 دقيقة</span>
+  <h2>المحاضرة 5: خطوات البحث العلمي</h2>
+  <p class="sub" dir="ltr">Steps of Scientific Research</p>
+  <h3 class="rv-h">⭐ احفظ</h3><ul class="pts"><li><b>البحث العلمي:</b> دراسة ظاهرة، بطريقة منظمة، للتأكد من حقيقة أو إثبات حقيقة جديدة.</li><li><b>7 خطوات:</b> استطلاع ← مشكلة ← فرضيات ← اختبارها ← تحليل ← استخلاص ← بلورة.</li><li><b>9 مراحل للطريقة العلمية:</b> <span class="ltr">Observation → Problem → Goals → Collect → Hypothesis → Test → Analyze → Conclusion → Communicate</span></li><li><b>5 شروط للفرضية:</b> موجزة، محددة، موضوعية، منطقية، قابلة للاختبار.</li><li><b>الأنواع حسب الهدف:</b> نظري <span class="ltr">Theoretical</span>، تطبيقي <span class="ltr">Applied</span>.</li><li><b>الأنواع حسب المنهجية:</b> وصفي <span class="ltr">Descriptive</span>، تاريخي <span class="ltr">Historical</span>، تجريبي <span class="ltr">Experimental</span>.</li><li><b>8 أجزاء للكتابة:</b> عنوان، مقدمة، مشكلة، دراسات سابقة، منهجية، نتائج ومناقشة، استنتاج وتوصيات، مراجع.</li></ul><h3 class="rv-h">👀 افهم بس</h3><ul class="pts"><li><b>مثال البرق:</b> ظاهرة ← أسئلة ← ملاحظة ← تجارب ← محتمل أو مطلق.</li><li><b>6 أهداف للبحث:</b> إثبات حقيقة، ظاهرة جديدة، درجة أكاديمية، حل المشاكل، التعرف على الطبيعة، حب الاستطلاع.</li><li><b>التقرير العلمي:</b> ملخص للدراسة بعد ما خلصت، وفيه كل النتايج.</li><li><b>المنهجية تجاوب على:</b> كيف جمعت البيانات؟ وكيف حللتها؟</li></ul>
+  <p><a href="lecture5.html">ما فهمت نقطة؟ الشرح الكامل في المحاضرة 5 ←</a></p>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="card" id="r6" data-num="6" data-nav="6 · هيكل التقرير|6 · Structure">
+  <span class="rv-t">⏱️ <bdi>0:25 – 0:50</bdi> · 25 دقيقة</span>
+  <h2>المحاضرة 6: الهيكل الأساسي للتقرير</h2>
+  <p class="sub" dir="ltr">Basic Structure of a Report</p>
+  <h3 class="rv-h">⭐ احفظ</h3><ul class="pts"><li><b>8 أجزاء للتقرير:</b> <span class="ltr">Title page, Abstract, Table of Contents, Introduction, Body (Results &amp; Discussion), Conclusions, References, Appendices</span></li><li><b>الخط:</b> <span class="ltr">Times New Roman</span>، وأحجامه: رئيسي 16 عريض، فرعي 14 عريض، فرعي ثاني 12 عريض، فقرة 12 عادي.</li><li><b>التباعد:</b> 1.5.</li><li><b>الهوامش:</b> 2 سم من كل جهة، و<b>اليسار 2.5</b>.</li><li><b>رقم الصفحة:</b> تحت في النص.</li><li><b>عنوان الجدول فوقه، وعنوان الشكل تحته.</b></li><li><b>6 خصائص للعنوان:</b> وضوح، شمول، تجديد، إيجاز، بدون نتائج، بدون اختصارات.</li><li><b>الملخص:</b> 200 كلمة، وفيه المشكلة وأهم النتايج.</li><li><b>الكلمات المفتاحية:</b> 5 – 6 بالكثير، ومو من العنوان.</li><li><b>مشكلة البحث:</b> سؤال جامع، ومكانها نهاية المقدمة.</li></ul><h3 class="rv-h">👀 افهم بس</h3><ul class="pts"><li><b>المقدمة:</b> استفتاح، أهمية الموضوع، دراسات سابقة.</li><li><b>النتائج:</b> وش طلع. <b>المناقشة:</b> وش معناه، ومقارنته بغيره، وأسباب الانحرافات.</li><li><b>ليش نوثق؟</b> أمانة، حق المؤلف، إرشاد القارئ، إخلاء مسؤولية.</li><li><b>المرجع الزين:</b> أصيل، حديث وشامل، جهته وسنته معروفة، وموجود في النص والقائمة.</li></ul>
+  <p><a href="lecture6.html">ما فهمت نقطة؟ الشرح الكامل في المحاضرة 6 ←</a></p>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="card" id="r7" data-num="7" data-nav="7 · سمات البحث|7 · Traits">
+  <span class="rv-t">⏱️ <bdi>0:50 – 1:00</bdi> · 10 دقايق</span>
+  <h2>المحاضرة 7: سمات البحث العلمي</h2>
+  <p class="sub" dir="ltr">General Characteristics of Scientific Research</p>
+  <h3 class="rv-h">⭐ احفظ</h3><ul class="pts"><li><b>الحركة:</b> محرك لكل الابتكارات، متحرك بسرعة عالية، متحرك نحو هدف.</li><li><b>الطريقة:</b> دقيق وصارم، مبني على فرضية، قابل للتكرار.</li><li><b>النتايج:</b> دقيق وموثوق به، موضوعي.</li><li><b>الأثر:</b> عالمي، متوارث بين الأجيال.</li><li><b>الطريقة العلمية:</b> أسلوب تدريجي، منظم، منطقي، صارم.</li></ul><h3 class="rv-h">👀 افهم بس</h3><ul class="pts"><li><b>قابل للتكرار:</b> تعيد التجربة وتطلع نتايج قريبة، يعني مو صدفة.</li><li><b>موثوق:</b> العينة تمثل المجتمع، والنتايج قريبة من الواقع.</li></ul>
+  <p><a href="lecture7.html">ما فهمت نقطة؟ الشرح الكامل في المحاضرة 7 ←</a></p>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="card" id="r8" data-num="8" data-nav="8 · المقترح والإلقاء|8 · Proposal">
+  <span class="rv-t">⏱️ <bdi>1:10 – 1:25</bdi> · 15 دقيقة</span>
+  <h2>المحاضرة 8: المقترح البحثي والإلقاء</h2>
+  <p class="sub" dir="ltr">Research Proposal and Presentation</p>
+  <h3 class="rv-h">⭐ احفظ</h3><ul class="pts"><li><b>المقترح:</b> وثيقة فيها الفكرة والأهداف والطرق والتكلفة والزمن.</li><li><b>هو بمثابة عقد</b> بينك وبين الجهة الممولة.</li><li><b>6 أجزاء:</b> عنوان، خلفية علمية، تصميم البحث، إطار زمني، تكاليف، مراجع.</li><li><b>تحت الخلفية:</b> المشكلة (الغرض والأسئلة)، المجال، الصلة.</li><li><b>تحت التصميم:</b> نوع الدراسة، جمع البيانات، العينات، التحليل.</li></ul><h3 class="rv-h">⭐ احفظ: <span class="ltr">PRESENTATION</span></h3><ul class="pts"><li><b><span class="ltr">P · R · E</span></b> تمرّن، اقرأ جمهورك، خاطب الأذن لا العين.</li><li><b><span class="ltr">S · E · N</span></b> جمل قصيرة، أمثلة، لا تكن مملاً.</li><li><b><span class="ltr">T · A · T</span></b> انتقل بسلاسة، أجب عن الأسئلة، قسم الوقت.</li><li><b><span class="ltr">I · O · N</span></b> تمهيد، مقدمة وخاتمة، تغلب على العصبية.</li></ul><h3 class="rv-h">👀 افهم بس</h3><ul class="pts"><li><b>عملية البحث دائرة من 11 خطوة:</b> فكرة، دراسات سابقة، مشكلة، أسئلة، تصميم، جمع، تحليل، إجابة، تفسير، مقارنة، استنتاج.</li></ul>
+  <p><a href="lecture8.html">ما فهمت نقطة؟ الشرح الكامل في المحاضرة 8 ←</a></p>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="card" id="r9" data-num="9" data-nav="9 · الأخلاقيات|9 · Ethics">
+  <span class="rv-t">⏱️ <bdi>1:25 – 1:35</bdi> · 10 دقايق</span>
+  <h2>المحاضرة 9: أخلاقيات البحث العلمي</h2>
+  <p class="sub" dir="ltr">Scientific Research Ethics</p>
+  <h3 class="rv-h">⭐ احفظ</h3><ul class="pts"><li><b>التعريف:</b> قواعد تقود الباحثين للتمسك بالمبادئ الأخلاقية وتجنب الغش والتزوير.</li><li><b>مع نتايجك:</b> الصدق والنزاهة <span class="ltr">Honesty and Integrity</span>، الموضوعية <span class="ltr">Objectivity</span>، الدقة <span class="ltr">Accuracy</span>.</li><li><b>مع غيرك:</b> مشاركة الأفكار والأدوات، الملكية الفكرية <span class="ltr">Intellectual property</span>، السرية.</li><li><b>مع المجتمع:</b> النشر المسؤول <span class="ltr">Publishing</span>، الشرعية <span class="ltr">Legitimacy</span>، حماية البشر <span class="ltr">Protect humans</span>.</li></ul><h3 class="rv-h">👀 افهم بس</h3><ul class="pts"><li><b>نسخ بدون مرجع</b> = سرقة أدبية = الملكية الفكرية.</li><li><b>تغيير رقم عمداً</b> = تزوير = الصدق والنزاهة.</li><li><b>رمي المسودات</b> = الدقة.</li><li><b>نشر بيانات مرضى</b> = السرية.</li></ul>
+  <p><a href="lecture9.html">ما فهمت نقطة؟ الشرح الكامل في المحاضرة 9 ←</a></p>
+</section>
+
+<!-- ================= المتشابهات ================= -->
+<section class="card" id="mix" data-num="🔀" data-nav="🔀 المتشابهات|🔀 Look-alikes">
+  <span class="rv-t">⏱️ <bdi>1:35 – 1:45</bdi> · 10 دقايق</span>
+  <h2>المتشابهات اللي تطيّر الدرجات</h2>
+  <h3 class="rv-h">أي قائمة يقصد السؤال؟</h3>
+  <ul class="pts"><li><b>خطوات البحث = 7</b>، والطريقة العلمية = <b>9</b>.</li><li><b>أجزاء كتابة البحث = 8</b> وتنتهي بالمراجع. <b>أجزاء التقرير = 8</b> وتنتهي بالملاحق.</li><li><b>هيكل المقترح = 6</b>، وعملية البحث = <b>11</b>.</li><li><b>سمات البحث = 10</b> (توصف البحث)، وأخلاقياته = <b>9</b> (توصف تصرف الباحث).</li></ul>
+  <h3 class="rv-h">نفس الكلمة ومعنى مختلف</h3>
+  <ul class="pts"><li><b>الموضوعية:</b> شرط للفرضية (5)، وسمة للبحث (7)، وأخلاقية للباحث (9).</li><li><b>صارم</b> = الخطوات. <b>موثوق</b> = العينة والنتايج. <b>تحري الدقة</b> = مراجعة شغلك.</li><li><b>مشكلة البحث:</b> جزء مستقل في (5)، ونهاية المقدمة في (6)، وتحت الخلفية العلمية في (8).</li><li><b>العنوان</b> بدون نتايج، و<b>الملخص</b> لازم فيه أهم النتايج.</li><li><b>الاستنتاج</b> مو ملخص: يجمع النقاط الرئيسية ويوضح أهمية البحث، ومعه توصيات.</li></ul>
+</section>
+
+<!-- ================= أسئلة متوقعة ================= -->
+<section class="card" id="remember" data-num="⭐" data-nav="⭐ جاوب من راسك|⭐ Expected">
+  <span class="rv-t">⏱️ <bdi>1:45 – 2:00</bdi> · 15 دقيقة</span>
+  <h2>جاوب من راسك</h2>
+  <p class="sub">غطّ السطر الصغير وجاوب أول. الأسئلة جهزتها أنا من السلايدات، مو من أسئلة سابقة</p>
+  <ol class="recipe"><li><b>عرّف البحث العلمي.</b><span class="why">دراسة ظاهرة + طريقة منظمة + تأكد من حقيقة أو إثبات جديدة.</span></li><li><b>عدّد مراحل الطريقة العلمية.</b><span class="why">تسع، من <span class="ltr">Observation</span> لين <span class="ltr">Communicate results</span>.</span></li><li><b>وش شروط الفرضية؟</b><span class="why">موجزة، محددة، موضوعية، منطقية، قابلة للاختبار.</span></li><li><b>قارن بين النظري والتطبيقي.</b><span class="why">النظري: قوانين ونظريات. التطبيقي: أرض الواقع.</span></li><li><b>اكتب مواصفات قالب الصفحة.</b><span class="why"><span class="ltr">Times New Roman</span> · 16B، 14B، 12B، 12 · تباعد 1.5 · هوامش 2 واليسار 2.5.</span></li><li><b>وين عنوان الجدول والشكل؟</b><span class="why">الجدول فوق، والشكل تحت.</span></li><li><b>عدّد سمات البحث العلمي.</b><span class="why">عشر: 3 حركة، 3 طريقة، 2 نتايج، 2 أثر.</span></li><li><b>ليش المقترح بمثابة عقد؟</b><span class="why">لأنك تلتزم بالعمل والتكلفة والمدة قدام الجهة الممولة.</span></li><li><b>عدّد أجزاء هيكل المقترح.</b><span class="why">عنوان، خلفية، تصميم، زمن، تكاليف، مراجع.</span></li><li><b>عدّد أخلاقيات البحث العلمي.</b><span class="why">تسع: 3 مع نتايجك، 3 مع غيرك، 3 مع المجتمع.</span></li></ol>
+</section>
+
+<!-- ================= 2-4 ================= -->
+<section class="card" id="old" data-num="➕" data-nav="➕ زيادة: 2 – 4|➕ Recap 2 – 4">
+  <h2>زيادة لو بقى وقت: المحاضرات 2 و3 و4</h2>
+  <p class="sub">خارج الساعتين · التفصيل في <a href="summary.html">ملخص المحاضرات 2 – 4</a></p>
+  <ul class="pts"><li><b><a href="lecture2.html">2 · الأنواع:</a></b> رسمي (هيكل ثابت، طويل) وغير رسمي (أقصر). معلوماتي (يوصف) وتحليلي (يحلل ويوصي).</li><li><b><a href="lecture3.html">3 · الكتابة 5 خطوات:</a></b> تحضير، بحث، تنظيم، كتابة، مراجعة.</li><li><b><a href="lecture4.html">4 · تقرير المختبر 10 أجزاء:</a></b> عنوان، هدف، نظرية، رسم الدائرة، أجهزة، خطوات، نتائج، تحليل، مناقشة/استنتاجات، مراجع.</li></ul>
+</section>
+
+</main>
+<script src="course.js?v=2"></script>
+<script src="nav.js"></script>
+</body>
+</html>
