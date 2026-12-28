@@ -52,3 +52,6 @@
   // بعد ما يوصل الخط تتغير المقاسات شوي
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// تبويب المحاضرة الحالية يبان على الجوال (صاروا ست محاضرات والشريط ينسحب)
+document.querySelectorAll('.lw-tabs').forEach(n => { const t = n.querySelector('.on'); if (t) n.scrollLeft += t.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - t.offsetWidth) / 2; });

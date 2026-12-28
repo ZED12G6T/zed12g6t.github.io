@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقة القواعد · المحاضرة ٦ · أخلاقيات المهنة</title>
+<meta name="description" content="Part 6 rules sheet · Case Studies: every concept and rule, what it means and why, when to use it, and worked cases in English with an Arabic translation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="laws.css?v=1">
+<script src="../site.js"></script>
+<script defer src="laws.js?v=2"></script>
+</head>
+<body>
+<header class="lw-top">
+  <div class="lw-bar">
+    <div class="crumb"><a href="index.html">أخلاقيات المهنة</a><span class="dot">·</span><b>المحاضرة ٦</b><span class="dot">·</span><span>ورقة القواعد</span></div>
+    <div class="bar-end">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="الوضع الليلي" title="المظهر">◐</button>
+    </div>
+  </div>
+  <nav class="mode-tabs" aria-label="الشرح أو القواعد أو الاختبار"><a href="lecture6.html">📖 الشرح</a><span class="on" aria-current="page">📐 القواعد</span><a href="quiz6.html">🧠 الاختبار</a></nav>
+  <nav class="lw-tabs" aria-label="المحاضرات"><a class="tab" href="laws1.html">المحاضرة ١ <small dir="ltr" lang="en">Part 1</small></a><a class="tab" href="laws2.html">المحاضرة ٢ <small dir="ltr" lang="en">Part 2</small></a><a class="tab" href="laws3.html">المحاضرة ٣ <small dir="ltr" lang="en">Part 3</small></a><a class="tab" href="laws4.html">المحاضرة ٤ <small dir="ltr" lang="en">Part 4</small></a><a class="tab" href="laws5.html">المحاضرة ٥ <small dir="ltr" lang="en">Part 5</small></a><a class="tab on" href="laws6.html" aria-current=page>المحاضرة ٦ <small dir="ltr" lang="en">Part 6</small></a></nav>
+</header>
+
+<main class="lw-wrap">
+<section class="hero">
+  <div class="hero-t">
+    <span class="pill">ورقة القواعد · المحاضرة ٦</span>
+    <h1>دراسات الحالة الثلاث</h1>
+    <p class="sub">هايات ريجنسي 1981، وتشالنجر 1986، وثيراك 25. لكل حالة قسمين: وش صار بالضبط، وليش تعتبر مشكلة أخلاقية للمهندسين (وهذا نص سؤال الدكتور). وحالات محلولة بالإنجليزي وتحتها الترجمة.</p>
+    <p class="sub-en" dir="ltr" lang="en">Part 6 rules sheet · Case Studies</p>
+    <div class="stats"><span><b>6</b> مفاهيم</span><span><b>12</b> حالة محلولة</span><span>بالإنجليزي + ترجمة عربي</span></div>
+  </div>
+  <div class="hero-card hero-txt" dir="ltr" lang="en">Hyatt · Challenger · Therac‑25</div>
+</section>
+
+<div class="cta-row">
+<a class="quiz-cta" href="quiz6.html">
+  <span class="qc-ic" aria-hidden="true">🧠</span>
+  <span class="qc-t"><b>اختبر نفسك: أي قاعدة تنطبق؟</b><small>30 حالة بالإنجليزي مع زر ترجمة · بدون خيارات · زر جواب وعداد نقاط</small></span>
+  <span class="qc-go">ابدأ الاختبار ←</span>
+</a>
+<a class="quiz-cta keys-cta" href="keys6.html">
+  <span class="qc-ic" aria-hidden="true">🔑</span>
+  <span class="qc-t"><b>الكلمات المفتاحية</b><small>وش الكلمات في السؤال اللي تقولك أي مفهوم أو قاعدة؟ بالإنجليزي والعربي، مع خريطة سريعة</small></span>
+  <span class="qc-go">افتحها ←</span>
+</a>
+</div>
+
+<div class="view" role="group" aria-label="اللغة">
+  <span class="view-l">اعرض:</span>
+  <button type="button" data-view="both" class="on">الاثنين</button>
+  <button type="button" data-view="en" dir="ltr" lang="en">English</button>
+  <button type="button" data-view="ar">عربي</button>
+  <button type="button" class="print" onclick="window.print()">🖨️ <span class="hide-sm">طباعة</span></button>
+</div>
+
+<section class="index" id="index">
+  <h2>الفهرس <span dir="ltr" lang="en">Index</span></h2>
+  <div class="ix-grid"><a class="ix" href="#hyatt"><span class="ix-n">١</span><b>هايات ريجنسي: وش صار؟</b><small dir="ltr" lang="en">Hyatt Regency walkway collapse: the facts</small><span class="ix-m" dir="ltr" lang="en">1981 · 114 killed · rods</span></a><a class="ix" href="#hyatt-ethics"><span class="ix-n">٢</span><b>هايات ريجنسي: ليش مشكلة أخلاقية؟</b><small dir="ltr" lang="en">Hyatt Regency: the ethical problem</small><span class="ix-m" dir="ltr" lang="en">negligence · approved without checking</span></a><a class="ix" href="#challenger"><span class="ix-n">٣</span><b>تشالنجر: وش صار؟</b><small dir="ltr" lang="en">Space Shuttle Challenger: the facts</small><span class="ix-m" dir="ltr" lang="en">1986 · 73 s · O‑ring</span></a><a class="ix" href="#challenger-ethics"><span class="ix-n">٤</span><b>تشالنجر: ليش مشكلة أخلاقية؟</b><small dir="ltr" lang="en">Challenger: the ethical problem</small><span class="ix-m" dir="ltr" lang="en">engineers warned · management launched</span></a><a class="ix" href="#therac"><span class="ix-n">٥</span><b>ثيراك 25: وش صار؟</b><small dir="ltr" lang="en">Therac‑25 radiation therapy: the facts</small><span class="ix-m" dir="ltr" lang="en">software error · overdose</span></a><a class="ix" href="#therac-ethics"><span class="ix-n">٦</span><b>ثيراك 25: مين المسؤول؟</b><small dir="ltr" lang="en">Therac‑25: who is accountable?</small><span class="ix-m" dir="ltr" lang="en">morally responsible · negligent</span></a></div>
+</section>
+
+<section class="law" id="hyatt">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">١</span>
+  <div class="law-t"><h2>هايات ريجنسي: وش صار؟</h2><p class="law-en" dir="ltr" lang="en">Case 1 · facts · Hyatt Regency walkway collapse: the facts</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-text"><p class="en" dir="ltr" lang="en">Two overhead walkways in the Hyatt Regency Hotel in <b>Kansas City, Missouri</b>, collapsed on <b>July 17, 1981</b>, killing <b>114</b> people and injuring <b>216</b>.</p><p class="ar">ممرين معلقين في فندق هايات ريجنسي في كانساس سيتي بولاية ميزوري انهاروا في 17 يوليو 1981، وتوفى 114 شخص وانصاب 216.</p></div><p class="fc-src">📍 سلايد 3 إلى 9</p></div>
+<div class="block mean">
+  <h3><span>وش يعني؟ وليش؟</span> <span class="h-en" dir="ltr" lang="en">What it means &amp; why</span></h3>
+  <p class="en " dir="ltr" lang="en">The <b>original design</b> used one continuous rod: each nut carried one walkway (P). The <b>built design</b> used two rods: the nut under the fourth-floor beam carried two walkways (<b>2P</b>).</p><p class="ar ">التصميم الأصلي قضيب واحد متصل: كل صامولة تشيل ممر واحد <bdi dir="ltr" class=nw>(P)</bdi>. والمنفّذ قضيبين: الصامولة اللي تحت كمرة الدور الرابع صارت تشيل ممرين <bdi dir="ltr" class=nw>(2P)</bdi>.</p><p class="en " dir="ltr" lang="en">The change was requested to <b>facilitate assembly</b> and <b>avoid threading the entire rod</b>. The drawings were stamped <b>APPROVED without being checked</b>.</p><p class="ar ">التغيير انطلب عشان يسهل التركيب وما يسوون سن للقضيب كامل. والمخططات انختمت <bdi dir="ltr" class=nw>APPROVED</bdi> بدون ما أحد يراجعها.</p><p class="en " dir="ltr" lang="en">Result: collapse one year after the opening, and two engineers at the design firm had their <b>licenses revoked</b>.</p><p class="ar ">والنتيجة: انهيار بعد سنة من الافتتاح، وانسحبت رخص مهندسين اثنين من مكتب التصميم.</p>
+</div>
+<div class="block sym">
+  <h3><span>الكلمات المهمة</span> <span class="h-en" dir="ltr" lang="en">Key terms</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s" dir="ltr" lang="en">walkway</td><td class="en" dir="ltr" lang="en">a hanging bridge for people inside the lobby</td><td class="ar">ممر معلّق</td></tr><tr><td class="s" dir="ltr" lang="en">suspension rod</td><td class="en" dir="ltr" lang="en">the steel bar that holds the walkway</td><td class="ar">قضيب التعليق</td></tr><tr><td class="s" dir="ltr" lang="en">box beam</td><td class="en" dir="ltr" lang="en">the steel beam under the walkway</td><td class="ar">كمرة صندوقية</td></tr><tr><td class="s" dir="ltr" lang="en">washer and nut</td><td class="en" dir="ltr" lang="en">small parts that hold the beam on the rod</td><td class="ar">وردة وصامولة</td></tr><tr><td class="s" dir="ltr" lang="en">threading</td><td class="en" dir="ltr" lang="en">cutting the screw lines on the rod</td><td class="ar">تسنين القضيب</td></tr><tr><td class="s" dir="ltr" lang="en">licenses revoked</td><td class="en" dir="ltr" lang="en">they lost the right to practice</td><td class="ar">سحب الرخص</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">When you see a hotel, walkways, rods, 2P, 1981 or 114.</p><p class="ar ">لما تشوف فندق أو ممرات أو قضبان أو <bdi dir="ltr" class=nw>2P</bdi> أو 1981 أو 114.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Note</span></div>
+  <p class="en " dir="ltr" lang="en">From outside the slides: investigators found that even the original one-rod design carried only about 60% of the load required by the city code. The change made it much worse.</p><p class="ar ">معلومة من برا السلايدات: التحقيق لقى إن حتى التصميم الأصلي كان يتحمل تقريباً 60% بس من الحمل المطلوب في كود المدينة، والتعديل خلاه أسوأ بكثير.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>التسلسل</b> <span dir="ltr" lang="en">What happened, step by step</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Give the sequence of events of the Hyatt Regency case.</p><p class="ar ">اذكر تسلسل أحداث حالة هايات ريجنسي.</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">The engineer designed a continuous rod support.</p><p class="ar ">المهندس صمم قضيب متصل.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">The contractor requested a double-rod support.</p><p class="ar ">المقاول طلب قضيبين.</p></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">The engineer approved but did not re-analyze the revised design.</p><p class="ar ">المهندس وافق بس ما أعاد تحليل التصميم المعدّل.</p></div></li><li><span class="sn">4</span><div class="st"><p class="en " dir="ltr" lang="en">The fourth-floor box beam carried the load of two floors.</p><p class="ar ">كمرة الدور الرابع شالت حمل دورين.</p></div></li><li><span class="sn">5</span><div class="st"><p class="en " dir="ltr" lang="en">Collapse.</p><p class="ar ">انهيار.</p></div></li><li><span class="sn">6</span><div class="st"><p class="en " dir="ltr" lang="en">Two engineers had their licenses revoked.</p><p class="ar ">انسحبت رخص مهندسين اثنين.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Design → change request → approval without checking → double load → collapse → licenses revoked.</p><p class="ar ">الجواب: تصميم ← طلب تعديل ← موافقة بدون مراجعة ← حمل مضاعف ← انهيار ← سحب رخص.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>ليش 2P؟</b> <span dir="ltr" lang="en">Why 2P?</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Why did the nut under the fourth-floor beam carry double the load after the change?</p><p class="ar ">ليش صامولة كمرة الدور الرابع شالت ضعف الحمل بعد التعديل؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">With two rods, the second-floor walkway hangs from the fourth-floor beam, not from the roof.</p><p class="ar ">مع قضيبين، ممر الدور الثاني صار معلّق في كمرة الرابع، مو في السقف.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">So this nut carries its own walkway and the one below.</p><p class="ar ">فالصامولة تشيل ممرها والممر اللي تحته.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: P + P = 2P.</p><p class="ar ">الجواب: <bdi dir="ltr" class=nw>P + P = 2P</bdi>.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="hyatt-ethics">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٢</span>
+  <div class="law-t"><h2>هايات ريجنسي: ليش مشكلة أخلاقية؟</h2><p class="law-en" dir="ltr" lang="en">Case 1 · ethics · Hyatt Regency: the ethical problem</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-text"><p class="en" dir="ltr" lang="en"><b>Negligence</b> and the professional "debate" over <b>responsibility for design</b>. The design modification was stamped <b>APPROVED without being checked</b>.</p><p class="ar">الإهمال، والجدل المهني حول مين المسؤول عن التصميم. تعديل التصميم انختم "معتمد" بدون ما يتراجع.</p></div><p class="fc-src">📍 سلايد 3 و5 و9</p></div>
+<div class="block mean">
+  <h3><span>وش يعني؟ وليش؟</span> <span class="h-en" dir="ltr" lang="en">What it means &amp; why</span></h3>
+  <p class="en " dir="ltr" lang="en">Three ethical issues: <b>negligence</b> (no re-analysis), <b>miscommunication between engineers and fabricators</b> (issue 6 of the ten), and <b>responsibility</b> (each side blamed the other).</p><p class="ar ">ثلاث قضايا: إهمال (ما أعادوا التحليل)، وسوء تواصل بين المهندسين والمصنّعين (القضية 6 من العشر)، والمسؤولية (كل طرف يرمي على الثاني).</p><p class="en " dir="ltr" lang="en">The lesson: <b>your stamp is your responsibility</b>. An easier assembly never comes before public safety.</p><p class="ar ">الدرس: ختمك مسؤوليتك. وسهولة التركيب ما تجي قبل سلامة الناس.</p>
+</div>
+<div class="block sym">
+  <h3><span>الكلمات المهمة</span> <span class="h-en" dir="ltr" lang="en">Key terms</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s" dir="ltr" lang="en">negligence</td><td class="en" dir="ltr" lang="en">not doing the care you must do</td><td class="ar">إهمال</td></tr><tr><td class="s" dir="ltr" lang="en">responsibility for design</td><td class="en" dir="ltr" lang="en">who answers for the design</td><td class="ar">المسؤولية عن التصميم</td></tr><tr><td class="s" dir="ltr" lang="en">stamped approved</td><td class="en" dir="ltr" lang="en">signed as accepted</td><td class="ar">انختم معتمد</td></tr><tr><td class="s" dir="ltr" lang="en">fabricator</td><td class="en" dir="ltr" lang="en">the company that made the steel parts</td><td class="ar">المصنّع</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">When the question asks why Hyatt is an example of ethical problems, or shows an approval without checking.</p><p class="ar ">لما السؤال ليش هايات مثال على المشاكل الأخلاقية، أو فيه اعتماد بدون مراجعة.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">⚠️ لا تخلط · <span dir="ltr" lang="en">Don't mix it up</span></div>
+  <p class="en " dir="ltr" lang="en">Hyatt: the engineers did not check. Challenger: the engineers checked and warned, but the management did not listen.</p><p class="ar ">هايات: المهندسين ما راجعوا. تشالنجر: المهندسين راجعوا وحذّروا، والإدارة ما سمعت.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>سؤال 1</b> <span dir="ltr" lang="en">Question 1</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Why is the Hyatt Regency case considered an example of the ethical problems faced by engineers?</p><p class="ar ">ليش تعتبر حالة هايات ريجنسي مثال على المشاكل الأخلاقية اللي تواجه المهندسين؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Negligence: the revised design was approved without re-analysis.</p><p class="ar ">إهمال: اعتمدوا التصميم المعدّل بدون إعادة تحليل.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Miscommunication between the engineers and the fabricator.</p><p class="ar ">سوء تواصل بين المهندسين والمصنّع.</p></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">Public safety was lost: 114 killed and 216 injured.</p><p class="ar ">ضاعت سلامة الناس: 114 وفاة و216 إصابة.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Because negligence, miscommunication and unclear responsibility for design cost the lives of the public.</p><p class="ar ">الجواب: لأن الإهمال وسوء التواصل وعدم وضوح المسؤولية عن التصميم كلّفت أرواح الناس.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>تعديل "بسيط"</b> <span dir="ltr" lang="en">A "small" change</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A contractor asks to move a column by one meter. The engineer signs in one minute "because it is small". Ethical?</p><p class="ar ">مقاول طلب يحرّك عمود متر واحد. المهندس وقّع بدقيقة "لأنه بسيط". أخلاقي؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">A small change can change the loads.</p><p class="ar ">التعديل البسيط ممكن يغيّر الأحمال.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">He approved without re-analysis, exactly like Hyatt.</p><p class="ar ">وافق بدون إعادة تحليل، مثل هايات بالضبط.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Unethical (negligence). Re-analyze first, then approve.</p><p class="ar ">الجواب: غير أخلاقي (إهمال). يعيد التحليل أول، وبعدين يوافق.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="challenger">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٣</span>
+  <div class="law-t"><h2>تشالنجر: وش صار؟</h2><p class="law-en" dir="ltr" lang="en">Case 2 · facts · Space Shuttle Challenger: the facts</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-text"><p class="en" dir="ltr" lang="en">On <b>January 28, 1986</b>, the Space Shuttle Challenger broke apart <b>73 seconds</b> into its flight, killing <b>all seven crew members</b>. The cause was the failure of the primary and secondary redundant <b>O-ring seals</b> in a joint in the shuttle's right solid rocket booster (SRB).</p><p class="ar">في 28 يناير 1986 تفكك مكوك الفضاء تشالنجر بعد 73 ثانية من انطلاقه، وتوفى الطاقم كله (7 أشخاص). والسبب فشل حلقات الإحكام <bdi dir="ltr" class=nw>(O-ring)</bdi> الأساسية والاحتياطية في وصلة بالصاروخ المعزز الأيمن <bdi dir="ltr" class=nw>(SRB)</bdi>.</p></div><p class="fc-src">📍 سلايد 10 إلى 12</p></div>
+<div class="block mean">
+  <h3><span>وش يعني؟ وليش؟</span> <span class="h-en" dir="ltr" lang="en">What it means &amp; why</span></h3>
+  <p class="en " dir="ltr" lang="en">Chain: <b>record-low temperature</b> → rubber O-rings became <b>stiff</b> → they could not seal the joint → <b>hot gas leaked</b> → it burned through the strut and the external tank → the shuttle broke apart.</p><p class="ar ">السلسلة: برد قياسي ← مطاط الحلقات تصلّب ← ما قدر يسد الوصلة ← تسرب غاز حار ← حرق الدعامة والخزان الخارجي ← تفكك المكوك.</p><p class="en " dir="ltr" lang="en">It was the first fatal accident involving an American spacecraft <b>while in flight</b>, at 46,000 feet (14 km) above the Atlantic Ocean.</p><p class="ar ">وكان أول حادث مميت لمركبة فضاء أمريكية أثناء الطيران، على ارتفاع 46,000 قدم (14 كم) فوق المحيط الأطلسي.</p>
+</div>
+<div class="block sym">
+  <h3><span>الكلمات المهمة</span> <span class="h-en" dir="ltr" lang="en">Key terms</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s" dir="ltr" lang="en">O-ring</td><td class="en" dir="ltr" lang="en">a rubber ring that closes the joint</td><td class="ar">حلقة مطاطية للإحكام</td></tr><tr><td class="s" dir="ltr" lang="en">solid rocket booster (SRB)</td><td class="en" dir="ltr" lang="en">the side rocket</td><td class="ar">الصاروخ المعزز</td></tr><tr><td class="s" dir="ltr" lang="en">redundant</td><td class="en" dir="ltr" lang="en">a backup for safety</td><td class="ar">احتياطي</td></tr><tr><td class="s" dir="ltr" lang="en">stiffened</td><td class="en" dir="ltr" lang="en">became hard</td><td class="ar">تصلّب</td></tr><tr><td class="s" dir="ltr" lang="en">external tank (ET)</td><td class="en" dir="ltr" lang="en">the big fuel tank</td><td class="ar">الخزان الخارجي</td></tr><tr><td class="s" dir="ltr" lang="en">crew</td><td class="en" dir="ltr" lang="en">the people on board</td><td class="ar">الطاقم</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">When you see NASA, O-ring, cold weather, 73 seconds, 1986 or seven crew members.</p><p class="ar ">لما تشوف ناسا أو <bdi dir="ltr" class=nw>O-ring</bdi> أو برد أو 73 ثانية أو 1986 أو 7 رواد.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">⚠️ لا تخلط · <span dir="ltr" lang="en">Don't mix it up</span></div>
+  <p class="en " dir="ltr" lang="en">There were two O-rings (primary and backup). Both failed, so having a backup is not enough if one cause can break both.</p><p class="ar ">كان فيه حلقتين (أساسية واحتياطية) وفشلوا الثنتين. فالاحتياطي ما يكفي لو نفس السبب يخرّب الاثنين.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>وصّل الوصف</b> <span dir="ltr" lang="en">Match (Q4)</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Which case: "The record-low temperatures on the morning of the launch had stiffened the rubber O-rings, reducing their ability to seal the joints"?</p><p class="ar ">أي حالة: "الحرارة المنخفضة القياسية صباح الإطلاق صلّبت حلقات المطاط وقللت قدرتها على سد الوصلات"؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Launch and O-rings belong to the shuttle.</p><p class="ar ">الإطلاق و<bdi dir="ltr" class=nw>O-ring</bdi> تخص المكوك.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: NASA Space Shuttle Challenger Disaster.</p><p class="ar ">الجواب: كارثة مكوك تشالنجر.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>ليش البرد؟</b> <span dir="ltr" lang="en">Why the cold?</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Explain in one line how cold weather destroyed a rocket.</p><p class="ar ">اشرح بسطر كيف البرد دمّر صاروخ.</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Cold makes rubber hard.</p><p class="ar ">البرد يخلي المطاط قاسي.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Hard rubber does not fill the gap, so hot gas escapes.</p><p class="ar ">المطاط القاسي ما يسد الفراغ، فيطلع الغاز الحار.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: The stiff O-rings failed to seal the joint and hot gas burned the external tank.</p><p class="ar ">الجواب: الحلقات المتصلبة ما سدت الوصلة، والغاز الحار حرق الخزان الخارجي.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="challenger-ethics">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٤</span>
+  <div class="law-t"><h2>تشالنجر: ليش مشكلة أخلاقية؟</h2><p class="law-en" dir="ltr" lang="en">Case 2 · ethics · Challenger: the ethical problem</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-text"><p class="en" dir="ltr" lang="en"><b>Economic considerations · political pressures · scheduling difficulties</b>: NASA decided to launch anyway. <b>Roger Boisjoly</b>, chief O-ring engineer, had warned his colleagues that O-rings fail at relatively low temperatures. <b>Lack of proper communication</b> between different levels of NASA management.</p><p class="ar">اعتبارات اقتصادية، وضغوط سياسية، وصعوبات في الجدول: وناسا قررت تطلق برضه. روجر بوجولي، كبير مهندسي الحلقات، كان محذّر زملاءه إنها تفشل في البرد. وفيه ضعف تواصل بين مستويات إدارة ناسا.</p></div><p class="fc-src">📍 سلايد 13 و14</p></div>
+<div class="block mean">
+  <h3><span>وش يعني؟ وليش؟</span> <span class="h-en" dir="ltr" lang="en">What it means &amp; why</span></h3>
+  <p class="en " dir="ltr" lang="en">This is issue 7 of the ten: <b>engineering responsibility versus management decisions</b>. The engineers recommended <b>not to launch</b>; the management put schedule, money and politics first.</p><p class="ar ">هذي القضية 7 من العشر: المسؤولية الهندسية مقابل القرارات الإدارية. المهندسين أوصوا بعدم الإطلاق، والإدارة قدّمت الجدول والفلوس والسياسة.</p><p class="en " dir="ltr" lang="en">The slide also asks about <b>whistle blowing</b>: when nobody inside listens and lives are in danger, can the engineer go outside?</p><p class="ar ">والسلايد يسأل عن <bdi dir="ltr" class=nw>whistle blowing</bdi>: لو ما أحد داخل يسمع والأرواح في خطر، هل يطلع المهندس برا؟</p><p class="en " dir="ltr" lang="en">Costs that the manager should have thought about: human lives, his reputation, criminal charges, 100% of the blame, suspension of the shuttle program.</p><p class="ar ">تكاليف كان لازم يفكر فيها المدير: الأرواح، سمعته، تهم جنائية، اللوم كله عليه، وإيقاف برنامج المكوك.</p>
+</div>
+<div class="block sym">
+  <h3><span>الكلمات المهمة</span> <span class="h-en" dir="ltr" lang="en">Key terms</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s" dir="ltr" lang="en">scheduling difficulties</td><td class="en" dir="ltr" lang="en">pressure to launch on time</td><td class="ar">صعوبات الجدول الزمني</td></tr><tr><td class="s" dir="ltr" lang="en">political pressures</td><td class="en" dir="ltr" lang="en">pressure from the government or public image</td><td class="ar">ضغوط سياسية</td></tr><tr><td class="s" dir="ltr" lang="en">subordinates</td><td class="en" dir="ltr" lang="en">people under the manager</td><td class="ar">المرؤوسين</td></tr><tr><td class="s" dir="ltr" lang="en">whistleblowing</td><td class="en" dir="ltr" lang="en">reporting unethical behavior</td><td class="ar">الإبلاغ عن المخالفات</td></tr><tr><td class="s" dir="ltr" lang="en">public welfare</td><td class="en" dir="ltr" lang="en">the good of the people</td><td class="ar">مصلحة الناس</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">When engineers warn and the management ignores them because of money, time or politics.</p><p class="ar ">لما المهندسين يحذّرون والإدارة تتجاهل عشان فلوس أو وقت أو سياسة.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">💡 انتبه · <span dir="ltr" lang="en">Note</span></div>
+  <p class="en " dir="ltr" lang="en">Use the six decision questions from lecture 2: the first one, "Is it SAFE?", was answered "no" by the engineers.</p><p class="ar ">استخدم أسئلة القرار الستة من المحاضرة 2: أول سؤال "هل هو آمن؟" جوابه عند المهندسين كان لا.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>سؤال 2</b> <span dir="ltr" lang="en">Question 2</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Why is the Challenger disaster considered an example of the ethical problems faced by engineers?</p><p class="ar ">ليش تعتبر كارثة تشالنجر مثال على المشاكل الأخلاقية اللي تواجه المهندسين؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">The engineers warned about the O-rings in cold weather and recommended not to launch.</p><p class="ar ">المهندسين حذّروا من الحلقات في البرد وأوصوا بعدم الإطلاق.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">The management launched because of economic, political and scheduling pressures.</p><p class="ar ">الإدارة أطلقت بسبب ضغوط اقتصادية وسياسية وجدول.</p></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">Communication between the levels of management was poor.</p><p class="ar ">التواصل بين مستويات الإدارة كان ضعيف.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: It shows the conflict between engineering responsibility for safety and management decisions; seven people died.</p><p class="ar ">الجواب: تبيّن التعارض بين مسؤولية المهندس عن السلامة وقرارات الإدارة، وتوفى سبعة.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>افتتاح في موعده</b> <span dir="ltr" lang="en">Opening on time</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Engineers say that a new metro brake fails in dust storms. The manager says: "The minister comes tomorrow, open it." Which case is similar?</p><p class="ar ">مهندسين يقولون إن مكابح المترو الجديد تفشل في الغبار. المدير يقول: "الوزير بيجي بكرة، افتحوه". أي حالة تشبه؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">A technical warning about weather.</p><p class="ar ">تحذير فني عن الجو.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Political and schedule pressure on the decision.</p><p class="ar ">ضغط سياسي وجدول على القرار.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Challenger. Safety first: do not open.</p><p class="ar ">الجواب: تشالنجر. السلامة أول: لا ينفتح.</p></div></div>
+</article>
+</section>
+
+<section class="law" id="therac">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٥</span>
+  <div class="law-t"><h2>ثيراك 25: وش صار؟</h2><p class="law-en" dir="ltr" lang="en">Case 3 · facts · Therac‑25 radiation therapy: the facts</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-text"><p class="en" dir="ltr" lang="en">Therac-25 was used in the <b>treatment of cancer</b>. The accidents occurred when the <b>high-energy electron-beam was activated for X-ray therapy without the target having been rotated into place</b>; the machine's <b>software did not detect</b> that this had occurred.</p><p class="ar">ثيراك 25 جهاز لعلاج السرطان بالإشعاع. الحوادث صارت لما اشتغل شعاع الإلكترونات عالي الطاقة لعلاج الأشعة السينية بدون ما يدور الهدف لمكانه، وبرنامج الجهاز ما اكتشف إن هالشي صار.</p></div><p class="fc-src">📍 سلايد 15 إلى 17</p></div>
+<div class="block mean">
+  <h3><span>وش يعني؟ وليش؟</span> <span class="h-en" dir="ltr" lang="en">What it means &amp; why</span></h3>
+  <p class="en " dir="ltr" lang="en"><b>Electron mode</b>: low current, no target. <b>X-ray mode</b>: high current, and the target must be in the way. <b>The problem</b>: high current with <b>no target</b>, so the full beam hit the patient.</p><p class="ar ">وضع الإلكترونات: تيار منخفض بدون هدف. وضع الأشعة السينية: تيار عالي ولازم الهدف يكون في الطريق. والمشكلة: تيار عالي بدون هدف، فضرب الشعاع المريض مباشرة.</p><p class="en " dir="ltr" lang="en">It was created by <b>AECL</b> (Atomic Energy of Canada Limited). The software was written by <b>one programmer</b>, who revised the code of Therac-6.</p><p class="ar ">صنعته <bdi dir="ltr" class=nw>AECL</bdi> (الطاقة الذرية الكندية). والبرنامج كتبه مبرمج واحد عدّل على كود <bdi dir="ltr" class=nw>Therac-6</bdi>.</p><p class="en " dir="ltr" lang="en">Patients felt "lightning strikes" and an intense electric shock, and got thermal and radiation burns. Some died later from radiation poisoning.</p><p class="ar ">المرضى حسوا بـ"ضربة برق" وصعقة قوية، وجاتهم حروق حرارية وإشعاعية. وبعضهم توفى بعدين من التسمم الإشعاعي.</p>
+</div>
+<div class="block sym">
+  <h3><span>الكلمات المهمة</span> <span class="h-en" dir="ltr" lang="en">Key terms</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s" dir="ltr" lang="en">radiation therapy</td><td class="en" dir="ltr" lang="en">treating cancer with radiation</td><td class="ar">العلاج الإشعاعي</td></tr><tr><td class="s" dir="ltr" lang="en">malignant tumor</td><td class="en" dir="ltr" lang="en">cancer</td><td class="ar">ورم خبيث</td></tr><tr><td class="s" dir="ltr" lang="en">electron beam</td><td class="en" dir="ltr" lang="en">a ray of electrons</td><td class="ar">شعاع إلكترونات</td></tr><tr><td class="s" dir="ltr" lang="en">target</td><td class="en" dir="ltr" lang="en">the metal part that turns the beam into X-rays</td><td class="ar">الهدف المعدني</td></tr><tr><td class="s" dir="ltr" lang="en">lethal dose</td><td class="en" dir="ltr" lang="en">a dose that kills</td><td class="ar">جرعة قاتلة</td></tr><tr><td class="s" dir="ltr" lang="en">monitoring</td><td class="en" dir="ltr" lang="en">watching the machine</td><td class="ar">المراقبة</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">When you see cancer treatment, radiation, software error, a missing target or one programmer.</p><p class="ar ">لما تشوف علاج سرطان أو إشعاع أو خطأ برمجي أو هدف مو في مكانه أو مبرمج واحد.</p>
+</div>
+<aside class="note typo">
+  <div class="note-h">⚠️ غلطة في السلايد · <span dir="ltr" lang="en">Slide error</span></div>
+  <p class="en " dir="ltr" lang="en">Slide 17 says the malfunctions "resulted in 6 deaths". The published investigation (Leveson and Turner) speaks about <b>six known accidents</b> between June 1985 and January 1987, with deaths and serious injuries; not all the patients died. The slide itself says "in some cases… died later". In the exam write the number in the slide.</p><p class="ar ">سلايد 17 يقول إن الأعطال سببت 6 وفيات. والتحقيق المنشور <bdi dir="ltr" class=nw>(Leveson & Turner)</bdi> يتكلم عن ستة حوادث معروفة بين يونيو 1985 ويناير 1987 فيها وفيات وإصابات خطيرة، مو كلهم توفوا. والسلايد نفسه يقول "في بعض الحالات". في الاختبار اكتب رقم السلايد.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>مهام البرنامج</b> <span dir="ltr" lang="en">What the software did</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">What was the Therac-25 software responsible for?</p><p class="ar ">وش كان برنامج ثيراك 25 مسؤول عنه؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Monitoring the machine.</p><p class="ar ">مراقبة الجهاز.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">Accepting the input for the treatment.</p><p class="ar ">استقبال مدخلات العلاج.</p></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">Setting up the machine to administer the treatment.</p><p class="ar ">تجهيز الجهاز للعلاج.</p></div></li><li><span class="sn">4</span><div class="st"><p class="en " dir="ltr" lang="en">Controlling the machine to carry out the treatment.</p><p class="ar ">التحكم في الجهاز أثناء العلاج.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: Monitor, accept input, set up, control.</p><p class="ar ">الجواب: يراقب، يستقبل، يجهّز، يتحكم.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>أي وضع هو المشكلة؟</b> <span dir="ltr" lang="en">Which mode is the problem?</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A beam has a high current and the tray with the target is out. Is it electron mode, X-ray mode, or the problem?</p><p class="ar ">شعاع بتيار عالي، والهدف برا مكانه. وضع إلكترونات ولا أشعة سينية ولا المشكلة؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">Electron mode has a low current.</p><p class="ar ">وضع الإلكترونات تياره منخفض.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">X-ray mode needs the target in.</p><p class="ar ">وضع الأشعة السينية يحتاج الهدف في مكانه.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: The problem (the "lightning").</p><p class="ar ">الجواب: هذي المشكلة ("ضربة البرق").</p></div></div>
+</article>
+</section>
+
+<section class="law" id="therac-ethics">
+<header class="law-h">
+  <span class="law-n" aria-hidden="true">٦</span>
+  <div class="law-t"><h2>ثيراك 25: مين المسؤول؟</h2><p class="law-en" dir="ltr" lang="en">Case 3 · ethics · Therac‑25: who is accountable?</p></div>
+  <a class="law-up" href="#index" aria-label="رجوع للفهرس">↑</a>
+</header>
+<div class="formula-card"><div class="fc-text"><p class="en" dir="ltr" lang="en"><b>Who is accountable when technology causes harm?</b> The Therac-25 team is <b>morally responsible</b> as: they <b>constructed the device</b> that caused the harm, and they were <b>negligent</b>.</p><p class="ar">مين يتحمل المسؤولية لما التقنية تسبب ضرر؟ فريق ثيراك 25 مسؤول أخلاقياً لأنهم صنعوا الجهاز اللي سبب الضرر، ولأنهم كانوا مهملين.</p></div><p class="fc-src">📍 سلايد 17</p></div>
+<div class="block mean">
+  <h3><span>وش يعني؟ وليش؟</span> <span class="h-en" dir="ltr" lang="en">What it means &amp; why</span></h3>
+  <p class="en " dir="ltr" lang="en">You cannot blame "the computer". People wrote the code, tested it and sold it.</p><p class="ar ">ما تقدر ترمي اللوم على "الكمبيوتر". ناس كتبوا الكود واختبروه وباعوه.</p><p class="en " dir="ltr" lang="en">Ethical issues: <b>public safety</b>, <b>negligence</b> (a safety-critical program made by one person from old code), and <b>accountability to customers</b> (issue 9 of the ten). It also matches computer commandment 9: think about the consequences of your program.</p><p class="ar ">القضايا: سلامة الناس، والإهمال (برنامج حرج للسلامة سواه شخص واحد من كود قديم)، والمساءلة أمام العملاء (القضية 9 من العشر). وتطابق الوصية 9 من وصايا الحاسب: فكّر في عواقب برنامجك.</p>
+</div>
+<div class="block sym">
+  <h3><span>الكلمات المهمة</span> <span class="h-en" dir="ltr" lang="en">Key terms</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th class="en" dir="ltr" lang="en">Meaning (English)</th><th class="ar">المعنى (عربي)</th></tr></thead>
+    <tbody><tr><td class="s" dir="ltr" lang="en">accountable</td><td class="en" dir="ltr" lang="en">must answer for the result</td><td class="ar">مسؤول / محاسَب</td></tr><tr><td class="s" dir="ltr" lang="en">morally responsible</td><td class="en" dir="ltr" lang="en">responsible by conscience, not only by law</td><td class="ar">مسؤول أخلاقياً</td></tr><tr><td class="s" dir="ltr" lang="en">negligent</td><td class="en" dir="ltr" lang="en">careless in a duty</td><td class="ar">مهمل</td></tr><tr><td class="s" dir="ltr" lang="en">malfunction</td><td class="en" dir="ltr" lang="en">wrong working of a machine</td><td class="ar">عطل</td></tr></tbody>
+  </table></div>
+</div>
+<div class="block use">
+  <h3><span>متى نستخدمه؟</span> <span class="h-en" dir="ltr" lang="en">When to use it</span></h3>
+  <p class="en " dir="ltr" lang="en">When a program, a robot or a device harms people and the question asks who is responsible.</p><p class="ar ">لما برنامج أو روبوت أو جهاز يضر الناس والسؤال مين المسؤول.</p>
+</div>
+<aside class="note tip">
+  <div class="note-h">⚠️ لا تخلط · <span dir="ltr" lang="en">Don't mix it up</span></div>
+  <p class="en " dir="ltr" lang="en">Hyatt and Therac-25 share negligence. The difference: a structure that was not checked, and a software that was not checked.</p><p class="ar ">هايات وثيراك يشتركون في الإهمال. الفرق: هذا منشأ ما تراجع، وهذا برنامج ما تراجع.</p>
+</aside>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ١ · <span dir="ltr" lang="en">Example 1</span></span><span class="ex-src lec">من المحاضرة · <span dir="ltr" lang="en">from the lecture</span></span>
+    <div class="ex-title"><b>سؤال 3</b> <span dir="ltr" lang="en">Question 3</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">Why is the Therac-25 case considered an example of the ethical problems faced by engineers?</p><p class="ar ">ليش تعتبر حالة ثيراك 25 مثال على المشاكل الأخلاقية اللي تواجه المهندسين؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">A software error gave patients lethal doses of radiation.</p><p class="ar ">خطأ برمجي أعطى المرضى جرعات إشعاع قاتلة.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">The team built the device and was negligent.</p><p class="ar ">الفريق صنع الجهاز وكان مهمل.</p></div></li><li><span class="sn">3</span><div class="st"><p class="en " dir="ltr" lang="en">So the team is morally responsible for the harm.</p><p class="ar ">فالفريق مسؤول أخلاقياً عن الضرر.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: It shows that engineers are accountable when their technology harms people, and that safety software must be tested carefully.</p><p class="ar ">الجواب: تبيّن إن المهندسين مسؤولين لما تقنيتهم تضر الناس، وإن برامج السلامة لازم تُختبر بعناية.</p></div></div>
+</article>
+<article class="ex">
+  <header class="ex-h">
+    <span class="ex-tag">مثال ٢ · <span dir="ltr" lang="en">Example 2</span></span><span class="ex-src new">مثال جديد · <span dir="ltr" lang="en">new example</span></span>
+    <div class="ex-title"><b>سيارة ذاتية القيادة</b> <span dir="ltr" lang="en">The self-driving car</span></div>
+  </header>
+  <div class="q"><p class="en " dir="ltr" lang="en">A self-driving car hits a person because the software did not see him. The company says: "The computer made the mistake." Do you agree?</p><p class="ar ">سيارة ذاتية القيادة صدمت شخص لأن البرنامج ما شافه. الشركة تقول: "الكمبيوتر غلط". توافق؟</p></div>
+  <div class="sol-h"><span>التحليل</span> · <span dir="ltr" lang="en">Analysis</span></div>
+  <ol class="steps"><li><span class="sn">1</span><div class="st"><p class="en " dir="ltr" lang="en">The company constructed the device.</p><p class="ar ">الشركة صنعت الجهاز.</p></div></li><li><span class="sn">2</span><div class="st"><p class="en " dir="ltr" lang="en">It must test it before it is used among people.</p><p class="ar ">ولازم تختبره قبل ما يمشي بين الناس.</p></div></li></ol>
+  <div class="ans"><span class="ok" aria-hidden="true">✓</span><div><p class="en " dir="ltr" lang="en">Answer: No. The team is morally responsible, as in Therac-25.</p><p class="ar ">الجواب: لا. الفريق مسؤول أخلاقياً، مثل ثيراك 25.</p></div></div>
+</article>
+</section>
+
+<nav class="pager"><a class="pg quiz" href="keys6.html">🔑 الكلمات المفتاحية</a><a class="pg quiz" href="quiz6.html">🧠 اختبر نفسك: أي قاعدة؟</a><a class="pg lec" href="lecture6.html">📖 ارجع لشرح المحاضرة ٦</a></nav>
+</main>
+</body>
+</html>
