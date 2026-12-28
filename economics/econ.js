@@ -159,9 +159,11 @@ window.Econ = (function () {
   }
   // تبويب "الشرح | القوانين | الاختبار" في نص أعلى الصفحة لو لها ورقة قوانين (<html data-laws="laws2.html">، والاختبار quiz2.html). الشريط يبنيه lecture.js وقت DOMContentLoaded قبلنا
   document.addEventListener('DOMContentLoaded', () => {
-    const laws = document.documentElement.dataset.laws, bar = document.querySelector('header.topbar');
+    const { laws, sum } = document.documentElement.dataset, bar = document.querySelector('header.topbar');
     if (!laws || !bar) return;
-    bar.insertAdjacentHTML('afterend', `<nav class="mode-tabs" aria-label="الشرح أو القوانين أو الاختبار"><span class="on" aria-current="page">📖 الشرح</span><a href="${laws}">📐 القوانين</a><a href="${laws.replace('laws', 'quiz')}">🧠 الاختبار</a></nav>`);
+    // data-sum="sum2.html" (اختياري) يضيف تبويب الملخص، ومقاسه في الجوال من course.css
+    const tab = sum ? `<a href="${sum}">📌 الملخص</a>` : '';
+    bar.insertAdjacentHTML('afterend', `<nav class="mode-tabs${sum ? ' four' : ''}" aria-label="الشرح أو الملخص أو القوانين أو الاختبار"><span class="on" aria-current="page">📖 الشرح</span>${tab}<a href="${laws}">📐 القوانين</a><a href="${laws.replace('laws', 'quiz')}">🧠 الاختبار</a></nav>`);
   });
   init();   // الملف يُحمَّل آخر الـ body، فالعناصر جاهزة، ونرسم قبل ما يطبع MathJax معادلات الحاسبة
   return { f, cfd };
