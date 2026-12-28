@@ -1,0 +1,55 @@
+/* sum.css — صفحة القوانين المختصرة (laws2.html) فوق laws.css */
+.sm-top { padding: 14px 0 22px; }
+.sm-top h1 { font-size: clamp(2rem, 5.4vw, 3rem); line-height: 1.4; }
+.sm-top .sub { margin: 4px 0 0; color: var(--ink-2); font-size: 1.1rem; }
+.sm-top .sub-en { margin: 4px 0 0; color: var(--ink-3); font-size: .88rem; text-align: right; }
+.sm-ix { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.sm-ix a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 3px 0 4px; padding-inline: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.sm-ix a:hover { border-color: var(--accent); color: var(--accent); }
+.sm-ix span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 600 .9rem var(--f-en); }
+.sm-sy h2 { font-size: 1.15rem; color: var(--ink-2); }
+.sm-sy ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 22px; }
+.sm-sy li { display: flex; align-items: baseline; gap: 10px; }
+.sm-sy li > .katex, .sm-sy li > :first-child { min-width: 1.6em; }
+.sm-sy span { color: var(--ink-2); }
+.sm-sy .katex span { color: inherit; }
+.sm-sy .vx, .sm-sy .katex .vx { color: var(--cx); } .sm-sy .katex .vy { color: var(--cy); } .sm-sy .katex .vz { color: var(--cz); }
+
+.sm { padding: 22px 24px 24px; }
+.sm .foot { margin: 0 0 8px; text-align: center; color: var(--ink-2); font-size: .95rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
+.two h3 { font-size: 1.25rem; color: var(--accent); margin-bottom: 4px; }
+.uses, .when { margin: 0; padding: 0; list-style: none; }
+.uses li { position: relative; padding: 3px 0; padding-inline-start: 18px; }
+.uses li::before { content: ''; position: absolute; inset-inline-start: 2px; top: 1.05em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.when li { padding: 3px 0; line-height: 1.6; }
+.c-en { display: block; text-align: right; font-size: .95rem; font-weight: 500; }
+.c-ar { display: block; color: var(--ink-2); font-size: .95rem; }
+.trap { margin: 14px 0 0; padding: 8px 14px 10px; border-radius: 12px; background: var(--tip-soft); }
+.trap b { font-weight: 400; color: var(--tip); }
+
+/* الفاصل البسيط بين الملخص والمثال، وبين المثال وحله */
+.sep { display: flex; align-items: center; gap: 14px; margin: 24px 0 10px; color: var(--accent); font-size: 1.25rem; }
+.sep::before, .sep::after { content: ''; height: 0; border-top: 1.5px solid var(--line-2); }
+.sep::before { width: 22px; } .sep::after { flex: 1; }
+.sep.thin { margin: 14px 0 4px; font-size: 1.1rem; }
+.sep.thin::before, .sep.thin::after { border-top: 1.5px dashed var(--line-2); }
+.sq p { margin: 0 0 4px; }
+.sol { list-style: none; margin: 0; padding: 0; }
+.sol li { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); align-items: center; gap: 12px; padding: 3px 0; }
+.sol .s-l { color: var(--ink-2); }
+.sol .eq .katex-display, .fin .eq .katex-display { margin: .3em 0; text-align: left; }
+.sol .katex-display > .katex, .fin .katex-display > .katex { text-align: left; }
+.fin { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 8px; padding: 4px 14px; border-radius: 12px; background: var(--good-soft); }
+.fin > span { color: var(--good); font-size: 1.15rem; }
+
+@media (max-width: 640px) {
+  .sm-ix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .sm-ix a { padding-inline: 6px 8px; font-size: .92rem; line-height: 1.45; }
+  .sm-ix span { flex: none; }
+  .sm { padding: 16px 14px 18px; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sol li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 5px 0; }
+  .fin { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 12px; }
+}
+@media print { .sm-ix, .law-up { display: none; } .two, .sol, .trap, .fin { break-inside: avoid; } }
