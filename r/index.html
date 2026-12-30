@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>صفحة خاصة</title>
-<meta name="theme-color" content="#0b0a1a">
+<meta name="theme-color" content="#0f1626">
+<script>try{if(localStorage.getItem('r-light')==='1')document.documentElement.classList.add('lt')}catch(e){}</script>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="k/katex.min.css">
 <link rel="stylesheet" href="r.css">
@@ -15,6 +16,7 @@
 <main id="main" hidden></main>
 <script type="module">
 import { bind, saved, page } from './gate.js';
+import { extras } from './extras.js';
 const gate = document.getElementById('gate'), main = document.getElementById('main'), code = document.getElementById('code');
 gate.addEventListener('submit', e => e.preventDefault());
 const ask = () => { gate.hidden = false; code.focus(); };
@@ -27,6 +29,7 @@ function ready() {
   const show = () => { const n = boxes.filter(b => b.checked).length; main.querySelector('#pb').style.width = n / boxes.length * 100 + '%'; main.querySelector('#pt').textContent = n ? `حليت ${n} من ${boxes.length}` : `${boxes.length} أمثلة، ابدأ بأول واحد`; };
   boxes.forEach(b => { b.checked = !!done[b.dataset.k]; b.addEventListener('change', () => { done[b.dataset.k] = b.checked; try { localStorage.setItem(K, JSON.stringify(done)); } catch (e) {} show(); }); }); show();
   const vs = [...main.querySelectorAll('video')]; vs.forEach(v => v.addEventListener('play', () => vs.forEach(o => o !== v && o.pause())));
+  extras(main);
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 bind(code, gate, enter);
