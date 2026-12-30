@@ -113,6 +113,15 @@ h2 .w { display: inline-block; }
 .outro .big { font-size: clamp(30px, calc(4.2 * var(--vw)), 60px); line-height: 1.6; margin: 0; }
 .outro .foot { margin-top: 40px; font-size: 15px; color: var(--ink-3); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
 .outro .foot a { color: rgba(255,255,255,.7); }
+/* نقطة شبه مخفية آخر الصفحة تحت يسار، تفتح خانة كود لصفحة خاصة */
+.peek { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; direction: ltr; }
+.peek button { width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: default; display: grid; place-items: center; }
+.peek button::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: .16; transition: opacity .25s; }
+.peek button:hover::before, .peek.open button::before { opacity: .6; }
+.peek input { width: 172px; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(11,11,18,.92); color: #fff; font: 500 17px/1.3 var(--f-code); letter-spacing: .16em; text-align: center; outline: 0; }
+.peek input:focus { border-color: var(--soft); }
+.peek.wait input { opacity: .55; }
+.peek.bad input { border-color: #ff5d73; }
 
 /* ---------- الظهور (بس لو الجافاسكربت شغال، عشان المحتوى ما يختفي لو تعطل) ---------- */
 .js h1 .w { display: inline-block; opacity: 0; transform: translateY(36%); filter: blur(10px); transition: opacity .9s, transform 1.1s cubic-bezier(.2,.8,.2,1), filter 1s; transition-delay: 1.2s; }
