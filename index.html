@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/thick-naskh-swash.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=7">
+<link rel="stylesheet" href="home.css?v=8">
 <script>document.documentElement.classList.add('js');try{localStorage.removeItem('em-only')}catch(e){}
 // متصفح الجوال لو مفعّل «نسخة الكمبيوتر» (Desktop site) يفرض عرض 980 ويصغّر الصفحة كلها. نعرفه لأن عرض الصفحة أكبر بكثير من عرض الشاشة،
 // فنحط .dm ونكبّر المحتوى بنفس النسبة (--z في home.css) عشان يطلع شكل الجوال بمقاسه الطبيعي
@@ -205,7 +205,21 @@
       <p class="big">مكان واحد يجمع محاضراتك، <span class="grad">مختصرة ومرتبة،</span> عشان تذاكر بفهم مو بحفظ.</p>
       <p class="foot">ملخصات المحاضرات · <a href="#subjects">المواد</a> · <a href="https://zed12g6t.github.io/marsad/">المرصد</a></p>
     </div>
+    <form class="peek" id="peek" autocomplete="off"><button type="button" aria-label="دخول بكود"></button><input type="text" dir="ltr" aria-label="الكود" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" hidden></form>
   </section>
 </main>
+<script>
+// النقطة المخفية تحت يسار: تفتح خانة الكود، وأول ما يكتمل صح يدخل
+(function () {
+  var f = document.getElementById('peek'), b = f.querySelector('button'), i = f.querySelector('input'), on = false;
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  b.addEventListener('click', function () {
+    i.hidden = !i.hidden; f.classList.toggle('open', !i.hidden); if (i.hidden) return; i.value = ''; i.focus();
+    if (on) return; on = true;
+    import('./r/gate.js').then(function (g) { g.warm(); g.bind(i, f, function () { location.href = 'r/'; }); if (i.value) i.dispatchEvent(new Event('input')); }).catch(function () { on = false; });
+  });
+  addEventListener('pageshow', function (e) { if (e.persisted) { f.className = 'peek'; i.hidden = true; } });
+})();
+</script>
 </body>
 </html>
