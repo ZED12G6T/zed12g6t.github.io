@@ -13,6 +13,7 @@ const lectures = [
   { name: "ملخص المحاضرة 10", url: "lecture10.html" },
   { name: "ملخص المحاضرة 11", url: "lecture11.html" },
   { name: "ملخص المحاضرة 12", url: "lecture12.html" },
+  { name: "★ مراجعة الفاينل", url: "final.html" },
   { name: "Tutorial 2", url: "tutorial2.html" },
   { name: "Tutorial 3", url: "tutorial3.html" },
   { name: "Tutorial 4", url: "tutorial4.html" },
